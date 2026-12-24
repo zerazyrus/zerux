@@ -2,9 +2,13 @@
 
 The `- ` lines under a version are the notes the app shows with its update.
 
-## Unreleased
+## 0.2.2
 
 - Deleting a thread now removes its messages, attached files and terminal history from this computer, and its side chats go with it. This cannot be undone. Threads you deleted in earlier versions are cleared the first time this version starts. A deleted thread that a fork still shows keeps its messages until the fork is deleted too.
+- OMP is a provider: add it in Settings > Providers, where Zerux also installs it and signs it in to as many model providers as you use.
+- OMP signs in to the CloudGO AI Gateway with a key; Zerux installs and sets up `ckit` for it, and shows how much of the key's budget is left under Usage > Limits and with `/usage-limits`.
+- The card beside a thread shows the usage limits of its agent; right-click the card to hide them.
+- Signing an agent in from its terminal shows that terminal's text again, instead of an empty box.
 
 ## 0.2.1
 - A project's own settings file is now `zerux.json`, and new branches start with `zerux/`.

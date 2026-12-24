@@ -11,7 +11,7 @@ Zerux công khai trên GitHub, phát hành ngay trong repo này, chạy ổn v�
 - [ ] Chạy thật với tài khoản Codex và Claude
 
 ## Current
-OMP đã thành provider, kèm đăng nhập CloudGO AI Gateway qua ckit, xong code và test, chưa commit, chưa phát hành (ghi ở mục Unreleased của `CHANGELOG.md`). Antigravity (`agy acp`) và OMP (`omp acp`) đã chạy thật; Codex và Claude chỉ mới chạy với agent giả.
+0.2.2 (OMP thành provider, đăng nhập và quota CloudGO AI Gateway, xoá thread là xoá hẳn) phát hành 24/12/2026. Antigravity (`agy acp`) và OMP (`omp acp`) đã chạy thật; Codex và Claude chỉ mới chạy với agent giả.
 
 ## Next
 1. Có tài khoản Codex/Claude: mở app, bật agent trong Settings > Providers, chạy thật mỗi bên một thread có sửa file, xin quyền, dừng giữa chừng; rồi thử ứng dụng MCP, `/goal`, `/compact`. Lỗi thì sửa trong `crates/server/src` và thêm vào test agent giả.
@@ -20,5 +20,7 @@ OMP đã thành provider, kèm đăng nhập CloudGO AI Gateway qua ckit, xong c
 3. Để sau: chữ ký Developer ID + notarize (hiện người tải phải bấm Open Anyway), trình duyệt mặc định, theme bằng file, chính sách quản trị.
 
 ## Blockers / open questions
+- Windows/Linux: chưa biên dịch được. Vỏ app dùng thẳng WebKit, AppKit, Keychain (trình duyệt trong app, cookie, thông báo); server dùng lệnh gọi Unix và công cụ macOS. Chờ anh quyết có làm không, Linux trước.
+- Build Mac trên máy của GitHub được, nhưng phải đưa chứng chỉ ký và khoá cập nhật vào GitHub Secrets; hiện hai thứ chỉ nằm trên máy anh.
 - Chưa có tài khoản Codex/Claude để thử.
 - Lấy bản cập nhật của giao diện gốc cần hai script đổi tên, chỉ có trên máy anh (`../zerux-upstream/`).

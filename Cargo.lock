@@ -5790,7 +5790,7 @@ dependencies = [
 
 [[package]]
 name = "zerux-app"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "base64 0.22.1",
  "block2",
@@ -5824,7 +5824,7 @@ dependencies = [
 
 [[package]]
 name = "zerux-protocol"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "jsonschema",
  "serde",
@@ -5833,7 +5833,7 @@ dependencies = [
 
 [[package]]
 name = "zerux-server"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "axum",
  "base64 0.22.1",
