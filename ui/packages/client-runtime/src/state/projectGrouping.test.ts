@@ -1,0 +1,353 @@
+import { EnvironmentId, ProjectId, SourceControlProviderKind } from "@zerux/contracts";
+import { mSource, type M } from "gt-i18n";
+import { describe, expect, it } from "vite-plus/test";
+
+import type { EnvironmentProject } from "./models.ts";
+import {
+  buildProjectGroups,
+  derivePhysicalProjectKey,
+  isRepositoryRootProject,
+  isSubfolderOfRepositoryGroup,
+  resolveGroupDefaultProject,
+  resolveScratchProjectScopeKey,
+  type ProjectGroupingSettings,
+} from "./projectGrouping.ts";
+
+const environmentId = EnvironmentId.make("environment");
+
+const repositoryIdentity = {
+  canonicalKey: "github.com/zerazyrus/zerux",
+  locator: {
+    source: "git-remote" as const,
+    remoteName: "upstream",
+    remoteUrl: "https://github.com/zerazyrus/zerux.git",
+  },
+  provider: SourceControlProviderKind.make("github"),
+  owner: "zerux",
+  name: "zerux",
+  displayName: "Zerux",
+};
+
+function makeProject(
+  id: string,
+  workspaceRoot: string,
+  overrides: Partial<EnvironmentProject> = {},
+): EnvironmentProject {
+  return {
+    environmentId,
+    id: ProjectId.make(id),
+    title: id,
+    workspaceRoot,
+    repositoryIdentity,
+    defaultModelSelection: null,
+    scripts: [],
+    createdAt: "2026-07-01T00:00:00.000Z",
+    updatedAt: "2026-07-01T00:00:00.000Z",
+    ...overrides,
+  };
+}
+
+function settings(
+  mode: ProjectGroupingSettings["sidebarProjectGroupingMode"],
+  overrides: ProjectGroupingSettings["sidebarProjectGroupingOverrides"] = {},
+): ProjectGroupingSettings {
+  return {
+    sidebarProjectGroupingMode: mode,
+    sidebarProjectGroupingOverrides: overrides,
+  };
+}
+
+describe("buildProjectGroups", () => {
+  it.each(["repository"] as const)(
+    "coalesces scratch homes in %s mode without merging ordinary same-title projects",
+    (mode) => {
+      const remoteEnvironmentId = EnvironmentId.make("remote");
+      const projects = [
+        makeProject("scratch-local", "/local/scratch", {
+          title: "No project",
+          isScratch: true,
+          repositoryIdentity: null,
+        }),
+        makeProject("scratch-remote", "/remote/scratch", {
+          title: "No project",
+          environmentId: remoteEnvironmentId,
+          isScratch: true,
+        }),
+        makeProject("scratch-duplicate", "/remote/scratch/", {
+          title: "No project",
+          environmentId: remoteEnvironmentId,
+          isScratch: true,
+          repositoryIdentity: null,
+          updatedAt: "2026-07-02T00:00:00.000Z",
+        }),
+        makeProject("ordinary", "/ordinary", { title: "No project" }),
+        makeProject("reserved-collision", "/other", {
+          title: "No project",
+          repositoryIdentity: { ...repositoryIdentity, canonicalKey: "\0no-project" },
+        }),
+      ];
+      const groups = buildProjectGroups({
+        projects,
+        groupScratchProjects: true,
+        settings: settings(mode, { [derivePhysicalProjectKey(projects[0]!)]: "separate" }),
+        preferredEnvironmentId: remoteEnvironmentId,
+      });
+      expect(groups).toHaveLength(3);
+      const scratch = groups.find((group) => group.representative.isScratch)!;
+      expect(scratch.label).toBe("No project");
+      expect(scratch.representative.id).toBe(projects[2]?.id);
+      expect(scratch.members).toHaveLength(2);
+      expect(scratch.memberProjectRefs).toEqual(
+        projects.slice(0, 3).map((project) => ({
+          environmentId: project.environmentId,
+          projectId: project.id,
+        })),
+      );
+      expect(resolveScratchProjectScopeKey(derivePhysicalProjectKey(projects[1]!), projects)).toBe(
+        scratch.key,
+      );
+      expect(resolveScratchProjectScopeKey(derivePhysicalProjectKey(projects[3]!), projects)).toBe(
+        derivePhysicalProjectKey(projects[3]!),
+      );
+      expect(groups.filter((group) => !group.representative.isScratch)).toHaveLength(2);
+    },
+  );
+
+  it("translates default scratch names in separate groups and keeps custom titles", () => {
+    const bracketed: M = (encodedMsg, options) => {
+      const english = mSource(encodedMsg, options);
+      return `[${english}]` as typeof english;
+    };
+    const groups = buildProjectGroups(
+      {
+        projects: [
+          makeProject("scratch-default", "/scratch/a", {
+            title: "No project",
+            isScratch: true,
+            repositoryIdentity: null,
+          }),
+          makeProject("scratch-named", "/scratch/b", {
+            title: "Sketches",
+            hasCustomTitle: true,
+            isScratch: true,
+            repositoryIdentity: null,
+          }),
+          makeProject("scratch-reset", "/scratch/c", {
+            title: "No project",
+            hasCustomTitle: true,
+            isScratch: true,
+            repositoryIdentity: null,
+          }),
+        ],
+        settings: settings("repository"),
+      },
+      bracketed,
+    );
+    expect(groups.map((group) => group.label)).toEqual([
+      "[No project]",
+      "Sketches",
+      "[No project]",
+    ]);
+  });
+
+  it("preserves every physical clone as a selectable member in repository modes", () => {
+    const projects = [
+      makeProject("zerux", "/work/zerux"),
+      makeProject("zerux-2", "/work/zerux-2"),
+      makeProject("zerux-3", "/work/zerux-3"),
+    ];
+
+    for (const mode of ["repository", "repository_path"] as const) {
+      const groups = buildProjectGroups({ projects, settings: settings(mode) });
+      expect(groups).toHaveLength(1);
+      expect(groups[0]?.members.map((member) => member.project.id)).toEqual([
+        "zerux",
+        "zerux-2",
+        "zerux-3",
+      ]);
+      expect(groups[0]?.memberProjectRefs).toHaveLength(3);
+    }
+  });
+
+  it("represents a repository group by its root checkout, even when it was added last", () => {
+    const remoteEnvironmentId = EnvironmentId.make("remote");
+    const local = { ...repositoryIdentity, rootPath: "/work/workspace" };
+    const remote = { ...repositoryIdentity, rootPath: "/srv/workspace" };
+    const archivedTool = makeProject("old-tool", "/work/workspace/_archive/old-tool", {
+      repositoryIdentity: local,
+    });
+    const app = makeProject("app-a", "/work/workspace/app-a", { repositoryIdentity: local });
+    const remoteApp = makeProject("remote-app", "/srv/workspace/app-a", {
+      environmentId: remoteEnvironmentId,
+      repositoryIdentity: remote,
+    });
+    const remoteRoot = makeProject("remote-root", "/srv/workspace", {
+      environmentId: remoteEnvironmentId,
+      repositoryIdentity: remote,
+    });
+    const root = makeProject("workspace", "/work/workspace", { repositoryIdentity: local });
+    const representativeOf = (
+      projects: ReadonlyArray<EnvironmentProject>,
+      preferredEnvironmentId: EnvironmentId | null = null,
+    ) =>
+      buildProjectGroups({ projects, settings: settings("repository"), preferredEnvironmentId })[0]
+        ?.representative.id;
+
+    expect(representativeOf([archivedTool, app, root])).toBe("workspace");
+    expect(representativeOf([archivedTool, app, remoteApp, remoteRoot, root], environmentId)).toBe(
+      "workspace",
+    );
+    expect(
+      representativeOf([archivedTool, app, remoteApp, remoteRoot, root], remoteEnvironmentId),
+    ).toBe("remote-root");
+    // A local root is not worth leaving the current environment for.
+    expect(representativeOf([archivedTool, root, remoteApp], remoteEnvironmentId)).toBe(
+      "remote-app",
+    );
+    expect(representativeOf([archivedTool, app])).toBe("old-tool");
+
+    const archivedRoot = { ...root, archivedAt: "2026-04-01T00:00:00.000Z" };
+    expect(representativeOf([archivedRoot, app, remoteRoot])).toBe("remote-root");
+    expect(representativeOf([archivedRoot, remoteApp], environmentId)).toBe("remote-app");
+    expect(
+      representativeOf(
+        [archivedRoot, { ...remoteApp, archivedAt: "2026-04-01T00:00:00.000Z" }],
+        environmentId,
+      ),
+    ).toBe("workspace");
+
+    // A new thread with no current or last-used project starts from the first project's group.
+    const all = [archivedTool, app, remoteApp, remoteRoot, root];
+    expect(resolveGroupDefaultProject(archivedTool, all, settings("repository")).id).toBe(
+      "workspace",
+    );
+    expect(resolveGroupDefaultProject(remoteApp, all, settings("repository")).id).toBe(
+      "remote-root",
+    );
+    expect(resolveGroupDefaultProject(archivedTool, all, settings("separate")).id).toBe("old-tool");
+  });
+
+  it("groups UNC checkouts against git's forward-slash UNC repository root", () => {
+    const uncIdentity = {
+      ...repositoryIdentity,
+      rootPath: "//localhost/C$/work/workspace",
+    };
+    const root = makeProject("workspace", "\\\\localhost\\C$\\work\\workspace", {
+      repositoryIdentity: uncIdentity,
+    });
+    const web = makeProject("web", "\\\\LOCALHOST\\C$\\WORK\\WORKSPACE\\apps\\web", {
+      repositoryIdentity: uncIdentity,
+    });
+    const api = makeProject("api", "\\\\localhost\\C$\\work\\workspace\\apps\\api", {
+      repositoryIdentity: uncIdentity,
+    });
+
+    const groups = buildProjectGroups({
+      projects: [root, web, api],
+      settings: settings("repository_path"),
+    });
+    expect(groups.map((group) => group.key)).toEqual([
+      "github.com/zerazyrus/zerux",
+      "github.com/zerazyrus/zerux::apps/web",
+      "github.com/zerazyrus/zerux::apps/api",
+    ]);
+    expect(isRepositoryRootProject(root)).toBe(true);
+    expect(isRepositoryRootProject(web)).toBe(false);
+    expect(isSubfolderOfRepositoryGroup("github.com/zerazyrus/zerux", web)).toBe(true);
+  });
+
+  it("does not treat other shares, sibling folders or POSIX `//` roots as UNC repository members", () => {
+    const uncIdentity = { ...repositoryIdentity, rootPath: "//localhost/C$/work/workspace" };
+    const cases = [
+      makeProject("other-share", "\\\\localhost\\D$\\work\\workspace\\apps\\web", {
+        repositoryIdentity: uncIdentity,
+      }),
+      makeProject("sibling-prefix", "\\\\localhost\\C$\\work\\workspace-extra\\apps\\web", {
+        repositoryIdentity: uncIdentity,
+      }),
+      makeProject("posix-double-slash", "/work/workspace/apps/web", {
+        repositoryIdentity: { ...repositoryIdentity, rootPath: "//work/workspace" },
+      }),
+    ];
+    for (const project of cases) {
+      expect(isSubfolderOfRepositoryGroup("github.com/zerazyrus/zerux", project)).toBe(false);
+    }
+  });
+
+  it("keeps a fork apart from its upstream checkout and labels it by its own remote", () => {
+    const fork = makeProject("fork", "/work/zerux-fork", {
+      repositoryIdentity: {
+        ...repositoryIdentity,
+        origin: {
+          canonicalKey: "github.com/julius/zerux-fork",
+          displayName: "julius/zerux-fork",
+        },
+      },
+    });
+    const forkWorktree = makeProject("fork-2", "/work/zerux-fork-2", {
+      repositoryIdentity: fork.repositoryIdentity,
+    });
+    const projects = [makeProject("zerux", "/work/zerux"), fork, forkWorktree];
+
+    const groups = buildProjectGroups({ projects, settings: settings("repository") });
+    expect(groups.map((group) => group.key)).toEqual([
+      "github.com/zerazyrus/zerux",
+      "github.com/julius/zerux-fork",
+    ]);
+    expect(groups[1]?.members.map((member) => member.project.id)).toEqual(["fork", "fork-2"]);
+    expect(groups[1]?.label).toBe("julius/zerux-fork");
+  });
+
+  it("applies a physical-project override without dropping its siblings", () => {
+    const first = makeProject("zerux", "/work/zerux");
+    const second = makeProject("zerux-2", "/work/zerux-2");
+    const third = makeProject("zerux-3", "/work/zerux-3");
+    const groups = buildProjectGroups({
+      projects: [first, second, third],
+      settings: settings("repository", {
+        [derivePhysicalProjectKey(second)]: "separate",
+      }),
+    });
+
+    expect(groups).toHaveLength(2);
+    expect(groups.flatMap((group) => group.members.map((member) => member.project.id))).toEqual([
+      "zerux",
+      "zerux-3",
+      "zerux-2",
+    ]);
+  });
+
+  it("dedupes stale registrations at one physical path using the freshest project", () => {
+    const stale = makeProject("stale", "/work/zerux", {
+      repositoryIdentity: null,
+      updatedAt: "2026-07-01T00:00:00.000Z",
+    });
+    const fresh = makeProject("fresh", "/work/zerux/", {
+      updatedAt: "2026-07-02T00:00:00.000Z",
+    });
+
+    const groups = buildProjectGroups({
+      projects: [stale, fresh],
+      settings: settings("repository"),
+    });
+    expect(groups).toHaveLength(1);
+    expect(groups[0]?.members).toHaveLength(1);
+    expect(groups[0]?.representative.id).toBe("fresh");
+    expect(groups[0]?.memberProjectRefs).toHaveLength(2);
+  });
+});
+
+describe("project pins and archives", () => {
+  const at = "2026-07-02T00:00:00.000Z";
+  const remote = EnvironmentId.make("remote");
+  const group = (...projects: EnvironmentProject[]) =>
+    buildProjectGroups({ projects, settings: settings("repository") })[0]!;
+
+  it("keeps a project visible while its machines disagree", () => {
+    const local = makeProject("local", "/work/zerux");
+    const other = makeProject("remote", "/work/zerux", { environmentId: remote });
+    const partial = group({ ...local, pinnedAt: at, archivedAt: at }, other);
+    expect(partial).toMatchObject({ pinned: true, archived: false });
+    expect(group({ ...local, archivedAt: at }, { ...other, archivedAt: at }).archived).toBe(true);
+  });
+});

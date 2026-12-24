@@ -1,0 +1,240 @@
+import * as Schema from "effect/Schema";
+import {
+  audioMimeTypeFromExtension,
+  isWorkspaceImagePreviewPath,
+  mediaMimeTypeFromExtension,
+} from "./mediaPreview.ts";
+export {
+  isWorkspaceAudioPreviewPath,
+  isWorkspaceImagePreviewPath,
+  mediaKindFromPath,
+  mediaMimeTypeFromExtension,
+} from "./mediaPreview.ts";
+import { GENERIC_MIME_TYPES } from "./image.ts";
+import { createLegacyTextEncodingDetector } from "./legacyTextEncoding.ts";
+export { createLegacyTextEncodingDetector, type LegacyTextEncoding } from "./legacyTextEncoding.ts";
+import { videoMimeType } from "./video.ts";
+
+export type FilePreviewKind =
+  | "image"
+  | "video"
+  | "audio"
+  | "pdf"
+  | "html"
+  | "markdown"
+  | "mermaid"
+  | "font"
+  | "archive"
+  | "sqlite"
+  | "text"
+  | "unsupported";
+
+export function filePreviewKind(
+  file: { readonly name: string; readonly mimeType?: string },
+  options?: { readonly richDocuments?: boolean },
+): FilePreviewKind {
+  const mime = file.mimeType?.split(";", 1)[0]?.trim().toLowerCase() ?? "";
+  const name = file.name.toLowerCase();
+  const extension = name.slice(name.lastIndexOf("."));
+  const generic = !mime || GENERIC_MIME_TYPES.has(mime) || mime === "text/plain";
+  const richDocuments = options?.richDocuments !== false;
+  const binary = binaryPreviewKind(file);
+  if (binary) return binary;
+  if (mime === "application/pdf") return "pdf";
+  if (mime === "text/html") return "html";
+  if (mime === "text/markdown" || mime === "text/x-markdown") return "markdown";
+  // Linux's MIME database assigns .mdx to Sega 32X ROMs; text decoding still rejects binary bytes.
+  if (extension === ".mdx" && mime === "application/x-genesis-32x-rom") return "markdown";
+  if (richDocuments && mime === "text/vnd.mermaid") return "mermaid";
+  // Chromium labels picked and dropped .woff files with the older application/font-woff type.
+  if (mime.startsWith("font/") || mime === "application/font-woff")
+    return richDocuments ? "font" : "unsupported";
+  // Linux's MIME database also assigns .otf to OpenDocument formula templates.
+  // FontFace validates the actual bytes before a specimen is shown.
+  if (extension === ".otf" && mime === "application/vnd.oasis.opendocument.formula-template")
+    return richDocuments ? "font" : "unsupported";
+  if (mime.startsWith("image/")) return "image";
+  if (mime.startsWith("video/") && !generic) return "video";
+  // Linux also labels go.mod as a tracker-module song.
+  if (mime === "audio/x-mod" && /(?:^|[\\/])go\.mod$/.test(name)) return "text";
+  // PLS playlists are INI text that no browser plays; Chromium still labels them audio/x-scpls.
+  if (mime === "audio/x-scpls") return "text";
+  if (mime.startsWith("audio/")) return "audio";
+  if (generic) {
+    if (extension === ".pdf") return "pdf";
+    if (/^\.html?$/.test(extension)) return "html";
+    if (/^\.(md|markdown|mdown|mkd|mdx)$/.test(extension)) return "markdown";
+    if (richDocuments && /^\.(mmd|mermaid)$/.test(extension)) return "mermaid";
+    if (isWorkspaceFontPreviewPath(name)) return richDocuments ? "font" : "unsupported";
+    const media = mediaMimeTypeFromExtension(extension);
+    if (media?.startsWith("image/")) return "image";
+    if (media?.startsWith("video/")) return "video";
+    if (audioMimeTypeFromExtension(extension) !== null) return "audio";
+  }
+  // Unknown extensions and MIME types can still be source files. Verify the bytes on open.
+  return "text";
+}
+
+const BINARY_MIME_TYPES = new Map([
+  [".zip", "application/zip"],
+  [".jar", "application/java-archive"],
+  [".tar", "application/x-tar"],
+  [".gz", "application/gzip"],
+  [".tgz", "application/gzip"],
+  [".dmg", "application/x-apple-diskimage"],
+  [".sqlite", "application/vnd.sqlite3"],
+  [".sqlite3", "application/vnd.sqlite3"],
+  [".db", "application/vnd.sqlite3"],
+]);
+
+export function binaryPreviewKind(file: {
+  readonly name: string;
+  readonly mimeType?: string;
+}): "archive" | "sqlite" | null {
+  const mime = file.mimeType?.split(";", 1)[0]?.trim().toLowerCase() ?? "";
+  if (["application/vnd.sqlite3", "application/x-sqlite3", "application/x-sqlite"].includes(mime))
+    return "sqlite";
+  if (
+    [
+      "application/zip",
+      "application/x-zip-compressed",
+      "application/java-archive",
+      "application/x-java-archive",
+      "application/x-tar",
+      "application/gzip",
+      "application/x-gzip",
+      "application/x-compressed-tar",
+      "application/x-apple-diskimage",
+    ].includes(mime)
+  )
+    return "archive";
+  if (mime && !GENERIC_MIME_TYPES.has(mime) && mime !== "text/plain") return null;
+  const extension = file.name.slice(file.name.lastIndexOf(".")).toLowerCase();
+  const inferred = BINARY_MIME_TYPES.get(extension);
+  return inferred === "application/vnd.sqlite3" ? "sqlite" : inferred ? "archive" : null;
+}
+
+export const FILE_TEXT_PREVIEW_MAX_BYTES = 1024 * 1024;
+
+export class FilePreviewDecodeError extends Schema.TaggedError<FilePreviewDecodeError>()(
+  "FilePreviewDecodeError",
+  { code: Schema.Literals(["text-binary", "text-not-utf8"]) },
+) {}
+
+export const isFilePreviewDecodeError = Schema.is(FilePreviewDecodeError);
+
+export const FILE_TEXT_SAMPLE_BYTES = 512;
+
+function isControlByte(byte: number) {
+  return (byte < 32 && byte !== 9 && byte !== 10 && byte !== 12 && byte !== 13) || byte === 127;
+}
+
+export function filePreviewEncoding(bytes: Uint8Array) {
+  if (bytes[0] === 0xff && bytes[1] === 0xfe) return "utf-16le";
+  if (bytes[0] === 0xfe && bytes[1] === 0xff) return "utf-16be";
+
+  const sample = bytes.subarray(0, FILE_TEXT_SAMPLE_BYTES);
+  if (sample.includes(0)) {
+    // Without a BOM, require at least two complete pairs with alternating NULs.
+    const high = sample[0] === 0 ? 0 : 1;
+    if (
+      sample.length >= 4 &&
+      sample.length % 2 === 0 &&
+      sample.every((byte, i) => (i % 2 === high ? byte === 0 : !isControlByte(byte)))
+    )
+      return high === 0 ? "utf-16be" : "utf-16le";
+    return "binary";
+  }
+  // Binary fields can be valid UTF-8. Allow ordinary whitespace and occasional controls in logs.
+  let controls = 0;
+  for (let i = 0; i < sample.length; i++) {
+    const byte = sample[i]!;
+    // Terminal logs often color each word with an ANSI escape sequence.
+    if (byte === 0x1b && (sample[i + 1] === 0x5b || sample[i + 1] === 0x5d)) continue;
+    if (isControlByte(byte)) controls++;
+  }
+  return controls * 10 > sample.length ? "binary" : "utf-8";
+}
+
+function decodeBoundedText(bytes: Uint8Array, truncated: boolean) {
+  const encoding = filePreviewEncoding(bytes);
+  if (encoding === "binary") return null;
+  // Streaming drops a partial character at the preview cap.
+  const decode = (label: string) =>
+    new TextDecoder(label, { fatal: true }).decode(bytes, { stream: truncated });
+  try {
+    return decode(encoding);
+  } catch {
+    if (encoding !== "utf-8") return null;
+  }
+  try {
+    const detector = createLegacyTextEncodingDetector();
+    detector.push(bytes);
+    return decode(detector.encoding());
+  } catch {
+    throw new FilePreviewDecodeError({ code: "text-not-utf8" });
+  }
+}
+
+export function decodeFilePreviewText(bytes: Uint8Array, truncated = false) {
+  const bounded = bytes.subarray(0, FILE_TEXT_PREVIEW_MAX_BYTES);
+  const isTruncated = truncated || bytes.length > bounded.length;
+  const text = decodeBoundedText(bounded, isTruncated);
+  if (text === null || text.includes("\0"))
+    throw new FilePreviewDecodeError({ code: "text-binary" });
+  return { text, truncated: isTruncated };
+}
+
+export const WORKSPACE_BROWSER_PREVIEW_EXTENSIONS = [".htm", ".html", ".pdf"] as const;
+
+const BROWSER_MIME_TYPE_BY_EXTENSION = new Map([
+  [".htm", "text/html"],
+  [".html", "text/html"],
+  [".pdf", "application/pdf"],
+]);
+
+const FONT_MIME_TYPE_BY_EXTENSION = new Map([
+  [".ttf", "font/ttf"],
+  [".otf", "font/otf"],
+  [".woff", "font/woff"],
+  [".woff2", "font/woff2"],
+]);
+
+export function isWorkspaceFontPreviewPath(path: string): boolean {
+  return /\.(ttf|otf|woff2?)$/i.test(path);
+}
+
+export function hostPreviewMimeTypeFromExtension(extension: string): string | null {
+  if (!/^\.[a-z0-9-]+$/i.test(extension)) return null;
+  return (
+    mediaMimeTypeFromExtension(extension) ??
+    audioMimeTypeFromExtension(extension) ??
+    BROWSER_MIME_TYPE_BY_EXTENSION.get(extension.toLowerCase()) ??
+    FONT_MIME_TYPE_BY_EXTENSION.get(extension.toLowerCase()) ??
+    BINARY_MIME_TYPES.get(extension.toLowerCase()) ??
+    null
+  );
+}
+
+function hasPreviewExtension(path: string, extensions: ReadonlyArray<string>): boolean {
+  const literalPath = path.toLowerCase();
+  return extensions.some((extension) => literalPath.endsWith(extension));
+}
+
+export function isWorkspaceBrowserPreviewPath(path: string): boolean {
+  return hasPreviewExtension(path, WORKSPACE_BROWSER_PREVIEW_EXTENSIONS);
+}
+
+/** File viewers receive literal filesystem paths, not Markdown URLs. */
+export function isWorkspaceVideoPreviewPath(path: string): boolean {
+  return videoMimeType({ name: path, mimeType: "" }) !== null;
+}
+
+export function isWorkspacePreviewEntryPath(path: string): boolean {
+  return (
+    isWorkspaceBrowserPreviewPath(path) ||
+    isWorkspaceImagePreviewPath(path) ||
+    isWorkspaceFontPreviewPath(path) ||
+    binaryPreviewKind({ name: path }) !== null
+  );
+}

@@ -1,0 +1,373 @@
+[
+ {
+  "partBytes": 8,
+  "input": "{}",
+  "parts": [
+   "{}"
+  ]
+ },
+ {
+  "partBytes": 8,
+  "input": "aaaaaaaaaaaaaaa",
+  "parts": [
+   "\u001eaaaaaaa",
+   "\u001eaaaaaaa",
+   "a"
+  ]
+ },
+ {
+  "partBytes": 8,
+  "input": "aaaaaaaaaaaaaaaa",
+  "parts": [
+   "\u001eaaaaaaa",
+   "\u001eaaaaaaa",
+   "aa"
+  ]
+ },
+ {
+  "partBytes": 8,
+  "input": "aaaaaaaaaaaaaaaaa",
+  "parts": [
+   "\u001eaaaaaaa",
+   "\u001eaaaaaaa",
+   "aaa"
+  ]
+ },
+ {
+  "partBytes": 8,
+  "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "parts": [
+   "\u001eaaaaaaa",
+   "\u001eaaaaaaa",
+   "\u001eaaaaaaa",
+   "\u001eaaaaaaa",
+   "\u001eaaaaaaa",
+   "\u001eaaaaaaa",
+   "\u001eaaaaaaa",
+   "\u001eaaaaaaa",
+   "\u001eaaaaaaa",
+   "\u001eaaaaaaa",
+   "\u001eaaaaaaa",
+   "\u001eaaaaaaa",
+   "\u001eaaaaaaa",
+   "\u001eaaaaaaa",
+   "aa"
+  ]
+ },
+ {
+  "partBytes": 8,
+  "input": "Tiếng Việt có dấu: ở đây, ộ, ữ, 😀 và 🇻🇳 cờTiếng Việt có dấu: ở đây, ộ, ữ, 😀 và 🇻🇳 cờTiếng Việt có dấu: ở đây, ộ, ữ, 😀 và 🇻🇳 cờ",
+  "parts": [
+   "\u001eTiếng",
+   "\u001e Việt",
+   "\u001e có d",
+   "\u001eấu: ",
+   "\u001eở đ",
+   "\u001eây, ",
+   "\u001eộ, ",
+   "\u001eữ, ",
+   "\u001e😀 v",
+   "\u001eà 🇻",
+   "\u001e🇳 c",
+   "\u001eờTi",
+   "\u001eếng V",
+   "\u001eiệt c",
+   "\u001eó dấ",
+   "\u001eu: ở ",
+   "\u001eđây, ",
+   "\u001eộ, ",
+   "\u001eữ, ",
+   "\u001e😀 v",
+   "\u001eà 🇻",
+   "\u001e🇳 c",
+   "\u001eờTi",
+   "\u001eếng V",
+   "\u001eiệt c",
+   "\u001eó dấ",
+   "\u001eu: ở ",
+   "\u001eđây, ",
+   "\u001eộ, ",
+   "\u001eữ, ",
+   "\u001e😀 v",
+   "\u001eà 🇻",
+   "\u001e🇳 c",
+   "ờ"
+  ]
+ },
+ {
+  "partBytes": 8,
+  "input": "😀😀😀😀😀😀😀😀😀",
+  "parts": [
+   "\u001e😀",
+   "\u001e😀",
+   "\u001e😀",
+   "\u001e😀",
+   "\u001e😀",
+   "\u001e😀",
+   "\u001e😀",
+   "\u001e😀",
+   "😀"
+  ]
+ },
+ {
+  "partBytes": 8,
+  "input": "x😀x😀x😀x😀x😀x😀x😀x😀x😀",
+  "parts": [
+   "\u001ex😀x",
+   "\u001e😀x",
+   "\u001e😀x",
+   "\u001e😀x",
+   "\u001e😀x",
+   "\u001e😀x",
+   "\u001e😀x",
+   "\u001e😀x",
+   "😀"
+  ]
+ },
+ {
+  "partBytes": 8,
+  "input": "abéééééééééééééééééééécccccccccccccccccccccccccccccccccccccccc",
+  "parts": [
+   "\u001eabéé",
+   "\u001eééé",
+   "\u001eééé",
+   "\u001eééé",
+   "\u001eééé",
+   "\u001eééé",
+   "\u001eéééc",
+   "\u001eccccccc",
+   "\u001eccccccc",
+   "\u001eccccccc",
+   "\u001eccccccc",
+   "\u001eccccccc",
+   "cccc"
+  ]
+ },
+ {
+  "partBytes": 8,
+  "input": "{\"_tag\":\"Chunk\",\"requestId\":1,\"values\":[{\"text\":\"abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijộ\"}]}",
+  "parts": [
+   "\u001e{\"_tag\"",
+   "\u001e:\"Chunk",
+   "\u001e\",\"requ",
+   "\u001eestId\":",
+   "\u001e1,\"valu",
+   "\u001ees\":[{\"",
+   "\u001etext\":\"",
+   "\u001eabcdefg",
+   "\u001ehijabcd",
+   "\u001eefghija",
+   "\u001ebcdefgh",
+   "\u001eijabcde",
+   "\u001efghijab",
+   "\u001ecdefghi",
+   "\u001ejabcdef",
+   "\u001eghijabc",
+   "\u001edefghij",
+   "ộ\"}]}"
+  ]
+ },
+ {
+  "partBytes": 16,
+  "input": "{}",
+  "parts": [
+   "{}"
+  ]
+ },
+ {
+  "partBytes": 16,
+  "input": "aaaaaaaaaaaaaaa",
+  "parts": [
+   "aaaaaaaaaaaaaaa"
+  ]
+ },
+ {
+  "partBytes": 16,
+  "input": "aaaaaaaaaaaaaaaa",
+  "parts": [
+   "\u001eaaaaaaaaaaaaaaa",
+   "a"
+  ]
+ },
+ {
+  "partBytes": 16,
+  "input": "aaaaaaaaaaaaaaaaa",
+  "parts": [
+   "\u001eaaaaaaaaaaaaaaa",
+   "aa"
+  ]
+ },
+ {
+  "partBytes": 16,
+  "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "parts": [
+   "\u001eaaaaaaaaaaaaaaa",
+   "\u001eaaaaaaaaaaaaaaa",
+   "\u001eaaaaaaaaaaaaaaa",
+   "\u001eaaaaaaaaaaaaaaa",
+   "\u001eaaaaaaaaaaaaaaa",
+   "\u001eaaaaaaaaaaaaaaa",
+   "aaaaaaaaaa"
+  ]
+ },
+ {
+  "partBytes": 16,
+  "input": "Tiếng Việt có dấu: ở đây, ộ, ữ, 😀 và 🇻🇳 cờTiếng Việt có dấu: ở đây, ộ, ữ, 😀 và 🇻🇳 cờTiếng Việt có dấu: ở đây, ộ, ữ, 😀 và 🇻🇳 cờ",
+  "parts": [
+   "\u001eTiếng Việt ",
+   "\u001ecó dấu: ở ",
+   "\u001eđây, ộ, ữ",
+   "\u001e, 😀 và 🇻",
+   "\u001e🇳 cờTiến",
+   "\u001eg Việt có d",
+   "\u001eấu: ở đây",
+   "\u001e, ộ, ữ, ",
+   "\u001e😀 và 🇻",
+   "\u001e🇳 cờTiến",
+   "\u001eg Việt có d",
+   "\u001eấu: ở đây",
+   "\u001e, ộ, ữ, ",
+   "\u001e😀 và 🇻",
+   "🇳 cờ"
+  ]
+ },
+ {
+  "partBytes": 16,
+  "input": "😀😀😀😀😀😀😀😀😀",
+  "parts": [
+   "\u001e😀😀😀",
+   "\u001e😀😀😀",
+   "😀😀😀"
+  ]
+ },
+ {
+  "partBytes": 16,
+  "input": "x😀x😀x😀x😀x😀x😀x😀x😀x😀",
+  "parts": [
+   "\u001ex😀x😀x😀",
+   "\u001ex😀x😀x😀",
+   "x😀x😀x😀"
+  ]
+ },
+ {
+  "partBytes": 16,
+  "input": "abéééééééééééééééééééécccccccccccccccccccccccccccccccccccccccc",
+  "parts": [
+   "\u001eabéééééé",
+   "\u001eééééééé",
+   "\u001eéééééééc",
+   "\u001eccccccccccccccc",
+   "\u001eccccccccccccccc",
+   "ccccccccc"
+  ]
+ },
+ {
+  "partBytes": 16,
+  "input": "{\"_tag\":\"Chunk\",\"requestId\":1,\"values\":[{\"text\":\"abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijộ\"}]}",
+  "parts": [
+   "\u001e{\"_tag\":\"Chunk\"",
+   "\u001e,\"requestId\":1,",
+   "\u001e\"values\":[{\"tex",
+   "\u001et\":\"abcdefghija",
+   "\u001ebcdefghijabcdef",
+   "\u001eghijabcdefghija",
+   "\u001ebcdefghijabcdef",
+   "\u001eghijabcdefghij",
+   "ộ\"}]}"
+  ]
+ },
+ {
+  "partBytes": 23,
+  "input": "{}",
+  "parts": [
+   "{}"
+  ]
+ },
+ {
+  "partBytes": 23,
+  "input": "aaaaaaaaaaaaaaa",
+  "parts": [
+   "aaaaaaaaaaaaaaa"
+  ]
+ },
+ {
+  "partBytes": 23,
+  "input": "aaaaaaaaaaaaaaaa",
+  "parts": [
+   "aaaaaaaaaaaaaaaa"
+  ]
+ },
+ {
+  "partBytes": 23,
+  "input": "aaaaaaaaaaaaaaaaa",
+  "parts": [
+   "aaaaaaaaaaaaaaaaa"
+  ]
+ },
+ {
+  "partBytes": 23,
+  "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "parts": [
+   "\u001eaaaaaaaaaaaaaaaaaaaaaa",
+   "\u001eaaaaaaaaaaaaaaaaaaaaaa",
+   "\u001eaaaaaaaaaaaaaaaaaaaaaa",
+   "\u001eaaaaaaaaaaaaaaaaaaaaaa",
+   "aaaaaaaaaaaa"
+  ]
+ },
+ {
+  "partBytes": 23,
+  "input": "Tiếng Việt có dấu: ở đây, ộ, ữ, 😀 và 🇻🇳 cờTiếng Việt có dấu: ở đây, ộ, ữ, 😀 và 🇻🇳 cờTiếng Việt có dấu: ở đây, ộ, ữ, 😀 và 🇻🇳 cờ",
+  "parts": [
+   "\u001eTiếng Việt có d",
+   "\u001eấu: ở đây, ộ, ",
+   "\u001eữ, 😀 và 🇻🇳",
+   "\u001e cờTiếng Việt c",
+   "\u001eó dấu: ở đây, ",
+   "\u001eộ, ữ, 😀 và ",
+   "\u001e🇻🇳 cờTiếng V",
+   "\u001eiệt có dấu: ở ",
+   "\u001eđây, ộ, ữ, 😀 ",
+   "và 🇻🇳 cờ"
+  ]
+ },
+ {
+  "partBytes": 23,
+  "input": "😀😀😀😀😀😀😀😀😀",
+  "parts": [
+   "\u001e😀😀😀😀😀",
+   "😀😀😀😀"
+  ]
+ },
+ {
+  "partBytes": 23,
+  "input": "x😀x😀x😀x😀x😀x😀x😀x😀x😀",
+  "parts": [
+   "\u001ex😀x😀x😀x😀x",
+   "\u001e😀x😀x😀x😀x",
+   "😀"
+  ]
+ },
+ {
+  "partBytes": 23,
+  "input": "abéééééééééééééééééééécccccccccccccccccccccccccccccccccccccccc",
+  "parts": [
+   "\u001eabéééééééééé",
+   "\u001eéééééééééécc",
+   "\u001ecccccccccccccccccccccc",
+   "cccccccccccccccc"
+  ]
+ },
+ {
+  "partBytes": 23,
+  "input": "{\"_tag\":\"Chunk\",\"requestId\":1,\"values\":[{\"text\":\"abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijộ\"}]}",
+  "parts": [
+   "\u001e{\"_tag\":\"Chunk\",\"reque",
+   "\u001estId\":1,\"values\":[{\"te",
+   "\u001ext\":\"abcdefghijabcdefg",
+   "\u001ehijabcdefghijabcdefghi",
+   "\u001ejabcdefghijabcdefghija",
+   "bcdefghijộ\"}]}"
+  ]
+ }
+]

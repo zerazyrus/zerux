@@ -1,0 +1,34 @@
+{
+  "name": "@zerux/contracts",
+  "version": "0.1.17",
+  "private": true,
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts"
+    },
+    "./settings": {
+      "types": "./src/settings.ts",
+      "import": "./src/settings.ts"
+    },
+    "./relay": {
+      "types": "./src/relay.ts",
+      "import": "./src/relay.ts"
+    }
+  },
+  "scripts": {
+    "test": "vp test run",
+    "export:protocol": "node scripts/export-protocol.ts ../../../crates/protocol/schema/rpc.json"
+  },
+  "dependencies": {
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@effect/vitest": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}

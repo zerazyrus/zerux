@@ -1,0 +1,14 @@
+[package]
+name = "zerux-protocol"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+# Checks values against the protocol's JSON Schema; for tests, it embeds the 1 MB schema.
+validate = ["dep:jsonschema"]
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+jsonschema = { version = "0.67", default-features = false, optional = true }

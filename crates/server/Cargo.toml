@@ -1,0 +1,43 @@
+[package]
+name = "zerux-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+axum = { version = "0.8", features = ["ws"] }
+base64 = "0.22"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+chrono-tz = { version = "0.10", default-features = false }
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+getrandom = "0.3"
+iana-time-zone = "0.1"
+icu_normalizer = "2"
+ignore = "0.4"
+libc = "0.2"
+memchr = "2"
+mime_guess = "2"
+percent-encoding = "2"
+portable-pty = "0.9"
+pulldown-cmark = { version = "0.13", default-features = false }
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "native-tls", "stream"] }
+ruzstd = { version = "0.8", default-features = false, features = ["std"] }
+rusqlite = { version = "0.37", features = ["bundled"] }
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.11"
+sysinfo = { version = "0.40", default-features = false, features = ["system"] }
+tokio.workspace = true
+tokio-util = { version = "0.7", features = ["io"] }
+unicode-segmentation = "1.12"
+url = "2"
+toml = { version = "1", default-features = false, features = ["parse", "serde"] }
+tower-http = { version = "0.6", features = ["fs"] }
+uuid = { version = "1", features = ["v4", "v5"] }
+zerux-protocol.workspace = true
+
+[dev-dependencies]
+zerux-protocol = { workspace = true, features = ["validate"] }
+tempfile = "3"
+tokio-tungstenite = "0.27"

@@ -1,0 +1,37 @@
+# AGENTS.md
+
+<!-- ctx-handoff:begin (managed by the context-handoff skill; edit the index only) -->
+## Handoff protocol — every AI (omp, agy, Claude Code, Codex, Cursor…)
+Start of session:
+1. Read this file, then `agents/STATE.md` (in-flight work). Open other `agents/*.md` only when the index below points there for your task.
+2. Trust order: code > this file > `agents/*`. On conflict, verify in code and fix the doc.
+
+Before you stop, when the user switches AI/machine, or says "handoff" / "lưu context":
+3. Rewrite `agents/STATE.md`: Goal · Checklist · Current · Next (concrete first step) · Blockers · `Updated:` date, AI, machine.
+4. New durable fact (command, convention, decision + why, pitfall symptom → fix) → one bullet (≤2 lines) in the `ctx-pack` block below.
+5. This file stays ≤200 lines: move the largest section to `agents/<TOPIC>.md` and leave a one-line pointer in the index.
+6. Never write secrets, tokens, passwords, or customer personal data.
+7. If the context-handoff skill is installed, run `python3 ~/.agents/skills/context-handoff/scripts/ctx_handoff.py check .` and fix what it reports. Then commit `AGENTS.md agents/` (push only when the user asks).
+
+### Context index
+- `agents/STATE.md` — in-flight work (always read)
+<!-- ctx-handoff:end -->
+
+<!-- ctx-pack:begin (durable project knowledge; edit freely) -->
+## Project
+- Zerux: app chạy agent AI trên worktree, chat và terminal cạnh nhau. Vỏ Tauri v2 (`app/`), server Rust (`crates/server`), giao diện React (`ui/apps/web`).
+- Giao diện nói với server qua WS `/ws`, Effect RPC dạng JSON; hợp đồng ở `ui/packages/contracts`, xuất ra `crates/protocol/schema/rpc.json` (`pnpm --filter @zerux/contracts export:protocol`), test server kiểm mọi phản hồi theo đó.
+- Code giao diện có phần của bên thứ ba theo MIT: giữ nguyên `ui/LICENSE` và mục của nó trong `ui/third-party-licenses.config.json`.
+## Conventions
+- Repo chỉ mang tên Zerux: không nhắc tên sản phẩm gốc của code giao diện ở code, tài liệu, giao diện hay trang tải; ngoại lệ duy nhất là dòng bản quyền trong giấy phép.
+- Commit tiếng Anh dạng `feat(scope): ...`, email `zerazyrus@gmail.com`. Trả lời anh bằng tiếng Việt.
+- RAM rảnh ≤ 200 MB; khi chạy không cần Node (Node chỉ để build giao diện).
+- Tính năng cần vỏ desktop: giao diện hỏi `hasDesktop("tên")` (`ui/apps/web/src/env.ts`), không dùng `isElectron`. Lệnh Tauri mới phải thêm vào `app/commands.rs`.
+- Kiểm kiểu giao diện: `cd ui/apps/web && pnpm typecheck`; test: `node_modules/.bin/vp test run --project unit`.
+- Đổi chữ tiếng Anh trên giao diện thì chạy `pnpm i18n:generate` trong `ui/apps/web` (khoá bản dịch là mã băm của câu).
+- Chạy thử không đụng dữ liệu thật: `ZERUX_DATA_DIR=/tmp/x`; thử cập nhật: `ZERUX_UPDATE_URL` (đặt app ở đường dẫn thật, `/tmp` là symlink nên bị từ chối).
+- Giao diện tự ẩn tính năng server không khai báo: làm xong thì thêm tên vào `CAPABILITIES` (`environment.rs`) hoặc `FEATURES` (`methods.rs`).
+- Phát hành: tăng số bản (`Cargo.toml`, `ui/apps/web/package.json`), ghi `CHANGELOG.md`, commit, rồi `scripts/release.sh --publish` (chỉ khi anh bảo): đẩy tag, runner trên máy anh (`~/actions-runners/zerux-macos`) build, ký, đăng vào Releases của repo này. Build thử: đẩy nhánh `trial/x`.
+- Repo công khai: không ghi tên khách hàng, đồng nghiệp hay máy chủ nội bộ vào code, commit, `agents/`. Không thêm trigger `pull_request` vào workflow dùng runner tự host. Lịch sử cũ ở remote `private`, chỉ đẩy nhánh `main` lên `origin`.
+- `.gitignore` chung của máy bỏ qua `scripts/*` và `CHANGELOG.md`: file mới ở đó phải `git add -f`.
+<!-- ctx-pack:end -->

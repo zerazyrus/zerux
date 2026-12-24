@@ -1,0 +1,22 @@
+{
+  "name": "@zerux/source-control-definitions",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./registry": {
+      "types": "./src/registry.ts",
+      "import": "./src/registry.ts"
+    }
+  },
+  "dependencies": {
+    "@zerux/source-control-azure-devops": "workspace:*",
+    "@zerux/source-control-bitbucket": "workspace:*",
+    "@zerux/source-control-core": "workspace:*",
+    "@zerux/source-control-cursor-origin": "workspace:*",
+    "@zerux/source-control-forgejo": "workspace:*",
+    "@zerux/source-control-gitcafe": "workspace:*",
+    "@zerux/source-control-github": "workspace:*",
+    "@zerux/source-control-gitlab": "workspace:*",
+    "@zerux/source-control-tanstack-source": "workspace:*"
+  }
+}

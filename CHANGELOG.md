@@ -1,0 +1,21 @@
+# Changelog
+
+The `- ` lines under a version are the notes the app shows with its update.
+
+## 0.2.1
+- A project's own settings file is now `zerux.json`, and new branches start with `zerux/`.
+- Setup scripts and terminals get `ZERUX_PROJECT_ROOT` and `ZERUX_WORKTREE_PATH`.
+- Agents see Zerux's own tools as the MCP server `zerux`.
+- Smaller download: translations of features Zerux does not have are gone.
+
+## 0.2.0
+
+- New interface, with chat threads for Codex and Claude next to terminals.
+- Worktree per thread, diffs per turn, commit, push and pull requests, and going back to an earlier message.
+- Agents of the ACP Registry, MCP servers for every agent, and importing earlier Claude and Codex sessions.
+- Projects with several repositories, scheduled tasks, usage and cleanup.
+- Interactive MCP apps in the chat, `/goal` and `/compact`, find in a thread, and pasted keys kept out of the conversation.
+- Built-in browser that agents can drive, with cookies imported from your other browsers.
+- `zerux .` opens a folder from the terminal; install it in Settings > About.
+- System notifications when a thread finishes or needs you.
+- Closing the window keeps agents running; the Dock icon brings it back.

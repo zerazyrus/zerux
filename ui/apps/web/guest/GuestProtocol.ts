@@ -1,0 +1,16 @@
+export const START_PICK_CHANNEL = "preview:start-pick";
+export const CANCEL_PICK_CHANNEL = "preview:cancel-pick";
+export const ELEMENT_PICKED_CHANNEL = "preview:element-picked";
+export const ANNOTATION_CAPTURED_CHANNEL = "preview:annotation-captured";
+export const ANNOTATION_THEME_CHANNEL = "preview:annotation-theme";
+export const ANNOTATION_SEND_ENABLED_CHANNEL = "preview:annotation-send-enabled";
+export const HUMAN_INPUT_CHANNEL = "preview:human-input";
+// Sent to the hosting <webview> element (ipc-message). The web app mirrors this
+// literal in HostedBrowserWebview.
+export const POINTER_DOWN_HOST_CHANNEL = "preview:pointer-down";
+export const RECORDING_CURSOR_CHANNEL = "preview:recording-cursor";
+export const RECORDING_POINTER_CHANNEL = "preview:recording-pointer";
+export const RECORDING_KEY_CHANNEL = "preview:recording-key";
+export const RECORDING_INPUT_CHANNEL = "preview:recording-input";
+export const RECORDING_CONTROLLER_CHANNEL = "preview:recording-controller";
+export const THUMB_PRESS_CHANNEL = "preview:thumb-press";

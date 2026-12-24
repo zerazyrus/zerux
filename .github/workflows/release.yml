@@ -1,0 +1,35 @@
+# A tag vX.Y.Z (scripts/release.sh --publish pushes it) builds Zerux for macOS (Apple Silicon) and
+# publishes it as a release of this repo. A branch trial/* only builds and verifies.
+#
+# The self-hosted runner is a Mac that holds the signing identity and the updater key in its
+# keychain, so neither is stored on GitHub. Never add a pull_request trigger here: it would run
+# other people's code on that Mac.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+    branches: ["trial/*"]
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  macos:
+    if: github.repository == 'zerazyrus/zerux'
+    runs-on: [self-hosted, macOS, ARM64]
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build, sign and verify, then publish a tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ github.ref_type == 'tag' && '--ci' || '' }}
+        run: |
+          # Outside the checkout, which is cleaned on every run.
+          export CARGO_TARGET_DIR="$HOME/.cache/zerux-cargo-target"
+          scripts/release.sh $MODE

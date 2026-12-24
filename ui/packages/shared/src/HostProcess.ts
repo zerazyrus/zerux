@@ -1,0 +1,195 @@
+import * as Context from "effect/Context";
+import * as Effect from "effect/Effect";
+import * as Schema from "effect/Schema";
+import * as NodeDns from "node:dns";
+import * as NodeOS from "node:os";
+import * as NodeSea from "node:sea";
+
+export const Platform = Context.Reference<NodeJS.Platform>("@zerux/shared/HostProcess/Platform", {
+  defaultValue: () => process.platform,
+});
+
+export const Architecture = Context.Reference<NodeJS.Architecture>(
+  "@zerux/shared/HostProcess/Architecture",
+  {
+    defaultValue: () => process.arch,
+  },
+);
+
+export const KernelRelease = Context.Reference<string>(
+  "@zerux/shared/HostProcess/KernelRelease",
+  {
+    defaultValue: () => NodeOS.release(),
+  },
+);
+
+// Both defaults need the same process report. A failed read can be transient.
+let cachedGlibcVersionRuntime: string | undefined;
+
+// Without excludeNetwork, getReport() does a synchronous reverse DNS lookup per open socket.
+function readGlibcVersionRuntime(): string | undefined {
+  if (cachedGlibcVersionRuntime !== undefined) return cachedGlibcVersionRuntime;
+  const report = process.report as (NodeJS.ProcessReport & { excludeNetwork: boolean }) | undefined;
+  if (!report) return undefined;
+  const excludeNetwork = report.excludeNetwork;
+  try {
+    report.excludeNetwork = true;
+    const header = (report.getReport() as { header?: { glibcVersionRuntime?: unknown } }).header;
+    if (typeof header?.glibcVersionRuntime !== "string") return undefined;
+    cachedGlibcVersionRuntime = header.glibcVersionRuntime;
+    return cachedGlibcVersionRuntime;
+  } catch {
+    return undefined;
+  } finally {
+    report.excludeNetwork = excludeNetwork;
+  }
+}
+
+export const LinuxLibc = Context.Reference<"gnu" | "musl">(
+  "@zerux/shared/HostProcess/LinuxLibc",
+  {
+    defaultValue: () => (readGlibcVersionRuntime() === undefined ? "musl" : "gnu"),
+  },
+);
+
+/** The running glibc, such as `2.39`; undefined off glibc. */
+export const GlibcVersion = Context.Reference<string | undefined>(
+  "@zerux/shared/HostProcess/GlibcVersion",
+  {
+    defaultValue: readGlibcVersionRuntime,
+  },
+);
+
+export const Hostname = Context.Reference<string>("@zerux/shared/HostProcess/Hostname", {
+  defaultValue: () => NodeOS.hostname(),
+});
+
+export const Username = Context.Reference<string | null>("@zerux/shared/HostProcess/Username", {
+  defaultValue: () => {
+    try {
+      return NodeOS.userInfo().username.trim() || null;
+    } catch {
+      return null;
+    }
+  },
+});
+
+export const HomeDirectory = Context.Reference<string>(
+  "@zerux/shared/HostProcess/HomeDirectory",
+  {
+    defaultValue: () => NodeOS.homedir(),
+  },
+);
+
+export const Environment = Context.Reference<NodeJS.ProcessEnv>(
+  "@zerux/shared/HostProcess/Environment",
+  {
+    defaultValue: () => process.env,
+  },
+);
+
+export const WorkingDirectory = Context.Reference<string>(
+  "@zerux/shared/HostProcess/WorkingDirectory",
+  {
+    defaultValue: () => process.cwd(),
+  },
+);
+
+export const ExecutablePath = Context.Reference<string>(
+  "@zerux/shared/HostProcess/ExecutablePath",
+  {
+    defaultValue: () => process.execPath,
+  },
+);
+
+export const Arguments = Context.Reference<ReadonlyArray<string>>(
+  "@zerux/shared/HostProcess/Arguments",
+  {
+    defaultValue: () => process.argv,
+  },
+);
+
+/** Original shell command spelling; argv[0] and execPath instead identify the resolved binary. */
+export const InvokedAs = Context.Reference<string>("@zerux/shared/HostProcess/InvokedAs", {
+  defaultValue: () => process.argv0,
+});
+
+export const IsExecutable = Context.Reference<boolean>("@zerux/shared/HostProcess/IsExecutable", {
+  defaultValue: () => NodeSea.isSea(),
+});
+
+export class HostnameLookupError extends Schema.TaggedError<HostnameLookupError>()(
+  "HostnameLookupError",
+  { hostname: Schema.String, cause: Schema.Defect() },
+) {
+  override get message(): string {
+    return `Could not resolve ${this.hostname}.`;
+  }
+}
+
+/** Includes hostname-resolved addresses absent from interfaces, such as Debian's 127.0.1.1 used by Firefox locks. */
+export const Addresses = Context.Reference<Effect.Effect<ReadonlySet<string>>>(
+  "@zerux/shared/HostProcess/Addresses",
+  {
+    // The enclosing operation owns the span for this inline handler.
+    defaultValue: Effect.fnUntraced(function* () {
+      const interfaces = Object.values(NodeOS.networkInterfaces())
+        .flat()
+        .flatMap((entry) => (entry ? [entry.address] : []));
+      const hostname = NodeOS.hostname();
+      const resolved = yield* Effect.tryPromise({
+        try: () => NodeDns.promises.lookup(hostname, { all: true }),
+        catch: (cause) => new HostnameLookupError({ hostname, cause }),
+      }).pipe(
+        Effect.map((entries) => entries.map((entry) => entry.address)),
+        Effect.orElseSucceed(() => [] as ReadonlyArray<string>),
+      );
+      return new Set([...interfaces, ...resolved]);
+    }),
+  },
+);
+
+/**
+ * Addresses on interfaces with no link-layer address: VPN and other tunnels
+ * (macOS utun, WireGuard, tun), which no LAN peer reaches.
+ */
+export const TunnelAddresses = Context.Reference<Effect.Effect<ReadonlySet<string>>>(
+  "@zerux/shared/HostProcess/TunnelAddresses",
+  {
+    defaultValue: () =>
+      Effect.sync(
+        () =>
+          new Set(
+            Object.values(NodeOS.networkInterfaces())
+              .flat()
+              .flatMap((entry) =>
+                entry && entry.mac === "00:00:00:00:00:00" ? [entry.address] : [],
+              ),
+          ),
+      ),
+  },
+);
+
+export const NetworkInterfaces = Context.Reference<
+  () => ReturnType<typeof NodeOS.networkInterfaces>
+>("@zerux/shared/HostProcess/NetworkInterfaces", {
+  defaultValue: () => NodeOS.networkInterfaces,
+});
+
+export const AvailableMemoryBytes = Context.Reference<() => number>(
+  "@zerux/shared/HostProcess/AvailableMemoryBytes",
+  { defaultValue: () => process.availableMemory },
+);
+
+export const TotalMemoryBytes = Context.Reference<() => number>(
+  "@zerux/shared/HostProcess/TotalMemoryBytes",
+  {
+    defaultValue: () => NodeOS.totalmem,
+  },
+);
+
+export const UserId = Context.Reference<number | undefined>("@zerux/shared/HostProcess/UserId", {
+  defaultValue: () => process.getuid?.(),
+});
+
+export const isWindows = Effect.map(Platform, (platform) => platform === "win32");
