@@ -34,4 +34,5 @@ Before you stop, when the user switches AI/machine, or says "handoff" / "lưu co
 - Phát hành: tăng số bản (`Cargo.toml`, `ui/apps/web/package.json`), ghi `CHANGELOG.md`, commit, rồi `scripts/release.sh --publish` (chỉ khi anh bảo): đẩy tag, runner trên máy anh (`~/actions-runners/zerux-macos`) build, ký, đăng vào Releases của repo này. Build thử: đẩy nhánh `trial/x`.
 - Repo công khai: không ghi tên khách hàng, đồng nghiệp hay máy chủ nội bộ vào code, commit, `agents/`. Không thêm trigger `pull_request` vào workflow dùng runner tự host. Lịch sử cũ ở remote `private`, chỉ đẩy nhánh `main` lên `origin`.
 - `.gitignore` chung của máy bỏ qua `scripts/*` và `CHANGELOG.md`: file mới ở đó phải `git add -f`.
+- Cửa sổ Zerux bị app khác che thì ảnh chụp và cây accessibility ra trắng (WebKit ngừng vẽ), không phải lỗi. Xem log WebKit `window occluded` trước khi đi sửa.
 <!-- ctx-pack:end -->
