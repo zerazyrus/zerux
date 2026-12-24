@@ -2,6 +2,11 @@
 
 The `- ` lines under a version are the notes the app shows with its update.
 
+## 0.3.0
+
+- Zerux runs on Windows 10 and 11 (x64), on Linux (x64, as an AppImage or a .deb) and on Macs with an Intel processor. The app updates itself on all of them, except when installed from the .deb.
+- On Windows and Linux there is no browser inside the app yet, so pages open in your own browser. On Windows, terminals and project scripts run in PowerShell, and there is no `zerux` command yet.
+
 ## 0.2.2
 
 - Deleting a thread now removes its messages, attached files and terminal history from this computer, and its side chats go with it. This cannot be undone. Threads you deleted in earlier versions are cleared the first time this version starts. A deleted thread that a fork still shows keeps its messages until the fork is deleted too.
