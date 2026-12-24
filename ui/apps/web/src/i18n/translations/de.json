@@ -21109,6 +21109,13 @@
   "1930483bf4818623": "Dein Konto wird geprüft…",
   "134a7d9754fc2217": "Schließe die Anmeldung im Terminal unten ab.",
   "effd613ec02d2f4c": "Gib unten deine Anmeldedaten ein.",
+  "4bcd32cb12f7639a": [
+    "Signed in to ",
+    [
+      "vendors"
+    ],
+    "."
+  ],
   "0739a81c1e02a6b3": "Angemeldet.",
   "87db335d17f1a59a": "Anmeldemethoden werden ermittelt…",
   "706a381ab54273c1": "Keine In-App-Anmeldung angeboten. Folge der Dokumentation des Anbieters, um die Einrichtung abzuschließen.",
@@ -21134,6 +21141,7 @@
   "21ed11c81a6d836a": "Anmeldelink kopieren",
   "d1ed830af3585884": "Der Anmeldelink konnte nicht kopiert werden.",
   "e3149348ae6d1a75": "Anmeldung abbrechen",
+  "b8d55740e2ea0ea6": "Add model provider",
   "dee7577532a78229": "Konto wechseln",
   "8be9d7f3874364ef": "Anmeldung wiederholen",
   "54696ff0d5fe1b8e": "Verbinden",

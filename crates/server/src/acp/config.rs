@@ -156,6 +156,10 @@ impl Setup {
         self.options.iter().filter(select).find(|option| option["category"] == "model").or_else(|| self.option("model").filter(select))
     }
 
+    pub fn has_models(&self) -> bool {
+        self.model_option().is_some() || self.models["availableModels"].as_array().is_some_and(|models| !models.is_empty())
+    }
+
     /// The option `id` set to `value`, unless it is already or the agent does not offer it.
     pub fn set_option(&self, id: &str, value: &str) -> Option<Change> {
         let option = self.option(id)?;

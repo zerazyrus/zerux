@@ -21229,6 +21229,13 @@
   "1930483bf4818623": "Comprobando tu cuenta…",
   "134a7d9754fc2217": "Completa el inicio de sesión en la terminal de abajo.",
   "effd613ec02d2f4c": "Introduce tus credenciales abajo.",
+  "4bcd32cb12f7639a": [
+    "Signed in to ",
+    [
+      "vendors"
+    ],
+    "."
+  ],
   "0739a81c1e02a6b3": "Sesión iniciada.",
   "87db335d17f1a59a": "Buscando métodos de inicio de sesión…",
   "706a381ab54273c1": "No se ofrece inicio de sesión en la app. Sigue la documentación del proveedor para terminar la configuración.",
@@ -21254,6 +21261,7 @@
   "21ed11c81a6d836a": "Copiar enlace de inicio de sesión",
   "d1ed830af3585884": "No se pudo copiar el enlace de inicio de sesión.",
   "e3149348ae6d1a75": "Cancelar inicio de sesión",
+  "b8d55740e2ea0ea6": "Add model provider",
   "dee7577532a78229": "Cambiar de cuenta",
   "8be9d7f3874364ef": "Reintentar inicio de sesión",
   "54696ff0d5fe1b8e": "Conectar",

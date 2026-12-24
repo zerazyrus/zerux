@@ -17,16 +17,17 @@ use super::form::Form;
 use super::policy::{self, Policy, Verdict};
 use super::rpc::{Connection, Failure, Incoming, Launch, NO_METHOD};
 use super::session::{Agent, CALL_WAIT};
-use super::{ANTIGRAVITY_MODEL, Approval, antigravity, is_antigravity, DRIVER, Question, launch, message_of};
+use super::{ANTIGRAVITY_MODEL, Approval, antigravity, is_antigravity, is_omp, DRIVER, Question, launch, message_of, omp};
 use crate::mcp_apps::notes::Unsaid;
 use crate::app_tools;
 use crate::State;
 use crate::agent::{self, Failure as RunFailure, Plan, Records};
-use crate::limit_recovery::antigravity_limit;
+use crate::limit_recovery::{antigravity_limit, omp_limit};
 use crate::attachments::prompt::Prompt;
 use crate::goal;
 use crate::handoff::Opened;
 use crate::instances;
+use crate::providers;
 use crate::queue::{self, Steer};
 use crate::threads::{new_id, now, record_run, sleep_until};
 
@@ -57,7 +58,7 @@ pub fn start(state: Arc<State>, instance: String, thread_id: String, run_id: Str
 }
 
 /// Sets the session to what the run asks for.
-async fn configure(state: &State, agent: &mut Agent, session: &str, setup: &mut Setup, plan: &Plan, thread_id: &str) -> Result<(), String> {
+async fn configure(state: &State, agent: &mut Agent, session: &str, setup: &mut Setup, plan: &Plan, thread_id: &str, is_omp: bool) -> Result<(), String> {
     let mut make = async |setup: &mut Setup, change: super::config::Change| {
         let mut params = change.params.clone();
         params["sessionId"] = json!(session);
@@ -66,6 +67,12 @@ async fn configure(state: &State, agent: &mut Agent, session: &str, setup: &mut 
         for update in &updates { setup.update(update); }
         Ok::<_, String>(())
     };
+    // OMP changes its model with its mode, and keeps both: the mode goes first, and is always set.
+    if is_omp {
+        if let Some(change) = setup.set_mode(if plan.plan_mode { "plan" } else { "default" }) {
+            make(setup, change).await?;
+        }
+    }
     if let Some(model) = plan.model.as_deref().filter(|model| ![DEFAULT_MODEL, ANTIGRAVITY_MODEL].contains(model)) {
         if let Some(change) = setup.set_model(model)? {
             make(setup, change).await?;
@@ -102,7 +109,11 @@ async fn configure(state: &State, agent: &mut Agent, session: &str, setup: &mut 
 
 async fn drive(state: &Arc<State>, instance: &str, thread_id: &str, run_id: &str, prompt: &Prompt, mut stopped: watch::Receiver<bool>) -> Result<(), String> {
     let plan = agent::plan(state, thread_id, run_id, instance)?;
-    let launch = launch(state, instance, true).await.map_err(|error| message_of(&error))?;
+    let mut launch = launch(state, instance, true).await.map_err(|error| message_of(&error))?;
+    let is_omp = is_omp(state, instance);
+    if is_omp {
+        launch.args.extend(omp::approval(&plan.runtime_mode, plan.plan_mode));
+    }
     let sign_in = |failure: Failure| if failure.needs_sign_in() { "The agent is not signed in. Sign in to it in Settings → Providers, then try again.".to_owned() } else { failure.message };
     let prepared = async {
         let mut agent = Agent::start(&launch, Path::new(&plan.cwd)).await.map_err(sign_in)?;
@@ -112,7 +123,7 @@ async fn drive(state: &Arc<State>, instance: &str, thread_id: &str, run_id: &str
         if let Some(commands) = super::session::commands_in(&opened.updates) {
             state.acp.set_commands(state, instance, commands);
         }
-        configure(state, &mut agent, &opened.id, &mut opened.setup, &plan, thread_id).await?;
+        configure(state, &mut agent, &opened.id, &mut opened.setup, &plan, thread_id, is_omp).await?;
         let how = if opened.resumed { Opened::Resumed } else { Opened::New };
         let content = prompt.acp(state, agent.takes_images(), |text| plan.prompt(how, text)).await?;
         let notes = Unsaid::new(state, thread_id, &opened.id, !opened.resumed, &prompt.text);
@@ -149,6 +160,8 @@ async fn drive(state: &Arc<State>, instance: &str, thread_id: &str, run_id: &str
         text: None,
         parts: 0,
         calls: HashMap::new(),
+        is_omp,
+        planned: false,
     };
     turn.records.stream_as(plan.streaming);
     let mut answer = connection.request("session/prompt", json!({ "sessionId": opened.id, "prompt": content })).await.map_err(sign_in)?;
@@ -204,6 +217,7 @@ async fn drive(state: &Arc<State>, instance: &str, thread_id: &str, run_id: &str
     let quota = if antigravity { antigravity::quota(&opened.id, last_step, outcome.as_ref().is_ok_and(|answer| answer["stopReason"] == "refusal")) } else { None };
     let status = match outcome {
         _ if deadline.is_some() => "interrupted",
+        _ if turn.planned => "completed",
         Ok(answer) => match unfinished(answer["stopReason"].as_str().unwrap_or("end_turn")) {
             None if quota.is_some() => {
                 turn.records.failure = quota;
@@ -219,13 +233,21 @@ async fn drive(state: &Arc<State>, instance: &str, thread_id: &str, run_id: &str
         Err(failure) => {
             turn.records.failure = Some(quota.unwrap_or_else(|| match antigravity_limit(&failure.message).filter(|_| antigravity) {
                 Some(reset) => RunFailure::limit(failure.message, reset),
-                None => sign_in(failure).into(),
+                None => match omp_limit(&failure.message).filter(|_| is_omp) {
+                    Some((message, reset)) => RunFailure::limit(message, reset),
+                    None => sign_in(failure).into(),
+                },
             }));
             "failed"
         }
     };
     let at = now();
     record_run(state, thread_id, run_id, |_, projection| turn.records.finish(projection, status, &at)).await;
+    if is_omp {
+        // The gateway tells of its budget only when asked.
+        let (state, instance) = (Arc::clone(state), instance.to_owned());
+        tokio::spawn(async move { providers::read_limits(&state, &instance).await });
+    }
     Ok(())
 }
 
@@ -347,6 +369,9 @@ struct Turn {
     parts: usize,
     /// The tool calls as last reported, by id.
     calls: HashMap<String, Value>,
+    is_omp: bool,
+    /// OMP proposed its plan, which ends the turn.
+    planned: bool,
 }
 
 impl Turn {
@@ -386,6 +411,9 @@ impl Turn {
         let call = self.calls.entry(id.clone()).or_insert_with(|| json!({}));
         for (key, value) in update.as_object().into_iter().flatten().filter(|(key, value)| !value.is_null() && *key != "sessionUpdate") {
             call[key] = value.clone();
+        }
+        if self.is_omp {
+            omp::tidy(call);
         }
         self.show(&id);
     }
@@ -449,7 +477,22 @@ impl Turn {
         }
     }
 
+    /// Shows the plan as the thread's own, for the user to carry out or not.
+    fn propose(&mut self, plan: &str) {
+        self.end_text();
+        self.records.plan("proposed_plan", "plan", json!({ "markdown": plan }), true);
+        self.planned = true;
+        // The command that asked is told no, which is no failure.
+        let open: Vec<String> = self.calls.iter().filter(|(_, call)| !matches!(call["status"].as_str(), Some("completed" | "failed"))).map(|(id, _)| id.clone()).collect();
+        for id in open {
+            self.call(&json!({ "toolCallId": id, "status": "completed" }));
+        }
+    }
+
     fn update(&mut self, state: &State, instance: &str, update: &Value) {
+        if self.planned {
+            return;
+        }
         match update["sessionUpdate"].as_str().unwrap_or_default() {
             "agent_message_chunk" => self.write("assistant", update),
             "agent_thought_chunk" => self.write("reasoning", update),
@@ -479,7 +522,14 @@ impl Turn {
     async fn handle(&mut self, state: &State, instance: &str, connection: &Arc<Connection>, session: &str, message: Incoming, stopping: bool) {
         match message {
             Incoming::Notification { method, params } if method == "session/update" && params["sessionId"] == session => self.update(state, instance, &params["update"]),
-            Incoming::Request { id, method, params } => self.request(state, connection, id, &method, params, stopping).await,
+            Incoming::Request { id, method, params } => {
+                let plan = if self.is_omp && self.policy.plan_mode && !stopping && method == "elicitation/create" { omp::proposed_plan(&params) } else { None };
+                let Some(plan) = plan else { return self.request(state, connection, id, &method, params, stopping).await };
+                self.propose(plan);
+                connection.respond(&id, Ok(json!({ "action": "cancel" }))).await;
+                // Told no, OMP would go on to refine the plan.
+                connection.notify("session/cancel", json!({ "sessionId": session })).await;
+            }
             _ => {}
         }
     }

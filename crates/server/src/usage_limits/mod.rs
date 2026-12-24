@@ -19,6 +19,7 @@ use crate::limit_recovery::reset_of;
 use crate::threads::now;
 
 const SESSION: u64 = 5 * 60;
+const DAY: u64 = 24 * 60;
 const WEEK: u64 = 7 * 24 * 60;
 const MONTH: u64 = 30 * 24 * 60;
 
@@ -201,6 +202,28 @@ pub fn antigravity(answer: &Value) -> Value {
     json!({ "checkedAt": now(), "windows": windows })
 }
 
+/// The CloudGO gateway's `/quota`: one budget for the models of all `vendors`, or None when the
+/// key has none.
+pub fn cloudgo(quota: &Value, vendors: [&str; 2]) -> Option<Value> {
+    let mut windows = Vec::new();
+    let mut budget = |id: &str, kind: &str, label: &str, minutes: Option<u64>, [source, used, over, reset]: [&str; 4]| {
+        let Some(used) = quota[used].as_f64().filter(|_| quota[source].as_str().is_some_and(|source| source != "none")) else { return };
+        let used = if quota[over] == true { 100.0 } else { used };
+        let mut window = window(id, kind, label, used, iso_of(&quota[reset]), minutes);
+        window["providerIds"] = json!(vendors);
+        windows.push(window);
+    };
+    // It refills all the time, so it has no pace to keep: its length only names it.
+    let label = match quota["window_seconds"].as_u64().unwrap_or(0) {
+        0 => "CloudGO".to_owned(),
+        seconds if seconds % 3600 == 0 => format!("CloudGO {}h", seconds / 3600),
+        seconds => format!("CloudGO {}m", seconds.div_ceil(60)),
+    };
+    budget("cloudgo_window", "session", &label, None, ["budget_source", "used_percent", "exceeded", "window_reset_at"]);
+    budget("cloudgo_day", "other", "CloudGO day", Some(DAY), ["daily_budget_source", "daily_used_percent", "daily_exceeded", "daily_reset_at"]);
+    (!windows.is_empty()).then(|| limits(windows))
+}
+
 /// The limits of each agent instance as last known.
 pub struct Limits {
     /// With the account (the entry's `auth`) they are of.
@@ -285,6 +308,18 @@ mod tests {
         assert_eq!(limits["resetCredits"], json!({ "availableCount": 2, "nextExpiresAt": "2027-01-15T08:00:00.000Z" }));
         assert_eq!(rows(&codex(&json!({ "rateLimits": { "planType": "free", "primary": { "usedPercent": 5 } } }))), [("primary", "Monthly", 5.0)]);
         assert!(codex_windows(&json!({ "limitId": "spark", "primary": { "usedPercent": 5 } })).is_empty());
+    }
+
+    #[test]
+    fn the_gateway_has_a_refilling_and_a_daily_budget() {
+        let mut quota = json!({ "budget_source": "team_policy", "used_percent": 12.5, "window_seconds": 14400, "window_reset_at": "2026-12-24T14:33:35.076+07:00", "exceeded": false,
+            "daily_budget_source": "team_policy", "daily_used_percent": 99.2, "daily_reset_at": "2026-12-25T00:00:00+07:00", "daily_exceeded": true });
+        let limits = cloudgo(&quota, ["a", "b"]).unwrap();
+        assert_eq!(rows(&limits), [("cloudgo_window", "CloudGO 4h", 12.5), ("cloudgo_day", "CloudGO day", 100.0)]);
+        assert_eq!((&limits["windows"][1]["resetsAt"], &limits["windows"][1]["providerIds"]), (&json!("2026-12-24T17:00:00.000Z"), &json!(["a", "b"])));
+        quota["budget_source"] = json!("none");
+        assert_eq!(rows(&cloudgo(&quota, ["a", "b"]).unwrap()).len(), 1);
+        assert_eq!(cloudgo(&json!({ "budget_source": "none", "used_percent": null }), ["a", "b"]), None);
     }
 
     #[test]

@@ -278,6 +278,32 @@ pub fn antigravity_limit(text: &str) -> Option<Option<String>> {
     Some((millis >= 1.0).then(|| iso(Utc::now() + TimeDelta::milliseconds(millis as i64))))
 }
 
+/// Whether `text`, an error of OMP's, says the vendor's limit is reached: the vendor's words, and
+/// until when. Unpaid bills are no limit, since they never reset.
+pub fn omp_limit(text: &str) -> Option<(String, Option<String>)> {
+    static LIMIT: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)\b(?:usage limit|usage_limit_reached|rate_limit_exceeded|rate limit exceeded|quota[ _](?:exceeded|reached|has been exhausted)|too many requests|RESOURCE_EXHAUSTED)\b").expect("a valid pattern"));
+    static BILL: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)\b(?:insufficient[ _-]?(?:balance|quota|credits?|account funds)|credit limit exceeded|payment required|account invoice is overdue|billing_(?:error|not_configured)|deactivated_workspace|usage_not_included)\b").expect("a valid pattern"));
+    static AFTER: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\s+retry-after-ms=(\d+)(?:\.\d+)?$").expect("a valid pattern"));
+    static LEAD: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)\b(?:resets? (?:in|after)|(?:retry|try again) in)\s+~?\s*((?:\d+(?:\.\d+)?\s*(?:milliseconds?|ms|days?|d|hours?|hrs?|h|minutes?|mins?|m|seconds?|secs?|s)\b[\s,]*(?:and\s+)?|\d+(?:\.\d+)?[dhm])+)").expect("a valid pattern"));
+    static PART: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)(\d+(?:\.\d+)?)\s*(milli|ms|[dhms])").expect("a valid pattern"));
+    let words = text.split_once("Provider request failed: ")?.1.trim();
+    if !LIMIT.is_match(words) || BILL.is_match(words) {
+        return None;
+    }
+    let after = AFTER.captures(words);
+    let shown = after.as_ref().map_or(words, |found| &words[..found.get(0).map_or(words.len(), |all| all.start())]);
+    let named = after.as_ref().and_then(|found| found[1].parse::<f64>().ok()).filter(|millis| *millis > 0.0);
+    let millis = named.or_else(|| {
+        let found = LEAD.captures(shown)?;
+        Some(PART.captures_iter(&found[1]).map(|part| part[1].parse::<f64>().unwrap_or(0.0) * match part[2].to_ascii_lowercase().as_str() { "d" => 86_400_000.0, "h" => 3_600_000.0, "m" => 60_000.0, "s" => 1000.0, _ => 1.0 }).sum())
+    });
+    let reset = millis.filter(|millis| *millis >= 1.0).and_then(|millis| Utc::now().checked_add_signed(TimeDelta::try_milliseconds(millis as i64)?)).map(iso);
+    // A gateway's answer comes as it was sent: `429 {"error":{"message":…}}`.
+    let sent = shown.find('{').and_then(|at| serde_json::from_str::<Value>(&shown[at..]).ok());
+    let said = sent.as_ref().and_then(|sent| sent["error"]["message"].as_str()).unwrap_or(shown);
+    Some((said.to_owned(), reset))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -331,6 +357,18 @@ mod tests {
         assert_eq!(codex_reset(&json!({ "primary": window(100, json!(1767243600)), "secondary": window(100, Value::Null) }), ""), None, "one of them never says");
         assert!(codex_reset(&Value::Null, "You've hit your usage limit. Try again at Nov 11th, 2999 3:37 PM.").unwrap().starts_with("2999-11-1"));
         assert_eq!(codex_reset(&Value::Null, "Try again at Nov 11th, 2020 3:37 PM."), None);
+        let minutes = |text: &str| omp_limit(text).map(|(said, reset)| (said, reset.map(|at| (ms(&json!(at)).unwrap() - Utc::now().timestamp_millis() + 30_000) / 60_000)));
+        let failed = |words: &str| format!("Internal error: Provider request failed: {words}");
+        assert_eq!(minutes(&failed("429 The usage limit has been reached retry-after-ms=6480000")), Some(("429 The usage limit has been reached".to_owned(), Some(108))));
+        assert_eq!(minutes(&failed("Too many requests. Resets in 2h30m")).unwrap().1, Some(150));
+        assert_eq!(minutes(&failed("Quota exceeded, try again in 3 hours, and 5 minutes.")).unwrap().1, Some(185));
+        assert_eq!(minutes(&failed("429 rate limit exceeded")).unwrap().1, None);
+        assert_eq!(minutes(&failed("429 rate limit exceeded, retry in 500ms")).unwrap().1, Some(0));
+        assert_eq!(minutes(&failed("429 usage limit: insufficient_quota")), None);
+        assert_eq!(minutes("Agent run failed: disk quota exceeded"), None);
+        let gateway = r#"429 {"error":{"code":"quota_exceeded","message":"spend quota for this key is used up; it refills continuously, retry in 180s"}} retry-after-ms=180000"#;
+        assert_eq!(minutes(&failed(gateway)), Some(("spend quota for this key is used up; it refills continuously, retry in 180s".to_owned(), Some(3))));
+        assert_eq!(minutes(&failed(r#"429 {"error":{"code":"gateway_busy","message":"all accounts are at capacity"}} retry-after-ms=1000"#)), None);
         assert_eq!(antigravity_limit("Error 500, Message: no, Status: INTERNAL"), None);
         assert_eq!(antigravity_limit(r#""reason": "QUOTA_EXHAUSTED", "quotaResetTimeStamp": "2026-01-01T05:00:00Z""#), Some(Some(RESET.to_owned())));
         let soon = antigravity_limit("RESOURCE_EXHAUSTED (code 429): Individual quota reached. Resets in 1h4m2s.").unwrap().unwrap();

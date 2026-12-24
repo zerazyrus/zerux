@@ -15,9 +15,11 @@ pub mod auth;
 pub mod catalog;
 mod antigravity;
 mod client;
+pub mod cloudgo;
 mod config;
 mod form;
 mod manage;
+mod omp;
 mod policy;
 mod rpc;
 mod session;
@@ -44,16 +46,27 @@ use session::Agent;
 pub const DRIVER: &str = "acpRegistry";
 /// Google's Antigravity, whose CLI `agy` speaks the protocol by itself.
 pub const ANTIGRAVITY: &str = "antigravity";
+/// OMP, whose CLI speaks it too and runs the models of many vendors.
+pub const OMP: &str = "omp";
 /// What the UI calls Antigravity's own choice of model.
 const ANTIGRAVITY_MODEL: &str = "antigravity-default";
 
 /// Whether agents of `driver` are run from here.
 pub fn runs(driver: &str) -> bool {
-    [DRIVER, ANTIGRAVITY].contains(&driver)
+    [DRIVER, ANTIGRAVITY, OMP].contains(&driver)
 }
 
 fn is_antigravity(state: &State, id: &str) -> bool {
     instances::driver(state, id) == Some(ANTIGRAVITY)
+}
+
+fn is_omp(state: &State, id: &str) -> bool {
+    instances::driver(state, id) == Some(OMP)
+}
+
+/// Whether the agent is a CLI Zerux knows, rather than one the user names.
+fn has_own_cli(state: &State, id: &str) -> bool {
+    is_antigravity(state, id) || is_omp(state, id)
 }
 
 const USAGE_WAIT: Duration = Duration::from_secs(30);
@@ -120,7 +133,11 @@ async fn launch(state: &State, id: &str, install: bool) -> Result<Launch, Value>
         if name.contains('/') { Some(agent::expand_home(name)).filter(|path| path.is_file()) } else { agent::find_program(path.as_ref(), name) }
             .ok_or_else(|| catalog::error("runner_unavailable", format!("The program '{name}' was not found on this computer.")))
     };
-    if is_antigravity(state, id) {
+    if has_own_cli(state, id) {
+        if is_omp(state, id) {
+            // Asked for a terminal, OMP would draw one that ACP cannot show.
+            env.push(("PI_NO_PTY".to_owned(), "1".into()));
+        }
         let program = instances::program(state, id).await.map_err(|message| catalog::error("runner_unavailable", message))?;
         return Ok(Launch { binary: program.binary, args: vec!["acp".to_owned()], env });
     }
@@ -214,8 +231,8 @@ impl Acp {
         }
         let mut found = if agent::enabled(state, id) { check(state, id).await } else { entry("disabled", None, &now()) };
         let config = &agent::instance(state, id)["config"];
-        if is_antigravity(state, id) {
-            // The vendor's script puts `agy` in place; a program of the user's own is theirs to install.
+        if has_own_cli(state, id) {
+            // The vendor's script puts the CLI in place; a program of the user's own is theirs to install.
             found["setup"] = json!({ "canAuthenticate": true, "canInstall": instances::text(config, "binaryPath").is_none() });
         }
         if let Some(agent_id) = instances::text(config, "agentId").filter(|id| config["source"] != "local" && catalog::is_id(id)) {
@@ -351,15 +368,17 @@ fn unchecked_entry() -> Value {
 /// The provider entry of instance `id`, from a session opened in it and removed again.
 async fn check(state: &State, id: &str) -> Value {
     let at = now();
-    let launch = match launch(state, id, false).await {
+    let mut launch = match launch(state, id, false).await {
         Ok(launch) => launch,
         // The UI takes a "warning" of an agent it knows for a check still going on.
-        Err(error) => return entry(if is_antigravity(state, id) { "error" } else { "warning" }, Some(&message_of(&error)), &at),
+        Err(error) => return entry(if has_own_cli(state, id) { "error" } else { "warning" }, Some(&message_of(&error)), &at),
     };
     let folder = match scratch(state) {
         Ok(folder) => folder,
         Err(error) => return entry("error", Some(&format!("Could not prepare a folder for the agent: {error}")), &at),
     };
+    let is_omp = is_omp(state, id);
+    let _aside = is_omp.then(|| omp::Sessions::aside(&mut launch, &folder));
     let mut found = entry("ready", None, &at);
     found["installed"] = json!(true);
     let mut agent = match Agent::start(&launch, &folder).await {
@@ -370,7 +389,7 @@ async fn check(state: &State, id: &str) -> Value {
             return found;
         }
     };
-    let methods = auth_methods(&agent.init);
+    let methods = if is_omp { auth_methods(&json!({ "authMethods": omp::auth_methods() })) } else { auth_methods(&agent.init) };
     found["version"] = json!(config::bounded(&agent.init["agentInfo"]["version"], 128));
     found["setup"]["canAuthenticate"] = json!(!methods.is_empty());
     found["nativeSessions"] = json!({ "canList": agent.can("list"), "canLoad": agent.can_load(), "canResume": agent.can("resume"), "canDelete": agent.can("delete") });
@@ -387,9 +406,21 @@ async fn check(state: &State, id: &str) -> Value {
                 opened.updates.extend(more);
             }
             let (commands, skills) = config::commands(session::commands_in(&opened.updates).unwrap_or(&Value::Null));
-            found["models"] = json!(opened.setup.shown_models());
             found["slashCommands"] = json!(commands);
             found["skills"] = json!(skills);
+            if is_omp && !opened.setup.has_models() {
+                found["status"] = json!("error");
+                found["auth"] = json!({ "status": "unauthenticated" });
+                found["message"] = json!("OMP is not signed in to any model provider. Sign in here, or set an API key as a variable below.");
+                return found;
+            }
+            if is_omp {
+                let models = omp::models(&mut agent, &opened.id, &opened.setup).await;
+                found["subProviders"] = json!(omp::vendors(&models));
+                found["models"] = json!(models);
+            } else {
+                found["models"] = json!(opened.setup.shown_models());
+            }
             found["auth"] = json!({ "status": "authenticated", "canLogout": agent.can_log_out() });
             if agent.can("delete") {
                 let _ = agent.call("session/delete", json!({ "sessionId": opened.id }), Duration::from_secs(5)).await;

@@ -19,6 +19,11 @@ const VENDOR_CLI_INSTALL_COMMANDS = {
     posix: "curl -fsSL https://antigravity.google/cli/install.sh | bash",
     windows: "irm https://antigravity.google/cli/install.ps1 | iex",
   },
+  omp: {
+    binary: "omp",
+    posix: "curl -fsSL https://omp.sh/install | sh",
+    windows: "irm https://omp.sh/install.ps1 | iex",
+  },
 } as const;
 
 export type VendorCliInstallDriver = keyof typeof VENDOR_CLI_INSTALL_COMMANDS;
@@ -68,6 +73,8 @@ function vendorCliInstallDirectory(
       return `${localAppData}\\Programs\\OpenAI\\Codex\\bin`;
     case "antigravity":
       return `${localAppData}\\agy\\bin`;
+    case "omp":
+      return `${localAppData}\\omp`;
   }
 }
 

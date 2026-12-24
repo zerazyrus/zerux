@@ -3,6 +3,7 @@ import {
   ClaudeSettings,
   CodexSettings,
   isProviderDriverKind,
+  OmpSettings,
   ProviderDriverKind,
 } from "@zerux/contracts";
 import { acpRegistryClient } from "@zerux/provider-acp-registry/client";
@@ -32,6 +33,11 @@ export const providerClients = makeProviderClientRegistry([
     acpRegistryAgentIds: ["antigravity-acp"],
     settingsSchema: AntigravitySettings,
     nativeCommandsShadowSkills: true,
+  },
+  {
+    driverKind: ProviderDriverKind.make("omp"),
+    label: "OMP",
+    settingsSchema: OmpSettings,
   },
   acpRegistryClient,
 ]);

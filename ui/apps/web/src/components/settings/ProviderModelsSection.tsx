@@ -140,6 +140,8 @@ export function ProviderModelsSection({
   onModelOrderChange,
 }: ProviderModelsSectionProps) {
   const gt = useGT();
+  // These agents run only the models they list.
+  const hasOnlyListedModels = driverKind === "antigravity" || driverKind === "omp";
   const [input, setInput] = useState("");
   const [isAdding, setIsAdding] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -209,7 +211,7 @@ export function ProviderModelsSection({
     builtInModels.length > 0 && builtInModels.every((model) => hiddenModels.includes(model.slug));
 
   const handleAdd = async () => {
-    if (!canManageCustomModels || driverKind === "antigravity" || isSaving) return;
+    if (!canManageCustomModels || hasOnlyListedModels || isSaving) return;
     const normalized = normalizeCustomModelSlug(input);
     if (!normalized) {
       setError(gt`Enter a model slug.`);
@@ -413,7 +415,7 @@ export function ProviderModelsSection({
               : ""}
           </span>
         </div>
-        {driverKind !== "antigravity" && !isAdding ? (
+        {!hasOnlyListedModels && !isAdding ? (
           <Button
             type="button"
             size="xs-multiline"
@@ -478,7 +480,7 @@ export function ProviderModelsSection({
         })}
       </div>
 
-      {driverKind === "antigravity" || !canManageCustomModels ? null : isAdding ? (
+      {hasOnlyListedModels || !canManageCustomModels ? null : isAdding ? (
         <div className="mt-3 flex flex-col gap-2 sm:flex-row">
           <Input
             id={`provider-instance-${instanceId}-custom-model`}
@@ -519,7 +521,7 @@ export function ProviderModelsSection({
         </div>
       ) : null}
 
-      {driverKind !== "antigravity" && error ? (
+      {!hasOnlyListedModels && error ? (
         <p id={errorId} role="alert" className="mt-2 text-xs text-destructive">
           {error}
         </p>

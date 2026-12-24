@@ -64,7 +64,8 @@ impl Failure {
     }
 
     pub fn needs_sign_in(&self) -> bool {
-        self.code == AUTH_REQUIRED || self.message.to_lowercase().contains("authentication required")
+        // The last two are what OMP says without a sign-in, or without one for the model's vendor.
+        self.code == AUTH_REQUIRED || self.message.to_lowercase().contains("authentication required") || ["No model selected", "No API key found for "].iter().any(|said| self.message.contains(said))
     }
 }
 

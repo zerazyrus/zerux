@@ -70,15 +70,20 @@ async fn an_agent_signs_in_in_its_terminal_and_out() {
     let mut tries = 0;
     loop {
         // Fails until the terminal is open.
-        let respond = json!({ "instanceId": "fake", "flowId": flow["flowId"], "interactionId": "terminal", "response": { "type": "terminal", "data": "1234\r" } });
+        let respond = json!({ "instanceId": "fake", "flowId": flow["flowId"], "interactionId": "terminal", "response": { "type": "terminal", "data": "" } });
         let answered = call(&mut ws, 7, "provider.auth.respond", respond).await;
-        if answered["exit"]["_tag"] == "Success" {
+        let shown = &answered["exit"]["value"]["interaction"];
+        if let Some(output) = shown["output"].as_str().filter(|output| output.contains("code?")) {
+            // The UI draws what lies before this offset.
+            assert_eq!(shown["outputOffset"], json!(output.len()), "{shown}");
             break;
         }
         tries += 1;
         assert!(tries < 200, "{answered}");
         tokio::time::sleep(std::time::Duration::from_millis(25)).await;
     }
+    let code = json!({ "instanceId": "fake", "flowId": flow["flowId"], "interactionId": "terminal", "response": { "type": "terminal", "data": "1234\r" } });
+    ok(&mut ws, 7, "provider.auth.respond", code).await;
     for _ in 0..200 {
         if home.join("signed-in").exists() {
             break;
@@ -236,4 +241,143 @@ async fn antigravity_needs_no_command_from_the_user() {
     let done = until(&mut ws, "t", "answered", |p| run(p, 0) == "completed").await;
     valid("orchestration.getThreadProjection", &done);
     assert_eq!((last(&done), &done["providerThreads"][0]["driver"]), ("small low code 0: first", &json!("antigravity")));
+}
+
+#[tokio::test]
+async fn omp_signs_in_by_its_own_command_and_shows_its_plan() {
+    let (Setup { mut ws, _server, _dir, .. }, home) = agent().await;
+    let own = json!({
+        "driver": "omp", "enabled": true, "environment": [{ "name": "FAKE_ACP_HOME", "value": home, "sensitive": false }],
+        "config": { "binaryPath": concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fake_acp.py") },
+    });
+    ok(&mut ws, 4, "server.updateSettings", json!({ "patch": { "providerInstances": { "omp": own } } })).await;
+    let flow = ok(&mut ws, 6, "provider.auth.start", json!({ "instanceId": "omp" })).await;
+    let mut tries = 0;
+    loop {
+        let respond = json!({ "instanceId": "omp", "flowId": flow["flowId"], "interactionId": "terminal", "response": { "type": "terminal", "data": "1234\r" } });
+        if call(&mut ws, 7, "provider.auth.respond", respond).await["exit"]["_tag"] == "Success" {
+            break;
+        }
+        tries += 1;
+        assert!(tries < 100, "the terminal never opened");
+        tokio::time::sleep(std::time::Duration::from_millis(100)).await;
+    }
+    while !home.join("signed-in").exists() {
+        tokio::time::sleep(std::time::Duration::from_millis(50)).await;
+    }
+    let refreshed = ok(&mut ws, 5, "server.refreshProviders", json!({ "instanceId": "omp" })).await;
+    valid("server.refreshProviders", &refreshed);
+    let omp = refreshed["providers"].as_array().unwrap().iter().find(|provider| provider["instanceId"] == "omp").unwrap();
+    assert_eq!((&omp["status"], &omp["auth"]["status"]), (&json!("ready"), &json!("authenticated")), "{omp}");
+    for model in omp["models"].as_array().unwrap() {
+        assert_eq!(model["capabilities"]["optionDescriptors"][0]["id"], "effort", "each model has its own levels: {model}");
+    }
+
+    let launch = |thread: &str, text: &str, mode: &str, interaction: &str| json!({
+        "commandId": thread, "projectId": "p1", "threadId": thread, "title": "T", "modelSelection": { "instanceId": "omp", "model": "big" }, "runtimeMode": mode, "interactionMode": interaction,
+        "workspaceStrategy": { "type": "root" }, "initialMessage": { "messageId": format!("{thread}-m"), "text": text, "attachments": [] },
+    });
+    for (thread, mode, approval) in [("free", "full-access", "yolo"), ("asks", "approval-required", "always-ask")] {
+        ok(&mut ws, 20, "orchestration.launchThread", launch(thread, "arguments", mode, "default")).await;
+        let done = until(&mut ws, thread, "answered", |p| run(p, 0) == "completed").await;
+        assert_eq!(last(&done), format!("acp --approval-mode {approval} default"));
+    }
+
+    ok(&mut ws, 20, "orchestration.launchThread", launch("plan", "propose", "full-access", "plan")).await;
+    let done = until(&mut ws, "plan", "planned", |p| run(p, 0) == "completed").await;
+    valid("orchestration.getThreadProjection", &done);
+    assert_eq!((&item(&done, "proposed_plan")["markdown"], &item(&done, "command_execution")["status"]), (&json!("1. Do it"), &json!("completed")));
+    assert!(asked(&done).is_none(), "the plan is not a question too");
+}
+
+/// A gateway that takes the key "good" only: its address.
+async fn gateway() -> String {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = format!("http://{}/llm", listener.local_addr().unwrap());
+    tokio::spawn(async move {
+        while let Ok((mut stream, _)) = listener.accept().await {
+            let mut asked = vec![0; 8192];
+            let read = stream.read(&mut asked).await.unwrap_or(0);
+            let asked = String::from_utf8_lossy(&asked[..read]).to_lowercase();
+            let quota = r#"{"budget_source":"team_policy","used_percent":40,"window_seconds":14400,"daily_budget_source":"none","daily_used_percent":null}"#;
+            let (status, body) = match asked.split(' ').nth(1) {
+                _ if !asked.contains("bearer good") => ("401 Unauthorized", "{}"),
+                Some("/llm/claude/v1/models") => ("200 OK", "{}"),
+                Some("/llm/claude/v1/quota") => ("200 OK", quota),
+                _ => ("404 Not Found", "{}"),
+            };
+            let _ = stream.write_all(format!("HTTP/1.1 {status}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}", body.len()).as_bytes()).await;
+        }
+    });
+    address
+}
+
+/// Signs OMP in to the gateway with `values`: the fields it asked for, and how the flow ended.
+async fn gateway_sign_in(ws: &mut Socket, values: Value) -> (Vec<String>, Value) {
+    let flow = ok(ws, 6, "provider.auth.start", json!({ "instanceId": "omp", "methodId": "cloudgo" })).await;
+    let mut asked = Vec::new();
+    for _ in 0..400 {
+        // An empty answer to a terminal changes nothing and tells how the flow stands.
+        let (id, response) = if asked.is_empty() { ("gateway", json!({ "type": "browser", "action": "accept" })) } else { ("terminal", json!({ "type": "terminal", "data": "" })) };
+        let now = call(ws, 7, "provider.auth.respond", json!({ "instanceId": "omp", "flowId": flow["flowId"], "interactionId": id, "response": response })).await;
+        let now = &now["exit"]["value"];
+        if now["interaction"]["type"] == "credentials" && asked.is_empty() {
+            asked = now["interaction"]["fields"].as_array().unwrap().iter().map(|field| field["name"].as_str().unwrap().to_owned()).collect();
+            ok(ws, 7, "provider.auth.respond", json!({ "instanceId": "omp", "flowId": flow["flowId"], "interactionId": "gateway", "response": { "type": "credentials", "values": values } })).await;
+        }
+        let ended = call(ws, 8, "provider.auth.cancel", json!({ "instanceId": "omp", "flowId": "none" })).await["exit"]["value"].clone();
+        if matches!(ended["phase"].as_str(), Some("succeeded" | "failed")) {
+            return (asked, ended);
+        }
+        tokio::time::sleep(std::time::Duration::from_millis(25)).await;
+    }
+    panic!("the sign-in never ended");
+}
+
+#[tokio::test]
+async fn omp_signs_in_to_the_gateway_that_ckit_sets_up() {
+    use std::os::unix::fs::PermissionsExt;
+    let (Setup { mut ws, _server, _dir, root, .. }, home) = agent().await;
+    let user = root.join("user");
+    std::fs::create_dir_all(user.join(".local/bin")).unwrap();
+    let ckit = user.join(".local/bin/ckit");
+    let script = r#"#!/bin/sh
+echo "$*" >> "$HOME/ckit.log"
+mkdir -p "$HOME/.omp/agent/extensions" "$HOME/.omp/agent/hooks/pre"
+case "$*" in
+  "harness global") touch "$HOME/.omp/agent/hooks/pre/ckit-recall.ts" ;;
+  "harness gateway url "*) echo "const GATEWAY = \"$4\";" > "$HOME/.omp/agent/extensions/cloudgo-gateway.ts" ;;
+esac
+"#;
+    std::fs::write(&ckit, script).unwrap();
+    std::fs::set_permissions(&ckit, std::fs::Permissions::from_mode(0o755)).unwrap();
+    let variable = |name: &str, value: &std::path::Path| json!({ "name": name, "value": value, "sensitive": false });
+    let own = json!({
+        "driver": "omp", "enabled": true, "environment": [variable("FAKE_ACP_HOME", &home), variable("HOME", &user)],
+        "config": { "binaryPath": concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fake_acp.py") },
+    });
+    ok(&mut ws, 4, "server.updateSettings", json!({ "patch": { "providerInstances": { "omp": own } } })).await;
+    let address = gateway().await;
+
+    let (asked, refused) = gateway_sign_in(&mut ws, json!({ "address": address, "key": "bad" })).await;
+    assert_eq!(asked, ["address", "key"]);
+    assert_eq!((&refused["phase"], &refused["message"]), (&json!("failed"), &json!("The gateway rejected this key. Check it and try again.")));
+    assert!(!user.join("ckit.log").exists(), "nothing is set up with a key that does not work");
+
+    let (_, done) = gateway_sign_in(&mut ws, json!({ "address": format!("{address}/"), "key": "good" })).await;
+    assert_eq!(done["phase"], "succeeded", "{done}");
+    assert_eq!(std::fs::read_to_string(user.join("ckit.log")).unwrap(), format!("up\nsetup --no-profile\nharness global\nharness gateway url {address}\n"));
+    let keys: Value = serde_json::from_slice(&std::fs::read(home.join("signed-in")).unwrap()).unwrap();
+    assert_eq!(keys, json!({ "cloudgo-cc": "good", "cloudgo-cx": "good" }));
+    let refreshed = ok(&mut ws, 5, "server.refreshProviders", json!({ "instanceId": "omp" })).await;
+    valid("server.refreshProviders", &refreshed);
+    let omp = refreshed["providers"].as_array().unwrap().iter().find(|provider| provider["instanceId"] == "omp").unwrap();
+    assert_eq!(omp["subProviders"], json!([{ "name": "CloudGO (Claude)" }, { "name": "CloudGO (Codex)" }]));
+    assert_eq!(omp["usageLimits"]["windows"], json!([{ "id": "cloudgo_window", "kind": "session", "label": "CloudGO 4h", "usedPercent": 40.0, "providerIds": ["cloudgo-cc", "cloudgo-cx"] }]));
+
+    // The address is known now, and OMP is set up: only ckit is brought up to date.
+    let (asked, done) = gateway_sign_in(&mut ws, json!({ "key": "good" })).await;
+    assert_eq!((asked, &done["phase"]), (vec!["key".to_owned()], &json!("succeeded")));
+    assert!(std::fs::read_to_string(user.join("ckit.log")).unwrap().ends_with("up\n"));
 }

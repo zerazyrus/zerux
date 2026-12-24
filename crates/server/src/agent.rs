@@ -45,9 +45,9 @@ pub fn instance(state: &State, instance: &str) -> Value {
     state.settings.full().get("providerInstances").map(|all| all[instance].clone()).unwrap_or(Value::Null)
 }
 
-/// Whether instance `id` is on. Like the UI, takes Antigravity as off until it is turned on.
+/// Whether instance `id` is on. Like the UI, takes Antigravity and OMP as off until turned on.
 pub fn enabled(state: &State, id: &str) -> bool {
-    instance(state, id)["enabled"].as_bool().unwrap_or_else(|| instances::driver(state, id) != Some(acp::ANTIGRAVITY))
+    instance(state, id)["enabled"].as_bool().unwrap_or_else(|| !matches!(instances::driver(state, id), Some(acp::ANTIGRAVITY | acp::OMP)))
 }
 
 /// `PATH` of the user's login shell: an app opened from the Dock gets a bare one, without
@@ -95,7 +95,8 @@ pub async fn version(program: &Program) -> Option<String> {
     let mut command = program.command();
     command.arg("--version").stdin(std::process::Stdio::null());
     let out = tokio::time::timeout(Duration::from_secs(20), command.output()).await.ok()?.ok()?;
-    String::from_utf8_lossy(&out.stdout).split_whitespace().find(|word| word.starts_with(|c: char| c.is_ascii_digit())).map(str::to_owned)
+    // `2.1.0 (Claude Code)`, `codex-cli 0.166.0`, `omp/19.8.12`.
+    String::from_utf8_lossy(&out.stdout).split(|c: char| c.is_whitespace() || c == '/').find(|word| word.starts_with(|c: char| c.is_ascii_digit())).map(str::to_owned)
 }
 
 /// What a run needs to tell its agent, from the thread as stored.

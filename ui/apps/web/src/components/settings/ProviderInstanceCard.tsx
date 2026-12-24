@@ -967,7 +967,7 @@ export function ProviderInstanceCard({
       ? (instance.config as Record<string, unknown>).customModels
       : undefined;
   const [customModels, updateCustomModels] = useCustomModelSaves(
-    instance.driver === "antigravity"
+    instance.driver === "antigravity" || instance.driver === "omp"
       ? NO_CUSTOM_MODELS
       : readCustomModelEntries(storedCustomModels),
     (next) => {

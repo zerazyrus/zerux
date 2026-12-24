@@ -160,7 +160,8 @@ impl Flows {
         typed
     }
 
-    /// The terminal's last output, which began `offset` characters in.
+    /// The terminal's last output, which ends `offset` UTF-16 units into all it printed: the UI
+    /// writes what lies past the offset it had.
     pub fn show_terminal(&self, flow_id: &str, output: &str, offset: usize) {
         self.set(flow_id, |flow| {
             flow.phase = "waiting";

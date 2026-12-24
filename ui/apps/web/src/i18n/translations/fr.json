@@ -21054,6 +21054,13 @@
   "1930483bf4818623": "Vérification de votre compte…",
   "134a7d9754fc2217": "Terminez la connexion dans le terminal ci-dessous.",
   "effd613ec02d2f4c": "Saisissez vos identifiants ci-dessous.",
+  "4bcd32cb12f7639a": [
+    "Signed in to ",
+    [
+      "vendors"
+    ],
+    "."
+  ],
   "0739a81c1e02a6b3": "Connecté.",
   "87db335d17f1a59a": "Recherche des méthodes de connexion…",
   "706a381ab54273c1": "Aucune connexion dans l’app proposée. Suivez la documentation du fournisseur pour terminer la configuration.",
@@ -21079,6 +21086,7 @@
   "21ed11c81a6d836a": "Copier le lien de connexion",
   "d1ed830af3585884": "Impossible de copier le lien de connexion.",
   "e3149348ae6d1a75": "Annuler la connexion",
+  "b8d55740e2ea0ea6": "Add model provider",
   "dee7577532a78229": "Changer de compte",
   "8be9d7f3874364ef": "Réessayer la connexion",
   "54696ff0d5fe1b8e": "Se connecter",

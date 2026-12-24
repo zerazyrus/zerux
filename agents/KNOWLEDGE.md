@@ -18,6 +18,9 @@
 - Codex: một tiến trình `codex app-server` dùng chung cho mọi thread, JSON-RPC qua stdio, mở lại bằng `thread/resume`, hoàn tác bằng `thread/revert`.
 - Claude: nói stream-json thẳng với CLI `claude`, mỗi lượt một tiến trình (`--session-id`, rồi `--resume`), hoàn tác bằng `--resume-session-at`. Sau lần dùng cuối của ứng dụng MCP, tiến trình chỉ được giữ 5 phút.
 - Antigravity: `agy acp`, mặc định tắt. `agy` ghi vào `$TMPDIR` không hỏi quyền, nên thử xin quyền phải dùng repo nằm ngoài đó. Agent ACP không chạy được ứng dụng MCP trong chat.
+- OMP: `omp acp`, mặc định tắt; phần riêng ở `acp/omp.rs`. Đăng nhập là `omp auth-broker login` trong terminal của Settings. OMP đổi model theo chế độ, nên luôn đặt chế độ trước rồi mới đặt model.
+- CloudGO AI Gateway (`acp/cloudgo.rs`): hỏi key, thử key, chạy ckit cài đặt rồi nạp key vào OMP; có ckit thì nút Update chạy `ckit up` thay `omp update`. Địa chỉ gateway do người dùng nhập, không ghi vào repo. Quota đọc ở `/claude/v1/quota` bằng key lấy từ `omp auth export`, đọc lại sau mỗi lượt; `providerIds` giới hạn nó vào model của gateway.
+- Thử cài ckit với `HOME` tạm vẫn đụng Homebrew thật (`brew install gh`): để `/opt/homebrew/bin` trong PATH.
 - Agent nhận công cụ của app qua máy chủ MCP `zerux` ở `/mcp`, mỗi thread một mã (`app_tools/`). Không có MCP gateway: agent tự đăng nhập máy chủ MCP của nó.
 - Giá trị bí mật để ngoài `settings.json`; khoá dán vào chat cất ra file riêng, agent chỉ nhận tên và đường dẫn (`secret_requests.rs`).
 
@@ -34,7 +37,7 @@
 
 ## Đã làm
 - Chat: hàng đợi, chen ngang, dừng, câu hỏi của agent, xin quyền, kế hoạch, ghim, tạm ẩn, nhóm, tách/gộp nhánh, tìm trong thread, file đính kèm, `/goal`, `/compact`, agent con.
-- Agent: Codex, Claude, Antigravity và ACP Registry; đăng nhập, cài/cập nhật CLI, nhiều instance, hạn mức, tự chạy tiếp khi hết hạn mức hoặc sau khởi động lại, nhập phiên cũ.
+- Agent: Codex, Claude, Antigravity, OMP và ACP Registry; đăng nhập, cài/cập nhật CLI, nhiều instance, hạn mức, tự chạy tiếp khi hết hạn mức hoặc sau khởi động lại, nhập phiên cũ.
 - Dự án: worktree cho mỗi thread, dự án nhiều repo, clone, tạo mới, xem/sửa/tìm file, mở bằng trình sửa ngoài.
 - Git: diff từng lượt, commit, push, mở PR/MR, hoàn tác. Terminal: chia đôi, giữ lịch sử.
 - MCP: khai báo máy chủ, bật/tắt, ứng dụng trong chat, công cụ của app cho agent. Trình duyệt trong app, nhập cookie. Việc định kỳ và webhook.

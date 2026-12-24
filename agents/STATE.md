@@ -11,7 +11,7 @@ Zerux công khai trên GitHub, phát hành ngay trong repo này, chạy ổn v�
 - [ ] Chạy thật với tài khoản Codex và Claude
 
 ## Current
-Không có code dở dang. Antigravity (`agy acp`) đã chạy thật; Codex và Claude chỉ mới chạy với agent giả.
+OMP đã thành provider, kèm đăng nhập CloudGO AI Gateway qua ckit, xong code và test, chưa commit, chưa phát hành (ghi ở mục Unreleased của `CHANGELOG.md`). Antigravity (`agy acp`) và OMP (`omp acp`) đã chạy thật; Codex và Claude chỉ mới chạy với agent giả.
 
 ## Next
 1. Có tài khoản Codex/Claude: mở app, bật agent trong Settings > Providers, chạy thật mỗi bên một thread có sửa file, xin quyền, dừng giữa chừng; rồi thử ứng dụng MCP, `/goal`, `/compact`. Lỗi thì sửa trong `crates/server/src` và thêm vào test agent giả.

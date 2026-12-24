@@ -270,7 +270,7 @@ async fn rewind_agent(state: &State, request: &Request, projection: &Value, targ
             Ok(Head::At(kept["nativeTurnRef"].clone()))
         }
         // ACP has no way back in a session: the kept messages are told to a new one.
-        Some(acp::DRIVER | acp::ANTIGRAVITY) => {
+        Some(acp::DRIVER | acp::ANTIGRAVITY | acp::OMP) => {
             state.acp.interrupt(&request.thread_id);
             let lane = state.acp.lane(&request.thread_id);
             let _lane = lane.lock().await;

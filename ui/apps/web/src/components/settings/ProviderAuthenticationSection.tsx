@@ -84,6 +84,9 @@ export function ProviderAuthenticationSection({
   const usesCredentials =
     provider.driver === "antigravity" &&
     (provider.auth.type === "gemini-api-key" || provider.auth.type === "agent-platform");
+  // OMP keeps one sign-in per model vendor: another adds to them.
+  const keepsSignIns = provider.driver === "omp";
+  const vendors = provider.subProviders?.map((vendor) => vendor.name).join(", ");
   const accountDescription = active
     ? auth?.phase === "starting"
       ? (auth.message ?? (usesCredentials ? gt`Connecting…` : gt`Starting sign-in…`))
@@ -98,7 +101,9 @@ export function ProviderAuthenticationSection({
               ? gt`Enter your credentials below.`
               : gt`Finish signing in in your browser.`))
     : signedIn
-      ? gt`Signed in.`
+      ? vendors
+        ? gt`Signed in to ${{ vendors }}.`
+        : gt`Signed in.`
       : isDiscovering
         ? gt`Discovering sign-in methods…`
         : needsExternalSetup
@@ -211,20 +216,28 @@ export function ProviderAuthenticationSection({
         <div className="flex min-w-0 flex-wrap items-center gap-1.5">
           {!active && (auth?.methods?.length ?? 0) > 1 ? (
             <Select
-              value={auth?.methods?.some((method) => method.id === methodId) ? methodId : ""}
+              value={
+                auth?.methods?.some((method) => method.id === methodId)
+                  ? methodId
+                  : keepsSignIns
+                    ? (auth?.methods?.[0]?.id ?? "")
+                    : ""
+              }
               disabled={disabled}
               onValueChange={(value) => setMethodId(value ?? "")}
             >
               <SelectTrigger size="sm" aria-label={gt`Sign-in method`} className="w-auto min-w-44!">
                 <SelectValue>
                   {auth?.methods?.find((method) => method.id === methodId)?.name ??
-                    gt`Provider default`}
+                    (keepsSignIns ? auth?.methods?.[0]?.name : gt`Provider default`)}
                 </SelectValue>
               </SelectTrigger>
               <SelectPopup>
-                <SelectItem value="">
-                  <T>Provider default</T>
-                </SelectItem>
+                {keepsSignIns ? null : (
+                  <SelectItem value="">
+                    <T>Provider default</T>
+                  </SelectItem>
+                )}
                 {auth?.methods?.map((method) => (
                   <SelectItem key={method.id} value={method.id}>
                     {method.name}
@@ -326,7 +339,9 @@ export function ProviderAuthenticationSection({
                 }
               >
                 {signedIn
-                  ? gt`Change account`
+                  ? keepsSignIns
+                    ? gt`Add model provider`
+                    : gt`Change account`
                   : auth?.phase === "failed" || auth?.phase === "cancelled"
                     ? usesCredentials
                       ? gt`Retry connection`

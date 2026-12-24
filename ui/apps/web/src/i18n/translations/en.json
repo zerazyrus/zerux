@@ -21217,6 +21217,13 @@
   "1930483bf4818623": "Checking your account…",
   "134a7d9754fc2217": "Complete sign-in in the terminal below.",
   "effd613ec02d2f4c": "Enter your credentials below.",
+  "4bcd32cb12f7639a": [
+    "Signed in to ",
+    [
+      "vendors"
+    ],
+    "."
+  ],
   "0739a81c1e02a6b3": "Signed in.",
   "87db335d17f1a59a": "Discovering sign-in methods…",
   "706a381ab54273c1": "No in-app sign-in advertised. Follow the provider's docs to finish setup.",
@@ -21242,6 +21249,7 @@
   "21ed11c81a6d836a": "Copy sign-in link",
   "d1ed830af3585884": "Could not copy the sign-in link.",
   "e3149348ae6d1a75": "Cancel sign-in",
+  "b8d55740e2ea0ea6": "Add model provider",
   "dee7577532a78229": "Change account",
   "8be9d7f3874364ef": "Retry sign-in",
   "54696ff0d5fe1b8e": "Connect",

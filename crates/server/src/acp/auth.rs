@@ -13,7 +13,7 @@ use tokio::sync::{mpsc, watch};
 
 use super::rpc::{Failure, Incoming, Launch, NO_METHOD};
 use super::session::{Agent, CALL_WAIT};
-use super::{Instance, config, launch, message_of, scratch};
+use super::{Instance, cloudgo, config, is_omp, launch, message_of, omp, scratch};
 use crate::State;
 use crate::sign_in::{Answer, until_cancelled};
 
@@ -42,20 +42,30 @@ pub fn start(state: &Arc<State>, instance: &str, method: Option<&str>) -> Value 
 
 async fn login(state: &State, acp: &Instance, flow_id: &str, chosen: Option<&str>, cancelled: &mut watch::Receiver<bool>) -> Result<(), String> {
     let said = |failure: Failure| failure.message;
-    let launch = launch(state, &acp.id, true).await.map_err(|error| message_of(&error))?;
+    let mut launch = launch(state, &acp.id, true).await.map_err(|error| message_of(&error))?;
     let folder = scratch(state).map_err(|error| error.to_string())?;
+    let is_omp = is_omp(state, &acp.id);
+    let command = Launch { args: if is_omp { Vec::new() } else { launch.args.clone() }, ..launch.clone() };
+    let _aside = is_omp.then(|| omp::Sessions::aside(&mut launch, &folder));
     let mut agent = Agent::start(&launch, &folder).await.map_err(said)?;
-    let methods = agent.init["authMethods"].as_array().cloned().unwrap_or_default();
+    let methods = if is_omp { omp::auth_methods() } else { agent.init["authMethods"].clone() };
+    let methods = methods.as_array().cloned().unwrap_or_default();
     let is_own = |method: &&Value| !matches!(method["type"].as_str(), Some("terminal" | "env_var"));
     let method = match chosen {
         Some(id) => methods.iter().find(|method| method["id"] == id),
         None => methods.iter().find(is_own).or(methods.first()),
     };
     let method = method.ok_or("The agent no longer offers this way to sign in.")?;
+    let gateway = is_omp && method["id"] == cloudgo::METHOD;
     match method["type"].as_str() {
+        _ if gateway => {
+            drop(agent);
+            cloudgo::login(acp, flow_id, &command, async |run: Launch| terminal(acp, flow_id, &run, &Value::Null, &folder, cancelled).await).await?;
+            agent = Agent::start(&launch, &folder).await.map_err(said)?;
+        }
         Some("terminal") => {
             drop(agent);
-            terminal(acp, flow_id, &launch, method, &folder, cancelled).await?;
+            terminal(acp, flow_id, &command, method, &folder, cancelled).await?;
             // Its sign-in was another process; this one reads what that left.
             agent = Agent::start(&launch, &folder).await.map_err(said)?;
         }
@@ -64,7 +74,10 @@ async fn login(state: &State, acp: &Instance, flow_id: &str, chosen: Option<&str
         _ => authenticate(acp, flow_id, &mut agent, &method["id"]).await?,
     }
     acp.auth.verifying(flow_id);
-    agent.open(&folder.to_string_lossy(), json!([]), None).await.map_err(|failure| format!("The agent could not open a session after signing in: {}", failure.message))?;
+    let opened = agent.open(&folder.to_string_lossy(), json!([]), None).await.map_err(|failure| format!("The agent could not open a session after signing in: {}", failure.message))?;
+    if gateway && !opened.setup.shown_models().iter().any(|model| cloudgo::serves(&model["slug"])) {
+        return Err("OMP saved the key but lists no model of the gateway. Update OMP, then sign in again.".to_owned());
+    }
     Ok(())
 }
 
@@ -154,6 +167,7 @@ async fn terminal(acp: &Instance, flow_id: &str, launch: &Launch, method: &Value
         let text = String::from_utf8_lossy(&partial[..whole]).into_owned();
         partial.drain(..whole);
         shown.push_str(&text);
+        offset += text.encode_utf16().count();
         let over = shown.encode_utf16().count().saturating_sub(MAX_SHOWN);
         if over > 0 {
             let (mut units, mut cut) = (0, 0);
@@ -165,7 +179,6 @@ async fn terminal(acp: &Instance, flow_id: &str, launch: &Launch, method: &Value
                 cut = at + c.len_utf8();
             }
             shown.drain(..cut);
-            offset += units;
         }
         acp.auth.show_terminal(flow_id, &shown, offset);
     };

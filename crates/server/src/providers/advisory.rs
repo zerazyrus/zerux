@@ -16,7 +16,7 @@ use tokio::io::{AsyncRead, AsyncReadExt};
 use super::{codex_runtime, download, entry, lock, refresh};
 use crate::instances::{self, Program};
 use crate::threads::now;
-use crate::{State, agent, claude, codex};
+use crate::{State, acp, agent, claude, codex};
 
 const FOUND_TTL: Duration = Duration::from_secs(60 * 60);
 const MISSING_TTL: Duration = Duration::from_secs(60);
@@ -55,7 +55,11 @@ struct Updater {
 }
 
 fn package(driver: &str) -> &'static str {
-    if driver == codex::INSTANCE_ID { "@openai/codex" } else { "@anthropic-ai/claude-code" }
+    match driver {
+        codex::INSTANCE_ID => "@openai/codex",
+        acp::OMP => "@oh-my-pi/pi-coding-agent",
+        _ => "@anthropic-ai/claude-code",
+    }
 }
 
 /// The part of `path` before `marker`.
@@ -77,6 +81,11 @@ fn owner(driver: &str, command: &Path, real: &Path, managed: &Path) -> Owner {
         if driver == codex::INSTANCE_ID {
             if let Some(home) = before(&real_text, "/packages/standalone/").or_else(|| before(&command, "/packages/standalone/")) {
                 return Owner::Vendor { home: Some(home) };
+            }
+        } else if driver == acp::OMP {
+            // Its script leaves a plain file there.
+            if real_text.ends_with("/.local/bin/omp") {
+                return Owner::Vendor { home: None };
             }
         } else if either("/.local/share/claude/") || either("/claude/versions/") {
             return Owner::Vendor { home: None };
@@ -123,6 +132,10 @@ fn updater(state: &State, driver: &str, owner: &Owner, program: &Program, versio
         Owner::Yarn => ("yarn-global".into(), tool("yarn"), text(&["global", "add", &spec]), None),
         Owner::Volta => ("volta".into(), tool("volta"), text(&["install", &spec]), None),
         Owner::Vendor { .. } | Owner::Brew { .. } | Owner::Managed if version.is_some() => return None,
+        // ckit updates OMP too, and the gateway turns away an old ckit.
+        Owner::Vendor { .. } if driver == acp::OMP && acp::cloudgo::ckit(&program.env).is_some() => {
+            ("omp-native".into(), acp::cloudgo::ckit(&program.env)?, text(&["up"]), None)
+        }
         Owner::Vendor { home } => (format!("{driver}-native"), program.binary.clone(), text(&["update"]), home.clone().map(|home| ("CODEX_HOME", home))),
         Owner::Brew { prefix, name, cask } => {
             let brew = prefix.join("bin/brew");
@@ -203,7 +216,7 @@ async fn latest(state: &State, driver: &str, owner: &Owner, updater: Option<&Upd
             let text = download::text(state, &format!("https://downloads.claude.ai/claude-code-releases/{channel}"), LOOKUP_WAIT).await;
             text.map(|text| text.trim().to_owned()).filter(|version| is_release(version))
         }
-        Owner::Vendor { .. } => {
+        Owner::Vendor { .. } if driver == codex::INSTANCE_ID => {
             let release = download::json(state, "https://releases.openai.com/codex/channels/latest", LOOKUP_WAIT).await;
             release.and_then(|release| release["tag_name"].as_str()?.strip_prefix("rust-v").map(str::to_owned)).filter(|version| is_release(version))
         }
@@ -212,6 +225,7 @@ async fn latest(state: &State, driver: &str, owner: &Owner, updater: Option<&Upd
             None => None,
         },
         Owner::Managed => codex_runtime::newest(state).await.map(|release| release.version),
+        // OMP publishes the same versions in both places.
         _ => {
             let release = download::json(state, &format!("https://registry.npmjs.org/{}/latest", package(driver)), LOOKUP_WAIT).await;
             release.and_then(|release| release["version"].as_str().map(str::to_owned)).filter(|version| !version.trim().is_empty())
@@ -236,7 +250,7 @@ async fn brew_version(updater: &Updater, name: &str, cask: bool) -> Option<Strin
 
 /// How instance `id` was installed.
 async fn installation(state: &State, id: &str) -> Option<(&'static str, Program, Owner)> {
-    let driver = instances::driver(state, id).filter(|driver| [codex::INSTANCE_ID, claude::INSTANCE_ID].contains(driver))?;
+    let driver = instances::driver(state, id).filter(|driver| [codex::INSTANCE_ID, claude::INSTANCE_ID, acp::OMP].contains(driver))?;
     let program = instances::program(state, id).await.ok()?;
     let real = tokio::fs::canonicalize(&program.binary).await.ok()?;
     let managed = tokio::fs::canonicalize(codex_runtime::folder(state)).await.unwrap_or_else(|_| codex_runtime::folder(state));
@@ -473,6 +487,8 @@ mod tests {
         assert_eq!(standalone, Owner::Vendor { home: Some("/Users/u/.codex".into()) });
         assert_eq!(owner_of("codex", "/Users/u/.bun/bin/codex", "/Users/u/.bun/install/global/node_modules/@openai/codex/bin/codex.js"), Owner::Bun { root: "/Users/u/.bun".into() });
         assert_eq!(owner_of("codex", "/data/tools/codex/1.0.0/bin/codex", "/data/tools/codex/1.0.0/bin/codex"), Owner::Managed);
+        assert_eq!(owner_of("omp", "/Users/u/.local/bin/omp", "/Users/u/.local/bin/omp"), Owner::Vendor { home: None });
+        assert_eq!(owner_of("omp", "/apps/runtimes/omp/19.8.12/bin/omp", "/apps/runtimes/omp/19.8.12/bin/omp"), Owner::Unknown);
         // Another project's own copy is not npm's to update.
         assert_eq!(owner_of("codex", "/work/node_modules/.bin/codex", "/work/node_modules/@openai/codex/bin/codex.js"), Owner::Unknown);
     }

@@ -21193,6 +21193,13 @@
   "1930483bf4818623": "Kontrollerar ditt konto…",
   "134a7d9754fc2217": "Slutför inloggningen i terminalen nedan.",
   "effd613ec02d2f4c": "Ange dina autentiseringsuppgifter nedan.",
+  "4bcd32cb12f7639a": [
+    "Signed in to ",
+    [
+      "vendors"
+    ],
+    "."
+  ],
   "0739a81c1e02a6b3": "Inloggad.",
   "87db335d17f1a59a": "Söker efter inloggningsmetoder…",
   "706a381ab54273c1": "Ingen inloggning i appen erbjuds. Följ leverantörens dokumentation för att slutföra konfigurationen.",
@@ -21218,6 +21225,7 @@
   "21ed11c81a6d836a": "Kopiera inloggningslänk",
   "d1ed830af3585884": "Kunde inte kopiera inloggningslänken.",
   "e3149348ae6d1a75": "Avbryt inloggning",
+  "b8d55740e2ea0ea6": "Add model provider",
   "dee7577532a78229": "Byt konto",
   "8be9d7f3874364ef": "Försök logga in igen",
   "54696ff0d5fe1b8e": "Anslut",

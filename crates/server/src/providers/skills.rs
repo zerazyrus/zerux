@@ -119,7 +119,7 @@ pub async fn snapshot(state: &State, id: &str, cwd: &str) -> Option<Value> {
             };
         }
         // An ACP agent lists them when it is checked, and again in each session.
-        acp::DRIVER | acp::ANTIGRAVITY => {
+        acp::DRIVER | acp::ANTIGRAVITY | acp::OMP => {
             let entry = super::entry(state, id);
             snapshot["slashCommands"] = entry["slashCommands"].clone();
             snapshot["skills"] = entry["skills"].clone();

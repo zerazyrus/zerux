@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """A scripted ACP agent for the server's tests. Sessions are kept in the folder FAKE_ACP_HOME.
 What a prompt says picks the turn: "approve" runs a command in a terminal after asking, "form"
-asks the user a question, "hold" waits until it is cancelled; anything else is answered with the
+asks the user a question, "propose" asks to carry out a plan as OMP does, "arguments" tells what
+it was started with, "hold" waits until it is cancelled; anything else is answered with the
 session's settings and what was sent, after a thought, a plan and a file change."""
 import json
 import os
@@ -10,11 +11,22 @@ import sys
 home = os.environ["FAKE_ACP_HOME"]
 signed = os.path.join(home, "signed-in")
 
-if sys.argv[1:] == ["login"]:
+if sys.argv[-1] == "login":
     if input("code? ") != "1234":
         sys.exit(1)
     open(signed, "w").close()
     print("welcome")
+    sys.exit(0)
+
+if sys.argv[1:] == ["auth", "import", "-"]:
+    keys = {c["provider"]: c["credential"]["key"] for c in json.load(sys.stdin)["credentials"]}
+    with open(signed, "w") as file:
+        json.dump(keys, file)
+    sys.exit(0)
+
+if sys.argv[1:] == ["auth", "export"]:
+    with open(signed) as file:
+        print(json.dumps({"credentials": [{"provider": p, "credential": {"type": "api_key", "key": k}} for p, k in json.load(file).items()]}))
     sys.exit(0)
 
 calls = 0
@@ -59,10 +71,12 @@ def text(value):
 
 
 def settings(state):
+    with open(signed) as file:
+        gateway = [vendor + "/m" for vendor in json.loads(file.read() or "{}")]
     choice = lambda values: [{"value": v, "name": v.title()} for v in values]
     return {
         "configOptions": [
-            {"id": "model", "name": "Model", "category": "model", "type": "select", "currentValue": state["model"], "options": choice(["small", "big"])},
+            {"id": "model", "name": "Model", "category": "model", "type": "select", "currentValue": state["model"], "options": choice(["small", "big"] + gateway)},
             {"id": "effort", "name": "Effort", "category": "thought_level", "type": "select", "currentValue": state["effort"], "options": choice(["low", "high"])},
         ],
         "modes": {"currentModeId": state["mode"], "availableModes": [{"id": "code", "name": "Code"}, {"id": "plan", "name": "Plan"}, {"id": "auto", "name": "Auto"}, {"id": "default", "name": "Default"}]},
@@ -87,6 +101,14 @@ def prompt(session, state, said):
     if "form" in said:
         schema = {"type": "object", "properties": {"color": {"type": "string", "title": "Color", "enum": ["red", "blue"]}}, "required": ["color"]}
         return json.dumps(ask("elicitation/create", {"sessionId": session, "mode": "form", "message": "Pick one", "requestedSchema": schema}))
+    if "propose" in said:
+        update(session, "tool_call", toolCallId="propose", title="$ propose a", kind="execute", status="pending", rawInput={"command": "propose a"})
+        schema = {"type": "object", "properties": {"value": {"type": "string", "enum": ["Approve and execute", "Refine plan"]}}, "required": ["value"]}
+        answer = ask("elicitation/create", {"sessionId": session, "mode": "form", "message": 'Approve plan "a" and start implementation?\n\n1. Do it\n', "requestedSchema": schema})
+        update(session, "tool_call_update", toolCallId="propose", status="failed")
+        return None if answer == {"action": "cancel"} else json.dumps(answer)
+    if "arguments" in said:
+        return " ".join(sys.argv[1:]) + " " + state["mode"]
     if "hold" in said:
         update(session, "agent_message_chunk", content=text("holding"))
         while json.loads(sys.stdin.readline()).get("method") != "session/cancel":

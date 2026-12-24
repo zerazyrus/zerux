@@ -91,7 +91,7 @@ fn route(state: &State, id: &str, operation: &str) -> Result<Route, Value> {
     let config = &agent::instance(state, id)["config"];
     match instances::driver(state, id) {
         Some(codex::INSTANCE_ID) if codex::is_managed(config) => Ok(Route::Managed),
-        Some(driver @ (codex::INSTANCE_ID | claude::INSTANCE_ID | acp::ANTIGRAVITY)) => Ok(Route::Script(driver)),
+        Some(driver @ (codex::INSTANCE_ID | claude::INSTANCE_ID | acp::ANTIGRAVITY | acp::OMP)) => Ok(Route::Script(driver)),
         _ => Err(setup_error(id, operation, "Installation is not available for this provider instance.")),
     }
 }
@@ -226,6 +226,7 @@ async fn script(state: &State, driver: &str, slot: &Slot, id: &str) -> Result<()
     let (url, shell) = match driver {
         codex::INSTANCE_ID => ("https://chatgpt.com/codex/install.sh", "sh"),
         acp::ANTIGRAVITY => ("https://antigravity.google/cli/install.sh", "bash"),
+        acp::OMP => ("https://omp.sh/install", "sh"),
         _ => ("https://claude.ai/install.sh", "bash"),
     };
     let text = download::text(state, url, Duration::from_secs(60)).await.ok_or_else(|| format!("Could not download the {label} installer. Check your internet connection, then try again."))?;

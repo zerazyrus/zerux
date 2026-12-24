@@ -1,6 +1,6 @@
 # Zerux
 
-A macOS app that runs AI coding agents (Codex, Claude, Antigravity and other ACP agents) in chat threads next to terminals, one git worktree per thread.
+A macOS app that runs AI coding agents (Codex, Claude, Antigravity, OMP and other ACP agents) in chat threads next to terminals, one git worktree per thread.
 
 Download: [latest release](https://github.com/zerazyrus/zerux/releases/latest), for macOS 13.3 or later on Apple Silicon.
 

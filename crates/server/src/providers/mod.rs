@@ -87,7 +87,7 @@ pub fn entry(state: &State, id: &str) -> Value {
     match instances::driver(state, id) {
         Some(codex::INSTANCE_ID) => state.codex.instance(id).provider(),
         Some(claude::INSTANCE_ID) => state.claude.instance(id).provider(),
-        Some(acp::DRIVER | acp::ANTIGRAVITY) => state.acp.provider(id),
+        Some(acp::DRIVER | acp::ANTIGRAVITY | acp::OMP) => state.acp.provider(id),
         Some(_) => echo::provider(&crate::threads::now()),
         None => Value::Null,
     }
@@ -149,7 +149,7 @@ pub async fn refresh(state: &State, id: &str) {
     match instances::driver(state, id) {
         Some(codex::INSTANCE_ID) => state.codex.refresh(state, id).await,
         Some(claude::INSTANCE_ID) => state.claude.refresh(state, id).await,
-        Some(acp::DRIVER | acp::ANTIGRAVITY) => state.acp.refresh(state, id).await,
+        Some(acp::DRIVER | acp::ANTIGRAVITY | acp::OMP) => state.acp.refresh(state, id).await,
         _ => return,
     };
     // Claude tells its limits with the check.
@@ -160,7 +160,7 @@ pub async fn refresh(state: &State, id: &str) {
 }
 
 /// Reads how much of its plan instance `id` has used.
-async fn read_limits(state: &State, id: &str) {
+pub async fn read_limits(state: &State, id: &str) {
     let driver = instances::driver(state, id);
     if driver == Some(claude::INSTANCE_ID) {
         state.claude.refresh(state, id).await;
@@ -173,6 +173,10 @@ async fn read_limits(state: &State, id: &str) {
     let limits = match driver {
         Some(codex::INSTANCE_ID) => state.codex.instance(id).limits(state).await,
         Some(acp::ANTIGRAVITY) => acp::antigravity_limits(state, id).await,
+        Some(acp::OMP) => match acp::cloudgo::limits(state, id).await {
+            Some(limits) => limits,
+            None => return state.providers.limits.forget(id),
+        },
         _ => return,
     };
     state.providers.limits.checked(id, &provider["auth"], limits);
@@ -187,7 +191,7 @@ fn flows(state: &State, instance: &str) -> Option<(&'static str, Arc<sign_in::Fl
     match instances::driver(state, instance)? {
         codex::INSTANCE_ID => Some((codex::INSTANCE_ID, Arc::clone(&state.codex.instance(instance).auth))),
         claude::INSTANCE_ID => Some((claude::INSTANCE_ID, Arc::clone(&state.claude.instance(instance).auth))),
-        driver @ (acp::DRIVER | acp::ANTIGRAVITY) => Some((driver, Arc::clone(&state.acp.instance(instance).auth))),
+        driver @ (acp::DRIVER | acp::ANTIGRAVITY | acp::OMP) => Some((driver, Arc::clone(&state.acp.instance(instance).auth))),
         _ => None,
     }
 }

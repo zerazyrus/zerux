@@ -14,7 +14,7 @@ use crate::{State, acp, agent, claude, codex, echo};
 
 /// The agents with a default instance, in the order the UI lists their default instances.
 fn defaults(state: &State) -> impl Iterator<Item = &'static str> {
-    [codex::INSTANCE_ID, claude::INSTANCE_ID, acp::ANTIGRAVITY].into_iter().chain(state.options.echo.then_some(echo::INSTANCE_ID))
+    [codex::INSTANCE_ID, claude::INSTANCE_ID, acp::ANTIGRAVITY, acp::OMP].into_iter().chain(state.options.echo.then_some(echo::INSTANCE_ID))
 }
 
 fn known(state: &State, driver: &str) -> Option<&'static str> {
@@ -46,6 +46,7 @@ pub fn label(driver: &str) -> &'static str {
         codex::INSTANCE_ID => "Codex",
         claude::INSTANCE_ID => "Claude",
         acp::ANTIGRAVITY => "Antigravity",
+        acp::OMP => "OMP",
         acp::DRIVER => "ACP agent",
         _ => "Echo",
     }
@@ -56,6 +57,7 @@ pub fn program_name(driver: &str) -> &'static str {
     match driver {
         codex::INSTANCE_ID => "codex",
         acp::ANTIGRAVITY => "agy",
+        acp::OMP => "omp",
         _ => "claude",
     }
 }
