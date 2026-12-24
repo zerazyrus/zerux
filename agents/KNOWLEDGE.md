@@ -10,6 +10,7 @@
 - `defaults.json` là mặc định của cài đặt và phím tắt; `settings.json`, `keybindings.json` chỉ lưu phần khác mặc định.
 
 ## Thread
+- Xoá thread là xoá hẳn: `checkpoints::deleted` đóng terminal và preview, bỏ ref, rồi `Threads::purge` chỉ để lại một dòng "Deleted thread" (`threads.purged = 1`). Thread phụ và subagent xoá theo. Thread nguồn giữ nội dung khi còn nhánh sống tách từ nó hoặc còn chờ gộp về; `finish_deletions` dọn nốt lúc khởi động. Phiên của CLI agent không bị đụng tới.
 - SQLite: bảng sự kiện (mỗi sự kiện mang cả bản ghi sau khi đổi) + một projection JSON cho mỗi thread. Nối lại bằng `afterSequence`.
 - Dừng thì giữ hàng đợi tới khi bấm tiếp tục. Tách/gộp nhánh kể lại lịch sử cho agent trong `<thread_context>`, 32 KB cuối (`handoff.rs`).
 

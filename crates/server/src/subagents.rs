@@ -495,12 +495,12 @@ fn prompt_events(thread_id: &str, sender: &str, root: &str, prompt: &str, ordina
     [event("message.updated", thread_id, None, message, at), event("turn-item.updated", thread_id, None, item, at)]
 }
 
-/// The subagent threads below `thread_id`, nearest first.
+/// The subagents and side chats below `thread_id`, nearest first.
 pub fn below(state: &State, thread_id: &str) -> Result<Vec<String>, String> {
     let mut found = vec![thread_id.to_owned()];
     let mut next = 0;
     while next < found.len() {
-        found.extend(state.projects.store.subagent_threads(&found[next]).map_err(|e| format!("Thread store failed: {e}"))?);
+        found.extend(state.projects.store.nested_threads(&found[next]).map_err(|e| format!("Thread store failed: {e}"))?);
         next += 1;
     }
     Ok(found.split_off(1))

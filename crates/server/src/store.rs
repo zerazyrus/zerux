@@ -193,6 +193,8 @@ const MIGRATIONS: &[&str] = &[r#"
         told TEXT,
         PRIMARY KEY (thread_id, item_id)
     );
+"#, r#"
+    ALTER TABLE threads ADD COLUMN purged INTEGER NOT NULL DEFAULT 0;
 "#];
 
 /// The migration that added `message_texts`, filled from the threads stored before it.
@@ -485,14 +487,64 @@ impl Store {
         statement.query_map([], |row| row.get(0))?.collect()
     }
 
-    /// The subagent threads `parent` started, archived ones included.
-    pub fn subagent_threads(&self, parent: &str) -> rusqlite::Result<Vec<String>> {
+    /// The threads that live inside `parent`, archived ones included: its subagents and side chats.
+    pub fn nested_threads(&self, parent: &str) -> rusqlite::Result<Vec<String>> {
         let conn = self.conn();
         let mut statement = conn.prepare_cached(
-            "SELECT thread_id FROM threads WHERE deleted = 0 AND json_extract(shell_json, '$.lineage.relationshipToParent') = 'subagent' \
-             AND json_extract(shell_json, '$.lineage.parentThreadId') = ?1",
+            "SELECT thread_id FROM threads WHERE deleted = 0 AND json_extract(shell_json, '$.lineage.parentThreadId') = ?1 \
+             AND (json_extract(shell_json, '$.lineage.relationshipToParent') = 'subagent' OR json_extract(shell_json, '$.lineage.sideChat') = 1)",
         )?;
         statement.query_map([parent], |row| row.get(0))?.collect()
+    }
+
+    /// Deleted threads that still hold their conversation.
+    pub fn unpurged_threads(&self) -> rusqlite::Result<Vec<String>> {
+        let conn = self.conn();
+        let mut statement = conn.prepare_cached("SELECT thread_id FROM threads WHERE deleted = 1 AND purged = 0")?;
+        statement.query_map([], |row| row.get(0))?.collect()
+    }
+
+    /// The deleted threads whose conversation can go now that `thread_id` is deleted: itself, and
+    /// the deleted sources only it still needed. A live fork needs its source, through any chain
+    /// of forks, and so does a merge its target's agent has not been told of.
+    pub fn purgeable_threads(&self, thread_id: &str) -> rusqlite::Result<Vec<String>> {
+        let conn = self.conn();
+        let mut statement = conn.prepare_cached(
+            "WITH RECURSIVE forks(id, source) AS (
+                 SELECT thread_id, json_extract(shell_json, '$.forkedFrom.threadId') FROM threads WHERE json_extract(shell_json, '$.forkedFrom.type') = 'run'
+             ), needed(id) AS (
+                 SELECT source FROM forks JOIN threads ON thread_id = id WHERE deleted = 0
+                 UNION SELECT source FROM needed JOIN forks USING (id)
+             ), candidate(id) AS (
+                 SELECT ?1 UNION SELECT source FROM candidate JOIN forks USING (id)
+             )
+             SELECT t.thread_id FROM candidate JOIN threads t ON t.thread_id = candidate.id
+             WHERE t.deleted = 1 AND t.purged = 0 AND t.thread_id NOT IN (SELECT id FROM needed WHERE id IS NOT NULL) AND NOT EXISTS (
+                 SELECT 1 FROM threads target, json_each(target.projection_json, '$.contextTransfers') transfer
+                 WHERE target.thread_id = json_extract(t.shell_json, '$.lineage.parentThreadId') AND target.deleted = 0
+                   AND json_extract(transfer.value, '$.type') = 'merge_back' AND json_extract(transfer.value, '$.status') = 'pending'
+                   AND json_extract(transfer.value, '$.sourceThreadId') = t.thread_id)",
+        )?;
+        statement.query_map([thread_id], |row| row.get(0))?.collect()
+    }
+
+    /// Leaves of a deleted thread only the record that it was, titled `title`: `projection` and
+    /// `shell` replace what it held, and a client that comes back still reads the deletion.
+    pub fn purge_thread(&self, thread_id: &str, title: &str, projection: &Value, shell: &Value) -> rusqlite::Result<()> {
+        let mut conn = self.conn();
+        let tx = conn.transaction()?;
+        tx.execute("DELETE FROM message_texts WHERE thread_id = ?1", [thread_id])?;
+        tx.execute("DELETE FROM app_notes WHERE thread_id = ?1", [thread_id])?;
+        tx.execute("DELETE FROM thread_events WHERE thread_id = ?1 AND json_extract(event_json, '$.type') NOT IN ('thread.created', 'thread.deleted')", [thread_id])?;
+        tx.execute(
+            "UPDATE thread_events SET event_json = json_remove(json_set(event_json, '$.payload.title', ?2, '$.payload.titleRegeneration', NULL), '$.inherited') WHERE thread_id = ?1",
+            [thread_id, title],
+        )?;
+        tx.execute(
+            "UPDATE threads SET purged = 1, projection_json = ?2, shell_json = ?3 WHERE thread_id = ?1",
+            params![thread_id, projection.to_string(), shell.to_string()],
+        )?;
+        tx.commit()
     }
 
     /// The open tasks agents handed to others through Zerux: parent thread, task, child thread.

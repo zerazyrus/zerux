@@ -506,12 +506,8 @@ pub async fn dispatch_command(state: Arc<State>, payload: Value) -> Result<Value
                 stop_agents(&state, &thread_id);
             }
             let written = threads.write(&state, &thread_id, receipt, |current| plan_delete(current, &thread_id, only_if_unused)).await;
-            // Its subagents' threads go with it.
             if written.as_ref().is_ok_and(|written| !written.projection["thread"]["deletedAt"].is_null()) {
-                for child in subagents::below(&state, &thread_id).map_err(&refuse)? {
-                    stop_agents(&state, &child);
-                    threads.write(&state, &child, None, |current| plan_delete(current, &child, false)).await.map_err(&refuse)?;
-                }
+                delete_below(&state, &thread_id).await.map_err(&refuse)?;
             }
             written
         }
@@ -603,6 +599,29 @@ fn end_all(projection: &Value) -> Vec<Value> {
     settle_events(projection, "cancelled", &at).into_iter().chain(queue::cancel_all(projection, &at)).collect()
 }
 
+/// Deletes the subagents and side chats of a deleted thread.
+async fn delete_below(state: &State, thread_id: &str) -> Result<(), String> {
+    for child in subagents::below(state, thread_id)? {
+        stop_agents(state, &child);
+        state.threads.write(state, &child, None, |current| plan_delete(current, &child, false)).await?;
+    }
+    Ok(())
+}
+
+/// Finishes deletions a stop cut short, and those from before deleting removed the conversation.
+pub async fn finish_deletions(state: Arc<State>) {
+    let unfinished = state.projects.store.unpurged_threads().unwrap_or_else(|error| {
+        eprintln!("[threads] unfinished deletions: {error}");
+        Vec::new()
+    });
+    for thread_id in unfinished {
+        if let Err(error) = delete_below(&state, &thread_id).await {
+            eprintln!("[threads] {thread_id}: {error}");
+        }
+        state.threads.clean_up(&thread_id);
+    }
+}
+
 /// Deletes the thread, ending its run first. With `only_if_unused`, a thread that has messages
 /// or runs stays as it is.
 pub fn plan_delete(current: Option<&Value>, thread_id: &str, only_if_unused: bool) -> Result<Vec<Value>, String> {
@@ -611,7 +630,7 @@ pub fn plan_delete(current: Option<&Value>, thread_id: &str, only_if_unused: boo
         return Ok(Vec::new());
     }
     let mut events = end_all(&projection);
-    events.push(thread_event(&projection, "thread.deleted", |thread, at| thread["deletedAt"] = json!(at)));
+    events.push(thread_event(&projection, "thread.deleted", |thread, at| (thread["deletedAt"], thread["titleRegeneration"]) = (json!(at), Value::Null)));
     Ok(events)
 }
 

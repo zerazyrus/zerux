@@ -39,7 +39,7 @@ pub enum Work {
     Ended { thread_id: String, run_id: String },
     /// Goes back to an earlier message.
     Rewind(crate::rewind::Request),
-    /// The thread was deleted: its snapshots go.
+    /// The thread was deleted: its snapshots, files, terminals and conversation go.
     Deleted { thread_id: String },
     /// Tells when everything asked before it is done.
     Settled { thread_id: String, done: oneshot::Sender<()> },
@@ -316,8 +316,22 @@ async fn ended(state: &State, thread_id: &str, run_id: &str) -> Result<(), Strin
         .map(drop)
 }
 
-/// Drops the refs of a deleted thread; git frees what only they kept on its next cleanup.
+/// Removes what a deleted thread leaves behind.
 async fn deleted(state: &State, thread_id: &str) {
+    // An import may have made the thread anew since.
+    if !matches!(state.projects.store.thread(thread_id), Ok(Some((projection, _))) if !projection["thread"]["deletedAt"].is_null()) {
+        return;
+    }
+    state.terminals.close(&json!({ "threadId": thread_id, "deleteHistory": true }));
+    state.previews.command("preview.close", &json!({ "threadId": thread_id }));
+    drop_refs(state, thread_id).await;
+    if let Err(error) = state.threads.purge(state, thread_id).await {
+        eprintln!("[threads] {thread_id}: {error}");
+    }
+}
+
+/// Drops the refs of a deleted thread; git frees what only they kept on its next cleanup.
+async fn drop_refs(state: &State, thread_id: &str) {
     let Ok(Some((projection, _))) = state.projects.store.thread(thread_id) else { return };
     crate::attachments::store::release(state, crate::attachments::store::of_thread(&projection));
     let mut folders: Vec<String> = records(&projection, "checkpointScopes").filter_map(|scope| scope["cwd"].as_str().map(str::to_owned)).collect();

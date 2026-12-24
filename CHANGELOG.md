@@ -2,6 +2,10 @@
 
 The `- ` lines under a version are the notes the app shows with its update.
 
+## Unreleased
+
+- Deleting a thread now removes its messages, attached files and terminal history from this computer, and its side chats go with it. This cannot be undone. Threads you deleted in earlier versions are cleared the first time this version starts. A deleted thread that a fork still shows keeps its messages until the fork is deleted too.
+
 ## 0.2.1
 - A project's own settings file is now `zerux.json`, and new branches start with `zerux/`.
 - Setup scripts and terminals get `ZERUX_PROJECT_ROOT` and `ZERUX_WORKTREE_PATH`.

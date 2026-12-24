@@ -23,6 +23,8 @@ use crate::vcs::checkpoints::Work;
 const ACTIVE_RUN: [&str; 4] = ["preparing", "starting", "running", "waiting"];
 /// The sidebar's preview of the latest message is cut to this many characters.
 const PREVIEW_CHARS: usize = 280;
+/// The title of a deleted thread, whose own may quote its first message.
+const DELETED_TITLE: &str = "Deleted thread";
 
 /// One recorded event of one thread, as the thread stream sends it.
 #[derive(Clone, Debug)]
@@ -662,6 +664,9 @@ impl Threads {
             }
         };
         let (mut projection, sequence) = current.unwrap_or((Value::Null, 0));
+        // What an agent still says must not refill a deleted thread; only an import makes it anew.
+        let is_deleted = !projection["thread"]["deletedAt"].is_null();
+        let events = if is_deleted && events.first().is_some_and(|event| event["type"] != "thread.created") { Vec::new() } else { events };
         if events.is_empty() && receipt.is_none() {
             return Ok(Written { sequence, projection, replayed: false });
         }
@@ -696,7 +701,7 @@ impl Threads {
             return Ok(Written { sequence, projection, replayed: false });
         };
         if deleted {
-            let _ = self.snapshots.send(Work::Deleted { thread_id: thread_id.to_owned() });
+            self.clean_up(thread_id);
             state.scheduled.thread_deleted(state, thread_id);
             if let Err(error) = store.forget_app_notes(thread_id) {
                 eprintln!("[threads] {thread_id}: {error}");
@@ -722,6 +727,27 @@ impl Threads {
         };
         let _ = state.projects.changes.send(ShellItem { sequence: last, item });
         Ok(Written { sequence: last, projection, replayed: false })
+    }
+
+    /// Removes what a deleted thread leaves behind, once its snapshots asked for so far are done.
+    pub fn clean_up(&self, thread_id: &str) {
+        let _ = self.snapshots.send(Work::Deleted { thread_id: thread_id.to_owned() });
+    }
+
+    /// Removes the conversation of the deleted thread, and of deleted threads kept only for it.
+    pub async fn purge(&self, state: &State, thread_id: &str) -> rusqlite::Result<()> {
+        // An import may make the thread anew; it does not come between the check and the removal.
+        let _guard = self.lock.lock().await;
+        let store = &state.projects.store;
+        for id in store.purgeable_threads(thread_id)? {
+            let Some((projection, _)) = store.thread(&id)? else { continue };
+            crate::attachments::store::release(state, crate::attachments::store::of_thread(&projection));
+            let mut thread = projection["thread"].clone();
+            (thread["title"], thread["titleRegeneration"]) = (json!(DELETED_TITLE), Value::Null);
+            let rest = empty_projection(&thread, &projection["updatedAt"]);
+            store.purge_thread(&id, DELETED_TITLE, &rest, &shell_row(&rest))?;
+        }
+        Ok(())
     }
 
     /// Starts the agent on a run that was just recorded.

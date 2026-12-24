@@ -16,6 +16,7 @@ Không có code dở dang. Antigravity (`agy acp`) đã chạy thật; Codex và
 ## Next
 1. Có tài khoản Codex/Claude: mở app, bật agent trong Settings > Providers, chạy thật mỗi bên một thread có sửa file, xin quyền, dừng giữa chừng; rồi thử ứng dụng MCP, `/goal`, `/compact`. Lỗi thì sửa trong `crates/server/src` và thêm vào test agent giả.
 2. Chưa có tài khoản: hỏi anh chọn giữa giảm RAM/CPU (số đo ở `AGENTS.md`, `agents/KNOWLEDGE.md`) và thêm PMS/SFTP.
+- Chờ anh dùng thử: thread giữ như giao diện gốc (Settled, Archive). Chưa làm màn History (gom mọi thread, Restore thread đã xoá, tự Archive) cho tới khi anh bảo. Delete đã xoá hẳn nội dung (xem `agents/KNOWLEDGE.md`, mục Thread), không khôi phục được.
 3. Để sau: chữ ký Developer ID + notarize (hiện người tải phải bấm Open Anyway), trình duyệt mặc định, theme bằng file, chính sách quản trị.
 
 ## Blockers / open questions

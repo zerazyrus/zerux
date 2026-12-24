@@ -183,6 +183,7 @@ pub async fn start(options: Options) -> io::Result<Server> {
     subagents::recover(&state).await.map_err(io::Error::other)?;
     text::titles::recover(&state).await.map_err(io::Error::other)?;
     scheduled::start(&state).map_err(io::Error::other)?;
+    tokio::spawn(orchestration::finish_deletions(Arc::clone(&state)));
     tokio::spawn(diagnostics::serve(Arc::clone(&state)));
     tokio::spawn(settlement::serve(Arc::clone(&state)));
     tokio::spawn(limit_recovery::serve(Arc::clone(&state)));

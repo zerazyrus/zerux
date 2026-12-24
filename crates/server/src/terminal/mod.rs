@@ -603,6 +603,8 @@ impl Terminals {
                 let _ = pty.killer.kill();
             }
             if delete {
+                // The periodic save may still hold this session.
+                inner.dirty = false;
                 let _ = std::fs::remove_file(self.log_path(&session.thread_id, &session.terminal_id));
             } else {
                 self.save(session, &mut inner);
@@ -611,7 +613,7 @@ impl Terminals {
             let _ = self.metadata.send(json!({ "type": "remove", "threadId": session.thread_id, "terminalId": session.terminal_id }));
         }
         // A closed terminal that was never opened in this run still has its history on disk.
-        if delete && closed.is_empty() {
+        if delete {
             match terminal_id {
                 Some(id) => {
                     let _ = std::fs::remove_file(self.log_path(thread_id, id));
