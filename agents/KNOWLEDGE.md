@@ -1,0 +1,39 @@
+# Kiến thức thiết kế
+
+Đọc khi sửa server, agent, terminal, git hoặc vỏ app. Đường dẫn không ghi gốc là trong `crates/server/src/`.
+
+## Giao thức giao diện ↔ server
+- WS `/ws?frameParts=1&ackWindow=4`, mỗi frame là một JSON kiểu Effect RPC (`rpc.rs`, `crates/protocol`).
+- Chống tràn: tối đa 8 chunk chưa Ack; stream terminal thêm giới hạn 64 KB. Frame trên 48 KB được cắt phần. Rảnh 20 giây thì server gửi `Pong`.
+- Struct Rust viết tay, không sinh từ schema (`typify` không đọc được). Test so mọi phản hồi với `rpc.json`, nên method mới phải có test gọi nó.
+- Giao diện gửi lại lệnh cùng `commandId` khi mất phản hồi: server phải nhớ biên nhận và trả đúng kết quả cũ.
+- `defaults.json` là mặc định của cài đặt và phím tắt; `settings.json`, `keybindings.json` chỉ lưu phần khác mặc định.
+
+## Thread
+- SQLite: bảng sự kiện (mỗi sự kiện mang cả bản ghi sau khi đổi) + một projection JSON cho mỗi thread. Nối lại bằng `afterSequence`.
+- Dừng thì giữ hàng đợi tới khi bấm tiếp tục. Tách/gộp nhánh kể lại lịch sử cho agent trong `<thread_context>`, 32 KB cuối (`handoff.rs`).
+
+## Agent
+- Codex: một tiến trình `codex app-server` dùng chung cho mọi thread, JSON-RPC qua stdio, mở lại bằng `thread/resume`, hoàn tác bằng `thread/revert`.
+- Claude: nói stream-json thẳng với CLI `claude`, mỗi lượt một tiến trình (`--session-id`, rồi `--resume`), hoàn tác bằng `--resume-session-at`. Sau lần dùng cuối của ứng dụng MCP, tiến trình chỉ được giữ 5 phút.
+- Antigravity: `agy acp`, mặc định tắt. `agy` ghi vào `$TMPDIR` không hỏi quyền, nên thử xin quyền phải dùng repo nằm ngoài đó. Agent ACP không chạy được ứng dụng MCP trong chat.
+- Agent nhận công cụ của app qua máy chủ MCP `zerux` ở `/mcp`, mỗi thread một mã (`app_tools/`). Không có MCP gateway: agent tự đăng nhập máy chủ MCP của nó.
+- Giá trị bí mật để ngoài `settings.json`; khoá dán vào chat cất ra file riêng, agent chỉ nhận tên và đường dẫn (`secret_requests.rs`).
+
+## File, terminal, git
+- Tìm file và nội dung đi cây thư mục mỗi lần, không giữ chỉ mục trong RAM (repo 41-49 nghìn file: tên 80-95 ms, nội dung dưới 1 giây).
+- Terminal giữ 1 MiB lịch sử. Lịch sử phải bỏ các câu hỏi (DA, DSR, OSC màu...) để phát lại không sinh câu trả lời (`terminal/history.rs`).
+- Git đọc lại 3 giây một lần, chỉ khi có người xem. Checkpoint nằm ở ref ẩn `refs/zerux/checkpoints/<thread>/<lượt>/{start,end}`, dùng index riêng nên không đụng phần đang stage.
+- Hoàn tác: agent trước, file sau; chỉ khôi phục file khi worktree là của riêng thread. PR/MR đi qua `gh`/`glab` trên máy.
+
+## Vỏ app
+- Chỉ trang của server trong app gọi được lệnh Tauri. Nút đóng chỉ ẩn cửa sổ, agent vẫn chạy.
+- CPU khi để yên 0,5-0,7% một nhân nhờ `keep_caret_steady` (`app/src/main.rs`): WebKit vẽ con trỏ nhấp nháy theo từng khung hình, bỏ hàm này là lên lại 5,6%.
+- Trình duyệt trong app gửi chuột/phím bằng script, nên trang chỉ nhận `isTrusted` không phản ứng.
+
+## Cố ý không làm
+- Danh sách pull request/issue, cloud, giọng nói, nối nhiều máy, điện thoại, MCP gateway, Review guides.
+- Khối telemetry trong Diagnostics, prompt qua link web.
+
+## Chưa thử thật
+- Tạo PR/MR thật từ app, nút "Revert files too", giữ ⌘Q bằng bàn phím thật, kéo thả file từ Finder.

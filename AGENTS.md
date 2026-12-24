@@ -15,6 +15,7 @@ Before you stop, when the user switches AI/machine, or says "handoff" / "lưu co
 
 ### Context index
 - `agents/STATE.md` — in-flight work (always read)
+- `agents/KNOWLEDGE.md` — thiết kế và lý do: giao thức, thread, agent, terminal, git, phần cố ý không làm; đọc khi sửa server hoặc vỏ app
 <!-- ctx-handoff:end -->
 
 <!-- ctx-pack:begin (durable project knowledge; edit freely) -->
@@ -31,14 +32,14 @@ Before you stop, when the user switches AI/machine, or says "handoff" / "lưu co
 ## Conventions
 - Repo chỉ mang tên Zerux: không nhắc tên sản phẩm gốc của code giao diện ở code, tài liệu, giao diện hay trang tải; ngoại lệ duy nhất là dòng bản quyền trong giấy phép.
 - Commit tiếng Anh dạng `feat(scope): ...`, email `zerazyrus@gmail.com`. Trả lời anh bằng tiếng Việt.
-- RAM rảnh ≤ 200 MB; khi chạy không cần Node (Node chỉ để build giao diện).
+- RAM rảnh: mức đã chốt 290 MB, đo 23/12/2026 là 348 MB khi cửa sổ hiện. Khi chạy không cần Node (Node chỉ để build giao diện).
 - Tính năng cần vỏ desktop: giao diện hỏi `hasDesktop("tên")` (`ui/apps/web/src/env.ts`), không dùng `isElectron`. Lệnh Tauri mới phải thêm vào `app/commands.rs`.
 - Kiểm kiểu giao diện: `cd ui/apps/web && pnpm typecheck`; test: `node_modules/.bin/vp test run --project unit`.
 - Đổi chữ tiếng Anh trên giao diện thì chạy `pnpm i18n:generate` trong `ui/apps/web` (khoá bản dịch là mã băm của câu).
 - Chạy thử không đụng dữ liệu thật: `ZERUX_DATA_DIR=/tmp/x`; thử cập nhật: `ZERUX_UPDATE_URL` (đặt app ở đường dẫn thật, `/tmp` là symlink nên bị từ chối).
 - Giao diện tự ẩn tính năng server không khai báo: làm xong thì thêm tên vào `CAPABILITIES` (`environment.rs`) hoặc `FEATURES` (`methods.rs`).
 - Phát hành: tăng số bản (`Cargo.toml`, `ui/apps/web/package.json`), ghi `CHANGELOG.md`, commit, rồi `scripts/release.sh --publish` (chỉ khi anh bảo): đẩy tag, runner trên máy anh (`~/actions-runners/zerux-macos`) build, ký, đăng vào Releases của repo này. Build thử: đẩy nhánh `trial/x`.
-- Repo công khai: không ghi tên khách hàng, đồng nghiệp hay máy chủ nội bộ vào code, commit, `agents/`. Không thêm trigger `pull_request` vào workflow dùng runner tự host. Lịch sử cũ ở remote `private`, chỉ đẩy nhánh `main` lên `origin`.
+- Repo công khai: không ghi tên khách hàng, đồng nghiệp hay máy chủ nội bộ vào code, commit, `agents/`. Không thêm trigger `pull_request` vào workflow dùng runner tự host. Chỉ đẩy `main`, tag phát hành và `trial/*`.
 - Test `ui/packages/*` (chạy `../../node_modules/.bin/vp test run` trong từng gói) có 12 test và file `threadFeed.test.ts` hỏng từ trước: client-runtime 3, shared 8, contracts 1. Chỉ lo khi số này tăng.
 - `.gitignore` chung của máy bỏ qua `scripts/*` và `CHANGELOG.md`: file mới ở đó phải `git add -f`.
 - Cửa sổ Zerux bị app khác che thì ảnh chụp và cây accessibility ra trắng (WebKit ngừng vẽ), không phải lỗi. Xem log WebKit `window occluded` trước khi đi sửa.
