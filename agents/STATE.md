@@ -1,5 +1,5 @@
 # STATE - in-flight work
-Updated: 2026-12-24 by omp (claude-opus) on Zeras-MacBook-Pro
+Updated: 2026-12-24 by omp (claude-opus) on zera's Mac
 
 ## Goal
 Zerux công khai trên GitHub, phát hành ngay trong repo này, chạy ổn với cả Codex, Claude và Antigravity.

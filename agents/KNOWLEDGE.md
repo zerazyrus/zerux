@@ -31,9 +31,26 @@
 - CPU khi để yên 0,5-0,7% một nhân nhờ `keep_caret_steady` (`app/src/main.rs`): WebKit vẽ con trỏ nhấp nháy theo từng khung hình, bỏ hàm này là lên lại 5,6%.
 - Trình duyệt trong app gửi chuột/phím bằng script, nên trang chỉ nhận `isTrusted` không phản ứng.
 
+## Đã làm
+- Chat: hàng đợi, chen ngang, dừng, câu hỏi của agent, xin quyền, kế hoạch, ghim, tạm ẩn, nhóm, tách/gộp nhánh, tìm trong thread, file đính kèm, `/goal`, `/compact`, agent con.
+- Agent: Codex, Claude, Antigravity và ACP Registry; đăng nhập, cài/cập nhật CLI, nhiều instance, hạn mức, tự chạy tiếp khi hết hạn mức hoặc sau khởi động lại, nhập phiên cũ.
+- Dự án: worktree cho mỗi thread, dự án nhiều repo, clone, tạo mới, xem/sửa/tìm file, mở bằng trình sửa ngoài.
+- Git: diff từng lượt, commit, push, mở PR/MR, hoàn tác. Terminal: chia đôi, giữ lịch sử.
+- MCP: khai báo máy chủ, bật/tắt, ứng dụng trong chat, công cụ của app cho agent. Trình duyệt trong app, nhập cookie. Việc định kỳ và webhook.
+- App: menu, thông báo, tự cập nhật (đã thử thật 0.2.0 lên 0.2.1), lệnh `zerux [thư mục]`, thống kê dùng, chẩn đoán, dọn dữ liệu.
+
+## Chưa làm
+- PMS và SFTP. Giảm RAM về mức đã chốt.
+- Notarize; bản cho Windows, Linux và Mac Intel.
+- Lệnh terminal khác ngoài mở thư mục (tạo thread, quản lý dự án, chạy riêng server).
+- Trình duyệt mặc định, theme bằng file, chính sách quản trị: chờ quyết.
+- Nhỏ: theo dõi file thay đổi (hiện hỏi lại 3 giây một lần), tìm tên file có dấu lưu dạng tách dấu, hạn mức của Antigravity.
+
 ## Cố ý không làm
 - Danh sách pull request/issue, cloud, giọng nói, nối nhiều máy, điện thoại, MCP gateway, Review guides.
 - Khối telemetry trong Diagnostics, prompt qua link web.
 
 ## Chưa thử thật
+- Một lượt chat với tài khoản Codex và Claude thật; mới chạy với CLI giả.
+- Thông báo macOS sau khi người dùng bấm Allow.
 - Tạo PR/MR thật từ app, nút "Revert files too", giữ ⌘Q bằng bàn phím thật, kéo thả file từ Finder.
