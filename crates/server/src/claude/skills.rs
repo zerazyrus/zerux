@@ -97,8 +97,8 @@ fn texts(value: &Value) -> Vec<&str> {
 
 /// The folders `declared` names inside the plugin at `install`, and nowhere else.
 fn inside(install: &Path, declared: &[&str]) -> Vec<PathBuf> {
-    let Ok(real) = install.canonicalize() else { return Vec::new() };
-    declared.iter().map(|path| resolve(install, path)).filter(|folder| folder.starts_with(install) && folder.canonicalize().is_ok_and(|folder| folder.starts_with(&real))).collect()
+    let Ok(real) = dunce::canonicalize(install) else { return Vec::new() };
+    declared.iter().map(|path| resolve(install, path)).filter(|folder| folder.starts_with(install) && dunce::canonicalize(folder).is_ok_and(|folder| folder.starts_with(&real))).collect()
 }
 
 /// Where the plugin at `install` keeps its skills. `listed` is what its marketplace says.
@@ -149,7 +149,7 @@ fn installed_plugins(config: &Path, cwd: Option<&Path>, choices: &Choices, inlin
     let installed = files::read(&folder.join("installed_plugins.json"));
     let marketplaces = files::read(&folder.join("known_marketplaces.json"));
     let base = cwd.unwrap_or(Path::new("/"));
-    let real = |path: &Path| path.canonicalize().unwrap_or_else(|_| path.to_owned());
+    let real = |path: &Path| dunce::canonicalize(path).unwrap_or_else(|_| path.to_owned());
     let places: Vec<PathBuf> = cwd.map(|cwd| [Some(real(cwd)), files::repository(&real(cwd))].into_iter().flatten().collect()).unwrap_or_default();
     let mut roots = Vec::new();
     let ordered: BTreeMap<&String, &Value> = installed["plugins"].as_object().into_iter().flatten().collect();

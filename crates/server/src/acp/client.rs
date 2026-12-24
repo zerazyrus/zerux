@@ -9,11 +9,11 @@ use std::time::Duration;
 
 use serde_json::{Value, json};
 use tokio::io::{AsyncRead, AsyncReadExt};
-use tokio::process::Command;
 use tokio::sync::watch;
 
 use super::policy::is_inside;
-use super::rpc::{Failure, Launch, signal_group};
+use super::rpc::{Failure, Launch};
+use crate::process::{self, Signal};
 
 const MAX_LIVE: usize = 16;
 const MAX_KEPT: usize = 64;
@@ -108,11 +108,9 @@ impl Terminals {
             return Err(Failure::local("Too many terminals are open. Release some first."));
         }
         let mut command = if self.shell_lines && args.is_empty() {
-            let mut shell = Command::new("/bin/sh");
-            shell.args(["-c", program]);
-            shell
+            process::shell(program)
         } else {
-            let mut command = Command::new(program);
+            let mut command = process::background(program);
             command.args(&args);
             command
         };
@@ -123,8 +121,8 @@ impl Terminals {
                 command.env(name, value);
             }
         }
-        command.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped()).process_group(0).kill_on_drop(true);
-        let mut child = command.spawn().map_err(|error| Failure::local(format!("Could not start '{program}': {error}")))?;
+        command.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped()).kill_on_drop(true);
+        let (mut child, group) = process::spawn_group(&mut command).map_err(|error| Failure::local(format!("Could not start '{program}': {error}")))?;
         let (exited, exit) = watch::channel(None);
         let (kill, mut killed) = watch::channel(false);
         let limit = params["outputByteLimit"].as_u64().map_or(DEFAULT_OUTPUT, |limit| (limit as usize).min(MAX_OUTPUT));
@@ -133,16 +131,15 @@ impl Terminals {
         let stdout = child.stdout.take().map(|out| tokio::spawn(pump(out, Arc::clone(&terminal))));
         let stderr = child.stderr.take().map(|err| tokio::spawn(pump(err, Arc::clone(&terminal))));
         tokio::spawn(async move {
-            let group = child.id();
             let status = tokio::select! {
                 status = child.wait() => status,
                 // Told to stop, or released with the agent.
                 _ = async { while !*killed.borrow() && killed.changed().await.is_ok() {} } => {
-                    signal_group(group, libc::SIGTERM);
+                    group.signal(Signal::Terminate);
                     match tokio::time::timeout(KILL_GRACE, child.wait()).await {
                         Ok(status) => status,
                         Err(_) => {
-                            signal_group(group, libc::SIGKILL);
+                            group.signal(Signal::Kill);
                             child.wait().await
                         }
                     }
@@ -154,7 +151,10 @@ impl Terminals {
             let _ = tokio::time::timeout(DRAIN_GRACE, async { for pump in pumps { let _ = pump.await; } }).await;
             stops.iter().for_each(|pump| pump.abort());
             let status = status.ok();
+            #[cfg(unix)]
             let signal = status.and_then(|status| std::os::unix::process::ExitStatusExt::signal(&status));
+            #[cfg(windows)]
+            let signal = None::<i32>;
             let _ = exited.send(Some(json!({ "exitCode": status.and_then(|status| status.code()), "signal": signal.map(|signal| signal.to_string()) })));
         });
         all.insert(id.clone(), terminal);
@@ -244,7 +244,10 @@ mod tests {
         let made = terminals.create(&json!({ "command": "sh", "args": ["-c", "sleep 60 & wait"] }), &Launch::default(), Path::new("/")).unwrap();
         terminals.answer("terminal/kill", &made).unwrap();
         let exit = tokio::time::timeout(Duration::from_secs(4), terminals.wait(&made).unwrap()).await.unwrap();
+        #[cfg(unix)]
         assert_eq!(exit["signal"], libc::SIGTERM.to_string());
+        #[cfg(windows)]
+        assert!(exit["exitCode"].is_number());
     }
 
     #[test]

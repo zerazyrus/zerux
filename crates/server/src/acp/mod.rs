@@ -130,7 +130,7 @@ async fn launch(state: &State, id: &str, install: bool) -> Result<Launch, Value>
     let args = || config["commandArgs"].as_array().into_iter().flatten().filter_map(|arg| arg.as_str().map(str::to_owned)).collect::<Vec<_>>();
     let path = env.iter().rev().find(|(name, _)| name == "PATH").map(|(_, path)| path.clone());
     let find = |name: &str| {
-        if name.contains('/') { Some(agent::expand_home(name)).filter(|path| path.is_file()) } else { agent::find_program(path.as_ref(), name) }
+        if crate::paths::is_path(name) { Some(agent::expand_home(name)).map(|path| agent::program_file(&path).unwrap_or(path)).filter(|path| path.is_file()) } else { agent::find_program(path.as_ref(), name) }
             .ok_or_else(|| catalog::error("runner_unavailable", format!("The program '{name}' was not found on this computer.")))
     };
     if has_own_cli(state, id) {

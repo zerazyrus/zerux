@@ -23,7 +23,7 @@ fn name_of(name: &str, path: &Path) -> String {
 }
 
 fn real(path: &Path) -> PathBuf {
-    std::fs::canonicalize(path).unwrap_or_else(|_| path.to_owned())
+    dunce::canonicalize(path).unwrap_or_else(|_| path.to_owned())
 }
 
 /// A regular file's text: reading a pipe would never end.
@@ -225,11 +225,11 @@ mod tests {
     #[test]
     fn repositories_inside_are_found_and_others_are_not() {
         let dir = tempfile::tempdir().unwrap();
-        let root = dir.path().canonicalize().unwrap().join("work");
+        let root = dunce::canonicalize(dir.path()).unwrap().join("work");
         for path in ["api/.git", "packages/ui/.git", "packages/plain", "old/.git", ".cache/x/.git", "node_modules/m/.git", "../else/.git"] {
             std::fs::create_dir_all(root.join(path)).unwrap();
         }
-        std::os::unix::fs::symlink(root.join("../else"), root.join("link")).unwrap();
+        crate::os::symlink(&root.join("../else"), &root.join("link")).unwrap();
         std::fs::write(root.join(crate::project_file::NAME), r#"{ "ignoreRepositories": ["old"] }"#).unwrap();
         std::fs::write(root.join("w.code-workspace"), "{ // all\n \"folders\": [{ \"path\": \"../else\", \"name\": \"Else, \\\"//\\\"\" }, { \"path\": \".\" }, { \"path\": \"gone\" },], }").unwrap();
         assert_eq!(discover(&root), [root.join("api"), root.join("packages/ui")]);

@@ -11,7 +11,7 @@ async fn restarted(goes_on: bool) -> Value {
     std::fs::create_dir_all(&ui).unwrap();
     std::fs::create_dir_all(&data).unwrap();
     std::fs::write(ui.join("index.html"), "<!doctype html>").unwrap();
-    let fake = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fake_codex.py");
+    let fake = common::fake("fake_codex.py");
     let settings = json!({ "providerInstances": { "codex": { "driver": "codex", "config": { "binaryPath": fake } } }, "continueThreadsAfterServerUpdate": goes_on });
     std::fs::write(data.join("settings.json"), settings.to_string()).unwrap();
     let options = || zerux_server::Options { ui_dir: ui.clone(), data_dir: data.clone(), cwd: dir.path().to_path_buf(), tools_dir: None, downloads_url: Some("http://127.0.0.1:9".into()), echo: true };

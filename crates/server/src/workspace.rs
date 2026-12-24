@@ -6,12 +6,13 @@ use std::collections::HashSet;
 use std::fs::{self, File, OpenOptions};
 use std::io::{self, BufRead, BufReader, Read, Write};
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
+use std::process::Stdio;
 
 use serde::Deserialize;
 use serde_json::{Value, json};
 
 use crate::paths::{self, expand_home, resolve};
+use crate::process::command;
 
 /// Larger files open read-only and cut, as a notice in the editor.
 const READ_MAX_BYTES: u64 = 1024 * 1024;
@@ -186,8 +187,8 @@ fn list_directory(root: &Path, directory: &str) -> Result<Vec<Value>, String> {
     } else {
         within_root(root, directory).ok_or_else(|| format!("Workspace path '{directory}' is outside the workspace root."))?
     };
-    let real_root = fs::canonicalize(root).map_err(read_error)?;
-    let real_directory = fs::canonicalize(&absolute).map_err(read_error)?;
+    let real_root = dunce::canonicalize(root).map_err(read_error)?;
+    let real_directory = dunce::canonicalize(&absolute).map_err(read_error)?;
     // Links may lead out of the project, never into a `.git` folder.
     let listable = |resolved: &Path| !has_git_segment(resolved.strip_prefix(&real_root).unwrap_or(resolved));
     if !listable(&real_directory) || has_git_segment(Path::new(&relative)) {
@@ -198,7 +199,7 @@ fn list_directory(root: &Path, directory: &str) -> Result<Vec<Value>, String> {
     let mut current = root.to_path_buf();
     for segment in relative.split('/').filter(|s| !s.is_empty()) {
         current.push(segment);
-        ancestors.extend(fs::canonicalize(&current).ok());
+        ancestors.extend(dunce::canonicalize(&current).ok());
     }
     let mut entries = Vec::new();
     for child in fs::read_dir(&real_directory).map_err(read_error)?.flatten() {
@@ -211,7 +212,7 @@ fn list_directory(root: &Path, directory: &str) -> Result<Vec<Value>, String> {
         } else if kind.is_file() {
             false
         } else if kind.is_symlink() {
-            let Some(resolved) = fs::canonicalize(child.path()).ok().filter(|r| listable(r)) else { continue };
+            let Some(resolved) = dunce::canonicalize(child.path()).ok().filter(|r| listable(r)) else { continue };
             match fs::metadata(&resolved) {
                 Ok(meta) if meta.is_file() => false,
                 Ok(meta) if meta.is_dir() && !ancestors.iter().any(|a| a.starts_with(&resolved)) => true,
@@ -230,7 +231,7 @@ fn list_directory(root: &Path, directory: &str) -> Result<Vec<Value>, String> {
 /// Paths `git check-ignore` reports ignored, out of `candidates`; empty when git cannot answer
 /// (no repository, a path past a link).
 fn check_ignore(root: &Path, candidates: &[&str]) -> HashSet<String> {
-    let Ok(mut child) = Command::new("git")
+    let Ok(mut child) = command("git")
         .args(["-c", "core.fsmonitor=false", "check-ignore", "-z", "--stdin"])
         .current_dir(root)
         .stdin(Stdio::piped())
@@ -288,7 +289,7 @@ pub fn list_ignored_files(input: &IgnoredInput, server_cwd: &Path) -> Result<Val
         failure.error("ProjectListEntriesError", json!({ "cwd": input.cwd }), format!("Failed to list workspace entries in '{}'.", input.cwd))
     })?;
     let none = json!({ "files": [], "truncated": false });
-    let Ok(mut child) = Command::new("git")
+    let Ok(mut child) = command("git")
         .args(["-c", "core.fsmonitor=false", "ls-files", "--others", "--ignored", "--exclude-standard", "--directory", "--no-empty-directory", "-z"])
         .current_dir(&root)
         .stdin(Stdio::null())
@@ -392,9 +393,9 @@ fn read_target(input: &ReadInput, server_cwd: &Path) -> Result<ReadTarget, FileF
     let requested = input.relative_path.as_str();
     let missing_ok = |error: &io::Error| input.allow_missing && not_found(error);
     // `~/` and absolute paths read a file of the account in place; reading covers all of it.
-    if requested.starts_with("~/") || Path::new(requested).is_absolute() {
+    if requested.starts_with("~/") || requested.starts_with("~\\") || Path::new(requested).is_absolute() {
         let absolute = expand_home(requested);
-        let real = match fs::canonicalize(&absolute) {
+        let real = match dunce::canonicalize(&absolute) {
             Ok(real) => Some(real),
             Err(e) if missing_ok(&e) => None,
             Err(e) => return Err(FileFailure::operation("realpath-target", &absolute, &absolute, e)),
@@ -403,7 +404,7 @@ fn read_target(input: &ReadInput, server_cwd: &Path) -> Result<ReadTarget, FileF
     }
     let root = resolve(server_cwd, &expand_home(input.cwd.trim()));
     let (absolute, relative_path) = within_root(&root, requested).ok_or_else(|| FileFailure::new("workspace_path_outside_root"))?;
-    let real_root = match fs::canonicalize(&root) {
+    let real_root = match dunce::canonicalize(&root) {
         Ok(real) => real,
         // A cleaned-up worktree keeps its path; nothing below it exists.
         Err(e) if missing_ok(&e) => return Ok(ReadTarget { relative_path, real: None, outside_root: false }),
@@ -413,7 +414,7 @@ fn read_target(input: &ReadInput, server_cwd: &Path) -> Result<ReadTarget, FileF
     // not resolve is a broken link, not absence.
     let mut candidate = absolute.clone();
     let (real, exists) = loop {
-        match fs::canonicalize(&candidate) {
+        match dunce::canonicalize(&candidate) {
             // `join("")` would add a trailing `/`, so the found path is kept as it is.
             Ok(real) if candidate == absolute => break (real, true),
             Ok(real) => break (real.join(absolute.strip_prefix(&candidate).unwrap_or(Path::new(""))), false),
@@ -435,7 +436,7 @@ pub fn read_file(input: &ReadInput, server_cwd: &Path, data_dir: &Path) -> Resul
     let target = read_target(input, server_cwd).map_err(fail)?;
     let absent = || json!({ "relativePath": target.relative_path, "contents": "", "byteLength": 0, "truncated": false, "exists": false });
     let Some(real) = &target.real else { return Ok(absent()) };
-    let internal = fs::canonicalize(data_dir).unwrap_or_else(|_| data_dir.to_path_buf());
+    let internal = dunce::canonicalize(data_dir).unwrap_or_else(|_| data_dir.to_path_buf());
     if real.starts_with(&internal) {
         return Err(fail(FileFailure::new("workspace_path_outside_root")));
     }
@@ -508,7 +509,7 @@ fn in_git_folder(path: &Path) -> bool {
 /// Real paths of the folders writes may go to: each project's folder and tracked folders.
 /// A missing one stays as written.
 pub fn real_roots(roots: impl IntoIterator<Item = String>) -> Vec<PathBuf> {
-    roots.into_iter().map(|root| fs::canonicalize(&root).unwrap_or_else(|_| PathBuf::from(root))).filter(|root| root.parent().is_some()).collect()
+    roots.into_iter().map(|root| dunce::canonicalize(&root).unwrap_or_else(|_| PathBuf::from(root))).filter(|root| root.parent().is_some()).collect()
 }
 
 /// `projects.writeFile`: writes inside a known project folder only, never through a link out
@@ -516,19 +517,19 @@ pub fn real_roots(roots: impl IntoIterator<Item = String>) -> Vec<PathBuf> {
 pub fn write_file(input: &WriteInput, server_cwd: &Path, known: &[PathBuf]) -> Result<Value, Value> {
     let fail = |failure: FileFailure| failure.error("ProjectWriteFileError", &input.cwd, &input.relative_path, "write");
     let root = resolve(server_cwd, &expand_home(input.cwd.trim()));
-    let known_root = fs::canonicalize(&root).is_ok_and(|real| known.iter().any(|k| real.starts_with(k)));
+    let known_root = dunce::canonicalize(&root).is_ok_and(|real| known.iter().any(|k| real.starts_with(k)));
     if !known_root {
         return Err(fail(FileFailure::new("workspace_path_outside_root")));
     }
     let (absolute, relative_path) = within_root(&root, &input.relative_path).ok_or_else(|| fail(FileFailure::new("workspace_path_outside_root")))?;
-    let real_root = fs::canonicalize(&root).map_err(|e| fail(FileFailure::operation("realpath-workspace-root", &absolute, &root, e)))?;
+    let real_root = dunce::canonicalize(&root).map_err(|e| fail(FileFailure::operation("realpath-workspace-root", &absolute, &root, e)))?;
     let segments: Vec<&str> = relative_path.split('/').collect();
     let named = segments.iter().fold(real_root.clone(), |path, s| path.join(s));
     // The deepest existing entry decides where the write lands; a broken link stops it.
     let mut real = None;
     for depth in (1..=segments.len()).rev() {
         let candidate = segments[..depth].iter().fold(real_root.clone(), |path, s| path.join(s));
-        match fs::canonicalize(&candidate) {
+        match dunce::canonicalize(&candidate) {
             Ok(resolved) => {
                 real = Some(segments[depth..].iter().fold(resolved, |path, s| path.join(s)));
                 break;
@@ -553,8 +554,7 @@ pub fn write_file(input: &WriteInput, server_cwd: &Path, known: &[PathBuf]) -> R
     let mut options = OpenOptions::new();
     options.write(true).create(true).truncate(true);
     // A link swapped in after the checks is not followed.
-    #[cfg(unix)]
-    std::os::unix::fs::OpenOptionsExt::custom_flags(&mut options, libc::O_NOFOLLOW);
+    crate::os::no_follow(&mut options);
     options
         .open(&real)
         .and_then(|mut file| {
@@ -573,14 +573,14 @@ mod tests {
 
     fn project() -> (tempfile::TempDir, PathBuf) {
         let dir = tempfile::tempdir().unwrap();
-        let root = fs::canonicalize(dir.path()).unwrap();
+        let root = dunce::canonicalize(dir.path()).unwrap();
         fs::create_dir_all(root.join("src/deep")).unwrap();
         fs::create_dir_all(root.join("build")).unwrap();
         fs::write(root.join("src/a.rs"), "fn a() {}\n").unwrap();
         fs::write(root.join("build/out.js"), "x").unwrap();
         fs::write(root.join("debug.log"), "log").unwrap();
         fs::write(root.join(".gitignore"), "build/\n*.log\n").unwrap();
-        Command::new("git").args(["init", "-q"]).current_dir(&root).status().unwrap();
+        command("git").args(["init", "-q"]).current_dir(&root).status().unwrap();
         (dir, root)
     }
 
@@ -594,7 +594,7 @@ mod tests {
     #[test]
     fn lists_a_folder_with_ignored_flags_and_the_whole_project_without_them() {
         let (_dir, root) = project();
-        std::os::unix::fs::symlink(root.join("src"), root.join("src/deep/up")).unwrap();
+        crate::os::symlink(&root.join("src"), &root.join("src/deep/up")).unwrap();
         let cwd = paths::text(&root);
         let top = list_entries(&ListInput { cwd: cwd.clone(), directory_path: Some(String::new()) }, &root).unwrap();
         assert_eq!(paths_of(&top), [".gitignore file", "build directory (ignored)", "debug.log file (ignored)", "src directory"]);
@@ -645,7 +645,7 @@ mod tests {
         // A link out of the project reads read-only.
         let other = tempfile::tempdir().unwrap();
         fs::write(other.path().join("x.txt"), "x").unwrap();
-        std::os::unix::fs::symlink(other.path().join("x.txt"), root.join("link.txt")).unwrap();
+        crate::os::symlink(&other.path().join("x.txt"), &root.join("link.txt")).unwrap();
         assert_eq!(read("link.txt", false).unwrap()["readOnly"], true);
     }
 
@@ -663,7 +663,7 @@ mod tests {
         assert_eq!(fs::read_to_string(root.join("bom.txt")).unwrap(), "\u{feff}new");
         assert_eq!(write(".git/config", "x").unwrap_err()["failure"], "resolved_path_outside_root");
         let other = tempfile::tempdir().unwrap();
-        std::os::unix::fs::symlink(other.path(), root.join("out")).unwrap();
+        crate::os::symlink(other.path(), &root.join("out")).unwrap();
         assert_eq!(write("out/x.txt", "x").unwrap_err()["failure"], "resolved_path_outside_root");
         assert_eq!(write("../x.txt", "x").unwrap_err()["failure"], "workspace_path_outside_root");
         let unknown = write_file(&WriteInput { cwd: paths::text(other.path()), relative_path: "x".into(), contents: String::new() }, &root, &known);

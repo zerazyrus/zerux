@@ -11,10 +11,10 @@ use serde_json::{Value, json};
 #[tokio::test]
 async fn a_subagent_outlives_its_turn_and_the_agent_takes_up_its_result() {
     let (server, dir) = start().await;
-    let project = dir.path().canonicalize().unwrap().join("project");
+    let project = dunce::canonicalize(dir.path()).unwrap().join("project");
     std::fs::create_dir_all(&project).unwrap();
     let mut ws = connect(&server, "").await;
-    let fake = |driver: &str, file: &str| json!({ "driver": driver, "config": { "binaryPath": format!("{}/tests/{file}", env!("CARGO_MANIFEST_DIR")) } });
+    let fake = |driver: &str, file: &str| json!({ "driver": driver, "config": { "binaryPath": common::fake(file) } });
     let agents = json!({ "codex": fake("codex", "fake_codex.py"), "claudeAgent": fake("claudeAgent", "fake_claude.py") });
     ok(&mut ws, 1, "server.updateSettings", json!({ "patch": { "providerInstances": agents } })).await;
     ok(&mut ws, 2, "projects.mutate", json!({ "type": "project.create", "commandId": "p", "projectId": "p1", "title": "Demo", "workspaceRoot": project })).await;

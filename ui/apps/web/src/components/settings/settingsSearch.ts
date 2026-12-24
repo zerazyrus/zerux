@@ -167,10 +167,14 @@ export function settingsNavGroups(
   ]!;
 }
 
+/** A desktop app without an in-app browser has nothing to set there. */
+const existsHere = (path: SettingsPath) =>
+  path !== "/settings/browser" || !isElectron || hasDesktop("preview");
+
 const navGroupsWithout = (hidden: ReadonlySet<string>) =>
   ALL_SETTINGS_NAV_GROUPS.map((group) => ({
     ...group,
-    paths: group.paths.filter((path) => !hidden.has(path)),
+    paths: group.paths.filter((path) => !hidden.has(path) && existsHere(path)),
   })).filter((group) => group.paths.length > 0);
 
 /** Built once per combination, so the sidebar gets a stable list. */
@@ -1395,6 +1399,7 @@ export function settingsForThisPlatform(
   const platform = typeof navigator === "undefined" ? "" : navigator.platform;
   return items.filter(
     (item) =>
+      existsHere(item.to) &&
       (isElectron || item.desktopOnly !== true) &&
       (item.desktop === undefined || hasDesktop(item.desktop)) &&
       (!item.macOnly || isMacPlatform(platform)),

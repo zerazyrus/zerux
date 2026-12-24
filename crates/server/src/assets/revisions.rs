@@ -5,7 +5,6 @@ use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
-use super::access;
 
 const MAX_PAGES: usize = 64;
 const MAX_FILES: usize = 256;
@@ -33,7 +32,7 @@ pub struct Revisions {
 }
 
 fn look(path: &Path) -> Option<String> {
-    std::fs::metadata(path).ok().map(|meta| access::revision(&meta))
+    std::fs::metadata(path).ok().map(|meta| crate::os::revision(&meta))
 }
 
 impl Page {

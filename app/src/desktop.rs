@@ -2,15 +2,13 @@
 
 use std::path::PathBuf;
 
-use objc2::runtime::AnyObject;
-use objc2::{MainThreadMarker, sel};
-use objc2_app_kit::{NSApplication, NSPasteboard, NSPasteboardNameDrag, NSPasteboardTypeFileURL, NSPasteboardTypePNG};
-use objc2_foundation::{NSData, NSURL};
 use serde::Serialize;
 use tauri::ipc::{InvokeBody, Request, Response};
 use tauri::{AppHandle, Manager, Url, WebviewWindow};
 use tauri_plugin_dialog::{DialogExt, FilePath};
 use tokio::sync::oneshot;
+
+use crate::system;
 
 /// Media larger than this is not read for the page.
 const MAX_MEDIA_BYTES: usize = 64 * 1024 * 1024;
@@ -28,6 +26,15 @@ pub fn reveal(app: &AppHandle) {
         let _ = window.show();
         let _ = window.set_focus();
     }
+}
+
+/// Called from whichever thread the system reports the click on.
+pub fn notification_clicked(app: &AppHandle, tag: String) {
+    let handle = app.clone();
+    let _ = app.run_on_main_thread(move || {
+        reveal(&handle);
+        emit(&handle, "notification-click", tag);
+    });
 }
 
 #[tauri::command]
@@ -64,10 +71,10 @@ pub fn window_theme(window: WebviewWindow, theme: &str) -> tauri::Result<()> {
     })
 }
 
-/// The Dock icon's count; none at 0.
+/// The app icon's count; none at 0. `image` is the page's drawing of it, for Windows.
 #[tauri::command]
-pub fn window_badge(window: WebviewWindow, count: i64) -> tauri::Result<()> {
-    window.set_badge_count((count > 0).then_some(count))
+pub fn window_badge(window: WebviewWindow, count: i64, image: Option<String>) -> tauri::Result<()> {
+    system::badge(&window, (count > 0).then_some(count), image)
 }
 
 fn local(picked: Option<FilePath>) -> Option<PathBuf> {
@@ -109,19 +116,12 @@ fn may_open(url: &Url) -> bool {
 }
 
 pub fn open_url(url: &Url) -> bool {
-    may_open(url) && std::process::Command::new("open").arg(url.as_str()).status().is_ok_and(|status| status.success())
+    may_open(url) && system::open_url(url.as_str())
 }
 
 #[tauri::command(async)]
 pub fn open_external(url: &str) -> bool {
     Url::parse(url).is_ok_and(|url| open_url(&url))
-}
-
-/// Opens the one pane the UI sends people to: Privacy & Security, Full Disk Access.
-#[tauri::command(async)]
-pub fn open_system_settings() -> bool {
-    const PANE: &str = "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_AllFiles";
-    std::process::Command::new("open").arg(PANE).status().is_ok_and(|status| status.success())
 }
 
 /// Reads media for the page past its cross-origin rules. The reply is laid out as `bridge.js` reads it.
@@ -149,33 +149,7 @@ pub async fn read_media(url: Url) -> Result<Response, String> {
 #[tauri::command]
 pub fn write_clipboard_png(request: Request<'_>) -> Result<(), String> {
     let InvokeBody::Raw(png) = request.body() else { return Err("Expected image bytes".into()) };
-    let pasteboard = NSPasteboard::generalPasteboard();
-    pasteboard.clearContents();
-    // SAFETY: a constant of the framework.
-    let written = pasteboard.setData_forType(Some(&NSData::with_bytes(png)), unsafe { NSPasteboardTypePNG });
-    if written { Ok(()) } else { Err("The clipboard refused the image".into()) }
-}
-
-/// Pastes the clipboard's plain text where the cursor is.
-#[tauri::command]
-pub fn paste_as_text() {
-    let Some(main) = MainThreadMarker::new() else { return };
-    // SAFETY: WebKit's web view implements this action; without a responder nothing happens.
-    unsafe { NSApplication::sharedApplication(main).sendAction_to_from(sel!(pasteAsPlainText:), None, None::<&AnyObject>) };
-}
-
-/// The files being dragged over the window.
-#[tauri::command]
-pub fn dragged_paths() -> Vec<String> {
-    // SAFETY: constants of the framework.
-    let (drag, file_url) = unsafe { (NSPasteboardNameDrag, NSPasteboardTypeFileURL) };
-    let Some(items) = NSPasteboard::pasteboardWithName(drag).pasteboardItems() else { return Vec::new() };
-    items
-        .iter()
-        .filter_map(|item| item.stringForType(file_url))
-        .filter_map(|url| NSURL::URLWithString(&url)?.path())
-        .map(|path| path.to_string())
-        .collect()
+    system::write_clipboard_png(png)
 }
 
 #[cfg(test)]

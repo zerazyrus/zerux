@@ -36,7 +36,7 @@ async fn offered(server: &zerux_server::Server, thread: &str) -> Value {
 
 async fn with_codex() -> Setup {
     let mut s = setup().await;
-    let of = |driver: &str, file: &str| json!({ "driver": driver, "config": { "binaryPath": format!("{}/tests/{file}", env!("CARGO_MANIFEST_DIR")) } });
+    let of = |driver: &str, file: &str| json!({ "driver": driver, "config": { "binaryPath": common::fake(file) } });
     let patch = json!({ "providerInstances": { "claudeAgent": of("claudeAgent", "fake_claude.py"), "codex": of("codex", "fake_codex.py") } });
     ok(&mut s.ws, 3, "server.updateSettings", json!({ "patch": patch })).await;
     s

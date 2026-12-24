@@ -10,6 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "ui/apps/web/dist/third-party-licenses.json"
 SPDX = ROOT / "ui/third-party-licenses/spdx/v3.28.0"
+# One list serves every system Zerux ships for.
+TARGETS = ["aarch64-apple-darwin", "x86_64-apple-darwin", "x86_64-pc-windows-msvc", "x86_64-unknown-linux-gnu"]
 NOTICE = re.compile(r"^(licen[cs]e|copying|copyright|notice|unlicense)", re.I)
 
 
@@ -34,8 +36,10 @@ def notice(package):
     return "\n\n".join([head, *texts])
 
 
-tree = cargo("tree", "-p", "zerux-app", "-e", "normal", "--target", "aarch64-apple-darwin", "--prefix", "none", "-f", "{p}")
-built = {tuple(line.split()[:2]) for line in tree.splitlines() if line}
+built = set()
+for target in TARGETS:
+    tree = cargo("tree", "-p", "zerux-app", "-e", "normal", "--target", target, "--prefix", "none", "-f", "{p}")
+    built |= {tuple(line.split()[:2]) for line in tree.splitlines() if line}
 manifest = json.loads(MANIFEST.read_text())
 manifest["entries"] = [entry for entry in manifest["entries"] if entry["bundles"] != ["rust"]]
 for package in json.loads(cargo("metadata", "--format-version", "1", "--locked"))["packages"]:

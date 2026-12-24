@@ -289,7 +289,7 @@ fn lfs_line(bytes: u64, percent: Option<u8>) -> Progress {
 async fn run_clone(prepared: &Prepared, url: &str, quiet_ssh: bool, report: &(dyn Fn(Progress) + Send + Sync)) -> Result<(), Failure> {
     let failed = |detail: String| prepared.failure(&detail);
     let name = prepared.destination.file_name().unwrap_or_default();
-    let mut command = tokio::process::Command::new("git");
+    let mut command = crate::process::background("git");
     command
         .args(["clone", "--progress", "--", url])
         .arg(name)

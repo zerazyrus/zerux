@@ -4,12 +4,12 @@
 //! returns unchanged keeps the saved value.
 
 use std::collections::BTreeMap;
-use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
 use std::path::PathBuf;
 use std::sync::Mutex;
 
 use serde_json::{Value, json};
 
+use crate::os;
 use crate::settings::Object;
 
 /// What a saved token shows as.
@@ -127,9 +127,9 @@ impl Secrets {
     fn write(&self, values: &Values) -> Result<(), String> {
         let failed = |error: std::io::Error| format!("Could not save secrets: {error}");
         let staged = self.path.with_extension("tmp");
-        let mut file = std::fs::OpenOptions::new().write(true).create(true).truncate(true).mode(0o600).open(&staged).map_err(failed)?;
+        let mut file = os::private(std::fs::OpenOptions::new().write(true).create(true).truncate(true)).open(&staged).map_err(failed)?;
         // A file left by a crash keeps its old mode.
-        file.set_permissions(std::fs::Permissions::from_mode(0o600)).map_err(failed)?;
+        os::make_private(&staged).map_err(failed)?;
         serde_json::to_writer(&mut file, values).map_err(|error| failed(error.into()))?;
         file.sync_all().map_err(failed)?;
         std::fs::rename(&staged, &self.path).map_err(failed)
@@ -255,7 +255,8 @@ mod tests {
         assert_eq!(again.get(&variable_key("work", "KEY")).as_deref(), Some("s1"));
         assert_eq!(again.get(&site_key("github", "tokens", "github.com")).as_deref(), Some("t1"));
         assert_eq!(again.get(&generator_key("cheap")).as_deref(), Some("k1"));
-        assert_eq!(std::fs::metadata(dir.path().join("secrets.json")).unwrap().permissions().mode() & 0o777, 0o600);
+        #[cfg(unix)]
+        assert_eq!(std::os::unix::fs::PermissionsExt::mode(&std::fs::metadata(dir.path().join("secrets.json")).unwrap().permissions()) & 0o777, 0o600);
         // Settings that cannot be saved leave the secrets alone; removing the instance drops its own.
         let mut removed = settings(json!({ "sourceControlHosts": first["sourceControlHosts"] }));
         assert!(again.store(&mut removed, |_| Err("disk".into())).is_err());

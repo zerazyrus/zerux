@@ -224,24 +224,34 @@ async fn script(state: &State, driver: &str, slot: &Slot, id: &str) -> Result<()
     let label = name(driver);
     set(slot, "downloading", &format!("Running the {label} installer."));
     let (url, shell) = match driver {
-        codex::INSTANCE_ID => ("https://chatgpt.com/codex/install.sh", "sh"),
-        acp::ANTIGRAVITY => ("https://antigravity.google/cli/install.sh", "bash"),
+        codex::INSTANCE_ID => ("https://chatgpt.com/codex/install", "sh"),
+        acp::ANTIGRAVITY => ("https://antigravity.google/cli/install", "bash"),
         acp::OMP => ("https://omp.sh/install", "sh"),
-        _ => ("https://claude.ai/install.sh", "bash"),
+        _ => ("https://claude.ai/install", "bash"),
     };
+    let url = &format!("{url}.{}", if cfg!(windows) { "ps1" } else { "sh" });
     let text = download::text(state, url, Duration::from_secs(60)).await.ok_or_else(|| format!("Could not download the {label} installer. Check your internet connection, then try again."))?;
     let env = instances::environment(state, id).await;
-    let mut command = tokio::process::Command::new(shell);
+    // Windows allows a command line of 32,767 characters, so the script is read from its file.
+    let file = std::env::temp_dir().join(format!("zerux-install-{}.ps1", new_id()));
+    let _file = Scrap(&file);
+    let (shell, args) = if cfg!(windows) {
+        std::fs::write(&file, format!("\u{feff}{text}")).map_err(|error| format!("Could not write the {label} installer: {error}"))?;
+        ("powershell.exe", vec!["-NoLogo", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", file.to_str().ok_or("The folder for temporary files has an unreadable name.")?])
+    } else {
+        (shell, vec!["-c", &text])
+    };
+    let mut command = crate::process::background(shell);
     // Without a terminal or input, a script that asks a question reads its end and stops.
-    command.args(["-c", &text]).envs(env.iter().map(|(name, value)| (name, value))).env("CODEX_NON_INTERACTIVE", "1");
-    command.stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).process_group(0);
+    command.args(args).envs(env.iter().map(|(name, value)| (name, value))).env("CODEX_NON_INTERACTIVE", "1");
+    command.stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
     if let Some((_, home)) = env.iter().rev().find(|(name, _)| name == "HOME") {
         command.current_dir(home);
     }
-    let mut child = command.spawn().map_err(|error| format!("Could not run the {label} installer: {error}"))?;
-    let group = Group(child.id());
+    let (mut child, group) = crate::process::spawn_group(&mut command).map_err(|error| format!("Could not run the {label} installer: {error}"))?;
+    let mut group = Unfinished(Some(group));
     let status = tokio::time::timeout(SCRIPT_WAIT, child.wait()).await.map_err(|_| format!("The {label} installer took too long and was stopped."))?;
-    std::mem::forget(group);
+    group.0 = None;
     let status = status.map_err(|error| error.to_string())?;
     if !status.success() {
         return Err(match status.code() {
@@ -255,13 +265,22 @@ async fn script(state: &State, driver: &str, slot: &Slot, id: &str) -> Result<()
     Ok(())
 }
 
-/// Stops the script and all it started when the install is cancelled or takes too long.
-struct Group(Option<u32>);
+/// A file removed when the install ends, however it ends.
+struct Scrap<'a>(&'a std::path::Path);
 
-impl Drop for Group {
+impl Drop for Scrap<'_> {
     fn drop(&mut self) {
-        if let Some(id) = self.0 {
-            let _ = std::process::Command::new("/bin/kill").args(["-TERM", "--", &format!("-{id}")]).stdin(Stdio::null()).stderr(Stdio::null()).status();
+        let _ = std::fs::remove_file(self.0);
+    }
+}
+
+/// Stops the script and all it started when the install is cancelled or takes too long.
+struct Unfinished(Option<crate::process::Group>);
+
+impl Drop for Unfinished {
+    fn drop(&mut self) {
+        if let Some(group) = &self.0 {
+            group.signal(crate::process::Signal::Terminate);
         }
     }
 }

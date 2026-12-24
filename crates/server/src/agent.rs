@@ -14,6 +14,8 @@ use tokio::time::Instant;
 
 use crate::handoff::{self, Fork, History, Opened};
 use crate::instances::{self, Program};
+use crate::os;
+pub use crate::paths::expand_home;
 use crate::streaming::{Gate, Mode};
 use crate::text::setting;
 use crate::tools::Tools;
@@ -55,8 +57,11 @@ pub fn enabled(state: &State, id: &str) -> bool {
 pub async fn login_path() -> Option<OsString> {
     static PATH: OnceCell<Option<OsString>> = OnceCell::const_new();
     PATH.get_or_init(|| async {
-        let shell = std::env::var("SHELL").unwrap_or_else(|_| "/bin/zsh".to_owned());
-        let output = tokio::process::Command::new(shell).args(["-ilc", "printf '%s' \"$PATH\""]).stdin(std::process::Stdio::null()).output();
+        if cfg!(windows) {
+            return std::env::var_os("PATH");
+        }
+        let shell = std::env::var("SHELL").unwrap_or_else(|_| if cfg!(target_os = "macos") { "/bin/zsh" } else { "/bin/bash" }.to_owned());
+        let output = crate::process::background(shell).args(["-ilc", "printf '%s' \"$PATH\""]).stdin(std::process::Stdio::null()).output();
         let login = match tokio::time::timeout(Duration::from_secs(5), output).await {
             Ok(Ok(out)) if out.status.success() => String::from_utf8(out.stdout).ok().map(|text| text.trim().to_owned()),
             _ => None,
@@ -72,22 +77,20 @@ pub async fn login_path() -> Option<OsString> {
     .clone()
 }
 
-/// `~/...` under the user's home.
-pub fn expand_home(text: &str) -> PathBuf {
-    match text.strip_prefix("~/") {
-        Some(rest) => PathBuf::from(std::env::var("HOME").unwrap_or_default()).join(rest),
-        None => PathBuf::from(text),
+/// The program file `path` names. Windows leaves out the ending, and npm puts a script for
+/// other systems beside its `.cmd`.
+pub fn program_file(path: &Path) -> Option<PathBuf> {
+    const ENDINGS: [&str; 3] = ["exe", "cmd", "bat"];
+    if cfg!(windows) && !path.extension().is_some_and(|found| ENDINGS.iter().any(|ending| found.eq_ignore_ascii_case(ending))) {
+        let name = path.file_name()?.to_string_lossy();
+        return ENDINGS.iter().map(|ending| path.with_file_name(format!("{name}.{ending}"))).find(|file| file.is_file());
     }
-}
-
-fn is_executable(path: &Path) -> bool {
-    use std::os::unix::fs::PermissionsExt;
-    std::fs::metadata(path).is_ok_and(|meta| meta.is_file() && meta.permissions().mode() & 0o111 != 0)
+    os::is_executable(path).then(|| path.to_owned())
 }
 
 /// The program `name` on `path`.
 pub fn find_program(path: Option<&OsString>, name: &str) -> Option<PathBuf> {
-    std::env::split_paths(path?).map(|dir| dir.join(name)).find(|candidate| is_executable(candidate))
+    std::env::split_paths(path?).find_map(|dir| program_file(&dir.join(name)))
 }
 
 /// The version a CLI prints for `--version`: the first word that starts with a digit.

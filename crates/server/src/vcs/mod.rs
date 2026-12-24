@@ -158,7 +158,7 @@ pub struct Vcs {
 }
 
 fn key(cwd: &str) -> PathBuf {
-    std::fs::canonicalize(cwd).unwrap_or_else(|_| PathBuf::from(cwd))
+    dunce::canonicalize(cwd).unwrap_or_else(|_| PathBuf::from(cwd))
 }
 
 /// The user's fetch interval; zero turns automatic fetching off.
@@ -341,6 +341,7 @@ impl Vcs {
             },
             "vcs.removeWorktree" => {
                 let (path, force) = (cwd.join(text("path")), payload["force"].as_bool() == Some(true));
+                state.claude.leave(&path).await;
                 match task_folders::find(state, &path).ok().flatten().filter(|folder| path == folder.root || path == folder.project_path) {
                     Some(folder) => task_folders::remove(state, folder, force).await,
                     None => refs::remove_worktree(&cwd, cwd_text, text("path"), force).await,

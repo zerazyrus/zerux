@@ -38,7 +38,7 @@ fn real(path: &Path) -> Option<PathBuf> {
     let mut missing = Vec::new();
     let mut found = plain.as_path();
     loop {
-        if let Ok(real) = found.canonicalize() {
+        if let Ok(real) = dunce::canonicalize(found) {
             return Some(missing.iter().rev().fold(real, |path, name| path.join(name)));
         }
         // A link to nowhere resolves to a place nothing can vouch for.
@@ -163,7 +163,7 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let root = dir.path().join("project");
         std::fs::create_dir(&root).unwrap();
-        std::os::unix::fs::symlink(dir.path(), root.join("out")).unwrap();
+        crate::os::symlink(dir.path(), &root.join("out")).unwrap();
         let edit = |path: &str| policy("auto-accept-edits", &root).on_tool(&json!({ "kind": "edit", "locations": [{ "path": path }] }));
         assert_eq!(edit("new/file.txt"), Verdict::Allow);
         assert_eq!(edit(root.join("a.txt").to_str().unwrap()), Verdict::Allow);

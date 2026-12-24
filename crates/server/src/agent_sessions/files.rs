@@ -2,7 +2,6 @@
 
 use std::collections::{HashMap, HashSet};
 use std::io::{BufRead, BufReader, Read as _};
-use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 use std::sync::LazyLock;
 
@@ -10,7 +9,7 @@ use regex::Regex;
 use serde_json::{Value, json};
 
 use super::transcript;
-use crate::{codex, paths};
+use crate::{codex, os, paths};
 
 /// The newest of each agent's conversations.
 const MAX_FILES: usize = 5000;
@@ -74,7 +73,7 @@ pub fn records(mut lines: impl BufRead, mut each: impl FnMut(Value) -> bool) -> 
 
 pub fn look_at(path: PathBuf) -> Option<File> {
     let meta = std::fs::metadata(&path).ok().filter(std::fs::Metadata::is_file)?;
-    Some(File { path, size: meta.len(), mtime_ms: meta.mtime() * 1000 + meta.mtime_nsec() / 1_000_000, inode: meta.ino() })
+    Some(File { path, size: meta.len(), mtime_ms: os::modified_ms(&meta), inode: os::number(&meta) })
 }
 
 fn entries(folder: &Path) -> impl Iterator<Item = PathBuf> {
@@ -158,7 +157,7 @@ impl Places {
     /// `own` are the folders Zerux makes for its threads.
     pub fn new(own: Vec<PathBuf>) -> Places {
         let home = paths::home();
-        let own = own.into_iter().flat_map(|folder| [std::fs::canonicalize(&folder).unwrap_or_else(|_| folder.clone()), folder]).collect();
+        let own = own.into_iter().flat_map(|folder| [dunce::canonicalize(&folder).unwrap_or_else(|_| folder.clone()), folder]).collect();
         Places { under: vec![home.join("Downloads"), home.join("Documents/Codex")], exact: vec![home, std::env::temp_dir(), "/tmp".into(), "/private/tmp".into()], own }
     }
 
@@ -168,7 +167,7 @@ impl Places {
 
     fn is_project(&self, folder: &Path) -> bool {
         let is_excluded = |folder: &Path| self.is_scratch(folder) || self.own.iter().any(|own| folder.starts_with(own));
-        !is_excluded(folder) && folder.is_dir() && std::fs::canonicalize(folder).is_ok_and(|folder| !is_excluded(&folder))
+        !is_excluded(folder) && folder.is_dir() && dunce::canonicalize(folder).is_ok_and(|folder| !is_excluded(&folder))
     }
 }
 
@@ -210,7 +209,7 @@ pub fn project(folder: &Path, places: &Places) -> Option<Project> {
     if !places.is_project(folder) {
         return None;
     }
-    let of = |path: PathBuf, git: Value, worktree: Option<PathBuf>| Some(Project { key: std::fs::canonicalize(&path).ok()?, path, git, worktree });
+    let of = |path: PathBuf, git: Value, worktree: Option<PathBuf>| Some(Project { key: dunce::canonicalize(&path).ok()?, path, git, worktree });
     let pointer = folder.join(".git");
     let mut worktree = None;
     let git = if pointer.is_dir() {

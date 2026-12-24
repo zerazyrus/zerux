@@ -43,7 +43,7 @@ pub async fn run(cwd: &Path, args: &[&str], timeout: Option<Duration>) -> Result
 }
 
 pub async fn run_with(cwd: &Path, args: &[&str], timeout: Option<Duration>, extra: Extra<'_>) -> Result<Output, String> {
-    let mut command = tokio::process::Command::new("git");
+    let mut command = crate::process::background("git");
     command
         .args(args)
         .current_dir(cwd)
@@ -148,7 +148,7 @@ pub type Line = (&'static str, String);
 /// Runs a commit or push, passing on each line as it is printed. Hooks run with the login
 /// `PATH`, so they find `node` and the like when the app was opened from the Dock.
 pub async fn run_live(cwd: &Path, args: &[&str], stdin: Option<&str>, lines: &UnboundedSender<Line>) -> Result<Output, String> {
-    let mut command = tokio::process::Command::new("git");
+    let mut command = crate::process::background("git");
     command
         .args(args)
         .current_dir(cwd)

@@ -7,8 +7,8 @@ use serde_json::{Value, json};
 
 async fn ready(instance: &str) -> Setup {
     let mut setup = setup().await;
-    let codex = json!({ "driver": "codex", "config": { "binaryPath": concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fake_codex.py") } });
-    let claude = json!({ "driver": "claudeAgent", "config": { "binaryPath": concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fake_claude.py") } });
+    let codex = json!({ "driver": "codex", "config": { "binaryPath": common::fake("fake_codex.py") } });
+    let claude = json!({ "driver": "claudeAgent", "config": { "binaryPath": common::fake("fake_claude.py") } });
     ok(&mut setup.ws, 18, "server.updateSettings", json!({ "patch": { "providerInstances": { "codex": codex, "claudeAgent": claude } } })).await;
     let create = json!({
         "type": "thread.create", "commandId": "t", "threadId": "t1", "projectId": "p1", "title": "T", "modelSelection": { "instanceId": instance, "model": "default" },

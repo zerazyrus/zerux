@@ -1,8 +1,10 @@
 # Zerux
 
-A macOS app that runs AI coding agents (Codex, Claude, Antigravity, OMP and other ACP agents) in chat threads next to terminals, one git worktree per thread.
+A desktop app for macOS, Windows and Linux that runs AI coding agents (Codex, Claude, Antigravity, OMP and other ACP agents) in chat threads next to terminals, one git worktree per thread.
 
-Download: [latest release](https://github.com/zerazyrus/zerux/releases/latest), for macOS 13.3 or later on Apple Silicon.
+Download: [latest release](https://github.com/zerazyrus/zerux/releases/latest), for macOS 13.3 or later (Apple Silicon or Intel), Windows 10 or 11 (x64) and Linux (x64).
+
+On Windows and Linux there is no browser inside the app yet; on Windows there is no `zerux` command either.
 
 ## Layout
 
@@ -13,7 +15,7 @@ Download: [latest release](https://github.com/zerazyrus/zerux/releases/latest), 
 
 ## Build
 
-Needs Rust, Node, pnpm and `cargo install tauri-cli`.
+Needs Rust, Node, pnpm and `cargo install tauri-cli`; on Linux also the packages listed in `.github/workflows/release.yml`.
 
 ```sh
 (cd ui && pnpm install && cd apps/web && pnpm build)

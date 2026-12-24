@@ -398,7 +398,7 @@ const FEATURES: &[&str] = &[
 /// `overrides_only` sends only the saved shortcuts, for a client that compiled the same defaults.
 async fn config(state: &State, sparse: bool, overrides_only: bool) -> Value {
     let data = &state.options.data_dir;
-    let home = std::env::var("HOME").unwrap_or_default();
+    let home = path_text(&crate::paths::home());
     let editors = available_editors().await;
     let shortcuts = state.keybindings.load().wire(overrides_only);
     let mut config = json!({

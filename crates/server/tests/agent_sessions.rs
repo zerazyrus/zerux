@@ -36,7 +36,7 @@ async fn conversations_come_in_once_and_go_on() {
     std::fs::write(day.join(format!("rollout-2026-01-02T00-00-00-{CODEX_SESSION}.jsonl")), rollout(CODEX_SESSION, json!("cli"))).unwrap();
     let child = "0199aaaa-0000-7000-8000-000000000003";
     std::fs::write(day.join(format!("rollout-2026-01-02T00-00-01-{child}.jsonl")), rollout(child, json!({ "subagent": "review" }))).unwrap();
-    let fake = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fake_claude.py");
+    let fake = common::fake("fake_claude.py");
     let instances = json!({ "claudeAgent": { "driver": "claudeAgent", "config": { "homePath": claude, "binaryPath": fake } }, "codex": { "driver": "codex", "config": { "homePath": codex } } });
     ok(&mut ws, 10, "server.updateSettings", json!({ "patch": { "providerInstances": instances } })).await;
 

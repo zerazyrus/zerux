@@ -1,13 +1,14 @@
-//! Folders the system asks Zerux to open: the `zerux` command, a folder dropped on the Dock icon,
-//! Finder's Open With. The page opens each as a project once it has loaded the ones it knows.
+//! Folders the system asks Zerux to open: the `zerux` command, and on macOS a folder dropped on the
+//! Dock icon or Finder's Open With. The page opens each as a project once it has loaded the ones it knows.
 
+use std::path::PathBuf;
 use std::sync::Mutex;
 
 use serde_json::{Value, json};
-use tauri::{AppHandle, Manager, State, Url};
+use tauri::{AppHandle, Manager, State};
 use tauri_plugin_dialog::{DialogExt, MessageDialogKind};
 
-use crate::desktop;
+use crate::{desktop, system};
 
 #[derive(Default)]
 pub struct Folders(Mutex<Waiting>);
@@ -18,15 +19,22 @@ struct Waiting {
     requests: Vec<Value>,
 }
 
-pub fn open(app: &AppHandle, urls: &[Url]) {
-    let folders = urls.iter().filter_map(|url| url.to_file_path().ok()).filter(|path| path.is_dir());
-    let requests = folders.map(|path| {
+/// Opens the folders a copy of the app was started with; `args` begins with the program.
+#[cfg(not(target_os = "macos"))]
+pub fn open_arguments(app: &AppHandle, args: impl Iterator<Item = String>, cwd: &std::path::Path) {
+    let paths = args.skip(1).filter_map(|arg| std::path::absolute(cwd.join(arg)).ok());
+    // Without the `.` and the last slash, so a project is not added twice under two names.
+    open(app, paths.map(|path| path.components().collect()));
+}
+
+pub fn open(app: &AppHandle, paths: impl Iterator<Item = PathBuf>) {
+    let requests = paths.filter(|path| path.is_dir()).map(|path| {
         json!({
             "version": 1,
             "requestId": uuid::Uuid::now_v7().to_string(),
             "type": "open-workspace",
             "workspaceRoot": path.to_string_lossy(),
-            "platform": "darwin",
+            "platform": system::PLATFORM,
         })
     });
     app.state::<Folders>().0.lock().unwrap().requests.extend(requests);

@@ -123,7 +123,7 @@ impl Pull {
 /// Runs a site's tool. Err says why it could not run; the exit code is the caller's to read.
 async fn run_tool(program: &Path, path: Option<&OsString>, cwd: &Path, args: &[&str], stdin: Option<&str>, timeout: Duration) -> Result<std::process::Output, String> {
     let name = program.file_name().unwrap_or_default().to_string_lossy().into_owned();
-    let mut command = tokio::process::Command::new(program);
+    let mut command = crate::process::background(program);
     command
         .args(args)
         .current_dir(cwd)
@@ -157,8 +157,8 @@ async fn run_tool(program: &Path, path: Option<&OsString>, cwd: &Path, args: &[&
 /// The tool in the folder the server was given for them, else on the login `PATH`.
 async fn find(state: &State, kind: Kind) -> Option<(PathBuf, Option<OsString>)> {
     let path = agent::login_path().await;
-    let given = state.options.tools_dir.as_ref().map(|dir| dir.join(kind.program()));
-    let found = given.filter(|program| program.is_file()).or_else(|| agent::find_program(path.as_ref(), kind.program()))?;
+    let given = state.options.tools_dir.as_ref().map(|dir| dir.clone().into_os_string());
+    let found = agent::find_program(given.as_ref(), kind.program()).or_else(|| agent::find_program(path.as_ref(), kind.program()))?;
     Some((found, path))
 }
 

@@ -169,7 +169,10 @@ async fn session(state: &Arc<State>, thread_id: &str, first: Next, runs: &mut mp
         }
         let Some(session) = &mut live else { return };
         match idle(state, thread_id, session, runs).await {
-            Some(run) => next = run,
+            Some(run) => {
+                state.claude.set_waiting(thread_id, false);
+                next = run;
+            }
             None => break,
         }
     }
@@ -203,6 +206,7 @@ async fn idle(state: &Arc<State>, thread_id: &str, live: &mut Live, runs: &mut m
         } else if quiet.is_none() {
             quiet = Some(Instant::now() + WAKE_GRACE);
         }
+        state.claude.set_waiting(thread_id, !live.background.working());
         let due = live.background.children.due();
         tokio::select! {
             () = sleep_until(due), if due.is_some() => live.background.record(state, true).await,
@@ -386,7 +390,7 @@ async fn drive(state: &Arc<State>, thread_id: &str, run: &mut Next, live: &mut O
         });
     }
     let Some(session) = live else { return Err("Claude did not start.".to_owned()) };
-    state.claude.attach(thread_id, &session.cli, &session.native);
+    state.claude.attach(thread_id, &session.cli, &session.native, &session.cwd);
     let result = turn(state, thread_id, run, &plan, session, opened).await;
     if result.is_err() {
         if let Some(live) = live.take() {

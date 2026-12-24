@@ -2,13 +2,12 @@
 //! process killed with everything it started. Codex answers all threads from one process, so
 //! that one stays while other threads have a turn in it.
 
-use std::collections::HashMap;
-use std::process::{Command, Stdio};
 use std::sync::Arc;
 
 use serde_json::{Value, json};
 
 use crate::threads::{array, is_active_run, now, settle_events};
+use crate::process::{self, Signal};
 use crate::{State, orchestration, queue};
 
 pub async fn run(state: &Arc<State>, payload: &Value) -> Result<Value, Value> {
@@ -63,45 +62,9 @@ pub async fn run(state: &Arc<State>, payload: &Value) -> Result<Value, Value> {
 
 /// Kills the processes and all they started, however deep.
 fn kill(roots: &[u32]) -> Result<(), String> {
-    let listed = Command::new("/bin/ps").args(["-axo", "pid=,ppid="]).stdin(Stdio::null()).output().map_err(|error| format!("Could not list processes: {error}"))?;
-    let targets = tree(&String::from_utf8_lossy(&listed.stdout), roots);
-    if targets.is_empty() {
-        return Ok(());
+    for pid in process::family(roots).map_err(|error| format!("Could not list processes: {error}"))? {
+        // One that ended by itself meanwhile is as good as killed.
+        process::signal(pid, Signal::Kill).or_else(|error| if process::is_gone(&error) { Ok(()) } else { Err(format!("Could not kill the agent: {error}")) })?;
     }
-    // One that ended by itself meanwhile makes `kill` complain; the others are killed all the same.
-    let killed = Command::new("/bin/kill").arg("-9").args(targets.iter().map(u32::to_string)).stdin(Stdio::null()).stderr(Stdio::null()).status();
-    killed.map(|_| ()).map_err(|error| format!("Could not kill the agent: {error}"))
-}
-
-/// Those of `roots` in `ps`'s list of `pid ppid` lines, with all their descendants.
-fn tree(listing: &str, roots: &[u32]) -> Vec<u32> {
-    let mut children: HashMap<u32, Vec<u32>> = HashMap::new();
-    let mut found = Vec::new();
-    for line in listing.lines() {
-        let mut ids = line.split_whitespace().map(str::parse::<u32>);
-        let (Some(Ok(pid)), Some(Ok(parent))) = (ids.next(), ids.next()) else { continue };
-        if roots.contains(&pid) {
-            found.push(pid);
-        } else {
-            children.entry(parent).or_default().push(pid);
-        }
-    }
-    let mut next = 0;
-    while let Some(pid) = found.get(next).copied() {
-        found.extend(children.remove(&pid).unwrap_or_default());
-        next += 1;
-    }
-    found
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn a_process_goes_with_all_it_started() {
-        let listing = "    1     0\n   10     1\n   11    10\n   12    11\n   20     1\n   21    20\n";
-        assert_eq!(tree(listing, &[10]), [10, 11, 12]);
-        assert_eq!(tree(listing, &[99]), Vec::<u32>::new());
-    }
+    Ok(())
 }

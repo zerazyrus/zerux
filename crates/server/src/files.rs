@@ -186,12 +186,15 @@ mod tests {
     #[test]
     fn browse_lists_matching_folders() {
         let dir = tempfile::tempdir().unwrap();
-        let root = dir.path().canonicalize().unwrap();
-        for name in ["app10", "App2", ".hidden", "apple", "trail "] {
+        let root = dunce::canonicalize(dir.path()).unwrap();
+        for name in ["app10", "App2", ".hidden", "apple"] {
             fs::create_dir(root.join(name)).unwrap();
         }
+        // Windows itself drops the space.
+        #[cfg(unix)]
+        fs::create_dir(root.join("trail ")).unwrap();
         fs::write(root.join("app-file"), "").unwrap();
-        std::os::unix::fs::symlink(root.join("apple"), root.join("app-link")).unwrap();
+        crate::os::symlink(&root.join("apple"), &root.join("app-link")).unwrap();
         let names = |partial: &str| -> Vec<String> {
             let out = browse(&BrowseInput { partial_path: partial.into(), cwd: None }, Path::new("/")).unwrap();
             out["entries"].as_array().unwrap().iter().map(|e| e["name"].as_str().unwrap().to_owned()).collect()
@@ -207,8 +210,10 @@ mod tests {
         assert_eq!(missing["failure"], "current_project_required");
         let gone = browse(&BrowseInput { partial_path: format!("{base}/nope/x"), cwd: None }, Path::new("/")).unwrap_err();
         assert_eq!((gone["failure"].as_str(), gone["pathMissing"].as_bool()), (Some("read_directory_failed"), Some(true)));
-        let windows = browse(&BrowseInput { partial_path: "C:\\Users".into(), cwd: None }, Path::new("/")).unwrap_err();
-        assert_eq!(windows["failure"], "windows_path_unsupported");
+        if !cfg!(windows) {
+            let windows = browse(&BrowseInput { partial_path: "C:\\Users".into(), cwd: None }, Path::new("/")).unwrap_err();
+            assert_eq!(windows["failure"], "windows_path_unsupported");
+        }
     }
 
     #[test]

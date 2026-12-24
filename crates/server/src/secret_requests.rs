@@ -6,7 +6,6 @@
 
 use std::fs;
 use std::io::Write;
-use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt, PermissionsExt};
 use std::path::{Path, PathBuf};
 use std::process::Stdio;
 use std::sync::{Arc, LazyLock, Mutex};
@@ -18,7 +17,7 @@ use zerux_protocol::Exit;
 
 use crate::scheduled::{hex, hmac};
 use crate::threads::{array, event, is_active_run, new_id, now};
-use crate::{State, agent};
+use crate::{State, agent, os};
 
 const PREFIX: &str = "secret-ref:";
 const KEPT: Duration = Duration::from_secs(24 * 60 * 60);
@@ -39,17 +38,12 @@ fn failure(reason: &str) -> Value {
     json!({ "_tag": "SecretRequestError", "reason": reason })
 }
 
-fn private_dir(dir: &Path) -> std::io::Result<()> {
-    fs::DirBuilder::new().recursive(true).mode(0o700).create(dir)?;
-    fs::set_permissions(dir, fs::Permissions::from_mode(0o700))
-}
-
 /// Writes a file only the user can read, whole or not at all.
 fn write_private(file: &Path, contents: &[u8]) -> std::io::Result<()> {
-    private_dir(file.parent().unwrap_or(Path::new("/")))?;
+    os::create_private_dir(file.parent().unwrap_or(Path::new("/")))?;
     let partial = file.with_extension("partial");
     let _ = fs::remove_file(&partial);
-    fs::OpenOptions::new().write(true).create_new(true).mode(0o600).open(&partial)?.write_all(contents)?;
+    os::private(fs::OpenOptions::new().write(true).create_new(true)).open(&partial)?.write_all(contents)?;
     fs::rename(partial, file)
 }
 
@@ -205,7 +199,7 @@ pub async fn read_reference(state: &State, reference: &Value) -> Option<String> 
     if provider["kind"] != "one_password" {
         return None;
     }
-    let mut command = tokio::process::Command::new("op");
+    let mut command = crate::process::background("op");
     // Its cache is a daemon that hangs on a prompt a background server cannot show.
     command.args(["--cache=false", "read", &format!("--account={account}"), "--no-newline", path]).stdin(Stdio::null()).stderr(Stdio::null()).kill_on_drop(true);
     if let Some(path) = agent::login_path().await {
@@ -370,8 +364,8 @@ mod tests {
 
         secrets.keep("t1", &card, &json!("p1"), &values).unwrap();
         let reference = secrets.reference("t1", "i1", Some("user")).unwrap();
-        let mode = fs::metadata(secrets.file_of(&reference).unwrap()).unwrap().permissions().mode();
-        assert_eq!(mode & 0o777, 0o600);
+        #[cfg(unix)]
+        assert_eq!(std::os::unix::fs::PermissionsExt::mode(&fs::metadata(secrets.file_of(&reference).unwrap()).unwrap().permissions()) & 0o777, 0o600);
         assert!(secrets.consume(&reference, "p2").is_err());
         assert_eq!(secrets.consume(&reference, "p1").unwrap(), "me");
         assert!(secrets.consume(&reference, "p1").is_err());

@@ -1,5 +1,5 @@
 //! Work Zerux does by itself, and when it may: agents are checked again every so often while the UI
-//! is open and in use, unless this Mac is locked or saving power. Nothing here runs while no window
+//! is open and in use, unless this computer is locked or saving power. Nothing here runs while no window
 //! is connected.
 
 use std::collections::HashMap;
@@ -111,23 +111,44 @@ fn paused(settings: &Resolved, power: Power) -> bool {
     (settings.pause_when_locked() && power.locked) || (settings.pause_when_low_power() && power.low) || (settings.pause_on_battery() && power.battery)
 }
 
-/// What macOS says of the screen lock and power. Elsewhere nothing is known, and nothing pauses.
+/// What the system says of the screen lock and power.
+#[cfg(target_os = "macos")]
 async fn read_power() -> Power {
-    if !cfg!(target_os = "macos") {
-        return Power::default();
-    }
-    let run = async |program: &str, args: &[&str]| {
-        let mut command = tokio::process::Command::new(program);
-        command.args(args).stdin(std::process::Stdio::null()).kill_on_drop(true);
-        let output = tokio::time::timeout(Duration::from_secs(5), command.output()).await;
-        output.ok().and_then(Result::ok).map(|output| String::from_utf8_lossy(&output.stdout).into_owned()).unwrap_or_default()
-    };
-    let (root, battery, modes) = tokio::join!(run("/usr/sbin/ioreg", &["-n", "Root", "-d1"]), run("/usr/bin/pmset", &["-g", "batt"]), run("/usr/bin/pmset", &["-g"]));
+    let (root, battery, modes) = tokio::join!(said("/usr/sbin/ioreg", &["-n", "Root", "-d1"]), said("/usr/bin/pmset", &["-g", "batt"]), said("/usr/bin/pmset", &["-g"]));
     Power {
         locked: root.contains("\"IOConsoleLocked\" = Yes"),
         battery: battery.contains("'Battery Power'"),
         low: modes.lines().any(|line| line.split_whitespace().eq(["lowpowermode", "1"])),
     }
+}
+
+#[cfg(target_os = "linux")]
+async fn read_power() -> Power {
+    let session = std::env::var("XDG_SESSION_ID").unwrap_or_else(|_| "auto".to_owned());
+    let session = ["show-session", &session, "--property=LockedHint", "--value"];
+    let (locked, profile) = tokio::join!(said("loginctl", &session), said("powerprofilesctl", &["get"]));
+    let supplies = std::fs::read_dir("/sys/class/power_supply").into_iter().flatten().flatten();
+    // A mouse has a battery too, but only the computer's own is of the system's scope.
+    let discharging = |folder: std::path::PathBuf| {
+        let read = |name: &str| std::fs::read_to_string(folder.join(name)).unwrap_or_default();
+        read("type").trim() == "Battery" && read("scope").trim() != "Device" && read("status").trim() == "Discharging"
+    };
+    Power { locked: locked.trim() == "yes", battery: supplies.into_iter().any(|supply| discharging(supply.path())), low: profile.trim() == "power-saver" }
+}
+
+/// Windows tells nobody who asks whether the screen is locked.
+#[cfg(windows)]
+async fn read_power() -> Power {
+    crate::os::power().map_or_else(Power::default, |power| Power { locked: false, battery: power.on_battery, low: power.saver })
+}
+
+/// What a program prints; nothing when it is missing.
+#[cfg(unix)]
+async fn said(program: &str, args: &[&str]) -> String {
+    let mut command = crate::process::background(program);
+    command.args(args).stdin(std::process::Stdio::null()).stderr(std::process::Stdio::null()).kill_on_drop(true);
+    let output = tokio::time::timeout(Duration::from_secs(5), command.output()).await;
+    output.ok().and_then(Result::ok).map(|output| String::from_utf8_lossy(&output.stdout).into_owned()).unwrap_or_default()
 }
 
 /// What decides how instance `id` runs, to notice when the user changes it.

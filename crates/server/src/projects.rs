@@ -154,7 +154,7 @@ fn is_within(root: &Path, path: &Path) -> bool {
 /// Added folders are absolute, outside the project's own folder, listed once, at most 128, and
 /// present on disk unless already tracked.
 fn normalize_folders(root: &str, folders: &[Folder], known: &Value) -> Result<Value, Value> {
-    let real = |path: &Path| fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
+    let real = |path: &Path| dunce::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
     let root_path = PathBuf::from(root);
     let real_root = real(&root_path);
     let mut seen = Vec::new();

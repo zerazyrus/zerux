@@ -243,7 +243,7 @@ async fn send_file(asset: FileAsset, method: &Method, asked: &HeaderMap, fullscr
         _ => None,
     };
     let script = script.filter(|_| meta.len() <= MAX_PAGE);
-    let etag = format!("W/\"{}\"", &hex(&Sha256::digest(format!("{}{}", access::revision(&meta), script.is_some())))[..32]);
+    let etag = format!("W/\"{}\"", &hex(&Sha256::digest(format!("{}{}", crate::os::revision(&meta), script.is_some())))[..32]);
     headers.set(header::ETAG, &etag);
     if unchanged(asked, &etag) {
         return Ok((StatusCode::NOT_MODIFIED, headers.0).into_response());

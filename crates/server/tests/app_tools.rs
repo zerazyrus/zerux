@@ -47,8 +47,9 @@ async fn send(ws: &mut Socket, thread: &str, id: &str, text: &str) {
 
 /// A thread whose turn goes on until it is stopped, and its agent's way to the tools.
 async fn working(ws: &mut Socket, root: &std::path::Path, mode: &str) -> Agent {
-    let codex = json!({ "driver": "codex", "config": { "binaryPath": concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fake_codex.py"), "homePath": root.join("codex") } });
-    ok(ws, 10, "server.updateSettings", json!({ "patch": { "providerInstances": { "codex": codex } } })).await;
+    let codex = json!({ "driver": "codex", "config": { "binaryPath": common::fake("fake_codex.py"), "homePath": root.join("codex") } });
+    let claude = json!({ "driver": "claudeAgent", "config": { "binaryPath": common::fake("fake_claude.py") } });
+    ok(ws, 10, "server.updateSettings", json!({ "patch": { "providerInstances": { "codex": codex, "claudeAgent": claude } } })).await;
     launch(ws, "parent", "tools", mode).await;
     let projection = until(ws, "parent", "answered", |p| run(p, 0) == "completed").await;
     let said = projection["messages"].as_array().unwrap().iter().find(|m| m["role"] == "assistant").unwrap()["text"].as_str().unwrap().to_owned();

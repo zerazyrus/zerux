@@ -11,7 +11,6 @@ mod rates;
 
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet, VecDeque};
 use std::io::{BufRead, BufReader, Read};
-use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
@@ -136,7 +135,7 @@ fn transcripts(folder: &Path, since: i64) -> (Vec<PathBuf>, usize) {
             let path = entry.path();
             if kind.is_dir() {
                 next.push(path);
-            } else if kind.is_file() && path.to_str().is_some_and(|path| path.ends_with(".jsonl") || path.ends_with(".jsonl.zst")) && entry.metadata().is_ok_and(|meta| meta.mtime() * 1000 >= since) {
+            } else if kind.is_file() && path.to_str().is_some_and(|path| path.ends_with(".jsonl") || path.ends_with(".jsonl.zst")) && entry.metadata().is_ok_and(|meta| crate::os::modified_ms(&meta) >= since) {
                 found.push(path);
             }
         }
@@ -324,7 +323,7 @@ async fn sources(state: &State) -> (Vec<Source>, Vec<Value>) {
         let access = agent::instance(state, &id)["usageAccess"].clone();
         let mut source = source(state, &id, driver).await;
         if access == "allowed" {
-            source.folder = std::fs::canonicalize(&source.folder).unwrap_or(source.folder);
+            source.folder = dunce::canonicalize(&source.folder).unwrap_or(source.folder);
             if seen.insert(source.folder.clone()) {
                 allowed.push(source);
             }
@@ -382,7 +381,7 @@ fn scan(sources: &[Source], window: &Window, filter: &Value, aliases: &Value, ov
         }
         let exists = source.folder.is_dir();
         let status = if !exists && scanned == 0 { "missing" } else if failed > 0 { "partial" } else { "ok" };
-        let volume = std::fs::metadata(&source.folder).map(|meta| format!("{}:{}", meta.dev(), meta.ino())).unwrap_or_default();
+        let volume = std::fs::metadata(&source.folder).map(|meta| crate::os::volume(&meta)).unwrap_or_default();
         told.push(json!({
             "fingerprint": { "hostId": host, "provider": source.provider, "resolvedHomePath": folder, "volumeId": volume },
             "status": status, "scannedFiles": scanned, "skippedFiles": failed, "malformedRecords": malformed, "distinctSessions": sessions.len(),

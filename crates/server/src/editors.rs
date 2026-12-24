@@ -1,5 +1,5 @@
-//! `shell.openInEditor` and the list of installed editors the UI offers it. On macOS an editor is found on `PATH` or as an
-//! app bundle, and is started detached so it outlives the request. Other platforms find none.
+//! `shell.openInEditor` and the list of installed editors the UI offers it. An editor is found on `PATH` or where its
+//! installer puts it, and is started detached so it outlives the request.
 
 use std::fs;
 use std::io::Read;
@@ -87,8 +87,14 @@ pub const EDITORS: &[Editor] = &[
 const AVAILABLE_TTL: Duration = Duration::from_secs(60);
 /// A slow first start after an update must not hide a working Cursor.
 const PROBE_TIMEOUT: Duration = Duration::from_secs(2);
-/// The file manager on macOS: `open` shows folders in Finder and files in their default app.
-const FILE_MANAGER_COMMAND: &str = "open";
+/// What shows folders in the file manager and files in their default app.
+const FILE_MANAGER_COMMAND: &str = if cfg!(target_os = "macos") {
+    "open"
+} else if cfg!(windows) {
+    "explorer.exe"
+} else {
+    "xdg-open"
+};
 
 static AVAILABLE: Mutex<Option<(Instant, Vec<&'static str>)>> = Mutex::new(None);
 static TARGET_WITH_POSITION: LazyLock<Regex> =
@@ -153,7 +159,7 @@ pub fn available_editors() -> Vec<&'static str> {
 }
 
 /// Opens `input.cwd` in the chosen editor. Editors are started detached and not waited for;
-/// only a Finder reveal waits, since `open -R` reports failure only through its exit status.
+/// only a reveal waits, since it reports failure only through its exit status.
 pub fn open_in_editor(input: &OpenInput) -> Result<(), Value> {
     let Some(editor) = EDITORS.iter().find(|editor| editor.id == input.editor) else {
         return Err(json!({"_tag": "ExternalLauncherUnknownEditorError", "editor": input.editor}));
@@ -306,10 +312,10 @@ fn open_in_file_manager(
         return Err(json!({"_tag": "ExternalLauncherUnsupportedEditorError", "editor": editor.id}));
     }
     file_manager_launch(editor, target, position, reveal, exists)
-        .and_then(|(args, wait)| run_file_manager(editor, args, wait))
+        .and_then(|(item, reveal)| run_file_manager(editor, &item, reveal))
 }
 
-/// The `open` arguments and whether to wait for it. Without a position, `a.js:12` is a
+/// The item to open, and whether to show it in its folder instead. Without a position, `a.js:12` is a
 /// diagnostic suffix unless that literal name exists.
 fn file_manager_launch(
     editor: &Editor,
@@ -317,13 +323,13 @@ fn file_manager_launch(
     position: Option<Position>,
     reveal: bool,
     exists: impl Fn(&str) -> bool,
-) -> Result<(Vec<String>, bool), Value> {
+) -> Result<(String, bool), Value> {
     let item = match position.is_none().then(|| parse_target_position(target)).flatten() {
         Some(parsed) if !exists(target) => parsed.path,
         _ => target,
     };
     if !reveal {
-        return Ok((vec![item.into()], false));
+        return Ok((item.into(), false));
     }
     if !exists(item) {
         return Err(json!({
@@ -332,23 +338,47 @@ fn file_manager_launch(
             "target": target,
         }));
     }
-    Ok((vec!["-R".into(), item.into()], true))
+    Ok((item.into(), true))
 }
 
-fn run_file_manager(editor: &Editor, args: Vec<String>, wait: bool) -> Result<(), Value> {
-    let item = args.last().cloned().unwrap_or_default();
-    let fail = |cause: String| spawn_error(editor, FILE_MANAGER_COMMAND, &args, &cause, &item);
-    if !wait {
-        return spawn_detached(FILE_MANAGER_COMMAND, &args).map_err(fail);
+#[cfg(target_os = "macos")]
+fn run_file_manager(editor: &Editor, item: &str, reveal: bool) -> Result<(), Value> {
+    let mut args = vec![item.to_owned()];
+    if !reveal {
+        return spawn_detached(FILE_MANAGER_COMMAND, &args).map_err(|cause| spawn_error(editor, FILE_MANAGER_COMMAND, &args, &cause, item));
     }
-    let status = launch_command(FILE_MANAGER_COMMAND, &args)
-        .status()
-        .map_err(|error| fail(error.to_string()))?;
-    if status.success() {
-        return Ok(());
+    args.insert(0, "-R".into());
+    let status = launch_command(FILE_MANAGER_COMMAND, &args).status().map_err(|error| error.to_string());
+    let ended = status.and_then(|status| if status.success() { Ok(()) } else { Err(status.code().map_or_else(|| "a signal".to_owned(), |code| format!("status {code}"))) });
+    ended.map_err(|cause| spawn_error(editor, FILE_MANAGER_COMMAND, &args, &format!("{FILE_MANAGER_COMMAND} exited with {cause}"), item))
+}
+
+/// File managers take a request to select a file over D-Bus. Without one that does, its folder
+/// is opened.
+#[cfg(all(unix, not(target_os = "macos")))]
+fn run_file_manager(editor: &Editor, item: &str, reveal: bool) -> Result<(), Value> {
+    let mut args = vec![item.to_owned()];
+    if reveal {
+        let address = url::Url::from_file_path(item).map(String::from).unwrap_or_default();
+        let ask = ["--session", "--print-reply", "--dest=org.freedesktop.FileManager1", "/org/freedesktop/FileManager1", "org.freedesktop.FileManager1.ShowItems"];
+        // A comma parts the entries of an array.
+        let ask: Vec<String> = ask.into_iter().map(str::to_owned).chain([format!("array:string:{}", address.replace(',', "%2C")), "string:".to_owned()]).collect();
+        if launch_command("dbus-send", &ask).status().is_ok_and(|status| status.success()) {
+            return Ok(());
+        }
+        args = vec![text(Path::new(item).parent().unwrap_or(Path::new("/")))];
     }
-    let code = status.code().map_or_else(|| "a signal".to_owned(), |code| format!("status {code}"));
-    Err(fail(format!("{FILE_MANAGER_COMMAND} exited with {code}")))
+    spawn_detached(FILE_MANAGER_COMMAND, &args).map_err(|cause| spawn_error(editor, FILE_MANAGER_COMMAND, &args, &cause, item))
+}
+
+/// Explorer reads its command line by rules of its own, and ends with 1 even when all went well.
+#[cfg(windows)]
+fn run_file_manager(editor: &Editor, item: &str, reveal: bool) -> Result<(), Value> {
+    use std::os::windows::process::CommandExt;
+    let item = crate::paths::native(item);
+    let line = if reveal { format!("/select,\"{item}\"") } else { format!("\"{item}\"") };
+    let started = launch_command(FILE_MANAGER_COMMAND, &[]).raw_arg(&line).spawn();
+    started.map(drop).map_err(|error| spawn_error(editor, FILE_MANAGER_COMMAND, &[line], &error.to_string(), &item))
 }
 
 fn spawn_error(editor: &Editor, command: &str, args: &[String], cause: &str, target: &str) -> Value {
@@ -365,7 +395,7 @@ fn spawn_error(editor: &Editor, command: &str, args: &[String], cause: &str, tar
 /// No stdio, its own process group, and no inherited `ELECTRON_RUN_AS_NODE`, which would make
 /// an Electron editor run as plain Node and exit.
 fn launch_command(command: &str, args: &[String]) -> Command {
-    let mut process = Command::new(command);
+    let mut process = crate::process::command(command);
     process
         .args(args)
         .env_remove("ELECTRON_RUN_AS_NODE")
@@ -385,12 +415,12 @@ fn spawn_detached(command: &str, args: &[String]) -> Result<(), String> {
 }
 
 fn file_manager_available() -> bool {
-    cfg!(target_os = "macos") && !path_matches(FILE_MANAGER_COMMAND).is_empty()
+    cfg!(windows) || !path_matches(FILE_MANAGER_COMMAND).is_empty()
 }
 
 /// The command to launch an editor with and its base arguments, or `None` when not installed.
 fn resolve_editor_command(editor: &Editor) -> Option<(PathBuf, &'static [&'static str])> {
-    if !cfg!(target_os = "macos") || editor.commands.is_empty() {
+    if editor.commands.is_empty() {
         return None;
     }
     let command = editor.commands[0];
@@ -416,10 +446,13 @@ fn resolve_editor_command(editor: &Editor) -> Option<(PathBuf, &'static [&'stati
     } else {
         Vec::new()
     };
-    let home = std::env::var_os("HOME").filter(|home| !home.is_empty()).map(PathBuf::from);
-    let roots = home.iter().map(|home| home.join("Applications")).chain([PathBuf::from("/Applications")]);
-    for root in roots {
-        for bundle in bundle_names(&root, editor.install_names) {
+    let home = crate::paths::home();
+    if cfg!(windows) {
+        candidates.extend(windows_programs(editor, command, jetbrains));
+    }
+    let roots = [home.join("Applications"), PathBuf::from("/Applications")];
+    for root in roots.iter().filter(|_| cfg!(target_os = "macos")) {
+        for bundle in bundle_names(root, editor.install_names) {
             let contents = root.join(bundle).join("Contents");
             if jetbrains || editor.id == "zed" {
                 candidates.push(contents.join("MacOS").join(if editor.id == "zed" { "cli" } else { command }));
@@ -437,9 +470,14 @@ fn resolve_editor_command(editor: &Editor) -> Option<(PathBuf, &'static [&'stati
         };
         candidates.sort_by_key(|cli| channel(cli).map_or(-1, |index| index as i64));
     }
-    let toolbox = home
-        .filter(|_| jetbrains)
-        .map(|home| home.join("Library/Application Support/JetBrains/Toolbox/scripts"));
+    let shared = if cfg!(target_os = "macos") {
+        home.join("Library/Application Support")
+    } else if cfg!(windows) {
+        std::env::var_os("LOCALAPPDATA").map_or_else(|| home.join("AppData/Local"), PathBuf::from)
+    } else {
+        home.join(".local/share")
+    };
+    let toolbox = jetbrains.then(|| shared.join("JetBrains/Toolbox/scripts"));
     if let Some(dir) = &toolbox {
         candidates.push(dir.join(command));
     }
@@ -478,6 +516,31 @@ fn resolve_editor_command(editor: &Editor) -> Option<(PathBuf, &'static [&'stati
     None
 }
 
+/// Where the installers for Windows put the editor's program.
+fn windows_programs(editor: &Editor, command: &str, jetbrains: bool) -> Vec<PathBuf> {
+    let own = std::env::var_os("LOCALAPPDATA").map(|folder| PathBuf::from(folder).join("Programs"));
+    let roots: Vec<PathBuf> = own.into_iter().chain(std::env::var_os("ProgramFiles").map(PathBuf::from)).collect();
+    let mut found = Vec::new();
+    for name in editor.install_names {
+        // Installed under Microsoft's name, and without the dash.
+        let folder = name.replace("Visual Studio Code", "Microsoft VS Code").replace(" - ", " ");
+        for root in &roots {
+            if !jetbrains {
+                let folder = root.join(&folder);
+                found.extend([folder.join("bin").join(command), folder.join("resources/app/bin").join(command)]);
+                continue;
+            }
+            for root in [root.clone(), root.join("JetBrains")] {
+                let versions = fs::read_dir(&root).into_iter().flatten().flatten().map(|entry| entry.file_name().to_string_lossy().into_owned());
+                let mut versions: Vec<String> = versions.filter(|entry| entry == name || is_versioned(entry, name)).collect();
+                versions.sort_by(|a, b| crate::paths::natural_cmp(b, a));
+                found.extend(versions.iter().map(|folder| root.join(folder).join("bin").join(format!("{command}64.exe"))));
+            }
+        }
+    }
+    found
+}
+
 /// `<name>.app` for each name, then versioned `<name> 2024.3.app` bundles found in `root`.
 fn bundle_names(root: &Path, names: &[&str]) -> Vec<String> {
     let mut bundles: Vec<String> = names.iter().map(|name| format!("{name}.app")).collect();
@@ -500,10 +563,11 @@ fn is_bundle_of(entry: &str, name: &str) -> bool {
 /// JetBrains Toolbox appends versions to bundle names. A bare prefix match is not enough: it
 /// would take `Visual Studio Code - Insiders.app` for stable VS Code.
 fn is_versioned_bundle(entry: &str, name: &str) -> bool {
-    let Some(version) = entry.strip_prefix(name).and_then(|rest| rest.strip_prefix(' ')).and_then(|rest| rest.strip_suffix(".app"))
-    else {
-        return false;
-    };
+    entry.strip_suffix(".app").is_some_and(|entry| is_versioned(entry, name))
+}
+
+fn is_versioned(entry: &str, name: &str) -> bool {
+    let Some(version) = entry.strip_prefix(name).and_then(|rest| rest.strip_prefix(' ')) else { return false };
     version.starts_with(|c: char| c.is_ascii_digit()) && version.chars().all(|c| c.is_ascii_digit() || c == '.')
 }
 
@@ -512,6 +576,9 @@ fn numbered_scripts(dir: &Path, command: &str) -> Vec<String> {
     let mut names: Vec<String> = fs::read_dir(dir)
         .map(|dir| dir.flatten().map(|entry| entry.file_name().to_string_lossy().into_owned()).collect())
         .unwrap_or_default();
+    if cfg!(windows) {
+        names = names.iter().filter_map(|name| name.strip_suffix(".cmd")).map(str::to_owned).collect();
+    }
     names.retain(|name| {
         name.strip_prefix(command)
             .is_some_and(|digits| !digits.is_empty() && digits.chars().all(|c| c.is_ascii_digit()))
@@ -522,7 +589,7 @@ fn numbered_scripts(dir: &Path, command: &str) -> Vec<String> {
 
 /// The IDE launcher's `bin` sits beside or in `resources/app`.
 fn is_ide_launcher(command: &Path) -> bool {
-    let real = fs::canonicalize(command).unwrap_or_else(|_| command.to_path_buf());
+    let real = dunce::canonicalize(command).unwrap_or_else(|_| command.to_path_buf());
     let Some(install) = real.parent().and_then(Path::parent) else { return false };
     let mut tail = install.components().rev().map(|c| c.as_os_str().to_string_lossy().to_lowercase());
     if tail.next().as_deref() == Some("app") && tail.next().as_deref() == Some("resources") {
@@ -535,7 +602,7 @@ fn is_ide_launcher(command: &Path) -> bool {
 /// without an IDE; both reject `--version`. Zed must also print `Zed` first. A probe still
 /// running after the timeout is accepted for Cursor (a slow first start) but not for Zed.
 fn is_editor_command(command: &Path, is_zed: bool) -> bool {
-    let mut probe = Command::new(command);
+    let mut probe = crate::process::command(command);
     probe
         .arg("--version")
         .env_remove("ELECTRON_RUN_AS_NODE")
@@ -585,7 +652,7 @@ fn is_editor_command(command: &Path, is_zed: bool) -> bool {
 /// A command with a `/` is checked as written; a bare one is searched on `PATH`.
 fn resolve_command_path(candidate: &Path) -> Option<PathBuf> {
     if candidate.components().count() > 1 || candidate.is_absolute() {
-        return is_executable(candidate).then(|| candidate.to_path_buf());
+        return crate::agent::program_file(candidate);
     }
     path_matches(&candidate.to_string_lossy()).into_iter().next()
 }
@@ -595,23 +662,11 @@ fn path_matches(name: &str) -> Vec<PathBuf> {
     let Some(path) = std::env::var_os("PATH") else { return Vec::new() };
     let mut found: Vec<PathBuf> = Vec::new();
     for dir in std::env::split_paths(&path).filter(|dir| dir.is_absolute()) {
-        let candidate = dir.join(name);
-        if is_executable(&candidate) && !found.contains(&candidate) {
-            found.push(candidate);
+        if let Some(program) = crate::agent::program_file(&dir.join(name)).filter(|program| !found.contains(program)) {
+            found.push(program);
         }
     }
     found
-}
-
-fn is_executable(path: &Path) -> bool {
-    let Ok(meta) = fs::metadata(path) else { return false };
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::PermissionsExt;
-        meta.is_file() && meta.permissions().mode() & 0o111 != 0
-    }
-    #[cfg(not(unix))]
-    meta.is_file()
 }
 
 /// Whether something is at `path`; an error other than "not found" counts as yes, so a path
@@ -739,9 +794,9 @@ mod tests {
         let exists = |p: &str| p == "/p/a.ts";
         assert_eq!(
             file_manager_launch(manager, "/p/a.ts:3", None, true, exists).unwrap(),
-            (vec!["-R".to_owned(), "/p/a.ts".to_owned()], true)
+            ("/p/a.ts".to_owned(), true)
         );
-        assert_eq!(file_manager_launch(manager, "/p/a.ts:3", None, false, exists).unwrap(), (vec!["/p/a.ts".to_owned()], false));
+        assert_eq!(file_manager_launch(manager, "/p/a.ts:3", None, false, exists).unwrap(), ("/p/a.ts".to_owned(), false));
     }
 
     #[test]

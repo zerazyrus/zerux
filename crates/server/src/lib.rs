@@ -40,6 +40,7 @@ mod mcp_apps;
 mod local_servers;
 mod methods;
 mod orchestration;
+mod os;
 mod paths;
 mod preparation;
 mod preview;

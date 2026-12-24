@@ -15,6 +15,8 @@ use tokio::io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader};
 use tokio::process::{ChildStdin, Command};
 use tokio::sync::{mpsc, oneshot, watch};
 
+use crate::process::{self, Signal};
+
 /// How long an agent told to stop gets before it is killed.
 const STOP_GRACE: Duration = Duration::from_secs(2);
 /// The end of what the agent printed to stderr, kept to explain why it stopped.
@@ -36,7 +38,7 @@ pub struct Launch {
 
 impl Launch {
     pub fn command(&self, args: &[String]) -> Command {
-        let mut command = Command::new(&self.binary);
+        let mut command = process::background(&self.binary);
         command.args(args).envs(self.env.iter().map(|(name, value)| (name, value)));
         command
     }
@@ -96,20 +98,12 @@ fn lock<T>(mutex: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
     mutex.lock().unwrap_or_else(|p| p.into_inner())
 }
 
-/// Signals the process group `group`: agents installed by npm run behind a launcher, and only
-/// the group reaches the agent itself.
-pub fn signal_group(group: Option<u32>, signal: i32) {
-    if let Some(group) = group.and_then(|id| i32::try_from(id).ok()).filter(|id| *id > 1) {
-        // SAFETY: `kill` takes plain integers and touches no memory of ours.
-        unsafe { libc::kill(-group, signal) };
-    }
-}
-
 impl Connection {
     pub fn start(launch: &Launch, cwd: &Path) -> Result<(Arc<Connection>, mpsc::UnboundedReceiver<Incoming>), Failure> {
         let mut command = launch.command(&launch.args);
-        command.current_dir(cwd).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped()).process_group(0).kill_on_drop(true);
-        let mut child = command.spawn().map_err(|error| Failure::local(format!("Could not start {}: {error}", launch.binary.display())))?;
+        command.current_dir(cwd).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped()).kill_on_drop(true);
+        // Agents installed by npm run behind a launcher, and only the job reaches the agent itself.
+        let (mut child, group) = process::spawn_group(&mut command).map_err(|error| Failure::local(format!("Could not start {}: {error}", launch.binary.display())))?;
         let (Some(stdin), Some(stdout), Some(mut stderr)) = (child.stdin.take(), child.stdout.take(), child.stderr.take()) else {
             return Err(Failure::local("The agent has no standard input or output."));
         };
@@ -163,17 +157,16 @@ impl Connection {
         });
 
         tokio::spawn(async move {
-            let group = child.id();
             tokio::select! {
                 _ = child.wait() => {}
                 // Fails once the connection is dropped, which is the signal to stop.
                 _ = async { while stopped.changed().await.is_ok() {} } => {
-                    signal_group(group, libc::SIGTERM);
+                    group.signal(Signal::Terminate);
                     let _ = tokio::time::timeout(STOP_GRACE, child.wait()).await;
                 }
             }
             // What the agent started must not outlive it.
-            signal_group(group, libc::SIGKILL);
+            group.signal(Signal::Kill);
             let _ = child.wait().await;
         });
         Ok((connection, incoming))

@@ -30,6 +30,13 @@
 - Git đọc lại 3 giây một lần, chỉ khi có người xem. Checkpoint nằm ở ref ẩn `refs/zerux/checkpoints/<thread>/<lượt>/{start,end}`, dùng index riêng nên không đụng phần đang stage.
 - Hoàn tác: agent trước, file sau; chỉ khôi phục file khi worktree là của riêng thread. PR/MR đi qua `gh`/`glab` trên máy.
 
+## Windows và Linux
+- Dừng agent và mọi thứ nó mở: Unix dùng process group, Windows dùng Job Object (`process::Group`). Không dò theo PID trên Windows: PID được dùng lại rất nhanh, và tiến trình con giữ số của cha đã tắt, nên sẽ dừng nhầm chương trình khác.
+- Windows: file vừa ghi có thể bị trình diệt virus giữ, xoá phải thử lại (`terminal::forget`). ConPTY hỏi vị trí con trỏ trước khi chạy, server tự trả lời (`process::after_first_question`). Terminal và script dự án chạy bằng PowerShell.
+- Linux: AppImage đặt biến môi trường cho thư viện của nó; `process::own_variables` gỡ ra trước khi mở chương trình của người dùng. Build trên Ubuntu 22.04 để chạy được trên bản mới hơn.
+- Mac Intel: máy arm64 link ra file x86_64 không có chữ ký sẵn, nên `release.sh` thêm `-adhoc_codesign`, thiếu thì Tauri không ký được app.
+- Chưa có: trình duyệt trong app và nhập cookie (cả hai), lệnh `zerux` và kéo thư mục vào để thêm dự án (Windows). Bản cài Windows chưa có chữ ký.
+
 ## Vỏ app
 - Chỉ trang của server trong app gọi được lệnh Tauri. Nút đóng chỉ ẩn cửa sổ, agent vẫn chạy.
 - CPU khi để yên 0,5-0,7% một nhân nhờ `keep_caret_steady` (`app/src/main.rs`): WebKit vẽ con trỏ nhấp nháy theo từng khung hình, bỏ hàm này là lên lại 5,6%.
@@ -45,7 +52,7 @@
 
 ## Chưa làm
 - PMS và SFTP. Giảm RAM về mức đã chốt.
-- Notarize; bản cho Windows, Linux và Mac Intel.
+- Notarize, ký bản Windows; trình duyệt trong app cho Windows và Linux; bản Windows/Linux cho ARM.
 - Lệnh terminal khác ngoài mở thư mục (tạo thread, quản lý dự án, chạy riêng server).
 - Trình duyệt mặc định, theme bằng file, chính sách quản trị: chờ quyết.
 - Nhỏ: theo dõi file thay đổi (hiện hỏi lại 3 giây một lần), tìm tên file có dấu lưu dạng tách dấu, hạn mức của Antigravity.
@@ -55,6 +62,8 @@
 - Khối telemetry trong Diagnostics, prompt qua link web.
 
 ## Chưa thử thật
+- Windows và Linux mới chạy trên máy GitHub (cài, mở app, chụp màn hình, test server). Chưa thử: khay hệ thống, bấm thông báo, Wayland, tự cập nhật, agent thật.
+- Mac Intel mới chạy qua Rosetta.
 - Một lượt chat với tài khoản Codex và Claude thật; mới chạy với CLI giả.
 - Thông báo macOS sau khi người dùng bấm Allow.
 - Tạo PR/MR thật từ app, nút "Revert files too", giữ ⌘Q bằng bàn phím thật, kéo thả file từ Finder.

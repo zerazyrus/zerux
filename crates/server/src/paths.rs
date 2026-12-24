@@ -23,14 +23,15 @@ pub fn write_atomically(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
 }
 
 pub fn home() -> PathBuf {
-    std::env::var_os("HOME").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/"))
+    let name = if cfg!(windows) { "USERPROFILE" } else { "HOME" };
+    std::env::var_os(name).filter(|home| !home.is_empty()).map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/"))
 }
 
 /// `~` and `~/rest` name the home folder; anything else is left as written.
 pub fn expand_home(path: &str) -> PathBuf {
     match path.strip_prefix('~') {
         Some("") => home(),
-        Some(rest) if rest.starts_with('/') => home().join(&rest[1..]),
+        Some(rest) if rest.starts_with(std::path::is_separator) => home().join(&rest[1..]),
         _ => PathBuf::from(path),
     }
 }
@@ -44,10 +45,28 @@ pub fn resolve(base: &Path, path: &Path) -> PathBuf {
                 out.pop();
             }
             Component::Normal(part) => out.push(part),
-            Component::RootDir | Component::CurDir | Component::Prefix(_) => {}
+            Component::CurDir => {}
+            // The drive on Windows, then its root.
+            Component::Prefix(_) | Component::RootDir => out.push(component),
         }
     }
     out
+}
+
+/// A path as git prints it, in the system's own separators.
+pub fn native(path: &str) -> String {
+    if cfg!(windows) { path.replace('/', "\\") } else { path.to_owned() }
+}
+
+/// The path with `/` between its parts, as the UI and git name files of a project.
+pub fn slashed(path: &Path) -> String {
+    let text = path.to_string_lossy();
+    if cfg!(windows) { text.replace('\\', "/") } else { text.into_owned() }
+}
+
+/// Whether a program or file is named by where it is, not only by its name.
+pub fn is_path(text: &str) -> bool {
+    text.contains(std::path::is_separator)
 }
 
 pub fn text(path: &Path) -> String {

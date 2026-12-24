@@ -1,13 +1,15 @@
 #!/bin/bash
-# Build a signed Zerux release on this Mac and (with --publish) ship it.
+# Build signed Zerux apps for macOS on this Mac and (with --publish) ship a release for every system.
 #
-# Releases live in this repo; the "latest" one serves the in-app updater feed (latest.json). Builds run
-# on this Mac, by hand or by its self-hosted runner (.github/workflows/release.yml): the bundle is
-# signed with the keychain identity below so macOS keychain grants survive updates.
+# Releases live in this repo; the "latest" one serves the in-app updater feed (latest.json). macOS
+# builds run on this Mac, by hand or by its self-hosted runner (.github/workflows/release.yml): the
+# bundle is signed with the keychain identity below so macOS keychain grants survive updates. The
+# Windows and Linux apps come from GitHub's machines (dist/desktop/) and get their update signature here.
 #
-#   scripts/release.sh             build and verify into dist/release/
-#   scripts/release.sh --publish   tag v<version> and push it: the runner builds and publishes
-#   scripts/release.sh --ci        what the runner does for a tag: build, verify, publish
+#   scripts/release.sh             build for macOS and verify into dist/release/
+#   scripts/release.sh --publish   tag v<version> and push it: the runners build and publish it
+#   scripts/release.sh --ci        what the runner does for a tag: build, sign, verify, publish
+#   scripts/release.sh --trial     the same for a branch trial/*, without publishing
 #
 # Version: [workspace.package] version in Cargo.toml; release notes: the "## <version>" bullets in
 # CHANGELOG.md, and the same version in ui/apps/web/package.json. Updater signing key:
@@ -20,11 +22,13 @@ IDENTITY="Apple Development: zerazyrus@gmail.com (BNNTWJD6GP)"
 KEY_FILE="$HOME/.config/zerux/updater.key"
 KEY_SERVICE=net.thezera.zerux.updater-key
 OUT=dist/release
+DESKTOP=dist/desktop
+ARCHES="aarch64 x86_64"
 
 mode=${1:-}
 case "$mode" in
-  "" | --publish | --ci) ;;
-  *) echo "usage: scripts/release.sh [--publish | --ci]" >&2; exit 2 ;;
+  "" | --publish | --ci | --trial) ;;
+  *) echo "usage: scripts/release.sh [--publish | --ci | --trial]" >&2; exit 2 ;;
 esac
 
 die() { echo "release: $*" >&2; exit 1; }
@@ -38,7 +42,7 @@ ui_v=$(jq -r .version ui/apps/web/package.json)
 [ "$ui_v" = "$v" ] || die "ui/apps/web/package.json is $ui_v, Cargo.toml is $v"
 tag="v$v"
 if [ -n "$(git status --porcelain)" ]; then
-  [ -z "$mode" ] || die "working tree not clean (commit first: the build must match the tag)"
+  [[ "$mode" != --publish && "$mode" != --ci ]] || die "working tree not clean (commit first: the build must match the tag)"
   echo "warning: working tree not clean; --publish refuses" >&2
 fi
 if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
@@ -51,7 +55,7 @@ if [ "$mode" = --publish ]; then
   if gh release view "$tag" --repo "$REPO" >/dev/null 2>&1; then die "$tag is already released; bump the version"; fi
   git rev-parse -q --verify "refs/tags/$tag" >/dev/null || git tag "$tag"
   git push origin HEAD "refs/tags/$tag"
-  echo "$tag pushed; the runner builds and publishes it: gh run watch"
+  echo "$tag pushed; the runners build and publish it: gh run watch"
   exit 0
 fi
 if [ "$mode" = --ci ]; then
@@ -64,7 +68,7 @@ key_password=$(security find-generic-password -s "$KEY_SERVICE" -w 2>/dev/null) 
   die "no keychain item '$KEY_SERVICE' (updater key password)"
 security find-identity -v -p codesigning | grep -qF "\"$IDENTITY\"" || die "signing identity not in keychain: $IDENTITY"
 command -v jq >/dev/null || die "jq is required"
-echo "Zerux $v ($(git rev-parse --short HEAD)), macOS arm64"
+echo "Zerux $v ($(git rev-parse --short HEAD)), macOS"
 
 # --- build ----------------------------------------------------------------------------------
 step "build"
@@ -73,49 +77,74 @@ scripts/crate-licenses.py
 (
   cd app
   # CI=true: lay out the dmg without driving Finder.
-  TAURI_SIGNING_PRIVATE_KEY="$(cat "$KEY_FILE")" TAURI_SIGNING_PRIVATE_KEY_PASSWORD="$key_password" \
-    CI=true cargo tauri build --config tauri.release.conf.json --features custom-protocol
+  for arch in $ARCHES; do
+    # The app cannot be signed around an unsigned `zerux-cli`, and only arm64 links come signed.
+    TAURI_SIGNING_PRIVATE_KEY="$(cat "$KEY_FILE")" TAURI_SIGNING_PRIVATE_KEY_PASSWORD="$key_password" \
+      CARGO_TARGET_X86_64_APPLE_DARWIN_RUSTFLAGS="-C link-arg=-Wl,-adhoc_codesign" \
+      CI=true cargo tauri build --target "$arch-apple-darwin" --config tauri.release.conf.json --features custom-protocol
+  done
 )
-unset key_password
 
-bundle="${CARGO_TARGET_DIR:-target}/release/bundle"
-app="$bundle/macos/Zerux.app"
-dmg="$bundle/dmg/Zerux_${v}_aarch64.dmg"
-tarball="$bundle/macos/Zerux.app.tar.gz"
-for f in "$app" "$dmg" "$tarball" "$tarball.sig"; do [ -e "$f" ] || die "missing build output $f"; done
-
-# --- verify ---------------------------------------------------------------------------------
-step "verify"
-authority=$(codesign -dv --verbose=2 "$app" 2>&1 | sed -n 's/^Authority=//p' | head -1)
-[ "$authority" = "$IDENTITY" ] || die "app signed by '$authority', expected '$IDENTITY'"
-codesign --verify --deep --strict "$app" || die "codesign --verify failed"
-echo "codesign: Authority=$authority"
-[ -f "$app/Contents/Resources/ui/index.html" ] || die "the UI is missing from the bundle"
-jq -e '[.entries[] | select(.name == "T3 Tools Inc." or .name == "tauri")] | length == 2' \
-  "$app/Contents/Resources/ui/third-party-licenses.json" >/dev/null || die "license notices are missing from the bundle"
-app_version=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")
-[ "$app_version" = "$v" ] || die "Info.plist version $app_version, expected $v"
-
-# --- collect --------------------------------------------------------------------------------
-step "collect into $OUT"
+# --- verify and collect ---------------------------------------------------------------------
 rm -rf "$OUT" && mkdir -p "$OUT"
-cp "$dmg" "$OUT/Zerux-macos-arm64.dmg"
-cp "$tarball" "$OUT/Zerux-macos-arm64.app.tar.gz"
-cp "$tarball.sig" "$OUT/Zerux-macos-arm64.app.tar.gz.sig"
 base="https://github.com/$REPO/releases/download/$tag"
-jq -n --arg v "$v" --arg notes "$notes" --arg date "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
-  --arg url "$base/Zerux-macos-arm64.app.tar.gz" --rawfile sig "$OUT/Zerux-macos-arm64.app.tar.gz.sig" \
-  '{version: $v, notes: $notes, pub_date: $date, platforms: {"darwin-aarch64": {signature: $sig, url: $url}}}' \
-  >"$OUT/latest.json"
+platforms='{}'
+# An update of system $1 (as the updater names it) is $OUT/$2, whose signature lies beside it.
+offer() {
+  platforms=$(jq --arg system "$1" --arg url "$base/$2" --rawfile sig "$OUT/$2.sig" '.[$system] = {signature: $sig, url: $url}' <<<"$platforms")
+}
+
+for arch in $ARCHES; do
+  step "verify and collect macOS $arch"
+  bundle="${CARGO_TARGET_DIR:-target}/$arch-apple-darwin/release/bundle"
+  app="$bundle/macos/Zerux.app"
+  case $arch in aarch64) short=arm64 dmg="$bundle/dmg/Zerux_${v}_aarch64.dmg" ;; *) short=x64 dmg="$bundle/dmg/Zerux_${v}_x64.dmg" ;; esac
+  tarball="$bundle/macos/Zerux.app.tar.gz"
+  for f in "$app" "$dmg" "$tarball" "$tarball.sig"; do [ -e "$f" ] || die "missing build output $f"; done
+  authority=$(codesign -dv --verbose=2 "$app" 2>&1 | sed -n 's/^Authority=//p' | head -1)
+  [ "$authority" = "$IDENTITY" ] || die "app signed by '$authority', expected '$IDENTITY'"
+  codesign --verify --deep --strict "$app" || die "codesign --verify failed"
+  [ "$(lipo -archs "$app/Contents/MacOS/zerux")" = "${short/x64/x86_64}" ] || die "$app is not built for $arch"
+  [ -f "$app/Contents/Resources/ui/index.html" ] || die "the UI is missing from the bundle"
+  jq -e '[.entries[] | select(.name == "T3 Tools Inc." or .name == "tauri")] | length == 2' \
+    "$app/Contents/Resources/ui/third-party-licenses.json" >/dev/null || die "license notices are missing from the bundle"
+  app_version=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")
+  [ "$app_version" = "$v" ] || die "Info.plist version $app_version, expected $v"
+  cp "$dmg" "$OUT/Zerux-macos-$short.dmg"
+  cp "$tarball" "$OUT/Zerux-macos-$short.app.tar.gz"
+  cp "$tarball.sig" "$OUT/Zerux-macos-$short.app.tar.gz.sig"
+  offer "darwin-$arch" "Zerux-macos-$short.app.tar.gz"
+done
+
+if [ -n "$mode" ]; then
+  step "sign the Windows and Linux builds"
+  cp "$DESKTOP"/* "$OUT/"
+  for pair in windows-x86_64:Zerux-windows-x64-setup.exe linux-x86_64:Zerux-linux-x64.AppImage; do
+    file=${pair#*:}
+    [ -f "$OUT/$file" ] || die "missing $DESKTOP/$file"
+    # The version goes into the signature: the app refuses an update signed for another one.
+    TAURI_SIGNING_PRIVATE_KEY="$(cat "$KEY_FILE")" TAURI_SIGNING_PRIVATE_KEY_PASSWORD="$key_password" \
+      cargo tauri signer sign --app-version "$v" "$OUT/$file" >/dev/null
+    offer "${pair%%:*}" "$file"
+  done
+fi
+unset key_password
+jq -n --arg v "$v" --arg notes "$notes" --arg date "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --argjson platforms "$platforms" \
+  '{version: $v, notes: $notes, pub_date: $date, platforms: $platforms}' >"$OUT/latest.json"
 (cd "$OUT" && ls -l | awk 'NR > 1 {printf "  %-36s %10s bytes  (%.1f MB)\n", $9, $5, $5 / 1048576}')
 
 # --- publish --------------------------------------------------------------------------------
 title="Zerux $v"
-body="Zerux $v for macOS 13.3 or later on Apple Silicon: download Zerux-macos-arm64.dmg.
+body="$notes
 
-$notes
+| System | Download |
+|---|---|
+| macOS 13.3 or later, Apple Silicon | Zerux-macos-arm64.dmg |
+| macOS 13.3 or later, Intel | Zerux-macos-x64.dmg |
+| Windows 10 or 11, x64 | Zerux-windows-x64-setup.exe |
+| Linux x64 | Zerux-linux-x64.AppImage (updates itself) or Zerux-linux-x64.deb |
 
-First launch: the app is not notarized by Apple, so macOS blocks it. Drag it to Applications, open it once, then choose System Settings > Privacy & Security > Open Anyway. Updates inside the app do not need this."
+First launch on macOS: the app is not notarized by Apple, so macOS blocks it. Drag it to Applications, open it once, then choose System Settings > Privacy & Security > Open Anyway. On Windows the installer is not signed: in the SmartScreen window choose More info > Run anyway. Updates inside the app need neither."
 [ "$mode" = --ci ] || exit 0
 
 step "publish"

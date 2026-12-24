@@ -424,7 +424,7 @@ mod tests {
 
     fn project() -> (tempfile::TempDir, PathBuf) {
         let dir = tempfile::tempdir().unwrap();
-        let root = fs::canonicalize(dir.path()).unwrap();
+        let root = dunce::canonicalize(dir.path()).unwrap();
         fs::create_dir_all(root.join("src/ui")).unwrap();
         fs::create_dir_all(root.join("target")).unwrap();
         fs::write(root.join(".gitignore"), "target/\n").unwrap();
@@ -433,7 +433,7 @@ mod tests {
         fs::write(root.join("src/chào.txt"), format!("😀 xin chào\n{}main\n", "x".repeat(600))).unwrap();
         fs::write(root.join("target/main.rs"), "fn main() {}").unwrap();
         fs::write(root.join("data.bin"), b"main\0").unwrap();
-        std::process::Command::new("git").args(["init", "-q"]).current_dir(&root).status().unwrap();
+        crate::process::command("git").args(["init", "-q"]).current_dir(&root).status().unwrap();
         (dir, root)
     }
 

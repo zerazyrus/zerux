@@ -1,5 +1,5 @@
-//! The `zerux` command on PATH: a link to `zerux-cli`, which ships beside the app's own binary.
-//! macOS only.
+//! The `zerux` command on PATH: a link to `zerux-cli`, which ships beside the app's own binary. On
+//! Linux a link to the AppImage, which is that command when a terminal runs it.
 
 use std::ffi::OsStr;
 use std::io::Write;
@@ -48,25 +48,44 @@ fn same_file(a: &Path, b: &Path) -> bool {
     matches!((a.canonicalize(), b.canonicalize()), (Ok(a), Ok(b)) if a == b)
 }
 
-/// A link some Zerux app made, even one whose app is gone.
-fn is_our_link(link: &Path) -> bool {
-    fs::read_link(link).is_ok_and(|target| target.file_name() == Some(OsStr::new(LAUNCHER)))
+/// What the command links to; none when this copy of the app has nothing to link.
+#[cfg(target_os = "macos")]
+pub fn launcher() -> Option<PathBuf> {
+    Some(env::current_exe().ok()?.with_file_name(LAUNCHER))
+}
+
+/// `current_exe` is inside the AppImage's mount, which goes with the app.
+#[cfg(target_os = "linux")]
+pub fn launcher() -> Option<PathBuf> {
+    env::var_os("APPIMAGE").map(PathBuf::from)
+}
+
+/// Named as a Zerux app names what it links to.
+fn is_launcher(target: &Path) -> bool {
+    let name = target.file_name().unwrap_or_default();
+    let lower = name.to_string_lossy().to_lowercase();
+    name == OsStr::new(LAUNCHER) || lower.starts_with("zerux") && lower.ends_with(".appimage")
 }
 
 impl Cli {
     async fn new() -> Result<Self, String> {
-        let exe = env::current_exe().map_err(|error| error.to_string())?;
+        let launcher = launcher().ok_or("This copy of Zerux has no zerux command to install.")?;
         let home = PathBuf::from(env::var_os("HOME").ok_or("No home folder.")?);
         let path = zerux_server::login_path().await.map(|path| env::split_paths(&path).collect()).unwrap_or_default();
         let shell = env::var("SHELL").unwrap_or_else(|_| "/bin/zsh".into());
         let zdotdir = shell.ends_with("/zsh").then(|| env::var_os("ZDOTDIR").map_or_else(|| home.clone(), PathBuf::from));
-        Ok(Cli { launcher: exe.with_file_name(LAUNCHER), home, path, zdotdir })
+        Ok(Cli { launcher, home, path, zdotdir })
+    }
+
+    /// A link some Zerux app made, even one whose app is gone.
+    fn is_our_link(&self, link: &Path) -> bool {
+        fs::read_link(link).is_ok_and(|target| target == self.launcher || is_launcher(&target))
     }
 
     /// The link of ours that exists, whichever app it leads to.
     fn link(&self) -> Option<PathBuf> {
         let user = USER_DIRS.iter().map(|dir| self.home.join(dir));
-        user.chain(SYSTEM_DIRS.iter().map(PathBuf::from)).map(|dir| dir.join(COMMAND)).find(|link| is_our_link(link))
+        user.chain(SYSTEM_DIRS.iter().map(PathBuf::from)).map(|dir| dir.join(COMMAND)).find(|link| self.is_our_link(link))
     }
 
     fn first_on_path(&self) -> Option<PathBuf> {
@@ -126,7 +145,7 @@ impl Cli {
     /// Links `link` to the launcher. Replaces a link of ours, never anything else.
     fn put(&self, link: &Path) -> io::Result<()> {
         fs::create_dir_all(link.parent().unwrap_or(Path::new("/")))?;
-        if is_our_link(link) {
+        if self.is_our_link(link) {
             fs::remove_file(link)?;
         }
         std::os::unix::fs::symlink(&self.launcher, link)

@@ -26,6 +26,7 @@ const IMPORT_WAIT: Duration = Duration::from_secs(30);
 
 /// Installs or updates ckit, then sets OMP up unless an earlier run did: the hook is
 /// what `ckit harness global` leaves. ckit fetches with git, which a new Mac only has a stub of.
+#[cfg(unix)]
 const SET_UP: &str = r#"set -e
 if [ "$(uname)" = Darwin ] && ! xcode-select -p >/dev/null 2>&1; then
   xcode-select --install || true
@@ -46,19 +47,48 @@ if [ -n "${CKIT_GATEWAY_URL:-}" ]; then
 fi
 "#;
 
+#[cfg(windows)]
+const SET_UP: &str = r#"$ErrorActionPreference = 'Stop'
+function Run { & $args[0] @($args | Select-Object -Skip 1); if ($LASTEXITCODE) { exit $LASTEXITCODE } }
+if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
+  Write-Host 'Install Git for Windows from https://git-scm.com, then sign in again.'
+  exit 1
+}
+if (Get-Command ckit -ErrorAction SilentlyContinue) {
+  Run ckit up
+} else {
+  Invoke-RestMethod https://raw.githubusercontent.com/dante241/ckit_agent/main/install.ps1 | Invoke-Expression
+}
+if (-not (Test-Path "$HOME\.omp\agent\hooks\pre\ckit-recall.ts")) {
+  Run ckit setup --no-profile
+  Run ckit harness global
+}
+if ($env:CKIT_GATEWAY_URL) {
+  Run ckit harness gateway url $env:CKIT_GATEWAY_URL
+}
+"#;
+
+/// Where ckit's installer puts it.
+fn ckit_folder(home: &Path) -> PathBuf {
+    match std::env::var_os("LOCALAPPDATA").filter(|_| cfg!(windows)) {
+        Some(local) => PathBuf::from(local).join("Programs").join("ckit"),
+        None => home.join(".local/bin"),
+    }
+}
+
 /// Whether the model `slug` of OMP's runs on the gateway.
 pub fn serves(slug: &Value) -> bool {
     slug.as_str().and_then(|slug| slug.split_once('/')).is_some_and(|(vendor, _)| VENDORS.iter().any(|(id, _)| *id == vendor))
 }
 
 fn home(env: &[(String, OsString)]) -> Option<PathBuf> {
-    env.iter().rev().find(|(name, _)| name == "HOME").map(|(_, value)| value.clone()).or_else(|| std::env::var_os("HOME")).map(PathBuf::from)
+    env.iter().rev().find(|(name, _)| name == "HOME").map(|(_, value)| value.clone()).map(PathBuf::from).or_else(|| Some(crate::paths::home()))
 }
 
 /// ckit, where its installer puts it, if it has set OMP up for the gateway.
 pub fn ckit(env: &[(String, OsString)]) -> Option<PathBuf> {
     let home = home(env)?;
-    Some(home.join(".local/bin/ckit")).filter(|ckit| ckit.is_file() && home.join(EXTENSION).is_file())
+    Some(ckit_folder(&home).join(format!("ckit{}", std::env::consts::EXE_SUFFIX))).filter(|ckit| ckit.is_file() && home.join(EXTENSION).is_file())
 }
 
 /// The gateway's address in the extension ckit wrote.
@@ -114,7 +144,7 @@ pub async fn limits(state: &State, id: &str) -> Option<Value> {
 /// Gives OMP the key through its own import, off the command line where others could read it.
 async fn import(launch: &Launch, key: &str) -> Result<(), String> {
     let credentials: Vec<Value> = VENDORS.iter().map(|(id, _)| json!({ "provider": id, "credential": { "type": "api_key", "key": key, "source": "login" } })).collect();
-    let mut command = tokio::process::Command::new(&launch.binary);
+    let mut command = crate::process::background(&launch.binary);
     command.args(["auth", "import", "-"]).envs(launch.env.iter().map(|(name, value)| (name, value)));
     command.stdin(Stdio::piped()).stdout(Stdio::null()).stderr(Stdio::piped()).kill_on_drop(true);
     let run = async {
@@ -133,12 +163,15 @@ async fn import(launch: &Launch, key: &str) -> Result<(), String> {
 fn set_up(launch: &Launch, home: &Path, address: Option<&str>) -> Launch {
     let mut env = launch.env.clone();
     let path = env.iter().rev().find(|(name, _)| name == "PATH").map(|(_, path)| path.clone()).or_else(|| std::env::var_os("PATH")).unwrap_or_default();
-    let first = launch.binary.parent().map(Path::to_owned).into_iter().chain([home.join(".local/bin"), home.join(".bun/bin")]);
+    let first = launch.binary.parent().map(Path::to_owned).into_iter().chain([ckit_folder(home), home.join(".local/bin"), home.join(".bun/bin")]);
     if let Ok(path) = std::env::join_paths(first.chain(std::env::split_paths(&path))) {
         env.push(("PATH".to_owned(), path));
     }
     if let Some(address) = address {
         env.push(("CKIT_GATEWAY_URL".to_owned(), address.into()));
+    }
+    if cfg!(windows) {
+        return Launch { binary: "powershell.exe".into(), args: crate::process::powershell(SET_UP), env };
     }
     Launch { binary: "/bin/sh".into(), args: vec!["-c".to_owned(), SET_UP.to_owned()], env }
 }

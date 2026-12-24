@@ -1,0 +1,135 @@
+//! What only macOS does, or does its own way. `other.rs` has the same interface.
+
+use std::path::Path;
+use std::sync::{Arc, LazyLock};
+
+use objc2::runtime::AnyObject;
+use objc2::{MainThreadMarker, sel};
+use objc2_app_kit::{NSApplication, NSPasteboard, NSPasteboardNameDrag, NSPasteboardTypeFileURL, NSPasteboardTypePNG};
+use objc2_foundation::{
+    NSArgumentDomain, NSBundle, NSData, NSLocale, NSMutableDictionary, NSNumber, NSURL, NSUserDefaults, ns_string,
+};
+use tauri::{App, AppHandle, Builder, LogicalPosition, RunEvent, TitleBarStyle, WebviewWindow, WebviewWindowBuilder, Wry};
+use zerux_server::Server;
+
+use crate::{activation, desktop, menu, preview};
+
+/// As the UI names it (`getClientPlatform`).
+pub const PLATFORM: &str = "darwin";
+pub const COMMANDS: &[&str] = &include!("../../commands_macos.rs");
+/// Defines `installPlatform` for `bridge.js`.
+pub const SCRIPT: &str = concat!(include_str!("../preview.js"), include_str!("macos.js"));
+
+/// Notifications and updates need the app bundle.
+pub static INSTALLED: LazyLock<bool> = LazyLock::new(|| NSBundle::mainBundle().bundlePath().to_string().ends_with(".app"));
+
+/// WebKit animates a blinking caret frame by frame, which costs an idle window about 5% of a core.
+/// Its accessibility setting for a steady caret is turned on for this process only: the argument
+/// domain lives in memory, so nothing is written to the user's settings.
+pub fn prepare() {
+    let defaults = NSUserDefaults::standardUserDefaults();
+    // SAFETY: a constant string of Foundation, and a dictionary of property-list values.
+    unsafe {
+        let domain = NSMutableDictionary::dictionaryWithDictionary(&defaults.volatileDomainForName(NSArgumentDomain));
+        domain.insert(ns_string!("PrefersNonBlinkingCursorIndicator"), &NSNumber::new_bool(true));
+        defaults.setVolatileDomain_forName(&domain, NSArgumentDomain);
+    }
+}
+
+pub fn configure(builder: Builder<Wry>) -> Builder<Wry> {
+    builder.manage(menu::Quit::default()).menu(menu::build).on_menu_event(menu::run)
+}
+
+pub fn serve(app: &AppHandle, server: &Server) {
+    let _ = server.browser.set(Arc::new(preview::agent::Driver(app.clone())));
+}
+
+pub fn dress<'a>(window: WebviewWindowBuilder<'a, Wry, App>) -> WebviewWindowBuilder<'a, Wry, App> {
+    window
+        .title_bar_style(TitleBarStyle::Overlay)
+        .hidden_title(true)
+        // Centered in the UI's 52 px top bar.
+        .traffic_light_position(LogicalPosition::new(16.0, 28.0))
+}
+
+pub fn opened(window: &WebviewWindow) -> tauri::Result<()> {
+    preview::start(window)
+}
+
+/// Whether a closed window can come back; the Dock icon brings it.
+pub fn stays_open(_app: &AppHandle) -> bool {
+    true
+}
+
+/// Another copy was started, and quit in favour of this one.
+pub fn started_again(app: &AppHandle, _args: Vec<String>, _cwd: &Path) {
+    desktop::reveal(app);
+}
+
+pub fn on_run(app: &AppHandle, event: RunEvent) {
+    match event {
+        RunEvent::Reopen { has_visible_windows: false, .. } => desktop::reveal(app),
+        RunEvent::Opened { urls } => activation::open(app, urls.iter().filter_map(|url| url.to_file_path().ok())),
+        _ => {}
+    }
+}
+
+/// Whether the `zerux` command can be put on PATH.
+pub fn has_command() -> bool {
+    true
+}
+
+/// The system's locale, when the page cannot tell it.
+pub fn locale() -> Option<String> {
+    NSLocale::currentLocale().localeIdentifier().to_string().split('@').next().map(|tag| tag.replace('_', "-"))
+}
+
+/// Likewise its languages, most preferred first.
+pub fn languages() -> Option<Vec<String>> {
+    Some(NSLocale::preferredLanguages().iter().map(|tag| tag.to_string()).collect())
+}
+
+/// The Dock icon's count.
+pub fn badge(window: &WebviewWindow, count: Option<i64>, _image: Option<String>) -> tauri::Result<()> {
+    window.set_badge_count(count)
+}
+
+pub fn open_url(url: &str) -> bool {
+    std::process::Command::new("open").arg(url).status().is_ok_and(|status| status.success())
+}
+
+pub fn write_clipboard_png(png: &[u8]) -> Result<(), String> {
+    let pasteboard = NSPasteboard::generalPasteboard();
+    pasteboard.clearContents();
+    // SAFETY: a constant of the framework.
+    let written = pasteboard.setData_forType(Some(&NSData::with_bytes(png)), unsafe { NSPasteboardTypePNG });
+    if written { Ok(()) } else { Err("The clipboard refused the image".into()) }
+}
+
+/// Opens the one pane the UI sends people to: Privacy & Security, Full Disk Access.
+#[tauri::command(async)]
+pub fn open_system_settings() -> bool {
+    open_url("x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_AllFiles")
+}
+
+/// Pastes the clipboard's plain text where the cursor is.
+#[tauri::command]
+pub fn paste_as_text() {
+    let Some(main) = MainThreadMarker::new() else { return };
+    // SAFETY: WebKit's web view implements this action; without a responder nothing happens.
+    unsafe { NSApplication::sharedApplication(main).sendAction_to_from(sel!(pasteAsPlainText:), None, None::<&AnyObject>) };
+}
+
+/// The files being dragged over the window.
+#[tauri::command]
+pub fn dragged_paths() -> Vec<String> {
+    // SAFETY: constants of the framework.
+    let (drag, file_url) = unsafe { (NSPasteboardNameDrag, NSPasteboardTypeFileURL) };
+    let Some(items) = NSPasteboard::pasteboardWithName(drag).pasteboardItems() else { return Vec::new() };
+    items
+        .iter()
+        .filter_map(|item| item.stringForType(file_url))
+        .filter_map(|url| NSURL::URLWithString(&url)?.path())
+        .map(|path| path.to_string())
+        .collect()
+}

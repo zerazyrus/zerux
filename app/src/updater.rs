@@ -16,7 +16,7 @@ use tauri::{AppHandle, Manager, Url};
 use tauri_plugin_dialog::{DialogExt, MessageDialogButtons, MessageDialogKind};
 use tauri_plugin_updater::{Update, UpdaterExt};
 
-use crate::{desktop, notifications};
+use crate::{desktop, system};
 
 const FEED_OVERRIDE: &str = "ZERUX_UPDATE_URL";
 const FIRST_CHECK: Duration = Duration::from_secs(15);
@@ -154,7 +154,7 @@ fn now() -> String {
 }
 
 pub fn start(app: &AppHandle) {
-    let enabled = *notifications::IN_BUNDLE;
+    let enabled = *system::INSTALLED;
     app.manage(Updates {
         state: Mutex::new(UpdateState::new(app.package_info().version.to_string(), enabled)),
         found: Mutex::default(),
@@ -271,7 +271,7 @@ async fn download(app: &AppHandle) -> bool {
     }
 }
 
-/// Replaces the app bundle and starts the new version. Returns only when that failed.
+/// Replaces the app and starts the new version. Returns only when that failed.
 async fn install(app: &AppHandle) {
     let updates = app.state::<Updates>();
     let update = updates.found.lock().unwrap().clone();

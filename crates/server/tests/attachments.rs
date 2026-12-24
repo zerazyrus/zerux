@@ -12,10 +12,10 @@ const PNG: &[u8] = b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR\0\0\0\x01\0\0\0\x01\x08\x06\0
 #[tokio::test]
 async fn an_attached_image_reaches_the_agent_and_its_text_is_found() {
     let (server, dir) = start().await;
-    let project = dir.path().canonicalize().unwrap().join("project");
+    let project = dunce::canonicalize(dir.path()).unwrap().join("project");
     std::fs::create_dir_all(&project).unwrap();
     let mut ws = connect(&server, "").await;
-    let agents = json!({ "claudeAgent": { "driver": "claudeAgent", "config": { "binaryPath": format!("{}/tests/fake_claude.py", env!("CARGO_MANIFEST_DIR")) } } });
+    let agents = json!({ "claudeAgent": { "driver": "claudeAgent", "config": { "binaryPath": common::fake("fake_claude.py") } } });
     ok(&mut ws, 1, "server.updateSettings", json!({ "patch": { "providerInstances": agents } })).await;
     ok(&mut ws, 2, "projects.mutate", json!({ "type": "project.create", "commandId": "p", "projectId": "p1", "title": "Demo", "workspaceRoot": project })).await;
 

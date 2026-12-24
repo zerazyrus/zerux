@@ -96,16 +96,15 @@ fn aged(rules: &Value, threads: &[&Value], at: i64) -> Option<String> {
 
 /// Bytes on disk of a folder's files, not following links.
 fn size(folder: &Path) -> u64 {
-    use std::os::unix::fs::MetadataExt;
     let (mut total, mut next) = (0, vec![folder.to_owned()]);
     while let Some(folder) = next.pop() {
         for entry in std::fs::read_dir(folder).into_iter().flatten().flatten() {
             let Ok(meta) = entry.metadata() else { continue };
             if meta.is_dir() {
                 next.push(entry.path());
-            } else if meta.nlink() == 1 {
+            } else {
                 // A file linked elsewhere, as pnpm's are, stays on disk.
-                total += meta.blocks() * 512;
+                total += crate::os::own_bytes(&meta);
             }
         }
     }
@@ -185,6 +184,7 @@ async fn clean(state: &State, folder: &Path, repo: &Path, threads: &[&Value], ru
     if let Some(files) = local_files(folder, keep).await? {
         return Ok(kept(files));
     }
+    state.claude.leave(folder).await;
     let text = paths::text(folder);
     let mut args = vec!["worktree", "remove"];
     if keep == "tracked-changes" {
@@ -216,7 +216,7 @@ fn delete_before(folder: &Path, limit: std::time::SystemTime) -> (u64, u64, Opti
 async fn sweep(state: &Arc<State>, trigger: &str) -> Value {
     let _one = state.storage.sweeping.lock().await;
     let started = now();
-    let root = std::fs::canonicalize(vcs::worktrees_dir(state)).ok();
+    let root = dunce::canonicalize(vcs::worktrees_dir(state)).ok();
     let mut entries: Vec<Value> = Vec::new();
     let threads = state.projects.store.worktree_threads().unwrap_or_else(|error| {
         entries.push(json!({ "kind": "worktree", "outcome": "failed", "reason": error.to_string(), "path": null, "projectPath": null, "threadId": null, "threadTitle": null, "bytes": null, "files": null }));
@@ -225,7 +225,7 @@ async fn sweep(state: &Arc<State>, trigger: &str) -> Value {
     let mut folders: BTreeMap<PathBuf, Vec<&Value>> = BTreeMap::new();
     for thread in &threads {
         // Only folders Zerux made, and that are there.
-        let folder = thread["worktreePath"].as_str().and_then(|path| std::fs::canonicalize(path).ok());
+        let folder = thread["worktreePath"].as_str().and_then(|path| dunce::canonicalize(path).ok());
         if let Some(folder) = folder.filter(|folder| root.as_ref().is_some_and(|root| folder.starts_with(root) && folder != root)) {
             folders.entry(folder).or_default().push(thread);
         }
@@ -327,7 +327,7 @@ mod tests {
         let old = dir.path().join("old.png");
         std::fs::write(&old, "1234").unwrap();
         let day = std::time::SystemTime::now() - Duration::from_secs(24 * 60 * 60);
-        std::fs::File::open(&old).unwrap().set_modified(day - Duration::from_secs(60)).unwrap();
+        std::fs::File::options().write(true).open(&old).unwrap().set_modified(day - Duration::from_secs(60)).unwrap();
         std::fs::write(dir.path().join("new.png"), "1").unwrap();
         assert_eq!(delete_before(dir.path(), day), (1, 4, None));
         assert!(!old.exists() && dir.path().join("new.png").exists());

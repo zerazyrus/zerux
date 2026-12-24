@@ -52,7 +52,7 @@ fn answer(state: &State, tag: &str, payload: &Value) -> Result<Value, Value> {
         "orchestration.getWorktreeThreadIds" => {
             let real = |path: &str| -> PathBuf {
                 let path = paths::resolve(&state.options.cwd, &paths::expand_home(path.trim()));
-                path.canonicalize().unwrap_or(path)
+                dunce::canonicalize(&path).unwrap_or(path)
             };
             let folder = real(payload["worktreePath"].as_str().unwrap_or_default());
             let is_inside = |thread: &&Value| thread["worktreePath"].as_str().is_some_and(|path| Path::new(path).starts_with(&folder) || real(path).starts_with(&folder));

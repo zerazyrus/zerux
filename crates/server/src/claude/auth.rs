@@ -1,8 +1,9 @@
 //! Signing Claude in and out: `claude auth login` runs the sign-in and keeps owning its
-//! credentials. Its link is caught through `BROWSER` (a script that writes it to a file); the
-//! browser either returns to the CLI's localhost page by itself, or the user pastes the code from
+//! credentials. Its link is caught through `BROWSER` (a script that writes it to a file), and on
+//! Windows, where the CLI opens the browser itself, read from what it prints; the browser either returns to the CLI's localhost page by itself, or the user pastes the code from
 //! claude.ai, which goes to the CLI's stdin.
 
+#[cfg(unix)]
 use std::path::PathBuf;
 use std::process::Stdio;
 use std::sync::Arc;
@@ -67,16 +68,17 @@ pub async fn logout(state: &Arc<State>, instance: &str) -> Result<Value, Value> 
 }
 
 /// A folder of its own for one sign-in: the `BROWSER` script and the link it writes.
+#[cfg(unix)]
 struct Scratch(PathBuf);
 
+#[cfg(unix)]
 impl Scratch {
     fn new(flow_id: &str) -> std::io::Result<Scratch> {
-        use std::os::unix::fs::PermissionsExt;
         let dir = std::env::temp_dir().join(format!("zerux-claude-login-{flow_id}"));
         std::fs::create_dir_all(&dir)?;
         let script = dir.join("browser.sh");
         std::fs::write(&script, "#!/bin/sh\nprintf '%s' \"$1\" > \"$(dirname \"$0\")/link.tmp\" && mv \"$(dirname \"$0\")/link.tmp\" \"$(dirname \"$0\")/link\"\n")?;
-        std::fs::set_permissions(&script, std::fs::Permissions::from_mode(0o700))?;
+        crate::os::make_executable(&script)?;
         Ok(Scratch(dir))
     }
 
@@ -89,6 +91,7 @@ impl Scratch {
     }
 }
 
+#[cfg(unix)]
 impl Drop for Scratch {
     fn drop(&mut self) {
         let _ = std::fs::remove_dir_all(&self.0);
@@ -99,8 +102,27 @@ fn is_sign_in_link(url: &str) -> bool {
     url.starts_with("https://") || url.starts_with("http://")
 }
 
-/// Waits for the link the CLI hands to `BROWSER`.
+#[cfg(windows)]
+struct Scratch;
+
+/// Waits for the link the CLI hands out.
 async fn link(scratch: &Scratch, child: &mut tokio::process::Child) -> Result<String, String> {
+    #[cfg(windows)]
+    let found = async {
+        use tokio::io::{AsyncBufReadExt, BufReader};
+        let Scratch = scratch;
+        let mut lines = BufReader::new(child.stdout.take().expect("piped stdout")).lines();
+        while let Ok(Some(line)) = lines.next_line().await {
+            if let Some(link) = line.split_whitespace().find(|word| is_sign_in_link(word)) {
+                let link = link.to_owned();
+                // Read on, or the CLI could not print the rest.
+                tokio::spawn(async move { while let Ok(Some(_)) = lines.next_line().await {} });
+                return Ok(link);
+            }
+        }
+        Err("Claude stopped before giving a sign-in link. Start again.".to_owned())
+    };
+    #[cfg(unix)]
     let found = async {
         loop {
             if let Some(link) = scratch.link() {
@@ -118,12 +140,16 @@ async fn link(scratch: &Scratch, child: &mut tokio::process::Child) -> Result<St
 /// Runs `claude auth login`. True once it says sign-in worked.
 async fn login(state: &Arc<State>, claude: &Instance, flow_id: &str, console: bool, mut cancelled: watch::Receiver<bool>) -> Result<bool, String> {
     let mut command = instances::program(state, &claude.id).await?.command();
+    #[cfg(unix)]
     let scratch = Scratch::new(flow_id).map_err(|e| format!("Could not prepare the sign-in: {e}"))?;
+    #[cfg(windows)]
+    let scratch = Scratch;
+    #[cfg(unix)]
+    command.env("BROWSER", scratch.script());
     command
         .args(["auth", "login", if console { "--console" } else { "--claudeai" }])
-        .env("BROWSER", scratch.script())
         .stdin(Stdio::piped())
-        .stdout(Stdio::null())
+        .stdout(if cfg!(windows) { Stdio::piped() } else { Stdio::null() })
         .stderr(Stdio::null())
         .kill_on_drop(true);
     let mut child = command.spawn().map_err(|e| format!("Could not start Claude: {e}"))?;

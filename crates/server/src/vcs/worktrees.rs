@@ -199,7 +199,7 @@ pub async fn discard(cwd: &Path, path: &Path) -> Result<(), String> {
 /// Runs git and hands `line` each line and each redraw of its progress. The error is the end of
 /// what it printed.
 async fn watched(cwd: &Path, args: &[&str], stdin: Option<&str>, line: &(dyn Fn(&str) -> bool + Send + Sync)) -> Result<(), String> {
-    let mut command = tokio::process::Command::new("git");
+    let mut command = crate::process::background("git");
     command
         .args(args)
         .current_dir(cwd)
@@ -331,7 +331,7 @@ pub async fn create(request: &Request<'_>, worktrees_dir: &Path, report: Report<
     let sparse = sparse_patterns(cwd, request.start).await?;
     let folder = match request.path {
         Some(path) => cwd.join(path),
-        None => super::refs::worktree_folder(worktrees_dir, &std::fs::canonicalize(cwd).unwrap_or_else(|_| cwd.to_owned()), common_dir.trim(), target),
+        None => super::refs::worktree_folder(worktrees_dir, &dunce::canonicalize(cwd).unwrap_or_else(|_| cwd.to_owned()), common_dir.trim(), target),
     };
     if let Some(parent) = folder.parent() {
         std::fs::create_dir_all(parent).map_err(|error| refuse(cwd, format!("Could not create {}: {error}", parent.display())))?;

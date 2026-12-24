@@ -14,7 +14,7 @@ use sha2::{Digest, Sha256};
 
 use super::rpc::Launch;
 use crate::providers::download;
-use crate::{State, agent, paths};
+use crate::{State, agent, os, paths};
 
 const REGISTRY_URL: &str = "https://cdn.agentclientprotocol.com/registry/v1/latest/registry.json";
 const FRESH: Duration = Duration::from_secs(5 * 60);
@@ -35,7 +35,14 @@ pub fn error(reason: &str, message: impl Into<String>) -> Value {
 }
 
 fn platform() -> &'static str {
-    if cfg!(target_arch = "aarch64") { "darwin-aarch64" } else { "darwin-x86_64" }
+    match (std::env::consts::OS, std::env::consts::ARCH) {
+        ("macos", "aarch64") => "darwin-aarch64",
+        ("macos", _) => "darwin-x86_64",
+        ("linux", "aarch64") => "linux-aarch64",
+        ("linux", _) => "linux-x86_64",
+        (_, "aarch64") => "windows-aarch64",
+        _ => "windows-x86_64",
+    }
 }
 
 pub fn is_id(id: &str) -> bool {
@@ -77,7 +84,7 @@ fn launch_of(record: &Value) -> Launch {
 }
 
 async fn run(program: &Path, args: &[&str], cwd: &Path, what: &str) -> Result<(), String> {
-    let mut command = tokio::process::Command::new(program);
+    let mut command = crate::process::background(program);
     command.args(args).current_dir(cwd).stdin(Stdio::null()).kill_on_drop(true);
     if let Some(path) = agent::login_path().await {
         command.env("PATH", path);
@@ -104,7 +111,7 @@ fn npm_program(folder: &Path, name: &str) -> Option<PathBuf> {
         _ => return None,
     };
     let program = folder.join("node_modules/.bin").join(command);
-    program.is_file().then_some(program)
+    agent::program_file(&program)
 }
 
 /// `@scope/name@1.2.3` without its version.
@@ -252,9 +259,7 @@ async fn archive(state: &State, release: &Value, folder: &Path) -> Made {
     let program = folder.join(command);
     let path = url.split(['?', '#']).next().unwrap_or_default().to_lowercase();
     if [".zip", ".tar.gz", ".tgz", ".tar.bz2", ".tbz2", ".tar.xz", ".tar"].iter().any(|end| path.ends_with(end)) {
-        // macOS's tar reads zip files too, and keeps every entry inside the folder.
-        let args = ["-xf", ".download"];
-        run(Path::new("/usr/bin/tar"), &args, folder, "Unpacking the agent").await.map_err(|cause| error("archive_invalid", cause))?;
+        unpack(&packed, folder, path.ends_with(".zip")).await.map_err(|cause| error("archive_invalid", cause))?;
         std::fs::remove_file(&packed).map_err(disk)?;
     } else {
         // The program itself.
@@ -263,11 +268,22 @@ async fn archive(state: &State, release: &Value, folder: &Path) -> Made {
         }
         std::fs::rename(&packed, &program).map_err(disk)?;
     }
-    let real = program.canonicalize().ok().filter(|real| real.is_file() && folder.canonicalize().is_ok_and(|folder| real.starts_with(folder)));
+    let real = dunce::canonicalize(&program).ok().filter(|real| real.is_file() && dunce::canonicalize(folder).is_ok_and(|folder| real.starts_with(folder)));
     let real = real.ok_or_else(|| error("archive_invalid", "The download does not hold the agent's program."))?;
-    use std::os::unix::fs::PermissionsExt;
-    std::fs::set_permissions(&real, std::fs::Permissions::from_mode(0o755)).map_err(disk)?;
+    os::make_executable(&real).map_err(disk)?;
     Ok((program, words(&release["args"])))
+}
+
+/// Unpacks into `folder`, and keeps every entry inside it. macOS's tar reads zip files too.
+async fn unpack(packed: &Path, folder: &Path, is_zip: bool) -> Result<(), String> {
+    #[cfg(not(target_os = "macos"))]
+    if is_zip {
+        let (packed, folder) = (packed.to_owned(), folder.to_owned());
+        let unzip = move || std::fs::File::open(packed).map_err(zip::result::ZipError::from).and_then(|file| zip::ZipArchive::new(file)?.extract(folder));
+        return tokio::task::spawn_blocking(unzip).await.map_err(|error| error.to_string())?.map_err(|error| format!("Unpacking the agent failed. {error}"));
+    }
+    let _ = (packed, is_zip);
+    run(&crate::process::tar(), &["-xf", ".download"], folder, "Unpacking the agent").await
 }
 
 async fn tool(name: &str, needs: &str) -> Result<PathBuf, Value> {
@@ -301,7 +317,7 @@ mod tests {
         let both = json!({ "distribution": { "npx": { "package": "a@1" }, "binary": { platform(): { "cmd": "./a" } } } });
         assert_eq!(distribution(&both, "auto").unwrap().0, "binary");
         assert_eq!(distribution(&both, "npx").unwrap().0, "npx");
-        assert!(distribution(&json!({ "distribution": { "binary": { "windows-x86_64": {} } } }), "auto").is_none());
+        assert!(distribution(&json!({ "distribution": { "binary": { "other-riscv64": {} } } }), "auto").is_none());
     }
 
     #[test]

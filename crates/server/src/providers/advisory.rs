@@ -15,6 +15,7 @@ use tokio::io::{AsyncRead, AsyncReadExt};
 
 use super::{codex_runtime, download, entry, lock, refresh};
 use crate::instances::{self, Program};
+use crate::paths::slashed;
 use crate::threads::now;
 use crate::{State, acp, agent, claude, codex};
 
@@ -68,7 +69,8 @@ fn before(path: &str, marker: &str) -> Option<PathBuf> {
 }
 
 fn owner(driver: &str, command: &Path, real: &Path, managed: &Path) -> Owner {
-    let (command, real_text) = (command.to_string_lossy(), real.to_string_lossy());
+    let program = command;
+    let (command, real_text) = (slashed(command), slashed(real));
     let either = |marker: &str| command.contains(marker) || real_text.contains(marker);
     if real.starts_with(managed) {
         return Owner::Managed;
@@ -84,27 +86,31 @@ fn owner(driver: &str, command: &Path, real: &Path, managed: &Path) -> Owner {
             }
         } else if driver == acp::OMP {
             // Its script leaves a plain file there.
-            if real_text.ends_with("/.local/bin/omp") {
+            if real_text.ends_with("/.local/bin/omp") || real_text.ends_with("/Local/omp/omp.exe") {
                 return Owner::Vendor { home: None };
             }
-        } else if either("/.local/share/claude/") || either("/claude/versions/") {
+        } else if either("/.local/share/claude/") || either("/claude/versions/") || real_text.ends_with("/.local/bin/claude.exe") {
             return Owner::Vendor { home: None };
         }
     }
     if let Some(root) = before(&command, "/bin/").filter(|root| root.ends_with(".bun")) {
         return Owner::Bun { root };
     }
-    if either("/.local/share/pnpm/") || either("/Library/pnpm/") || either("/pnpm/global/") {
+    if either("/.local/share/pnpm/") || either("/Library/pnpm/") || either("/pnpm/global/") || either("/Local/pnpm/") {
         return Owner::Pnpm;
     }
     if either("/yarn/global/node_modules/") || either("/yarn/data/global/node_modules/") {
         return Owner::Yarn;
     }
-    if either("/.volta/") {
+    if either("/.volta/") || either("/Local/Volta/") {
         return Owner::Volta;
     }
     if let Some(prefix) = npm {
         return Owner::Npm { prefix };
+    }
+    // npm on Windows puts a script for each program beside `node_modules`.
+    if let Some(prefix) = program.parent().filter(|folder| cfg!(windows) && !folder.ends_with(".bin") && folder.join("node_modules").join(package(driver)).is_dir()) {
+        return Owner::Npm { prefix: prefix.to_owned() };
     }
     for (folder, cask) in [("/Cellar/", false), ("/Caskroom/", true)] {
         if let (Some(prefix), Some((_, rest))) = (before(&real_text, folder), real_text.split_once(folder)) {
@@ -240,7 +246,7 @@ async fn latest(state: &State, driver: &str, owner: &Owner, updater: Option<&Upd
 }
 
 async fn brew_version(updater: &Updater, name: &str, cask: bool) -> Option<String> {
-    let mut command = tokio::process::Command::new(&updater.program);
+    let mut command = crate::process::background(&updater.program);
     command.args(["info", "--json=v2", name]).envs(updater.env.iter().map(|(k, v)| (k, v))).stdin(Stdio::null()).kill_on_drop(true);
     let output = tokio::time::timeout(Duration::from_secs(10), command.output()).await.ok()?.ok()?;
     let info: Value = serde_json::from_slice(&output.stdout).ok()?;
@@ -252,8 +258,8 @@ async fn brew_version(updater: &Updater, name: &str, cask: bool) -> Option<Strin
 async fn installation(state: &State, id: &str) -> Option<(&'static str, Program, Owner)> {
     let driver = instances::driver(state, id).filter(|driver| [codex::INSTANCE_ID, claude::INSTANCE_ID, acp::OMP].contains(driver))?;
     let program = instances::program(state, id).await.ok()?;
-    let real = tokio::fs::canonicalize(&program.binary).await.ok()?;
-    let managed = tokio::fs::canonicalize(codex_runtime::folder(state)).await.unwrap_or_else(|_| codex_runtime::folder(state));
+    let real = dunce::canonicalize(&program.binary).ok()?;
+    let managed = dunce::canonicalize(codex_runtime::folder(state)).unwrap_or_else(|_| codex_runtime::folder(state));
     let owner = owner(driver, &program.binary, &real, &managed);
     Some((driver, program, owner))
 }
@@ -403,7 +409,7 @@ async fn run(state: &Arc<State>, ids: &[String], owner: &Owner, plan: &Updater, 
 
 /// Runs the updater without a time limit: whether it succeeded, and the end of what it said.
 async fn execute(plan: &Updater, mut progress: impl FnMut(&str)) -> Result<(bool, String), String> {
-    let mut command = tokio::process::Command::new(&plan.program);
+    let mut command = crate::process::background(&plan.program);
     command.args(&plan.args).envs(plan.env.iter().map(|(name, value)| (name, value))).stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
     let mut child = command.spawn().map_err(|error| format!("Failed to run update command {}: {error}", plan.program.display()))?;
     let output = Arc::new(Mutex::new(VecDeque::new()));

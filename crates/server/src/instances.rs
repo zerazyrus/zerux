@@ -80,7 +80,7 @@ pub struct Program {
 
 impl Program {
     pub fn command(&self) -> tokio::process::Command {
-        let mut command = tokio::process::Command::new(&self.binary);
+        let mut command = crate::process::background(&self.binary);
         command.envs(self.env.iter().map(|(name, value)| (name, value)));
         command
     }
@@ -109,13 +109,22 @@ pub async fn environment(state: &State, id: &str) -> Vec<(String, OsString)> {
     }
     // Where the vendors' installers put their CLIs; no shell that is already open knows it yet.
     let last = |name: &str| env.iter().rev().find(|(known, _)| known == name).map(|(_, value)| value.clone());
-    if let Some(home) = last("HOME").or_else(|| std::env::var_os("HOME")) {
-        let folders = std::env::split_paths(&last("PATH").unwrap_or_default()).chain([PathBuf::from(home).join(".local/bin")]).collect::<Vec<_>>();
-        if let Ok(path) = std::env::join_paths(folders) {
-            env.push(("PATH".to_owned(), path));
-        }
+    let home = last("HOME").map_or_else(crate::paths::home, PathBuf::from);
+    let folders = std::env::split_paths(&last("PATH").unwrap_or_default()).chain(vendor_folders(&home)).collect::<Vec<_>>();
+    if let Ok(path) = std::env::join_paths(folders) {
+        env.push(("PATH".to_owned(), path));
     }
     env
+}
+
+fn vendor_folders(home: &std::path::Path) -> Vec<PathBuf> {
+    let mut folders = vec![home.join(".local").join("bin")];
+    if cfg!(windows) {
+        let local = std::env::var_os("LOCALAPPDATA").map_or_else(|| home.join("AppData/Local"), PathBuf::from);
+        let roaming = std::env::var_os("APPDATA").map_or_else(|| home.join("AppData/Roaming"), PathBuf::from);
+        folders.extend([local.join("Programs/OpenAI/Codex/bin"), local.join("agy/bin"), local.join("omp"), home.join(".bun/bin"), roaming.join("npm")]);
+    }
+    folders
 }
 
 /// Where an instance of Claude or Codex keeps its conversations.
@@ -134,8 +143,9 @@ pub async fn home(state: &State, id: &str, driver: &str) -> PathBuf {
 /// The program of an instance: the `binaryPath` of its settings, else the agent's CLI on `path`.
 fn find(state: &State, config: &Value, driver: &str, label: &str, path: Option<&OsString>) -> Result<PathBuf, String> {
     let name = text(config, "binaryPath").unwrap_or(program_name(driver));
-    if name.contains('/') {
-        return Ok(agent::expand_home(name));
+    if crate::paths::is_path(name) {
+        let path = agent::expand_home(name);
+        return Ok(agent::program_file(&path).unwrap_or(path));
     }
     let own = || if driver == codex::INSTANCE_ID && codex::is_managed(config) { codex_runtime::active(state).map(|(_, program)| program) } else { None };
     agent::find_program(path, name).or_else(own).ok_or_else(|| format!("Could not find {label} CLI (`{name}`). Install it, or set its path in Settings → Providers → {label}."))

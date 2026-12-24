@@ -54,7 +54,7 @@ async fn agent() -> (Setup, std::path::PathBuf) {
     std::fs::create_dir_all(&home).unwrap();
     let fake = json!({
         "driver": "acpRegistry", "environment": [{ "name": "FAKE_ACP_HOME", "value": home, "sensitive": false }],
-        "config": { "source": "local", "commandPath": concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fake_acp.py") },
+        "config": { "source": "local", "commandPath": common::fake("fake_acp.py") },
     });
     ok(&mut setup.ws, 3, "server.updateSettings", json!({ "patch": { "providerInstances": { "fake": fake } } })).await;
     (setup, home)
@@ -222,7 +222,7 @@ async fn antigravity_needs_no_command_from_the_user() {
     assert_eq!((&unset["status"], &unset["enabled"]), (&json!("disabled"), &json!(false)));
 
     let environment = json!([{ "name": "FAKE_ACP_HOME", "value": home, "sensitive": false }]);
-    let own = json!({ "driver": "antigravity", "enabled": true, "environment": environment, "config": { "binaryPath": concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fake_acp.py") } });
+    let own = json!({ "driver": "antigravity", "enabled": true, "environment": environment, "config": { "binaryPath": common::fake("fake_acp.py") } });
     let missing = json!({ "driver": "antigravity", "enabled": true, "environment": [{ "name": "PATH", "value": "/nowhere", "sensitive": false }, { "name": "HOME", "value": "/nowhere", "sensitive": false }] });
     ok(&mut ws, 4, "server.updateSettings", json!({ "patch": { "providerInstances": { "antigravity": own, "missing": missing } } })).await;
     let refreshed = ok(&mut ws, 5, "server.refreshProviders", json!({})).await;
@@ -248,7 +248,7 @@ async fn omp_signs_in_by_its_own_command_and_shows_its_plan() {
     let (Setup { mut ws, _server, _dir, .. }, home) = agent().await;
     let own = json!({
         "driver": "omp", "enabled": true, "environment": [{ "name": "FAKE_ACP_HOME", "value": home, "sensitive": false }],
-        "config": { "binaryPath": concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fake_acp.py") },
+        "config": { "binaryPath": common::fake("fake_acp.py") },
     });
     ok(&mut ws, 4, "server.updateSettings", json!({ "patch": { "providerInstances": { "omp": own } } })).await;
     let flow = ok(&mut ws, 6, "provider.auth.start", json!({ "instanceId": "omp" })).await;
@@ -291,6 +291,7 @@ async fn omp_signs_in_by_its_own_command_and_shows_its_plan() {
 }
 
 /// A gateway that takes the key "good" only: its address.
+#[cfg(unix)]
 async fn gateway() -> String {
     use tokio::io::{AsyncReadExt, AsyncWriteExt};
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
@@ -314,6 +315,7 @@ async fn gateway() -> String {
 }
 
 /// Signs OMP in to the gateway with `values`: the fields it asked for, and how the flow ended.
+#[cfg(unix)]
 async fn gateway_sign_in(ws: &mut Socket, values: Value) -> (Vec<String>, Value) {
     let flow = ok(ws, 6, "provider.auth.start", json!({ "instanceId": "omp", "methodId": "cloudgo" })).await;
     let mut asked = Vec::new();
@@ -335,6 +337,8 @@ async fn gateway_sign_in(ws: &mut Socket, values: Value) -> (Vec<String>, Value)
     panic!("the sign-in never ended");
 }
 
+// The `ckit` it plays is a shell script.
+#[cfg(unix)]
 #[tokio::test]
 async fn omp_signs_in_to_the_gateway_that_ckit_sets_up() {
     use std::os::unix::fs::PermissionsExt;
@@ -355,7 +359,7 @@ esac
     let variable = |name: &str, value: &std::path::Path| json!({ "name": name, "value": value, "sensitive": false });
     let own = json!({
         "driver": "omp", "enabled": true, "environment": [variable("FAKE_ACP_HOME", &home), variable("HOME", &user)],
-        "config": { "binaryPath": concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fake_acp.py") },
+        "config": { "binaryPath": common::fake("fake_acp.py") },
     });
     ok(&mut ws, 4, "server.updateSettings", json!({ "patch": { "providerInstances": { "omp": own } } })).await;
     let address = gateway().await;

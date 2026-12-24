@@ -12,7 +12,6 @@ pub mod serve;
 pub mod signer;
 
 use std::io;
-use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
@@ -212,9 +211,10 @@ impl Assets {
             return Err(refuse.plain("AssetPreviewTypeValidationError"));
         }
         let (file, meta) = access::open(&real, None).map_err(|error| refuse.inspection(error))?.ok_or_else(|| refuse.not_found(&path))?;
+        let (device, inode) = crate::os::identity(&file).map_err(|error| refuse.inspection(error))?;
         // Numbers in JSON claims would lose digits of large inodes in other readers; text does not.
-        let claims = json!({ "kind": "media-file-exact", "path": paths::text(&real), "download": download, "device": meta.dev().to_string(), "inode": meta.ino().to_string() });
-        Ok(Grant { size: access::image_size(&real, &file), revision: Some(access::revision(&meta)), ..Grant::new(claims, base_name(&real)) })
+        let claims = json!({ "kind": "media-file-exact", "path": paths::text(&real), "download": download, "device": device.to_string(), "inode": inode.to_string() });
+        Ok(Grant { size: access::image_size(&real, &file), revision: Some(crate::os::revision(&meta)), ..Grant::new(claims, base_name(&real)) })
     }
 
     /// A URL for a file of the project; for a page, also for the files beside it.
@@ -238,7 +238,7 @@ impl Assets {
         if !kinds::is_preview_entry(&real) {
             return Err(refuse.plain("AssetPreviewTypeValidationError"));
         }
-        let real_root = root.canonicalize().map_err(|error| refuse.cause("AssetWorkspaceResolutionError", error))?;
+        let real_root = dunce::canonicalize(root).map_err(|error| refuse.cause("AssetWorkspaceResolutionError", error))?;
         let name = base_name(&relative);
         if kinds::is_html(&relative) {
             let folder = relative.parent().unwrap_or(Path::new(""));
@@ -294,7 +294,7 @@ impl Assets {
         let file = match text("kind") {
             "attachment" => {
                 // The attachments folder may itself be reached through a link.
-                let path = attachments::find(data_dir, text("id")).and_then(|path| path.canonicalize().ok());
+                let path = attachments::find(data_dir, text("id")).and_then(|path| dunce::canonicalize(path).ok());
                 let download = (claims["download"] == true).then(|| claims["fileName"].as_str().unwrap_or("attachment").to_owned());
                 let app = claims["app"].is_object().then(|| AppPage { proof: claims["app"]["document"].is_string().then(|| self.signer.proof(token)) });
                 open(path)?.map(|file| FileAsset { mime: claims["mimeType"].as_str().map(str::to_owned), download, app, ..file })
@@ -305,7 +305,7 @@ impl Assets {
                 return icon_asset(real.filter(|real| real == Path::new(text("path"))));
             }
             "tool-output-image" => return Ok(tool_image(state, &claims).map(|(mime, bytes)| Asset::Bytes { bytes, mime })),
-            "native-app-icon" => open(app_icon::png(&claims["app"], data_dir).and_then(|path| path.canonicalize().ok()))?,
+            "native-app-icon" => open(app_icon::png(&claims["app"], data_dir).and_then(|path| dunce::canonicalize(path).ok()))?,
             "media-file-exact" => {
                 let path = PathBuf::from(text("path"));
                 let real = access::real_file(&path, data_dir)?;
@@ -365,7 +365,7 @@ fn attachment(state: &State, resource: &Value) -> Result<Grant, Value> {
         }
         claims["download"] = json!(shown.is_none() && video.is_none());
         claims["mimeType"] = json!(shown.or(video).or_else(|| named.map(str::to_owned)));
-    } else if let Ok(Some((file, _))) = path.canonicalize().and_then(|path| access::open(&path, None)) {
+    } else if let Ok(Some((file, _))) = dunce::canonicalize(&path).and_then(|path| access::open(&path, None)) {
         size = access::image_size(&path, &file);
     }
     let name = resource["fileName"].as_str().map_or_else(|| base_name(&path), str::to_owned);

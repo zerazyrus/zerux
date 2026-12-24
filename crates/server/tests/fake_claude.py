@@ -16,10 +16,13 @@ if sys.argv[1:] == ["--version"]:
     sys.exit(0)
 
 if sys.argv[1:3] == ["auth", "login"]:
-    # The real CLI opens the link with `BROWSER`, then also takes the code from claude.ai.
+    # The real CLI prints the link and opens it with `BROWSER`, then also takes the code from claude.ai.
     import subprocess
 
-    subprocess.run([os.environ["BROWSER"], "https://claude.ai/oauth/authorize?fake=1"], check=True)
+    link = "https://claude.ai/oauth/authorize?fake=1"
+    print("If the browser didn't open, visit: " + link, flush=True)
+    if "BROWSER" in os.environ:
+        subprocess.run([os.environ["BROWSER"], link], check=True)
     print("Paste code here if prompted >", flush=True)
     code = sys.stdin.readline().strip()
     sys.exit(0 if code == "good-code" else 1)
@@ -27,7 +30,7 @@ if sys.argv[1:3] == ["auth", "login"]:
 if "-p" in sys.argv:
     # One question answered as JSON of the schema asked for; the prompt is kept for the test.
     schema = json.loads(sys.argv[sys.argv.index("--json-schema") + 1])
-    with open(os.path.join(os.path.dirname(os.getcwd()), "writer-prompt.txt"), "w") as f:
+    with open(os.path.join(os.path.dirname(os.getcwd()), "writer-prompt.txt"), "w", newline="\n") as f:
         f.write(sys.stdin.read())
     print(json.dumps({"type": "result", "is_error": False, "structured_output": {key: "written %s." % key for key in schema["required"]}}))
     sys.exit(0)

@@ -1,7 +1,6 @@
 //! What Antigravity keeps of its conversations. It tells the client of an upstream error as a
 //! message of the agent's and an ordinary end of turn; only its own log says that it was one.
 
-use std::path::PathBuf;
 
 use rusqlite::{Connection, OpenFlags, OptionalExtension};
 
@@ -17,7 +16,7 @@ fn open(session: &str) -> Option<Connection> {
     if session.is_empty() || !session.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_') {
         return None;
     }
-    let path = PathBuf::from(std::env::var_os("HOME")?).join(".gemini/antigravity-cli/conversations").join(format!("{session}.db"));
+    let path = crate::paths::home().join(".gemini/antigravity-cli/conversations").join(format!("{session}.db"));
     Connection::open_with_flags(path, OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NO_MUTEX).ok()
 }
 

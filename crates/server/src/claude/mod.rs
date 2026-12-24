@@ -39,7 +39,7 @@ pub const INSTANCE_ID: &str = "claudeAgent";
 
 /// The folder of Claude's own settings, skills and conversations.
 pub fn config_folder(program: &Program) -> PathBuf {
-    let home = || PathBuf::from(program.variable("HOME").map_or_else(|| std::env::var("HOME").unwrap_or_default(), str::to_owned)).join(".claude");
+    let home = || program.variable("HOME").map_or_else(crate::paths::home, PathBuf::from).join(".claude");
     program.variable("CLAUDE_CONFIG_DIR").map_or_else(home, PathBuf::from)
 }
 
@@ -66,6 +66,9 @@ struct Work {
     /// Claude's session, and each command's timeline row with its task id.
     native: String,
     commands: Vec<(String, String)>,
+    cwd: std::path::PathBuf,
+    /// No run or background work: only what may follow the last turn.
+    waiting: bool,
 }
 
 /// One set-up of Claude: its sign-in and last check.
@@ -159,8 +162,29 @@ impl Claude {
     }
 
     /// `cli` works for the thread, on Claude's session `native`.
-    fn attach(&self, thread_id: &str, cli: &Arc<Cli>, native: &str) {
-        lock(&self.work).insert(thread_id.to_owned(), Work { cli: Arc::downgrade(cli), native: native.to_owned(), commands: Vec::new() });
+    fn attach(&self, thread_id: &str, cli: &Arc<Cli>, native: &str, cwd: &str) {
+        lock(&self.work).insert(thread_id.to_owned(), Work { cli: Arc::downgrade(cli), native: native.to_owned(), commands: Vec::new(), cwd: cwd.into(), waiting: false });
+    }
+
+    fn set_waiting(&self, thread_id: &str, waiting: bool) {
+        if let Some(work) = lock(&self.work).get_mut(thread_id) {
+            work.waiting = waiting;
+        }
+    }
+
+    /// Ends the processes that only wait in `folder`, which is about to be removed: Windows keeps
+    /// a folder some process works in, and elsewhere the next run would find itself nowhere.
+    pub async fn leave(&self, folder: &std::path::Path) {
+        let waiting: Vec<String> = lock(&self.work).iter().filter(|(_, work)| work.waiting && work.cwd.starts_with(folder)).map(|(thread, _)| thread.clone()).collect();
+        for thread in waiting {
+            self.interrupt(&thread);
+            for _ in 0..50 {
+                if self.process(&thread).is_none() {
+                    break;
+                }
+                tokio::time::sleep(Duration::from_millis(100)).await;
+            }
+        }
     }
 
     fn set_commands(&self, thread_id: &str, commands: Vec<(String, String)>) {
@@ -309,7 +333,7 @@ async fn probe(state: &State, id: &str) -> Probe {
         Err(message) => return Probe { installed: false, version: None, init: None, usage: None, message: Some(message) },
     };
     let version = agent::version(&program).await;
-    let home = PathBuf::from(std::env::var("HOME").unwrap_or_else(|_| "/".to_owned()));
+    let home = crate::paths::home();
     match ask(program, &home, true).await {
         Ok((init, usage)) => Probe { installed: true, version, init: Some(init), usage, message: None },
         Err(error) => Probe::message(true, version, &format!("Claude did not report its account: {error}")),

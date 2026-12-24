@@ -189,7 +189,10 @@ async fn the_config_stream_sends_each_change_in_the_form_asked_for() {
         let reply = next_json(&mut ws).await;
         let id = reply["requestId"].as_u64().unwrap();
         let item = if reply["_tag"] == "Chunk" { reply["values"][0].clone() } else { reply["exit"].clone() };
-        items.insert(id, item);
+        // A check of the agents may end in between and be told too.
+        if item["type"] != "providerStatuses" {
+            items.insert(id, item);
+        }
     }
     assert_eq!(items[&1], json!({ "version": 1, "type": "settingsPatched", "payload": { "set": { "branchNamePrefix": "zx" } } }));
     assert_eq!(items[&2]["type"], "settingsUpdated");
@@ -205,7 +208,7 @@ async fn the_config_stream_sends_each_change_in_the_form_asked_for() {
     let mut reset = None;
     while reset.is_none() {
         let reply = next_json(&mut ws).await;
-        if reply["requestId"] == 1 {
+        if reply["requestId"] == 1 && reply["values"][0]["type"] == "settingsPatched" {
             reset = Some(reply["values"][0]["payload"].clone());
         }
     }
@@ -412,7 +415,7 @@ async fn a_codex_thread_answers_asks_for_approval_and_stops() {
     std::fs::create_dir_all(&ui).unwrap();
     std::fs::create_dir_all(&data).unwrap();
     std::fs::write(ui.join("index.html"), "<!doctype html>").unwrap();
-    let fake = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fake_codex.py");
+    let fake = common::fake("fake_codex.py");
     let settings = json!({ "providerInstances": { "codex": { "driver": "codex", "config": { "binaryPath": fake } } } });
     std::fs::write(data.join("settings.json"), settings.to_string()).unwrap();
     let options = || zerux_server::Options { ui_dir: ui.clone(), data_dir: data.clone(), cwd: dir.path().to_path_buf(), tools_dir: None, downloads_url: Some("http://127.0.0.1:9".into()), echo: true };
@@ -560,13 +563,13 @@ async fn a_claude_thread_answers_asks_for_approval_and_stops() {
         std::fs::create_dir_all(folder).unwrap();
     }
     std::fs::write(ui.join("index.html"), "<!doctype html>").unwrap();
-    let fake = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fake_claude.py");
+    let fake = common::fake("fake_claude.py");
     // Without guesses the CLI ends with each turn, so each run opens the session again.
     let settings = json!({ "promptSuggestionsEnabled": false, "providerInstances": { "claudeAgent": { "driver": "claudeAgent", "config": { "binaryPath": fake } } } });
     std::fs::write(data.join("settings.json"), settings.to_string()).unwrap();
     let options = || zerux_server::Options { ui_dir: ui.clone(), data_dir: data.clone(), cwd: dir.path().to_path_buf(), tools_dir: None, downloads_url: Some("http://127.0.0.1:9".into()), echo: true };
     // Resolved, as the CLI's working folder reports it (`/var` is a link on macOS).
-    let project = project.canonicalize().unwrap();
+    let project = dunce::canonicalize(project).unwrap();
     let root = project.to_string_lossy().into_owned();
     let model = json!({ "instanceId": "claudeAgent", "model": "default", "options": [{ "id": "effort", "value": "high" }] });
 
@@ -713,7 +716,7 @@ where
     use zerux_protocol::schema::{Part, check};
     let mut items = Vec::new();
     loop {
-        let reply = next_json(ws).await;
+        let Ok(reply) = tokio::time::timeout(Duration::from_secs(15), next_json(ws)).await else { panic!("{method} went quiet after {}", json!(items)) };
         if reply["_tag"] == "Exit" {
             assert_eq!(reply["exit"]["_tag"], "Success", "{reply}");
             return items;
@@ -744,7 +747,7 @@ async fn a_terminal_runs_a_shell_and_keeps_its_history() {
     std::fs::create_dir_all(&ui).unwrap();
     std::fs::write(ui.join("index.html"), "<!doctype html>").unwrap();
     let options = || zerux_server::Options { ui_dir: ui.clone(), data_dir: dir.path().join("data"), cwd: dir.path().to_path_buf(), tools_dir: None, downloads_url: Some("http://127.0.0.1:9".into()), echo: true };
-    let root = dir.path().canonicalize().unwrap().to_string_lossy().into_owned();
+    let root = dunce::canonicalize(dir.path()).unwrap().to_string_lossy().into_owned();
     let server = zerux_server::start(options()).await.unwrap();
     let mut ui_ws = connect(&server, "").await;
     let mut meta = connect(&server, "").await;
@@ -789,12 +792,16 @@ async fn a_terminal_runs_a_shell_and_keeps_its_history() {
     let resized = read_terminal(&mut ui_ws, "terminal.attach", |i| i["type"] == "activity").await;
     assert_eq!(resized.last().unwrap()["cols"], 120);
     // A running program shows in the label.
-    let sleep = json!({ "threadId": "t", "terminalId": "term-1", "data": "sleep 30\r" });
+    let (command, program) = if cfg!(windows) { ("ping -n 30 127.0.0.1\r", "ping") } else { ("sleep 30\r", "sleep") };
+    let sleep = json!({ "threadId": "t", "terminalId": "term-1", "data": command });
     assert_eq!(call(&mut meta, 3, "terminal.write", sleep).await["exit"]["_tag"], "Success");
     let busy = read_terminal(&mut ui_ws, "terminal.attach", |i| i["type"] == "activity" && i["hasRunningSubprocess"] == true).await;
-    assert_eq!(busy.last().unwrap()["label"], "sleep");
-    let interrupt = json!({ "threadId": "t", "terminalId": "term-1", "data": "\u{3}echo after-$((1+1))\r" });
+    assert_eq!(busy.last().unwrap()["label"], program);
+    let interrupt = json!({ "threadId": "t", "terminalId": "term-1", "data": "\u{3}" });
     assert_eq!(call(&mut meta, 4, "terminal.write", interrupt).await["exit"]["_tag"], "Success");
+    read_terminal(&mut ui_ws, "terminal.attach", |i| i["type"] == "activity" && i["hasRunningSubprocess"] == false).await;
+    let write = json!({ "threadId": "t", "terminalId": "term-1", "data": "echo after-$((1+1))\r" });
+    assert_eq!(call(&mut meta, 4, "terminal.write", write).await["exit"]["_tag"], "Success");
     read_terminal(&mut ui_ws, "terminal.attach", |i| output_of(std::slice::from_ref(i)).contains("after-2")).await;
 
     assert_eq!(call(&mut meta, 5, "terminal.clear", json!({ "threadId": "t", "terminalId": "term-1" })).await["exit"]["_tag"], "Success");
@@ -836,7 +843,7 @@ async fn a_terminal_runs_a_shell_and_keeps_its_history() {
 #[tokio::test]
 async fn git_status_branches_pull_and_worktrees() {
     let (server, dir) = start().await;
-    let root = dir.path().canonicalize().unwrap();
+    let root = dunce::canonicalize(dir.path()).unwrap();
     let (work, origin, other) = (root.join("work"), root.join("origin.git"), root.join("other"));
     std::fs::create_dir_all(&work).unwrap();
     git_in(&root, &["init", "-q", "--bare", "origin.git"]);
@@ -902,7 +909,7 @@ async fn git_status_branches_pull_and_worktrees() {
     // A worktree for a new branch, listed with its folder, then removed (the branch stays).
     let created = ok(&mut ui, 11, "vcs.createWorktree", json!({ "cwd": cwd, "refName": "main", "newRefName": "wt/one", "path": null })).await;
     let folder = created["worktree"]["path"].as_str().unwrap().to_owned();
-    assert!(std::path::Path::new(&folder).join("b.txt").exists() && folder.contains("/worktrees/work/wt-one-"), "{folder}");
+    assert!(std::path::Path::new(&folder).join("b.txt").exists() && folder.replace('\\', "/").contains("/worktrees/work/wt-one-"), "{folder}");
     let refs = ok(&mut ui, 12, "vcs.listRefs", json!({ "cwd": cwd, "query": "wt/" })).await;
     assert_eq!(refs["refs"][0]["worktreePath"].as_str().map(|p| std::fs::canonicalize(p).unwrap()), Some(std::fs::canonicalize(&folder).unwrap()));
     std::fs::write(std::path::Path::new(&folder).join("dirty.txt"), "x").unwrap();
@@ -1056,15 +1063,17 @@ where
 /// request opened in a worktree.
 #[tokio::test]
 async fn changes_are_committed_pushed_and_opened_as_a_pull_request() {
-    use std::os::unix::fs::PermissionsExt;
     let (server, dir) = start().await;
     let mut ws = connect(&server, "").await;
-    let root = dir.path().canonicalize().unwrap();
+    let root = dunce::canonicalize(dir.path()).unwrap();
     let (work, origin, tools) = (root.join("work"), root.join("origin.git"), root.join("tools"));
     for folder in [&work, &tools] {
         std::fs::create_dir_all(folder).unwrap();
     }
-    std::fs::copy(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fake_gh.py"), tools.join("gh")).unwrap();
+    let gh = if cfg!(windows) { "gh.cmd" } else { "gh" };
+    std::fs::copy(common::fake("fake_gh.py"), tools.join(gh)).unwrap();
+    #[cfg(windows)]
+    std::fs::copy(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fake_gh.py"), tools.join("gh.py")).unwrap();
     git_in(&root, &["init", "-q", "--bare", "origin.git"]);
     git_in(&work, &["init", "-q"]);
     let url = "https://github.com/acme/web.git";
@@ -1110,7 +1119,8 @@ async fn changes_are_committed_pushed_and_opened_as_a_pull_request() {
     // A hook that refuses: its words are shown, and the staging is as it was.
     let hook = work.join(".git/hooks/pre-commit");
     std::fs::write(&hook, "#!/bin/sh\necho 'lint: a.txt is wrong' >&2\nexit 1\n").unwrap();
-    std::fs::set_permissions(&hook, std::fs::Permissions::from_mode(0o755)).unwrap();
+    #[cfg(unix)]
+    std::fs::set_permissions(&hook, std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
     let (events, error) = stacked(&mut ws, 3, act("commit", json!({ "commitMessage": "Refused" }))).await;
     assert_eq!(error.unwrap()["detail"], "lint: a.txt is wrong");
     assert!(events.iter().any(|e| e["kind"] == "hook_output" && e["text"] == "lint: a.txt is wrong"), "{events:?}");
@@ -1122,12 +1132,13 @@ async fn changes_are_committed_pushed_and_opened_as_a_pull_request() {
     let (_, error) = stacked(&mut ws, 4, act("commit", json!({}))).await;
     assert!(error.unwrap()["detail"].as_str().unwrap().starts_with("No signed-in agent can write"));
     let (_, error) = stacked(&mut ws, 5, act("commit_push_pr", json!({ "commitMessage": "x" }))).await;
-    assert_eq!(error.unwrap()["reason"], "head-is-base");
+    let error = error.unwrap();
+    assert_eq!(error["reason"], "head-is-base", "{error}");
     let (_, error) = stacked(&mut ws, 6, act("commit", json!({ "commitMessage": "x", "expectedBranch": "other" }))).await;
     assert!(error.unwrap()["detail"].as_str().unwrap().starts_with("other is no longer checked out"));
 
     // Claude signs in: it writes the message and names the branch, then everything goes up.
-    let fake = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fake_claude.py");
+    let fake = common::fake("fake_claude.py");
     let patch = json!({ "patch": { "providerInstances": { "claudeAgent": { "driver": "claudeAgent", "config": { "binaryPath": fake } } }, "sourceControlWriterModelSelection": { "instanceId": "claudeAgent", "model": "default" } } });
     ok(&mut ws, 7, "server.updateSettings", patch).await;
     ok(&mut ws, 8, "server.refreshProviders", json!({})).await;
@@ -1198,7 +1209,7 @@ async fn changes_are_committed_pushed_and_opened_as_a_pull_request() {
 async fn a_thread_goes_back_to_an_earlier_message() {
     use zerux_protocol::schema::{Part, check};
     let (server, dir) = start().await;
-    let root = dir.path().canonicalize().unwrap();
+    let root = dunce::canonicalize(dir.path()).unwrap();
     let repo = root.join("repo");
     std::fs::create_dir_all(&repo).unwrap();
     git_in(&repo, &["init", "-q", "-b", "main"]);
@@ -1207,7 +1218,7 @@ async fn a_thread_goes_back_to_an_earlier_message() {
     git_in(&repo, &["add", "."]);
     git_in(&repo, &["commit", "-qm", "first"]);
     let mut ws = connect(&server, "").await;
-    let fake = |driver: &str, file: &str| json!({ "driver": driver, "config": { "binaryPath": format!("{}/tests/{file}", env!("CARGO_MANIFEST_DIR")) } });
+    let fake = |driver: &str, file: &str| json!({ "driver": driver, "config": { "binaryPath": common::fake(file) } });
     let agents = json!({ "codex": fake("codex", "fake_codex.py"), "claudeAgent": fake("claudeAgent", "fake_claude.py") });
     ok(&mut ws, 1, "server.updateSettings", json!({ "patch": { "providerInstances": agents } })).await;
     ok(&mut ws, 2, "projects.mutate", json!({ "type": "project.create", "commandId": "p", "projectId": "p1", "title": "Demo", "workspaceRoot": repo })).await;
@@ -1320,10 +1331,10 @@ async fn a_thread_goes_back_to_an_earlier_message() {
 async fn a_chat_queues_steers_asks_plans_and_forks() {
     use zerux_protocol::schema::{Part, check};
     let (server, dir) = start().await;
-    let project = dir.path().canonicalize().unwrap().join("project");
+    let project = dunce::canonicalize(dir.path()).unwrap().join("project");
     std::fs::create_dir_all(&project).unwrap();
     let mut ws = connect(&server, "").await;
-    let fake = |driver: &str, file: &str| json!({ "driver": driver, "config": { "binaryPath": format!("{}/tests/{file}", env!("CARGO_MANIFEST_DIR")) } });
+    let fake = |driver: &str, file: &str| json!({ "driver": driver, "config": { "binaryPath": common::fake(file) } });
     let agents = json!({ "codex": fake("codex", "fake_codex.py"), "claudeAgent": fake("claudeAgent", "fake_claude.py") });
     ok(&mut ws, 1, "server.updateSettings", json!({ "patch": { "providerInstances": agents } })).await;
     ok(&mut ws, 2, "projects.mutate", json!({ "type": "project.create", "commandId": "p", "projectId": "p1", "title": "Demo", "workspaceRoot": project })).await;

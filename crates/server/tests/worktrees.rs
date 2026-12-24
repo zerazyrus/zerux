@@ -40,15 +40,17 @@ fn worktrees(repo: &Path) -> usize {
 #[tokio::test]
 async fn a_thread_works_in_its_own_worktree_once_its_setup_ran() {
     let Setup { repo, mut ws, _server, _dir, .. } = setup().await;
-    set_script(&mut ws, "s1", script("echo \"it's $ZERUX_PROJECT_ROOT\" > made.txt\necho second line", false)).await;
+    // Scripts are in the language of the system's shell.
+    let command = if cfg!(windows) { "\"it's $env:ZERUX_PROJECT_ROOT\" | Out-File -Encoding ascii made.txt\necho second line" } else { "echo \"it's $ZERUX_PROJECT_ROOT\" > made.txt\necho second line" };
+    set_script(&mut ws, "s1", script(command, false)).await;
     let launched = ok(&mut ws, 3, "orchestration.launchThread", launch("t1", json!({ "type": "worktree", "baseRef": "main" }), Some("hello"))).await;
     assert_eq!((run(&launched["projection"], 0), &launched["projection"]["runs"][0]["workspacePreparation"]["type"]), ("preparing", &json!("worktree")));
     let done = until(&mut ws, "t1", "the run ends", |p| run(p, 0) == "completed").await;
     let folder = PathBuf::from(done["thread"]["worktreePath"].as_str().unwrap());
-    assert_eq!(std::fs::read_to_string(folder.join("made.txt")).unwrap(), format!("it's {}\n", repo.display()));
+    assert_eq!(std::fs::read_to_string(folder.join("made.txt")).unwrap().trim_end(), format!("it's {}", repo.display()));
     // The stand-in branch got the name the model gave.
     let branch = git_in(&folder, &["branch", "--show-current"]);
-    assert_eq!((done["thread"]["branch"].as_str(), branch.trim().contains("written")), (Some(branch.trim()), true), "{branch}");
+    assert_eq!((done["thread"]["branch"].as_str(), branch.trim().contains("written")), (Some(branch.trim()), true), "{branch}: {}", done["turnItems"]);
     assert!(git_in(&repo, &["branch"]).lines().all(|line| line.contains("main") || line.contains("written")));
     let said = done["turnItems"].to_string();
     assert!(said.contains(&*folder.to_string_lossy()) || said.contains("Claude"), "{said}");
@@ -66,7 +68,12 @@ async fn a_thread_works_in_its_own_worktree_once_its_setup_ran() {
 async fn a_failed_setup_is_tried_again_and_a_stopped_one_leaves_nothing() {
     let Setup { root, repo, mut ws, _server, _dir } = setup().await;
     let flag = root.join("go");
-    set_script(&mut ws, "s1", script(&format!("test -f '{}' || {{ echo no flag; exit 3; }}", flag.display()), false)).await;
+    let command = if cfg!(windows) {
+        format!("if (!(Test-Path '{}')) {{ echo 'no flag'; exit 3 }}", flag.display())
+    } else {
+        format!("test -f '{}' || {{ echo no flag; exit 3; }}", flag.display())
+    };
+    set_script(&mut ws, "s1", script(&command, false)).await;
     let own = |branch: &str| json!({ "type": "worktree", "baseRef": "main", "branch": branch });
     ok(&mut ws, 3, "orchestration.launchThread", launch("t1", own("first"), Some("hello"))).await;
     let failed = until(&mut ws, "t1", "the setup fails", |p| run(p, 0) == "failed").await;

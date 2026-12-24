@@ -169,7 +169,7 @@ fn link(source: &Path, target: &Path, repositories: &[PathBuf]) -> std::io::Resu
         if repositories.iter().any(|path| path.starts_with(&from)) {
             link(&from, &to, repositories)?;
         } else if to.symlink_metadata().is_err() {
-            std::os::unix::fs::symlink(&from, &to)?;
+            crate::os::symlink(&from, &to)?;
         }
     }
     Ok(())

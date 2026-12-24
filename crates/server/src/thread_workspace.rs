@@ -121,7 +121,7 @@ async fn move_workspace(state: &State, thread_id: &str, target: &Value) -> Resul
     let (project_id, worktree) = match kind {
         "project-directory" => return repair_project(state, thread, &folder).await,
         "directory" => {
-            let real = folder.canonicalize().map_err(|_| format!("The destination directory is unavailable: {}", folder.display()))?;
+            let real = dunce::canonicalize(&folder).map_err(|_| format!("The destination directory is unavailable: {}", folder.display()))?;
             (own.to_owned(), Some(paths::text(&real)))
         }
         "project" => (target["projectId"].as_str().unwrap_or_default().to_owned(), None),

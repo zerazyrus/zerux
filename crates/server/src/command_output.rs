@@ -47,9 +47,15 @@ fn is_running(item: &Value) -> bool {
 
 /// Where Claude keeps the output of its running commands.
 fn output_root() -> PathBuf {
+    if cfg!(windows) {
+        return std::env::temp_dir().join("claude");
+    }
     let base = std::env::var("CLAUDE_CODE_TMPDIR").ok().filter(|dir| !dir.trim().is_empty());
     let base = base.or_else(|| if cfg!(target_os = "macos") { None } else { std::env::var("TMPDIR").ok().filter(|dir| !dir.is_empty()) });
-    let user = std::fs::metadata(std::env::var("HOME").unwrap_or_default()).map(|home| std::os::unix::fs::MetadataExt::uid(&home)).unwrap_or_default();
+    #[cfg(unix)]
+    let user = std::fs::metadata(crate::paths::home()).map(|home| std::os::unix::fs::MetadataExt::uid(&home)).unwrap_or_default();
+    #[cfg(windows)]
+    let user = 0;
     Path::new(base.as_deref().unwrap_or("/tmp")).join(format!("claude-{user}"))
 }
 

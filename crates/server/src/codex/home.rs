@@ -80,7 +80,7 @@ impl Layout {
         for name in names(shadow)?.iter().filter(|name| (is_private(name) && *name != "auth.json") || is_database(name)) {
             let path = shadow.join(name);
             if path.is_symlink() {
-                std::fs::remove_file(&path).map_err(|error| format!("Could not replace '{}': {error}", path.display()))?;
+                crate::os::remove_link(&path).map_err(|error| format!("Could not replace '{}': {error}", path.display()))?;
             }
         }
         let linked = names(&self.shared)?.into_iter().filter(|name| !is_private(name) && !LOCAL.contains(&name.as_str()) && !is_database(name));
@@ -99,9 +99,9 @@ fn link(target: &Path, link: &Path, name: &str) -> Result<(), String> {
     let failed = |error: std::io::Error| format!("Could not link '{}' to '{}': {error}", link.display(), target.display());
     match std::fs::read_link(link) {
         Ok(current) if link.parent().is_some_and(|folder| folder.join(&current) == target) => return Ok(()),
-        Ok(_) => std::fs::remove_file(link).map_err(failed)?,
+        Ok(_) => crate::os::remove_link(link).map_err(failed)?,
         Err(error) if error.kind() == ErrorKind::NotFound => {}
-        Err(error) if error.kind() != ErrorKind::InvalidInput => return Err(failed(error)),
+        Err(error) if !crate::os::says_no_link(&error) => return Err(failed(error)),
         // Something Codex or the user made there.
         Err(_) if !REPLACEABLE.contains(&name) => {
             return Err(format!("Cannot create Codex shadow home entry '{name}' because '{}' already exists and is not a symlink.", link.display()));
@@ -113,7 +113,7 @@ fn link(target: &Path, link: &Path, name: &str) -> Result<(), String> {
         Err(_) if link.is_dir() => std::fs::remove_dir_all(link).map_err(failed)?,
         Err(_) => std::fs::remove_file(link).map_err(failed)?,
     }
-    std::os::unix::fs::symlink(target, link).map_err(failed)
+    crate::os::symlink(target, link).map_err(failed)
 }
 
 #[cfg(test)]

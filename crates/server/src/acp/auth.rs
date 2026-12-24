@@ -4,17 +4,17 @@
 
 use std::io::{Read, Write};
 use std::path::Path;
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use portable_pty::{CommandBuilder, PtySize, native_pty_system};
+use portable_pty::{PtySize, native_pty_system};
 use serde_json::{Value, json};
 use tokio::sync::{mpsc, watch};
 
 use super::rpc::{Failure, Incoming, Launch, NO_METHOD};
 use super::session::{Agent, CALL_WAIT};
 use super::{Instance, cloudgo, config, is_omp, launch, message_of, omp, scratch};
-use crate::State;
+use crate::{State, process};
 use crate::sign_in::{Answer, until_cancelled};
 
 /// What of a sign-in terminal the UI is given, in characters.
@@ -127,7 +127,7 @@ fn cannot_open(error: &dyn std::fmt::Display) -> String {
 /// Runs the agent's own sign-in command, with the user at its terminal.
 async fn terminal(acp: &Instance, flow_id: &str, launch: &Launch, method: &Value, cwd: &Path, cancelled: &mut watch::Receiver<bool>) -> Result<(), String> {
     let pair = native_pty_system().openpty(PtySize { rows: 24, cols: 80, pixel_width: 0, pixel_height: 0 }).map_err(|error| cannot_open(&error))?;
-    let mut command = CommandBuilder::new(&launch.binary);
+    let mut command = process::pty_command(&launch.binary);
     command.args(&launch.args);
     command.args(method["args"].as_array().into_iter().flatten().filter_map(Value::as_str));
     command.cwd(cwd);
@@ -141,13 +141,19 @@ async fn terminal(acp: &Instance, flow_id: &str, launch: &Launch, method: &Value
     let mut child = pair.slave.spawn_command(command).map_err(|error| cannot_open(&error))?;
     drop(pair.slave);
     let mut reader = pair.master.try_clone_reader().map_err(|error| cannot_open(&error))?;
-    let mut writer = pair.master.take_writer().map_err(|error| error.to_string())?;
+    let writer = Arc::new(Mutex::new(pair.master.take_writer().map_err(|error| error.to_string())?));
     let _stop = Stop(child.clone_killer());
     let (printed, mut output) = mpsc::unbounded_channel::<Vec<u8>>();
+    let answers = Arc::clone(&writer);
     std::thread::spawn(move || {
         let mut buffer = [0; 8 * 1024];
+        let mut asked = false;
         while let Ok(read @ 1..) = reader.read(&mut buffer) {
-            if printed.send(buffer[..read].to_vec()).is_err() {
+            let mut read = &buffer[..read];
+            if !std::mem::replace(&mut asked, true) {
+                read = process::after_first_question(read, &answers);
+            }
+            if printed.send(read.to_vec()).is_err() {
                 break;
             }
         }
@@ -191,6 +197,7 @@ async fn terminal(acp: &Instance, flow_id: &str, launch: &Launch, method: &Value
                 }
                 let data = answer["data"].as_str().unwrap_or_default();
                 let bytes: Vec<u8> = if answer["binary"] == true { data.chars().map(|c| c as u8).collect() } else { data.as_bytes().to_vec() };
+                let mut writer = writer.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
                 let _ = writer.write_all(&bytes).and_then(|()| writer.flush());
             }
             status = &mut ended => {

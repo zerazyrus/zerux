@@ -44,7 +44,7 @@ pub async fn worktree_paths(cwd: &Path) -> HashMap<String, String> {
         if let Some(path) = line.strip_prefix("worktree ") {
             folder = Some(path);
         } else if let (Some(branch), Some(path)) = (line.strip_prefix("branch refs/heads/"), folder) {
-            paths.insert(branch.to_owned(), path.to_owned());
+            paths.insert(branch.to_owned(), crate::paths::native(path));
         }
     }
     paths
@@ -145,7 +145,7 @@ pub async fn list(cwd: &Path, payload: &Value) -> Exit {
         })
         .collect();
     let end = cursor + page.len();
-    let at_root = std::fs::canonicalize(cwd).ok().zip(std::fs::canonicalize(top.trim()).ok()).map(|(a, b)| a == b);
+    let at_root = dunce::canonicalize(cwd).ok().zip(dunce::canonicalize(top.trim()).ok()).map(|(a, b)| a == b);
     Exit::Success {
         value: json!({
             "isAtRepositoryRoot": at_root,

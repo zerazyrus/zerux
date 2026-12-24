@@ -9,12 +9,12 @@ axum = { version = "0.8", features = ["ws"] }
 base64 = "0.22"
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
 chrono-tz = { version = "0.10", default-features = false }
+dunce = "1"
 futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
 getrandom = "0.3"
 iana-time-zone = "0.1"
 icu_normalizer = "2"
 ignore = "0.4"
-libc = "0.2"
 memchr = "2"
 mime_guess = "2"
 percent-encoding = "2"
@@ -36,6 +36,26 @@ toml = { version = "1", default-features = false, features = ["parse", "serde"] 
 tower-http = { version = "0.6", features = ["fs"] }
 uuid = { version = "1", features = ["v4", "v5"] }
 zerux-protocol.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+listeners = "0.6"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+
+[target.'cfg(windows)'.dependencies]
+junction = "2"
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_JobObjects",
+    "Win32_System_Power",
+    "Win32_System_SystemServices",
+    "Win32_System_Threading",
+] }
 
 [dev-dependencies]
 zerux-protocol = { workspace = true, features = ["validate"] }

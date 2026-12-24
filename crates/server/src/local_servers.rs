@@ -3,6 +3,7 @@
 //! addresses that answer with a page.
 
 use std::collections::{HashMap, HashSet};
+#[cfg(unix)]
 use std::process::Stdio;
 use std::sync::Mutex;
 use std::time::{Duration, Instant};
@@ -13,6 +14,7 @@ use url::Url;
 use zerux_protocol::Exit;
 
 use crate::State;
+use crate::process::{self, Signal};
 use crate::rpc::Reply;
 use crate::threads::now;
 
@@ -22,6 +24,7 @@ pub const THREAD_ENV: &str = "ZERUX_THREAD_ID";
 const POLL: Duration = Duration::from_secs(3);
 /// Viewers polling at the same time share a scan.
 const FRESH: Duration = Duration::from_secs(2);
+#[cfg(unix)]
 const COMMAND_TIMEOUT: Duration = Duration::from_secs(5);
 const PAGE_TIMEOUT: Duration = Duration::from_secs(1);
 /// A configured address is asked again after this long.
@@ -52,18 +55,21 @@ pub struct LocalServers {
     pages: Mutex<HashMap<String, (Instant, bool)>>,
 }
 
+#[cfg(unix)]
 async fn output(program: &str, args: &[&str]) -> Option<String> {
-    let child = tokio::process::Command::new(program).args(args).stdin(Stdio::null()).stderr(Stdio::null()).kill_on_drop(true).output();
+    let child = crate::process::background(program).args(args).stdin(Stdio::null()).stderr(Stdio::null()).kill_on_drop(true).output();
     let out = tokio::time::timeout(COMMAND_TIMEOUT, child).await.ok()?.ok()?;
     Some(String::from_utf8_lossy(&out.stdout).into_owned())
 }
 
+#[cfg(target_os = "macos")]
 fn port_of(name: &str) -> Option<u16> {
     let (host, port) = name.split(' ').next()?.rsplit_once(':')?;
     ["*", "localhost", "127.0.0.1", "0.0.0.0", "::1", "[::1]", "[::]"].contains(&host).then(|| port.parse().ok()).flatten().filter(|p| *p > 0)
 }
 
 /// Each loopback listener in `lsof -F pcn` output: port, process and its name.
+#[cfg(target_os = "macos")]
 fn parse_listeners(text: &str) -> Vec<(u16, i32, String)> {
     let mut found = Vec::new();
     let (mut pid, mut name) = (0, String::new());
@@ -78,7 +84,26 @@ fn parse_listeners(text: &str) -> Vec<(u16, i32, String)> {
     found
 }
 
+#[cfg(target_os = "macos")]
+async fn listeners() -> Option<Vec<(u16, i32, String)>> {
+    // macOS lsof closes every descriptor up to the limit it inherits, so the limit is lowered.
+    output("/bin/sh", &["-c", "ulimit -n 256 2>/dev/null; exec lsof -nP -iTCP -sTCP:LISTEN -F pcn"]).await.map(|text| parse_listeners(&text))
+}
+
+/// Each loopback listener: port, process and its name.
+#[cfg(not(target_os = "macos"))]
+async fn listeners() -> Option<Vec<(u16, i32, String)>> {
+    use listeners::{Protocol, SocketState};
+    let all = tokio::task::spawn_blocking(|| listeners::get_all().ok()).await.ok()??;
+    let local = |found: &listeners::Listener| {
+        let ip = found.socket.ip();
+        found.protocol == Protocol::TCP && found.state == SocketState::Listen && (ip.is_loopback() || ip.is_unspecified())
+    };
+    Some(all.into_iter().filter(local).map(|found| (found.socket.port(), found.process.pid as i32, found.process.name)).collect())
+}
+
 /// `ps -o pid=,ppid=,pgid=` output.
+#[cfg(unix)]
 fn parse_processes(text: &str) -> HashMap<i32, Process> {
     text.lines()
         .filter_map(|line| {
@@ -88,11 +113,49 @@ fn parse_processes(text: &str) -> HashMap<i32, Process> {
         .collect()
 }
 
+#[cfg(unix)]
 async fn processes() -> Option<HashMap<i32, Process>> {
     output("ps", &["-A", "-o", "pid=,ppid=,pgid="]).await.map(|text| parse_processes(&text)).filter(|table| !table.is_empty())
 }
 
-/// The thread in the environment `ps -E` prints after a process's arguments. A browser a tool
+/// Windows has no groups: a process counts as its own, but one behind the `cmd.exe` that this
+/// server started for it, as an agent installed by npm is, belongs to that.
+#[cfg(windows)]
+async fn processes() -> Option<HashMap<i32, Process>> {
+    let running = tokio::task::spawn_blocking(crate::process::running).await.ok()?;
+    let server = std::process::id();
+    let shims: HashSet<u32> = running.iter().filter(|process| process.parent == server && process.name.eq_ignore_ascii_case("cmd.exe")).map(|process| process.pid).collect();
+    let group = |process: &crate::process::Running| if shims.contains(&process.parent) { process.parent } else { process.pid };
+    Some(running.iter().map(|process| (process.pid as i32, Process { parent: process.parent as i32, group: group(process) as i32 })).collect()).filter(|table: &HashMap<_, _>| !table.is_empty())
+}
+
+/// The thread each of the processes was started for, None for one of nobody's.
+#[cfg(target_os = "macos")]
+async fn threads_of(pids: &[i32]) -> Vec<(i32, Option<String>)> {
+    let pids: Vec<String> = pids.iter().map(i32::to_string).collect();
+    let text = output("ps", &["-E", "-ww", "-o", "pid=,command=", "-p", &pids.join(",")]).await.unwrap_or_default();
+    text.lines().filter_map(|line| line.trim_start().split_once(' ')).filter_map(|(pid, command)| Some((pid.parse().ok()?, thread_of(command)))).collect()
+}
+
+#[cfg(not(target_os = "macos"))]
+async fn threads_of(pids: &[i32]) -> Vec<(i32, Option<String>)> {
+    use sysinfo::{Pid, ProcessRefreshKind, ProcessesToUpdate, System, UpdateKind};
+    let pids: Vec<Pid> = pids.iter().map(|pid| Pid::from_u32(*pid as u32)).collect();
+    let read = move || {
+        let Ok(mut system) = System::new() else { return Vec::new() };
+        let what = ProcessRefreshKind::nothing().with_cmd(UpdateKind::Always).with_environ(UpdateKind::Always);
+        system.refresh_processes_specifics(ProcessesToUpdate::Some(&pids), false, what);
+        let known = |pid: &Pid| {
+            let process = system.process(*pid)?;
+            let command: Vec<_> = process.cmd().iter().chain(process.environ()).map(|word| word.to_string_lossy()).collect();
+            Some((pid.as_u32() as i32, thread_of(&command.join(" "))))
+        };
+        pids.iter().filter_map(known).collect()
+    };
+    tokio::task::spawn_blocking(read).await.unwrap_or_default()
+}
+
+/// The thread in a process's environment, written after its arguments. A browser a tool
 /// drives listens for its debugger only, which is no page to show.
 fn thread_of(command: &str) -> Option<String> {
     if command.contains("--remote-debugging-port=") {
@@ -196,19 +259,12 @@ impl LocalServers {
             scan.servers.clear();
             return Vec::new();
         }
-        // macOS lsof closes every descriptor up to the limit it inherits, so the limit is lowered.
-        let listing = output("/bin/sh", &["-c", "ulimit -n 256 2>/dev/null; exec lsof -nP -iTCP -sTCP:LISTEN -F pcn"]);
-        let (Some(listing), Some(table)) = tokio::join!(listing, processes()) else { return scan.servers.clone() };
-        let listeners = parse_listeners(&listing);
+        let (Some(listeners), Some(table)) = tokio::join!(listeners(), processes()) else { return scan.servers.clone() };
         let pids: HashSet<i32> = listeners.iter().map(|(_, pid, _)| *pid).collect();
         scan.threads.retain(|pid, _| pids.contains(pid));
-        let unread: Vec<String> = pids.iter().filter(|pid| !scan.threads.contains_key(pid)).map(i32::to_string).collect();
-        if agents && !unread.is_empty() && let Some(text) = output("ps", &["-E", "-ww", "-o", "pid=,command=", "-p", &unread.join(",")]).await {
-            for line in text.lines() {
-                if let Some((pid, command)) = line.trim_start().split_once(' ') && let Ok(pid) = pid.parse() {
-                    scan.threads.insert(pid, thread_of(command));
-                }
-            }
+        let unread: Vec<i32> = pids.iter().filter(|pid| !scan.threads.contains_key(pid)).copied().collect();
+        if agents && !unread.is_empty() {
+            scan.threads.extend(threads_of(&unread).await);
         }
         let server = std::process::id() as i32;
         let owner = |pid: i32| {
@@ -306,10 +362,8 @@ impl LocalServers {
             return done;
         }
         let Some(group) = stoppable_group(&table, pid, std::process::id() as i32) else { return fail("shared-group") };
-        // SAFETY: plain signals; `group` is above 1, so never "every process".
-        let signal = |signal: i32| unsafe { libc::kill(-group, signal) } == 0;
-        if !signal(libc::SIGTERM) {
-            return if std::io::Error::last_os_error().raw_os_error() == Some(libc::ESRCH) { done } else { fail("signal-failed") };
+        if let Err(error) = process::signal_group(group as u32, Signal::Terminate) {
+            return if process::is_gone(&error) { done } else { fail("signal-failed") };
         }
         // SIGKILL goes only to a group that still has a member seen before, not to a reused id.
         let members: Vec<i32> = table.iter().filter(|(_, process)| process.group == group).map(|(pid, _)| *pid).collect();
@@ -321,7 +375,7 @@ impl LocalServers {
                 break;
             }
             if Instant::now() > deadline {
-                signal(libc::SIGKILL);
+                let _ = process::signal_group(group as u32, Signal::Kill);
                 break;
             }
         }
@@ -334,6 +388,7 @@ impl LocalServers {
 mod tests {
     use super::*;
 
+    #[cfg(target_os = "macos")]
     #[test]
     fn listeners_on_this_computer_are_read() {
         let text = "p10\ncnode\nf20\nn127.0.0.1:5173\nn192.168.1.4:9000\np11\ncpython\nn*:8000\nn[::1]:8001\n";
@@ -343,7 +398,8 @@ mod tests {
     #[test]
     fn an_agents_own_ports_are_not_its_servers() {
         // 100 is this server; 200 an agent it started, 201 its MCP server, 300 a command's group.
-        let table = parse_processes(" 1 0 1\n 50 1 50\n 100 50 50\n 200 100 200\n 201 200 200\n 300 200 300\n 301 300 300\n");
+        let table = [(1, 0, 1), (50, 1, 50), (100, 50, 50), (200, 100, 200), (201, 200, 200), (300, 200, 300), (301, 300, 300)];
+        let table: HashMap<i32, Process> = table.into_iter().map(|(pid, parent, group)| (pid, Process { parent, group })).collect();
         assert!(is_agent(&table, 200, 100) && is_agent(&table, 201, 100));
         assert!(!is_agent(&table, 301, 100));
         assert_eq!(stoppable_group(&table, 301, 100), Some(300));

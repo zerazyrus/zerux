@@ -2,7 +2,6 @@
 
 use std::io;
 use std::path::Path;
-use std::process::Command;
 use std::sync::{Arc, LazyLock};
 
 use axum::Json;
@@ -10,6 +9,7 @@ use axum::extract::State as Extract;
 use serde_json::{Map, Value, json};
 
 use crate::State;
+use crate::process::command;
 
 /// The protocol generation of the UI's orchestration contract.
 pub const ORCHESTRATION_PROTOCOL_VERSION: u32 = 2;
@@ -71,12 +71,10 @@ pub struct Environment {
     machine: Option<&'static str>,
 }
 
-/// The kind of Mac this is, for the icon beside its name.
+/// The kind of computer this is, for the icon beside its name.
+#[cfg(target_os = "macos")]
 fn machine_kind() -> Option<&'static str> {
-    if !cfg!(target_os = "macos") {
-        return None;
-    }
-    let run = |program: &str, args: &[&str]| Command::new(program).args(args).output().ok().map(|out| String::from_utf8_lossy(&out.stdout).to_lowercase().replace(' ', ""));
+    let run = |program: &str, args: &[&str]| command(program).args(args).output().ok().map(|out| String::from_utf8_lossy(&out.stdout).to_lowercase().replace(' ', ""));
     // Apple silicon names the product; on Intel the model itself does.
     let product = run("ioreg", &["-rd1", "-n", "product"]).and_then(|text| Some(text.split("\"product-name\"=<\"").nth(1)?.to_owned()));
     let name = product.or_else(|| run("sysctl", &["-n", "hw.model"]))?;
@@ -84,19 +82,31 @@ fn machine_kind() -> Option<&'static str> {
     kinds.iter().find(|(start, _)| name.starts_with(start)).map(|(_, kind)| *kind)
 }
 
-/// The name the Mac shows when sharing (e.g. "Zera's MacBook Pro"), else the host name.
+/// By the chassis type the firmware names (SMBIOS 7.4.1); a virtual machine has none that says.
+#[cfg(target_os = "linux")]
+fn machine_kind() -> Option<&'static str> {
+    match std::fs::read_to_string("/sys/class/dmi/id/chassis_type").ok()?.trim().parse::<u32>().ok()? {
+        8..=10 | 14 | 30..=32 => Some("laptop"),
+        3..=7 | 13 | 15 | 16 | 35 => Some("desktop"),
+        _ => None,
+    }
+}
+
+/// A computer with a battery is a laptop.
+#[cfg(windows)]
+fn machine_kind() -> Option<&'static str> {
+    let power = crate::os::power()?;
+    Some(if power.has_battery { "laptop" } else { "desktop" })
+}
+
+/// The name a Mac shows when sharing (e.g. "Zera's MacBook Pro"), else the host name.
 fn machine_label() -> String {
-    let run = |program: &str, args: &[&str]| {
-        Command::new(program)
-            .args(args)
-            .output()
-            .ok()
-            .and_then(|out| String::from_utf8(out.stdout).ok())
-            .map(|text| text.trim().to_owned())
-            .filter(|text| !text.is_empty())
+    let shown = || {
+        let out = command("scutil").args(["--get", "ComputerName"]).output().ok()?;
+        Some(String::from_utf8(out.stdout).ok()?.trim().to_owned()).filter(|text| !text.is_empty())
     };
-    let label = if cfg!(target_os = "macos") { run("scutil", &["--get", "ComputerName"]) } else { None };
-    label.or_else(|| run("hostname", &[])).unwrap_or_else(|| "This computer".into())
+    let label = if cfg!(target_os = "macos") { shown() } else { None };
+    label.or_else(|| sysinfo::System::host_name().ok()).unwrap_or_else(|| "This computer".into())
 }
 
 impl Environment {

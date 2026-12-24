@@ -136,8 +136,8 @@ async fn sources_are_read_and_a_reset_is_spent() {
 #[tokio::test]
 async fn an_agent_tells_the_limits_of_its_plan() {
     let Setup { mut ws, _server, _dir, .. } = setup().await;
-    let codex = json!({ "driver": "codex", "config": { "binaryPath": concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fake_codex.py") }, "environment": [{ "name": "FAKE_PLAN", "value": "1", "sensitive": false }] });
-    let claude = json!({ "driver": "claudeAgent", "config": { "binaryPath": concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fake_claude.py") } });
+    let codex = json!({ "driver": "codex", "config": { "binaryPath": common::fake("fake_codex.py") }, "environment": [{ "name": "FAKE_PLAN", "value": "1", "sensitive": false }] });
+    let claude = json!({ "driver": "claudeAgent", "config": { "binaryPath": common::fake("fake_claude.py") } });
     ok(&mut ws, 20, "server.updateSettings", json!({ "patch": { "providerInstances": { "codex": codex, "claudeAgent": claude } } })).await;
     let read = ok(&mut ws, 21, "server.refreshProviders", json!({ "instanceId": "codex", "usageLimitsCommand": true })).await;
     let codex = read["providers"].as_array().unwrap().iter().find(|provider| provider["instanceId"] == "codex").unwrap();

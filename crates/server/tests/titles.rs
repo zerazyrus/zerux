@@ -51,13 +51,13 @@ fn titled(title: &str) -> impl Fn(&Value) -> bool {
 #[tokio::test]
 async fn a_thread_is_titled_by_an_agent_then_by_a_model_api() {
     let dir = tempfile::tempdir().unwrap();
-    let root = dir.path().canonicalize().unwrap();
+    let root = dunce::canonicalize(dir.path()).unwrap();
     let (ui, data, project) = (root.join("ui"), root.join("data"), root.join("project"));
     for folder in [&ui, &data, &project] {
         std::fs::create_dir_all(folder).unwrap();
     }
     std::fs::write(ui.join("index.html"), "<!doctype html>").unwrap();
-    let fake = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fake_claude.py");
+    let fake = common::fake("fake_claude.py");
     let settings = json!({
         "providerInstances": { "claudeAgent": { "driver": "claudeAgent", "config": { "binaryPath": fake } } },
         "textGenerationModelSelection": { "instanceId": "claudeAgent", "model": "haiku" },

@@ -32,7 +32,7 @@ async fn homes(state: &State) -> Vec<Home> {
     for (instance, driver) in all {
         if agent::enabled(state, &instance) {
             let folder = instances::home(state, &instance, driver).await;
-            if seen.insert((driver, std::fs::canonicalize(&folder).unwrap_or_else(|_| folder.clone()))) {
+            if seen.insert((driver, dunce::canonicalize(&folder).unwrap_or_else(|_| folder.clone()))) {
                 homes.push(Home { instance, driver, folder });
             }
         }
@@ -70,7 +70,7 @@ fn scan(homes: &[Home], places: &Places, known: &[(String, String)]) -> Value {
         entry.threads.insert(files::rollout_ids(&session.file.path).map_or_else(|| paths::text(&session.file.path), |(thread, _)| thread));
         entry.last = entry.last.max(session.file.mtime_ms);
     }
-    let known: HashMap<PathBuf, &(String, String)> = known.iter().map(|project| (std::fs::canonicalize(&project.1).unwrap_or_else(|_| project.1.clone().into()), project)).collect();
+    let known: HashMap<PathBuf, &(String, String)> = known.iter().map(|project| (dunce::canonicalize(&project.1).unwrap_or_else(|_| project.1.clone().into()), project)).collect();
     let mut found: Vec<Found> = found.into_values().collect();
     found.sort_by(|a, b| b.last.cmp(&a.last).then_with(|| a.project.path.cmp(&b.project.path)));
     let candidates = found.iter().map(|found| {
@@ -156,7 +156,7 @@ struct Known {
 /// The conversations of the project at `root` to bring in, newest first, with how many could not be.
 fn recent(homes: &[Home], places: &Places, root: &Path, known: &HashMap<(String, String), Known>) -> (Vec<Import>, usize) {
     let (sessions, _) = files::sessions(homes, places);
-    let Ok(root) = std::fs::canonicalize(root) else { return (Vec::new(), 0) };
+    let Ok(root) = dunce::canonicalize(root) else { return (Vec::new(), 0) };
     let mut rollouts: HashMap<String, PathBuf> = HashMap::new();
     for home in homes.iter().filter(|home| home.driver == codex::INSTANCE_ID) {
         for entry in std::fs::read_dir(home.folder.join("archived_sessions")).into_iter().flatten().flatten() {

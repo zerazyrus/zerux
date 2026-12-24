@@ -54,7 +54,7 @@ async fn the_user_chooses_for_one_thread_and_stop_calls_it_off() {
 #[tokio::test]
 async fn codex_says_when_its_limit_is_over_only_if_asked() {
     let Setup { mut ws, _server, _dir, .. } = setup().await;
-    let codex = json!({ "driver": "codex", "config": { "binaryPath": concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fake_codex.py") } });
+    let codex = json!({ "driver": "codex", "config": { "binaryPath": common::fake("fake_codex.py") } });
     ok(&mut ws, 18, "server.updateSettings", json!({ "patch": { "providerInstances": { "codex": codex }, "autoResumeLimitedThreads": true } })).await;
     thread(&mut ws, "codex").await;
     ok(&mut ws, 21, "orchestration.dispatchCommand", message("a", "limit 2")).await;

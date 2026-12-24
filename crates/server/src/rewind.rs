@@ -95,7 +95,7 @@ fn target<'a>(projection: &'a Value, request: &Request) -> Result<Target<'a>, St
 /// The folder with links resolved, whether or not it still exists.
 fn resolved(path: &str) -> PathBuf {
     let path = Path::new(path);
-    path.canonicalize().unwrap_or_else(|_| match (path.parent().and_then(|p| p.canonicalize().ok()), path.file_name()) {
+    dunce::canonicalize(path).unwrap_or_else(|_| match (path.parent().and_then(|p| dunce::canonicalize(p).ok()), path.file_name()) {
         (Some(parent), Some(name)) => parent.join(name),
         _ => path.to_path_buf(),
     })

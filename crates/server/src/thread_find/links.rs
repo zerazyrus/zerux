@@ -39,6 +39,7 @@ static RELATIVE: LazyLock<Regex> = LazyLock::new(|| {
     let name = r"[\p{L}\p{M}\p{N}._$+@()\[\]&',!#%?=-]+(?: +[\p{L}\p{M}\p{N}._$+@()\[\]&',!#%?=-]+)*";
     pattern(&format!(r"^(?:{name}/)+(?:{name}(?::\d+(?::\d+|-\d+)?)?)?$"))
 });
+static DRIVE: LazyLock<Regex> = LazyLock::new(|| pattern(r"^[A-Za-z]:[\\/]"));
 static FILE_NAME: LazyLock<Regex> = LazyLock::new(|| pattern(r"^[\p{L}\p{M}\p{N}._$+()\[\]&',!#%?= -]+\.[\p{L}\p{M}\p{N}_-]+$"));
 
 /// A file and the lines a link names in it.
@@ -86,7 +87,7 @@ fn base_name(path: &str) -> &str {
 
 fn looks_like_file(position: &Position, written: &str) -> bool {
     let path = position.path.as_str();
-    if ["~/", "./", "../"].iter().any(|start| path.starts_with(start)) {
+    if ["~/", "./", "../"].iter().any(|start| path.starts_with(start)) || DRIVE.is_match(path) {
         return true;
     }
     if path.starts_with('/') {
@@ -115,10 +116,15 @@ pub fn parse(href: &str) -> Option<Position> {
     let hash = rest.find('#').map_or("", |at| &rest[at..]);
     let path = decoded(rest[..path_end].trim());
     let path = path.trim_start_matches(['\u{200B}', '\u{200C}', '\u{200D}', '\u{2060}', '\u{FEFF}']);
-    if path.is_empty() || (is_url && (!path.starts_with('/') || path.starts_with("//"))) {
+    // `file:///C:/a.txt`
+    let path = path.strip_prefix('/').filter(|rest| is_url && DRIVE.is_match(rest)).unwrap_or(path);
+    let is_drive = DRIVE.is_match(path);
+    let path = if is_drive { path.replace('\\', "/") } else { path.to_owned() };
+    let path = path.as_str();
+    if path.is_empty() || (is_url && !is_drive && (!path.starts_with('/') || path.starts_with("//"))) {
         return None;
     }
-    let is_scheme = SCHEME.captures(path).is_some_and(|found| found[1].starts_with("//") || !ONLY_POSITION.is_match(&found[1]));
+    let is_scheme = !is_drive && SCHEME.captures(path).is_some_and(|found| found[1].starts_with("//") || !ONLY_POSITION.is_match(&found[1]));
     if is_scheme {
         return None;
     }
@@ -141,7 +147,7 @@ pub fn code_path(code: &str) -> Option<String> {
     if path.contains(['#', '?']) || (!has_position && !candidate.contains('/')) || is_only_root || ELIDED.is_match(&path) || is_shell_variable(&candidate) {
         return None;
     }
-    if !["/", "~/", "./", "../"].iter().any(|start| candidate.starts_with(start)) {
+    if !["/", "~/", "./", "../"].iter().any(|start| candidate.starts_with(start)) && !DRIVE.is_match(&candidate) {
         if path.ends_with('/') || decoded(&path).contains(['&', '\'', ',', '!', '#', '%', '?']) || is_host(path.split('/').next().unwrap_or_default()) {
             return None;
         }
@@ -189,7 +195,7 @@ pub fn is_label(label: &str, file: &Position) -> bool {
 /// The file with its path made absolute, which tells files of one name apart.
 pub fn resolve(file: Position, cwd: &Path) -> Position {
     let path = paths::resolve(cwd, &paths::expand_home(&file.path));
-    Position { path: paths::text(&path), ..file }
+    Position { path: paths::slashed(&path), ..file }
 }
 
 /// For files that share a name, the folders that tell them apart.
@@ -239,7 +245,7 @@ mod tests {
 
     #[test]
     fn links_to_files_are_told_from_addresses() {
-        for file in ["src/main.rs", "src/main.rs:12", "/Users/a/b.md#L3-L9", "file:///tmp/a%20b.txt", "sandbox:/mnt/data/x.csv", "Makefile", ".gitignore", "main.rs:4"] {
+        for file in ["src/main.rs", "src/main.rs:12", "/Users/a/b.md#L3-L9", "file:///tmp/a%20b.txt", "sandbox:/mnt/data/x.csv", "C:\\repo\\main.rs:4", "file:///C:/repo/a.txt", "Makefile", ".gitignore", "main.rs:4"] {
             assert!(parse(file).is_some(), "{file}");
         }
         for other in ["https://a.dev/b.html", "mailto:me@a.dev", "#part", "//host/x", "/settings", "a/.../b.rs", ""] {

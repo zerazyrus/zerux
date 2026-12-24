@@ -3,8 +3,6 @@
 //! few seconds while a window is open and every minute otherwise.
 
 use std::collections::{HashMap, VecDeque};
-use std::ffi::CString;
-use std::os::unix::ffi::OsStrExt;
 use std::path::Path;
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::Duration;
@@ -14,8 +12,9 @@ use serde_json::{Value, json};
 use sysinfo::{ProcessRefreshKind, ProcessesToUpdate, System, UpdateKind};
 use zerux_protocol::Exit;
 
-use crate::{State, process};
 use crate::auth::iso;
+use crate::process::Signal;
+use crate::{State, process};
 
 const IN_USE: Duration = Duration::from_secs(10);
 const QUIET: Duration = Duration::from_secs(60);
@@ -100,7 +99,7 @@ impl Diagnostics {
                 // Arguments can hold secrets, so only the program is named, and what it runs.
                 let mut words = process.cmd().iter().map(|word| word.to_string_lossy());
                 let program = words.next().map(|word| base_name(&word)).filter(|name| !name.is_empty()).unwrap_or_else(|| process.name().to_string_lossy().into_owned());
-                let script = words.next().filter(|word| word.starts_with('/') && !word.contains(char::is_whitespace)).map(|word| format!(" {}", base_name(&word)));
+                let script = words.next().filter(|word| std::path::Path::new(&**word).is_absolute() && !word.contains(char::is_whitespace)).map(|word| format!(" {}", base_name(&word)));
                 Some(Process {
                     key: (*pid, process.start_time() * 1000),
                     parent: process.parent().map_or(0, |parent| parent.as_u32()),
@@ -209,7 +208,7 @@ impl Diagnostics {
             "cpuUtilization": looked_before.then(|| f64::from(system.global_cpu_usage() / 100.0).clamp(0.0, 1.0)),
             "availableMemoryBytes": system.available_memory(), "totalMemoryBytes": system.total_memory(),
         });
-        if let Some((free, total)) = disk_space(data_dir) {
+        if let Some((free, total)) = crate::os::disk_space(data_dir) {
             host["diskFreeBytes"] = json!(free);
             host["diskTotalBytes"] = json!(total);
         }
@@ -225,24 +224,13 @@ impl Diagnostics {
         if !found {
             return Some(format!("Process {pid} no longer matches the selected process identity."));
         }
-        let number = if name == "SIGKILL" { libc::SIGKILL } else { libc::SIGINT };
-        process::signal(pid as u32, number).err().map(|error| error.to_string())
+        let signal = if name == "SIGKILL" { Signal::Kill } else { Signal::Interrupt };
+        process::signal(pid as u32, signal).err().map(|error| error.to_string())
     }
 }
 
-/// Free and total bytes of the volume `path` is on.
-fn disk_space(path: &Path) -> Option<(u64, u64)> {
-    let path = CString::new(path.as_os_str().as_bytes()).ok()?;
-    let mut stats = std::mem::MaybeUninit::<libc::statvfs>::uninit();
-    // SAFETY: `path` ends in a NUL and `stats` is written whole when the call returns 0.
-    let stats = unsafe { (libc::statvfs(path.as_ptr(), stats.as_mut_ptr()) == 0).then(|| stats.assume_init()) }?;
-    #[allow(clippy::unnecessary_cast)] // Other widths on Linux.
-    let bytes = |blocks: u64| blocks * stats.f_frsize as u64;
-    Some((bytes(stats.f_bavail.into()), bytes(stats.f_blocks.into())))
-}
-
 fn base_name(path: &str) -> String {
-    path.trim_start_matches('-').rsplit('/').next().unwrap_or_default().to_owned()
+    path.trim_start_matches('-').rsplit(std::path::is_separator).next().unwrap_or_default().to_owned()
 }
 
 fn interval(state: &State) -> Duration {
@@ -293,22 +281,24 @@ mod tests {
     #[test]
     fn the_machine_has_memory_and_a_disk() {
         let diagnostics = Diagnostics::new().unwrap();
-        let first = diagnostics.host(Path::new("/tmp"));
+        let first = diagnostics.host(&std::env::temp_dir());
         assert!(first["cpuUtilization"].is_null());
         assert!(zerux_protocol::schema::check("server.getHostResources", zerux_protocol::schema::Part::Success, &first).is_empty(), "{first}");
         for (free, total) in [("availableMemoryBytes", "totalMemoryBytes"), ("diskFreeBytes", "diskTotalBytes")] {
             assert!(first[free].as_u64() > Some(0) && first[free].as_u64() <= first[total].as_u64(), "{first}");
         }
-        assert!(diagnostics.host(Path::new("/tmp"))["cpuUtilization"].is_number());
+        assert!(diagnostics.host(&std::env::temp_dir())["cpuUtilization"].is_number());
     }
 
     #[test]
     fn a_started_process_is_seen_and_stopped() {
         let diagnostics = Diagnostics::new().unwrap();
-        let mut child = std::process::Command::new("/bin/sleep").arg("30").spawn().unwrap();
+        let (program, name) = if cfg!(windows) { ("ping.exe", "ping.exe") } else { ("/bin/sleep", "sleep") };
+        let args: &[&str] = if cfg!(windows) { &["-n", "30", "127.0.0.1"] } else { &["30"] };
+        let mut child = crate::process::command(program).args(args).stdout(std::process::Stdio::null()).spawn().unwrap();
         let found = diagnostics.current();
         let row = found["processes"].as_array().unwrap().iter().find(|p| p["pid"] == child.id()).expect("the child is listed").clone();
-        assert_eq!((row["name"].as_str(), row["depth"].as_u64()), (Some("sleep"), Some(0)));
+        assert_eq!((row["name"].as_str(), row["depth"].as_u64()), (Some(name), Some(0)));
         let start = row["startTimeMs"].as_u64().unwrap();
         assert!(diagnostics.signal(child.id().into(), start + 1000, "SIGKILL").is_some(), "another process of that number");
         assert!(diagnostics.signal(std::process::id().into(), 0, "SIGKILL").is_some());

@@ -100,6 +100,12 @@ async fn a_deleted_threads_conversation_files_and_side_chats_are_removed() {
     delete(&mut ws, "t").await;
     purged(&data, "t").await;
     purged(&data, "side").await;
+    for _ in 0..80 {
+        if logs() == 0 {
+            break;
+        }
+        tokio::time::sleep(Duration::from_millis(25)).await;
+    }
     assert_eq!((logs(), attached()), (0, 0));
     let left = ok(&mut ws, 13, "orchestration.getThreadProjection", json!({ "threadId": "t" })).await;
     assert_eq!((&left["thread"]["title"], &left["messages"]), (&json!("Deleted thread"), &json!([])));

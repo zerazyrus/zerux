@@ -34,8 +34,8 @@ async fn sessions_get_the_servers_and_switches_of_the_settings() {
     let skill = repo.join(".claude/skills/deploy");
     std::fs::create_dir_all(&skill).unwrap();
     std::fs::write(skill.join("SKILL.md"), "---\ndescription: Ships\n---").unwrap();
-    let codex = json!({ "driver": "codex", "config": { "binaryPath": concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fake_codex.py"), "homePath": root.join("codex") } });
-    let claude = json!({ "driver": "claudeAgent", "config": { "binaryPath": concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fake_claude.py"), "homePath": root.join("claude") } });
+    let codex = json!({ "driver": "codex", "config": { "binaryPath": common::fake("fake_codex.py"), "homePath": root.join("codex") } });
+    let claude = json!({ "driver": "claudeAgent", "config": { "binaryPath": common::fake("fake_claude.py"), "homePath": root.join("claude") } });
     let docs = json!({ "enabled": true, "transport": { "type": "http", "url": "https://docs.test", "headers": [{ "name": "Key", "value": "hush", "sensitive": true }] } });
     let patch = json!({ "providerInstances": { "codex": codex, "claudeAgent": claude }, "mcpServers": { "docs": docs }, "disabledSkills": ["lint"], "disabledAgentMcpServers": ["mine"] });
     let saved = ok(&mut ws, 10, "server.updateSettings", json!({ "patch": patch })).await;

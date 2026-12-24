@@ -8,6 +8,14 @@ use futures_util::{SinkExt, StreamExt};
 use serde_json::{Value, json};
 use tokio_tungstenite::tungstenite::{Message, client::IntoClientRequest, http::HeaderValue};
 
+/// The program that plays an agent or tool. Windows starts it as it does those npm installs, by
+/// a `.cmd` file beside the script.
+pub fn fake(script: &str) -> String {
+    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests").join(script);
+    let path = if cfg!(windows) { path.with_extension("cmd") } else { path };
+    path.to_string_lossy().into_owned()
+}
+
 pub async fn start() -> (zerux_server::Server, tempfile::TempDir) {
     let dir = tempfile::tempdir().unwrap();
     let ui = dir.path().join("ui");
@@ -53,7 +61,7 @@ pub async fn next_json<S: StreamExt<Item = Result<Message, tokio_tungstenite::tu
     // A large frame comes in parts, each but the last with a mark in front.
     let mut whole = String::new();
     loop {
-        let frame = tokio::time::timeout(Duration::from_secs(5), ws.next()).await.unwrap().unwrap().unwrap();
+        let frame = tokio::time::timeout(Duration::from_secs(20), ws.next()).await.unwrap().unwrap().unwrap();
         if let Message::Text(text) = frame {
             whole.push_str(text.trim_start_matches('\u{1e}'));
             if !text.starts_with('\u{1e}') {
@@ -170,7 +178,7 @@ pub struct Setup {
 
 pub async fn setup() -> Setup {
     let (server, dir) = start().await;
-    let root = dir.path().canonicalize().unwrap();
+    let root = dunce::canonicalize(dir.path()).unwrap();
     let repo = root.join("repo");
     std::fs::create_dir_all(&repo).unwrap();
     git_in(&repo, &["init", "-q", "-b", "main"]);
@@ -178,9 +186,11 @@ pub async fn setup() -> Setup {
     git_in(&repo, &["add", "."]);
     git_in(&repo, &["commit", "-qm", "first"]);
     let mut ws = connect(&server, "").await;
-    let claude = json!({ "driver": "claudeAgent", "config": { "binaryPath": concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fake_claude.py") } });
+    let claude = json!({ "driver": "claudeAgent", "config": { "binaryPath": fake("fake_claude.py") } });
     let patch = json!({ "providerInstances": { "claudeAgent": claude }, "textGenerationModelSelection": { "instanceId": "claudeAgent", "model": "haiku" } });
     ok(&mut ws, 1, "server.updateSettings", json!({ "patch": patch })).await;
+    // Only an agent found signed in is asked for names.
+    ok(&mut ws, 1, "server.refreshProviders", json!({})).await;
     ok(&mut ws, 2, "projects.mutate", json!({ "type": "project.create", "commandId": "p", "projectId": "p1", "title": "Demo", "workspaceRoot": repo })).await;
     Setup { _server: server, _dir: dir, root, repo, ws }
 }

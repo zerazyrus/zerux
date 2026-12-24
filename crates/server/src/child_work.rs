@@ -2,14 +2,13 @@
 //! reading a workflow's script.
 
 use std::io::Read;
-use std::os::unix::fs::{MetadataExt, OpenOptionsExt};
 use std::path::{Path, PathBuf};
 
 use serde_json::{Value, json};
 use zerux_protocol::Exit;
 
 use crate::threads::{array, event, now};
-use crate::{State, agent, claude, instances};
+use crate::{State, agent, claude, instances, os};
 
 /// A script is shown up to this many bytes.
 const SCRIPT_CAP: u64 = 256 * 1024;
@@ -61,9 +60,9 @@ fn script(path: &str, root: &Path) -> Result<Value, Value> {
     if !asked.is_absolute() || !is_script(asked) {
         return Err(fail("invalid-path", asked));
     }
-    let root = root.canonicalize().map_err(|_| fail("root-unavailable", asked))?;
+    let root = dunce::canonicalize(root).map_err(|_| fail("root-unavailable", asked))?;
     // The file itself is resolved: a link inside the folder may lead out of it.
-    let real: PathBuf = asked.canonicalize().map_err(|_| fail("not-found", asked))?;
+    let real: PathBuf = dunce::canonicalize(asked).map_err(|_| fail("not-found", asked))?;
     if !real.starts_with(&root) {
         return Err(fail("outside-root", &real));
     }
@@ -72,13 +71,14 @@ fn script(path: &str, root: &Path) -> Result<Value, Value> {
     }
     let unreadable = |_| fail("read-failed", &real);
     // Opening a pipe would otherwise wait for its writer.
-    let file = std::fs::OpenOptions::new().read(true).custom_flags(libc::O_NONBLOCK).open(&real).map_err(unreadable)?;
+    let file = os::no_follow(std::fs::OpenOptions::new().read(true)).open(&real).map_err(unreadable)?;
     let opened = file.metadata().map_err(unreadable)?;
     if !opened.is_file() {
         return Err(fail("not-regular-file", &real));
     }
-    let named = std::fs::symlink_metadata(&real).map_err(unreadable)?;
-    if (opened.ino(), opened.dev()) != (named.ino(), named.dev()) {
+    // Opened by the name a second time, it has to be the same file still.
+    let named = os::no_follow(std::fs::OpenOptions::new().read(true)).open(&real).map_err(unreadable)?;
+    if os::identity(&file).map_err(unreadable)? != os::identity(&named).map_err(unreadable)? {
         return Err(fail("changed-during-read", &real));
     }
     let mut bytes = Vec::new();
@@ -136,7 +136,7 @@ mod tests {
         let (inside, outside, link) = (root.join("a.js"), dir.path().join("b.js"), root.join("c.js"));
         std::fs::write(&inside, "go()").unwrap();
         std::fs::write(&outside, "no()").unwrap();
-        std::os::unix::fs::symlink(&outside, &link).unwrap();
+        os::symlink(&outside, &link).unwrap();
         let read = |path: &Path| script(path.to_str().unwrap(), &root);
         assert_eq!(read(&inside).unwrap()["contents"], "go()");
         assert_eq!(read(&outside).unwrap_err()["reason"], "outside-root");

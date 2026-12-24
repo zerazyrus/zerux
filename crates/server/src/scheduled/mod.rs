@@ -506,21 +506,18 @@ fn gate_folder(state: &State, task: &Task) -> Result<PathBuf, String> {
 /// Whether the task's script lets this occurrence run: it does when it exits with 0.
 async fn gate(state: &State, task: &Task, script: &str) -> Result<bool, String> {
     let folder = gate_folder(state, task)?;
-    let mut command = tokio::process::Command::new("/bin/sh");
-    command.args(["-c", script]).current_dir(folder).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).kill_on_drop(true).process_group(0);
+    let mut command = crate::process::shell(script);
+    command.current_dir(folder).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).kill_on_drop(true);
     if let Some(path) = agent::login_path().await {
         command.env("PATH", path);
     }
-    let mut child = command.spawn().map_err(|e| format!("Gate script could not run: {e}"))?;
-    let group = child.id();
+    let (mut child, group) = crate::process::spawn_group(&mut command).map_err(|e| format!("Gate script could not run: {e}"))?;
     match tokio::time::timeout(GATE_TIMEOUT, child.wait()).await {
         Ok(Ok(status)) => Ok(status.success()),
         Ok(Err(e)) => Err(format!("Gate script could not run: {e}")),
         Err(_) => {
             // The script's own children too.
-            if let Some(group) = group {
-                crate::process::signal_group(group, libc::SIGKILL);
-            }
+            group.signal(crate::process::Signal::Kill);
             Err("Gate script timed out after 60 seconds.".to_owned())
         }
     }

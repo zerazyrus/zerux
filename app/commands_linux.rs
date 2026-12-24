@@ -1,0 +1,9 @@
+[
+    "dragged_paths",
+    "window_toggle_fullscreen",
+    "quit",
+    "cli_state",
+    "cli_install",
+    "cli_uninstall",
+    "cli_add_to_path",
+]

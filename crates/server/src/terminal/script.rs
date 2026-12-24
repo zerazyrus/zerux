@@ -43,11 +43,26 @@ fn quote(text: &str) -> String {
 
 /// The line typed into the shell. A subshell keeps an `exit` of the script from ending it.
 fn typed(program: &str, file: &str, mark: &str) -> String {
+    if cfg!(windows) {
+        let quote = |text: &str| format!("'{}'", text.replace('\'', "''"));
+        return format!(" & {} -NoLogo -NoProfile -ExecutionPolicy Bypass -File {}; Write-Host \"`n{mark}$LASTEXITCODE\"", quote(program), quote(file));
+    }
     let file = quote(file);
     match program.rsplit('/').next().unwrap_or(program) {
         "fish" => format!(" fish {file}; printf '\\n{mark}%s\\n' $status"),
         "nu" => format!(" try {{ ^nu {file} }}; print $\"\\n{mark}($env.LAST_EXIT_CODE)\""),
         _ => format!(" ( . {file} ); printf '\\n{mark}%s\\n' \"$?\""),
+    }
+}
+
+/// The script as its file holds it. PowerShell reads a file as UTF-8 only by its first bytes, and
+/// tells how the last command ended only when asked to.
+fn contents(command: &str) -> String {
+    let command = command.replace("\r\n", "\n");
+    if cfg!(windows) {
+        format!("\u{feff}{command}\nif ($?) {{ exit 0 }} elseif ($LASTEXITCODE) {{ exit $LASTEXITCODE }} else {{ exit 1 }}\n")
+    } else {
+        format!("{command}\n")
     }
 }
 
@@ -79,8 +94,8 @@ impl Terminals {
         }
         let token = new_id().replace('-', "");
         let mark = format!("{MARK}{token}:");
-        let file = ScriptFile(std::env::temp_dir().join(format!("zerux-script-{token}")));
-        std::fs::write(&file.0, format!("{}\n", script.command.replace("\r\n", "\n"))).map_err(|error| format!("Could not write the script: {error}"))?;
+        let file = ScriptFile(std::env::temp_dir().join(format!("zerux-script-{token}{}", if cfg!(windows) { ".ps1" } else { "" })));
+        std::fs::write(&file.0, contents(script.command)).map_err(|error| format!("Could not write the script: {error}"))?;
         let path = file.0.to_string_lossy().into_owned();
         let launch = Launch { cwd: script.cwd.to_owned(), worktree: Some(script.cwd.to_owned()), cols: None, rows: None, env: script.env.clone() };
         let login = crate::agent::login_path().await;

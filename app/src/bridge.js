@@ -1,7 +1,7 @@
 // Installs `window.desktopBridge`, the contract the UI expects from its desktop shell
 // (`DesktopBridge` in ui/packages/contracts/src/ipc.ts), before any page script runs.
 // A capability this shell lacks is left out; the UI asks `hasDesktop(name)` before offering it.
-// `__ZERUX_BOOT__` is prepended by main.rs.
+// `__ZERUX_BOOT__` is prepended by main.rs, and `installPlatform` comes from system/*.js.
 (() => {
   const boot = window.__ZERUX_BOOT__;
   delete window.__ZERUX_BOOT__;
@@ -41,7 +41,7 @@
   if (zoom !== 1) setZoom(zoom);
   on("zoom")((direction) => setZoom(direction === 0 ? 1 : zoom + direction * 0.1));
 
-  // WebKit ignores `app-region: drag`, so the title bar strips the UI marks move the window here.
+  // Web views ignore `app-region: drag`, so the title bar strips the UI marks move the window here.
   const NO_DRAG =
     'button,input,textarea,select,a,[contenteditable="true"],[role="button"],[role="tab"],' +
     '[role="separator"],[data-drag-region-clipped-no-drag],[class*="app-region:no-drag"]';
@@ -54,13 +54,14 @@
   });
 
   // --- dropped files ------------------------------------------------------------------------
-  // WebKit hides a dropped file's path; the shell reads it from the drag pasteboard.
+  // The page is not told a dropped file's path; the shell sees the drag itself. Not on Windows,
+  // where only the web view hears of it: there a path stays unknown.
   let dragged = new Map();
   let droppedAt = 0;
   window.addEventListener(
     "dragenter",
     (event) => {
-      if (event.relatedTarget !== null || !event.dataTransfer?.types.includes("Files")) return;
+      if (boot.platform === "win32" || event.relatedTarget !== null || !event.dataTransfer?.types.includes("Files")) return;
       dragged = new Map();
       void invoke("dragged_paths").then((paths) => {
         for (const path of paths) {
@@ -77,7 +78,7 @@
     performance.now() - droppedAt < 2000 ? (dragged.get(file.name.normalize("NFC")) ?? "") : "";
 
   // --- notifications ------------------------------------------------------------------------
-  // WebKit has no Notification in an app's web view; this one posts through the system.
+  // The web view's own Notification is missing or asks each time; this one posts through the system.
   const shown = new Map();
   class DesktopNotification extends EventTarget {
     static permission = "default";
@@ -104,18 +105,17 @@
   on("notification-click")((tag) => shown.get(tag)?.dispatchEvent(new Event("click")));
 
   // --- quit ---------------------------------------------------------------------------------
-  // The UI keeps its settings in web storage, so the shell asks here what ⌘Q should do.
-  on("quit-request")(() => {
-    let mode = "hold";
+  // The UI keeps its settings in web storage.
+  const quitMode = () => {
     try {
       const saved = JSON.parse(localStorage.getItem("zerux:client-settings:v1"))?.confirmQuit;
-      if (saved === false || saved === "direct") mode = "direct";
-      else if (saved === "double-click") mode = saved;
+      if (saved === false || saved === "direct") return "direct";
+      if (saved === "double-click") return saved;
     } catch {
       // Unreadable settings keep the default.
     }
-    void invoke("quit_mode", { mode });
-  });
+    return "hold";
+  };
 
   // A page that just loaded takes no folders until the UI says so.
   void invoke("activation_ready", { ready: false });
@@ -130,9 +130,9 @@
   const resolved = (value) => () => Promise.resolve(value);
   window.desktopBridge = {
     getAppBranding: () => null,
-    getClientPlatform: () => "darwin",
+    getClientPlatform: () => boot.platform,
     getSystemLocale: () => boot.locale,
-    getPreferredSystemLanguages: () => boot.languages,
+    getPreferredSystemLanguages: () => boot.languages ?? navigator.languages,
     getPathForFile,
 
     getLocalEnvironmentBootstraps: () => [
@@ -165,7 +165,7 @@
     }),
 
     revealWindow: () => invoke("window_reveal"),
-    setNotificationBadge: ({ count }) => invoke("window_badge", { count }),
+    setNotificationBadge: ({ count, image }) => invoke("window_badge", { count, image }),
     onNotificationBadgeClear: noSubscription,
     onSystemResume: noSubscription,
     onTrackpadScrollBegin: noSubscription,
@@ -183,10 +183,6 @@
     pickFolder: (options) => invoke("pick_folder", { initialPath: options?.initialPath ?? null }),
     pickProjectFavicon: (initialPath) => invoke("pick_image", { initialPath: initialPath ?? null }),
     openExternal: (url) => invoke("open_external", { url }),
-    // Full Disk Access is the only pane and permission the UI knows.
-    openSystemSettings: () => invoke("open_system_settings"),
-    checkSystemPermission: () => invoke("full_disk_access"),
-    pasteAsText: () => invoke("paste_as_text"),
     writeClipboardPng: (png) => invoke("write_clipboard_png", png),
     // The reply is the status (u16), the MIME type's length (u16), the type, then the body.
     readMedia: async (url) => {
@@ -212,13 +208,15 @@
       complete: (response) => invoke("activation_complete", { response }),
       onRequest: on("open-folder"),
     },
-    cliCommand: {
-      getState: () => invoke("cli_state"),
-      install: cliAction("cli_install"),
-      uninstall: cliAction("cli_uninstall"),
-      addToPath: cliAction("cli_add_to_path"),
-    },
+    ...(boot.command && {
+      cliCommand: {
+        getState: () => invoke("cli_state"),
+        install: cliAction("cli_install"),
+        uninstall: cliAction("cli_uninstall"),
+        addToPath: cliAction("cli_add_to_path"),
+      },
+    }),
 
-    preview: installPreview({ invoke, on, zoom: () => zoom }),
+    ...installPlatform({ invoke, on, emit, zoom: () => zoom, quitMode }),
   };
 })();

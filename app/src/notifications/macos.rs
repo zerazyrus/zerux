@@ -1,13 +1,13 @@
 //! System notifications (UNUserNotificationCenter), behind the `Notification` of `bridge.js`.
 //! They only work from the app bundle: outside one the framework throws, so they stay denied.
 
-use std::sync::{LazyLock, Mutex, OnceLock};
+use std::sync::{Mutex, OnceLock};
 
 use block2::{DynBlock, RcBlock};
 use objc2::rc::Retained;
 use objc2::runtime::{Bool, NSObject, NSObjectProtocol, ProtocolObject};
 use objc2::{ClassType, define_class, msg_send};
-use objc2_foundation::{NSArray, NSBundle, NSError, NSString};
+use objc2_foundation::{NSArray, NSError, NSString};
 use objc2_user_notifications::{
     UNAuthorizationOptions, UNAuthorizationStatus, UNMutableNotificationContent, UNNotification,
     UNNotificationPresentationOptions, UNNotificationRequest, UNNotificationResponse, UNNotificationSettings,
@@ -16,11 +16,9 @@ use objc2_user_notifications::{
 use tauri::AppHandle;
 use tokio::sync::oneshot;
 
-use crate::desktop;
+use crate::{desktop, system};
 
 static APP: OnceLock<AppHandle> = OnceLock::new();
-pub static IN_BUNDLE: LazyLock<bool> =
-    LazyLock::new(|| NSBundle::mainBundle().bundlePath().to_string().ends_with(".app"));
 
 define_class!(
     #[unsafe(super(NSObject))]
@@ -49,11 +47,8 @@ define_class!(
             handler: &DynBlock<dyn Fn()>,
         ) {
             let tag = response.notification().request().identifier().to_string();
-            if let Some(app) = APP.get().cloned() {
-                let _ = app.clone().run_on_main_thread(move || {
-                    desktop::reveal(&app);
-                    desktop::emit(&app, "notification-click", tag);
-                });
+            if let Some(app) = APP.get() {
+                desktop::notification_clicked(app, tag);
             }
             handler.call(());
         }
@@ -62,7 +57,7 @@ define_class!(
 
 /// Hears clicks. Called once at startup.
 pub fn start(app: &AppHandle) {
-    if !*IN_BUNDLE {
+    if !*system::INSTALLED {
         return;
     }
     let _ = APP.set(app.clone());
@@ -106,7 +101,7 @@ fn read_status() -> oneshot::Receiver<UNAuthorizationStatus> {
 /// `granted`, `denied` or `default` (never asked), asking the user first with `ask`.
 #[tauri::command]
 pub async fn notification_permission(ask: bool) -> &'static str {
-    if !*IN_BUNDLE {
+    if !*system::INSTALLED {
         return "denied";
     }
     if ask {
@@ -122,7 +117,7 @@ pub async fn notification_permission(ask: bool) -> &'static str {
 /// Posts a notification; one with the same tag is replaced.
 #[tauri::command]
 pub fn notification_show(tag: &str, title: &str, body: &str) {
-    if !*IN_BUNDLE {
+    if !*system::INSTALLED {
         return;
     }
     let content = UNMutableNotificationContent::new();
@@ -142,7 +137,7 @@ pub fn notification_show(tag: &str, title: &str, body: &str) {
 
 #[tauri::command]
 pub fn notification_close(tag: &str) {
-    if *IN_BUNDLE {
+    if *system::INSTALLED {
         UNUserNotificationCenter::currentNotificationCenter()
             .removeDeliveredNotificationsWithIdentifiers(&NSArray::from_retained_slice(&[NSString::from_str(tag)]));
     }

@@ -419,7 +419,7 @@ mod tests {
     async fn a_capture_leaves_the_checkout_as_it_was() {
         let dir = tempfile::tempdir().unwrap();
         let cwd = dir.path();
-        let run = |args: &[&str]| assert!(std::process::Command::new("git").args(args).current_dir(cwd).status().unwrap().success());
+        let run = |args: &[&str]| assert!(crate::process::command("git").args(args).current_dir(cwd).status().unwrap().success());
         run(&["init", "-q"]);
         std::fs::write(cwd.join(".gitignore"), "ignored\n").unwrap();
         for name in ["staged", "new file", "ignored"] {

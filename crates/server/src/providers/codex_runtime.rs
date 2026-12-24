@@ -31,8 +31,15 @@ fn target() -> Option<(&'static str, &'static str, u64)> {
         ("macos", "x86_64") => ("x86_64-apple-darwin", "1cb65690230be5982c654ba2655e3a3b594dce9c55b780e78bfdfeff829d7ad9", 180_076_524),
         ("linux", "aarch64") => ("aarch64-unknown-linux-musl", "7821b77dda2e6283fb1f63f3165177a271da8833e857cf673c6ca1c9db3bfcc6", 187_370_368),
         ("linux", "x86_64") => ("x86_64-unknown-linux-musl", "1d44b28bc4ac9937d7d3532264baa68a507ce364956a0d4ebb856f331cdee254", 199_694_962),
+        ("windows", "aarch64") => ("aarch64-pc-windows-msvc", "9383152a72f97bb5dd148493c8214e4fed38d805aa2c3297cb3739f7f130becf", 187_024_318),
+        ("windows", "x86_64") => ("x86_64-pc-windows-msvc", "d559bb88e74d471265857b93b7f19bc250dae527673b9191b33534478093f6bc", 202_589_789),
         _ => return None,
     })
+}
+
+/// A program of the package, by its path without the ending Windows gives it.
+fn program(path: &str) -> String {
+    format!("{path}{}", std::env::consts::EXE_SUFFIX)
 }
 
 pub fn pinned() -> Option<Release> {
@@ -77,8 +84,8 @@ pub fn active(state: &State) -> Option<(String, PathBuf)> {
     let folder = folder(state);
     let record: Value = serde_json::from_slice(&std::fs::read(folder.join("active.json")).ok()?).ok()?;
     let version = record["version"].as_str().filter(|version| is_version(version))?;
-    let program = folder.join(version).join("bin/codex");
-    program.is_file().then(|| (version.to_owned(), program))
+    let codex = folder.join(version).join(program("bin/codex"));
+    codex.is_file().then(|| (version.to_owned(), codex))
 }
 
 pub fn is_installed(state: &State) -> bool {
@@ -141,7 +148,7 @@ pub async fn install(state: &State, release: &Release, step: impl Fn(&str, u64))
     tar(&["-xzf", &archive_text, "-C", &runtime.to_string_lossy()]).await?;
     step("verifying", read);
     verify(&runtime, &release.version, target)?;
-    let mut check = tokio::process::Command::new(runtime.join("bin/codex"));
+    let mut check = crate::process::background(runtime.join(program("bin/codex")));
     check.arg("--version").stdin(std::process::Stdio::null()).kill_on_drop(true);
     let output = tokio::time::timeout(Duration::from_secs(90), check.output()).await.map_err(|_| "The downloaded Codex did not start in time.")?;
     let output = output.map_err(|error| format!("The downloaded Codex could not start: {error}"))?;
@@ -187,7 +194,7 @@ impl Drop for Staging {
 }
 
 async fn tar(args: &[&str]) -> Result<String, String> {
-    let mut command = tokio::process::Command::new("tar");
+    let mut command = crate::process::background(crate::process::tar());
     command.args(args).stdin(std::process::Stdio::null()).kill_on_drop(true);
     let output = command.output().await.map_err(|error| format!("Could not unpack Codex: {error}"))?;
     if output.status.success() { Ok(String::from_utf8_lossy(&output.stdout).into_owned()) } else { Err("Could not unpack the downloaded Codex package.".to_owned()) }
@@ -202,15 +209,15 @@ fn is_safe(names: &str, types: &str) -> bool {
 }
 
 fn verify(runtime: &Path, version: &str, target: &str) -> Result<(), String> {
-    use std::os::unix::fs::PermissionsExt;
     let mut manifest = String::new();
     let read = std::fs::File::open(runtime.join("codex-package.json")).and_then(|file| file.take(8192).read_to_string(&mut manifest));
     let manifest: Value = read.ok().and_then(|_| serde_json::from_str(&manifest).ok()).unwrap_or_default();
-    if manifest["layoutVersion"] != 1 || manifest["version"] != version || manifest["target"] != target || manifest["entrypoint"] != "bin/codex" {
+    if manifest["layoutVersion"] != 1 || manifest["version"] != version || manifest["target"] != target || manifest["entrypoint"] != program("bin/codex") {
         return Err("The downloaded Codex package does not match the expected release.".to_owned());
     }
     let complete = ["bin/codex", "bin/codex-code-mode-host", "codex-path/rg"].iter().all(|name| {
-        std::fs::symlink_metadata(runtime.join(name)).is_ok_and(|meta| meta.is_file() && meta.len() > 0 && meta.permissions().mode() & 0o111 != 0)
+        let file = runtime.join(program(name));
+        std::fs::symlink_metadata(&file).is_ok_and(|meta| meta.is_file() && meta.len() > 0) && crate::os::is_executable(&file)
     });
     if complete { Ok(()) } else { Err("The downloaded Codex package is incomplete.".to_owned()) }
 }

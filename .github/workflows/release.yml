@@ -1,9 +1,10 @@
-# A tag vX.Y.Z (scripts/release.sh --publish pushes it) builds Zerux for macOS (Apple Silicon) and
-# publishes it as a release of this repo. A branch trial/* only builds and verifies.
+# A tag vX.Y.Z (scripts/release.sh --publish pushes it) builds Zerux for macOS, Windows and Linux
+# and publishes it as a release of this repo. A branch trial/* only builds and verifies.
 #
-# The self-hosted runner is a Mac that holds the signing identity and the updater key in its
-# keychain, so neither is stored on GitHub. Never add a pull_request trigger here: it would run
-# other people's code on that Mac.
+# Windows and Linux are built on GitHub's machines, unsigned. The self-hosted runner is a Mac that
+# holds the signing identity and the updater key in its keychain, so neither is stored on GitHub:
+# it builds for macOS, signs every update and publishes. Never add a pull_request trigger here: it
+# would run other people's code on that Mac.
 name: release
 
 on:
@@ -12,23 +13,115 @@ on:
     branches: ["trial/*"]
 
 permissions:
-  contents: write
+  contents: read
 
-concurrency: release
+concurrency: release-${{ github.ref }}
 
 jobs:
-  macos:
+  ui:
     if: github.repository == 'zerazyrus/zerux'
-    runs-on: [self-hosted, macOS, ARM64]
-    timeout-minutes: 60
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Build, sign and verify, then publish a tag
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26.14.0
+      - name: Build the UI
+        run: |
+          npm install -g "$(jq -r .packageManager ui/package.json)"
+          cd ui && pnpm install --frozen-lockfile
+          cd apps/web && ZERUX_WEB_SOURCEMAP=0 pnpm build
+      - run: scripts/crate-licenses.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ui
+          path: ui/apps/web/dist
+          retention-days: 3
+
+  desktop:
+    needs: ui
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { system: windows, os: windows-latest }
+          # The oldest Ubuntu there is: what is built on it runs on every newer system.
+          - { system: linux, os: ubuntu-22.04 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: ui
+          path: ui/apps/web/dist
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: release-${{ matrix.os }}-${{ hashFiles('Cargo.lock') }}
+      - if: matrix.system == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev patchelf xvfb imagemagick dbus-x11 libfuse2
+      - name: Build
+        working-directory: app
+        run: |
+          rm -rf ../target/release/bundle
+          npx --yes @tauri-apps/cli@2.12.6 build --features custom-protocol
+      - name: Collect
+        run: |
+          mkdir out
+          cd target/release/bundle
+          if [ ${{ matrix.system }} = windows ]; then
+            cp nsis/*-setup.exe "$GITHUB_WORKSPACE/out/Zerux-windows-x64-setup.exe"
+          else
+            cp appimage/*.AppImage "$GITHUB_WORKSPACE/out/Zerux-linux-x64.AppImage"
+            cp deb/*.deb "$GITHUB_WORKSPACE/out/Zerux-linux-x64.deb"
+          fi
+          ls -l "$GITHUB_WORKSPACE/out"
+      - name: Start the installed app
+        run: scripts/smoke-installed.sh out shots
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots-${{ matrix.system }}
+          path: shots
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.system }}
+          path: out
+          retention-days: 3
+
+  macos:
+    needs: desktop
+    runs-on: [self-hosted, macOS, ARM64]
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: desktop-*
+          merge-multiple: true
+          path: dist/desktop
+      - name: Build for macOS, sign and verify, then publish a tag
         env:
           GH_TOKEN: ${{ github.token }}
-          MODE: ${{ github.ref_type == 'tag' && '--ci' || '' }}
+          MODE: ${{ github.ref_type == 'tag' && '--ci' || '--trial' }}
         run: |
           # Outside the checkout, which is cleaned on every run.
           export CARGO_TARGET_DIR="$HOME/.cache/zerux-cargo-target"

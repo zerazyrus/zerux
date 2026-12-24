@@ -13,12 +13,13 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::Duration;
 
-use portable_pty::{ChildKiller, CommandBuilder, MasterPty, PtySize, native_pty_system};
+use portable_pty::{ChildKiller, MasterPty, PtySize, native_pty_system};
 use serde_json::{Value, json};
 use tokio::sync::broadcast;
 use zerux_protocol::Exit;
 
 use crate::local_servers::THREAD_ENV;
+use crate::process;
 use crate::rpc::Reply;
 use crate::threads::now;
 use history::{History, Sanitizer, Utf8};
@@ -202,9 +203,36 @@ fn signal_number(name: &str) -> Option<i64> {
     })
 }
 
-/// The shell and its arguments: a login shell on macOS.
+/// Deletes a saved history.
+#[cfg(unix)]
+fn forget(path: PathBuf) {
+    let _ = std::fs::remove_file(path);
+}
+
+/// Deletes a saved history. A virus scanner holds a file for a moment after it was written, and
+/// Windows deletes no file another program holds.
+#[cfg(windows)]
+fn forget(path: PathBuf) {
+    let gone = |path: &Path| !matches!(std::fs::remove_file(path), Err(error) if error.kind() != std::io::ErrorKind::NotFound);
+    if gone(&path) {
+        return;
+    }
+    std::thread::spawn(move || {
+        for _ in 0..50 {
+            std::thread::sleep(Duration::from_millis(200));
+            if gone(&path) {
+                return;
+            }
+        }
+        eprintln!("[terminal] could not delete {}", path.display());
+    });
+}
+
+/// The shell and its arguments: a login shell on macOS, as its own terminals start.
+#[cfg(unix)]
 fn shell() -> (String, Vec<&'static str>) {
-    let shell = std::env::var("SHELL").ok().filter(|s| !s.is_empty()).unwrap_or_else(|| "/bin/zsh".to_owned());
+    let usual = if cfg!(target_os = "macos") { "/bin/zsh" } else { "/bin/bash" };
+    let shell = std::env::var("SHELL").ok().filter(|s| !s.is_empty()).unwrap_or_else(|| usual.to_owned());
     let name = Path::new(&shell).file_name().and_then(|n| n.to_str()).unwrap_or_default().to_ascii_lowercase();
     let args = match name.as_str() {
         "zsh" => vec!["-l", "-o", "nopromptsp"],
@@ -214,13 +242,30 @@ fn shell() -> (String, Vec<&'static str>) {
     (shell, args)
 }
 
+/// PowerShell: the one the user installed, else the one of Windows.
+#[cfg(windows)]
+fn shell() -> (String, Vec<&'static str>) {
+    let path = std::env::var_os("PATH");
+    let found = ["pwsh", "powershell"].into_iter().find_map(|name| crate::agent::find_program(path.as_ref(), name));
+    (found.map_or_else(|| "powershell.exe".to_owned(), |shell| shell.to_string_lossy().into_owned()), vec!["-NoLogo"])
+}
+
 /// Name of the program leading the terminal's foreground process group, when it is not the shell.
+#[cfg(unix)]
 fn foreground(pty: &Pty, shell_pid: Option<u32>) -> Option<String> {
     let leader = pty.master.process_group_leader()?;
     if leader <= 0 || Some(leader as u32) == shell_pid {
         return None;
     }
     process_name(leader)
+}
+
+/// Name of the program the shell runs.
+#[cfg(windows)]
+fn foreground(_: &Pty, shell_pid: Option<u32>) -> Option<String> {
+    let shell = shell_pid?;
+    let program = crate::process::running().into_iter().rfind(|process| process.parent == shell && !process.name.eq_ignore_ascii_case("conhost.exe"))?;
+    Some(program.name.to_ascii_lowercase().trim_end_matches(".exe").to_owned())
 }
 
 #[cfg(target_os = "macos")]
@@ -231,7 +276,7 @@ fn process_name(pid: i32) -> Option<String> {
     (len > 0).then(|| String::from_utf8_lossy(&buffer[..len as usize]).into_owned())
 }
 
-#[cfg(not(target_os = "macos"))]
+#[cfg(all(unix, not(target_os = "macos")))]
 fn process_name(pid: i32) -> Option<String> {
     std::fs::read_to_string(format!("/proc/{pid}/comm")).ok().map(|s| s.trim().to_owned())
 }
@@ -605,7 +650,7 @@ impl Terminals {
             if delete {
                 // The periodic save may still hold this session.
                 inner.dirty = false;
-                let _ = std::fs::remove_file(self.log_path(&session.thread_id, &session.terminal_id));
+                forget(self.log_path(&session.thread_id, &session.terminal_id));
             } else {
                 self.save(session, &mut inner);
             }
@@ -616,14 +661,14 @@ impl Terminals {
         if delete {
             match terminal_id {
                 Some(id) => {
-                    let _ = std::fs::remove_file(self.log_path(thread_id, id));
+                    forget(self.log_path(thread_id, id));
                 }
                 None => {
                     let prefix = self.log_path(thread_id, "");
                     let prefix = prefix.file_stem().and_then(|s| s.to_str()).unwrap_or_default().to_owned();
                     for entry in std::fs::read_dir(&self.logs).into_iter().flatten().flatten() {
                         if entry.file_name().to_str().is_some_and(|name| name.starts_with(&prefix)) {
-                            let _ = std::fs::remove_file(entry.path());
+                            forget(entry.path());
                         }
                     }
                 }
@@ -688,7 +733,7 @@ fn spawn(session: &Arc<Session>, inner: &mut Inner, launch: &Launch, path: Optio
         .openpty(PtySize { rows: inner.rows, cols: inner.cols, pixel_width: 0, pixel_height: 0 })
         .map_err(|e| format!("Could not open a terminal: {e}"))?;
     let (program, args) = shell();
-    let mut command = CommandBuilder::new(&program);
+    let mut command = process::pty_command(&program);
     command.args(args);
     command.cwd(&launch.cwd);
     command.env("TERM", "xterm-256color");
@@ -696,8 +741,8 @@ fn spawn(session: &Arc<Session>, inner: &mut Inner, launch: &Launch, path: Optio
     command.env("TERM_PROGRAM", "Zerux");
     command.env(THREAD_ENV, &session.thread_id);
     // A server started by launchd has no locale; a C locale mismeasures non-ASCII prompts.
-    if ["LC_ALL", "LC_CTYPE", "LANG"].iter().all(|k| std::env::var_os(k).is_none()) {
-        command.env("LC_CTYPE", "en_US.UTF-8");
+    if cfg!(unix) && ["LC_ALL", "LC_CTYPE", "LANG"].iter().all(|k| std::env::var_os(k).is_none()) {
+        command.env("LC_CTYPE", if cfg!(target_os = "macos") { "en_US.UTF-8" } else { "C.UTF-8" });
     }
     if let Some(path) = path {
         command.env("PATH", path);
@@ -711,18 +756,24 @@ fn spawn(session: &Arc<Session>, inner: &mut Inner, launch: &Launch, path: Optio
     let writer = pair.master.take_writer().map_err(|e| e.to_string())?;
     let killer = child.clone_killer();
     inner.pid = child.process_id();
-    inner.pty = Some(Pty { master: pair.master, writer: Arc::new(Mutex::new(writer)), killer });
+    let writer = Arc::new(Mutex::new(writer));
+    inner.pty = Some(Pty { master: pair.master, writer: Arc::clone(&writer), killer });
     let run = inner.run;
 
     let (drained, drain) = std::sync::mpsc::channel::<()>();
     let output = Arc::clone(session);
     std::thread::spawn(move || {
         let mut buffer = vec![0u8; 64 * 1024];
+        let mut asked = false;
         while let Ok(n) = reader.read(&mut buffer) {
             if n == 0 {
                 break;
             }
-            output.output(run, &buffer[..n]);
+            let mut read = &buffer[..n];
+            if !std::mem::replace(&mut asked, true) {
+                read = process::after_first_question(read, &writer);
+            }
+            output.output(run, read);
         }
         let _ = drained.send(());
     });
