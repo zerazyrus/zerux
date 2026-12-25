@@ -21159,6 +21159,8 @@
   "b6475c221b0fa725": "Alterar cor de destaque",
   "68f5659ea150ca22": "Limpar cor",
   "09455633d6d8eb3a": "Cor de destaque",
+  "99dc2bc33b72657d": "Contas",
+  "13ff73fc5b7c3003": "Remover conta",
   "87a02e918f260b79": "Não foi possível abrir o link do provedor.",
   "1dc7d71048455fa8": "Não foi possível carregar o terminal de login. Cancele e tente entrar novamente.",
   "1ee0928d28ec4af2": "Terminal de login do provedor",
@@ -21169,6 +21171,8 @@
   "1930483bf4818623": "Verificando sua conta…",
   "134a7d9754fc2217": "Conclua o login no terminal abaixo.",
   "effd613ec02d2f4c": "Informe suas credenciais abaixo.",
+  "d68d810c04a8abd6": "O próximo turno usa a conta selecionada.",
+  "69861b27fc01e772": "Adicione outra conta para alternar entre elas.",
   "4bcd32cb12f7639a": [
     "Signed in to ",
     [
@@ -21217,8 +21221,6 @@
     ],
     "? Isso interrompe as threads em execução que compartilham este login. O histórico das threads é mantido."
   ],
-  "64e820ec527ef51c": "Contas salvas",
-  "f9acf16dd68bf464": "Remover esta conta da lista? Você continuará conectado a ela.",
   "25e4a1d72061dd37": "Remover esta conta da lista? Para usá-la de novo, será preciso entrar nela novamente.",
   "16eb9cfd35dd38cd": "O terminal de login do provedor não está mais disponível.",
   "918e0fc512a9f13b": "Não foi possível enviar entrada ao terminal de login do provedor.",

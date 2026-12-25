@@ -215,7 +215,7 @@ describe("Antigravity setup", () => {
     expect(screen.occurrences("Signed in.")).toBe(1);
   });
 
-  it("selects a saved account, and removes one only once confirmed", async () => {
+  it("shows each account once, selects one, and removes one only once confirmed", async () => {
     resetSetup();
     setup.auth = authState({ phase: "idle", flowId: null, authorizationUrl: null });
     await using screen = await renderSetup({
@@ -233,14 +233,17 @@ describe("Antigravity setup", () => {
       },
     });
     expect(screen.button("Save account")).toBeNull();
+    expect(
+      screen.container.querySelectorAll('[aria-label="Toggle account email visibility"]'),
+    ).toHaveLength(2);
     expect(screen.button("Add account")).not.toBeNull();
     const input = { environmentId, input: { instanceId, accountId: "b" } };
     await screen.click("Select");
     expect(setup.selectAccount).toHaveBeenCalledWith(input);
-    await screen.click("Remove");
+    await screen.click("Remove account");
     expect(setup.removeAccount).not.toHaveBeenCalled();
     setup.confirm.mockResolvedValue(true);
-    await screen.click("Remove");
+    await screen.click("Remove account");
     expect(setup.removeAccount).toHaveBeenCalledWith(input);
   });
 });

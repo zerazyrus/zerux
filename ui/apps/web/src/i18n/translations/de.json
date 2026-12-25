@@ -21099,6 +21099,8 @@
   "b6475c221b0fa725": "Akzentfarbe ändern",
   "68f5659ea150ca22": "Farbe entfernen",
   "09455633d6d8eb3a": "Akzentfarbe",
+  "99dc2bc33b72657d": "Konten",
+  "13ff73fc5b7c3003": "Konto entfernen",
   "87a02e918f260b79": "Der Anbieter-Link konnte nicht geöffnet werden.",
   "1dc7d71048455fa8": "Das Anmeldeterminal konnte nicht geladen werden. Brich ab und versuche die Anmeldung erneut.",
   "1ee0928d28ec4af2": "Anmeldeterminal des Anbieters",
@@ -21109,6 +21111,8 @@
   "1930483bf4818623": "Dein Konto wird geprüft…",
   "134a7d9754fc2217": "Schließe die Anmeldung im Terminal unten ab.",
   "effd613ec02d2f4c": "Gib unten deine Anmeldedaten ein.",
+  "d68d810c04a8abd6": "Die nächste Antwort nutzt das ausgewählte Konto.",
+  "69861b27fc01e772": "Fügen Sie ein weiteres Konto hinzu, um zwischen ihnen zu wechseln.",
   "4bcd32cb12f7639a": [
     "Signed in to ",
     [
@@ -21157,8 +21161,6 @@
     ],
     " abmelden? Dadurch werden laufende Threads mit dieser Anmeldung beendet. Der Thread-Verlauf bleibt erhalten."
   ],
-  "64e820ec527ef51c": "Gespeicherte Konten",
-  "f9acf16dd68bf464": "Dieses Konto aus der Liste entfernen? Sie bleiben darin angemeldet.",
   "25e4a1d72061dd37": "Dieses Konto aus der Liste entfernen? Um es wieder zu verwenden, müssen Sie sich erneut anmelden.",
   "16eb9cfd35dd38cd": "Das Anmeldeterminal des Anbieters ist nicht mehr verfügbar.",
   "918e0fc512a9f13b": "Eingabe konnte nicht an das Anmeldeterminal des Anbieters gesendet werden.",

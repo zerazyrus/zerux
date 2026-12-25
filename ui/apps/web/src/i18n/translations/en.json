@@ -21207,6 +21207,8 @@
   "b6475c221b0fa725": "Change accent color",
   "68f5659ea150ca22": "Clear color",
   "09455633d6d8eb3a": "Accent color",
+  "99dc2bc33b72657d": "Accounts",
+  "13ff73fc5b7c3003": "Remove account",
   "87a02e918f260b79": "Could not open the provider link.",
   "1dc7d71048455fa8": "Could not load the sign-in terminal. Cancel and retry sign-in.",
   "1ee0928d28ec4af2": "Provider sign-in terminal",
@@ -21217,6 +21219,8 @@
   "1930483bf4818623": "Checking your account…",
   "134a7d9754fc2217": "Complete sign-in in the terminal below.",
   "effd613ec02d2f4c": "Enter your credentials below.",
+  "d68d810c04a8abd6": "The next turn uses the account you select.",
+  "69861b27fc01e772": "Add another account to switch between them.",
   "4bcd32cb12f7639a": [
     "Signed in to ",
     [
@@ -21265,8 +21269,6 @@
     ],
     "? This stops running threads that share this sign-in. Thread history is kept."
   ],
-  "64e820ec527ef51c": "Saved accounts",
-  "f9acf16dd68bf464": "Remove this account from the list? You stay signed in to it.",
   "25e4a1d72061dd37": "Remove this account from the list? To use it again you will have to sign in to it.",
   "16eb9cfd35dd38cd": "The provider sign-in terminal is no longer available.",
   "918e0fc512a9f13b": "Could not send input to the provider sign-in terminal.",

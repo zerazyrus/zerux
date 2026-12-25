@@ -26275,6 +26275,8 @@
   "b6475c221b0fa725": "Zmień kolor akcentu",
   "68f5659ea150ca22": "Wyczyść kolor",
   "09455633d6d8eb3a": "Kolor akcentu",
+  "99dc2bc33b72657d": "Konta",
+  "13ff73fc5b7c3003": "Usuń konto",
   "87a02e918f260b79": "Nie udało się otworzyć linku dostawcy.",
   "1dc7d71048455fa8": "Nie udało się załadować terminala logowania. Anuluj i spróbuj zalogować się ponownie.",
   "1ee0928d28ec4af2": "Terminal logowania dostawcy",
@@ -26285,6 +26287,8 @@
   "1930483bf4818623": "Sprawdzanie Twojego konta…",
   "134a7d9754fc2217": "Dokończ logowanie w terminalu poniżej.",
   "effd613ec02d2f4c": "Wpisz swoje poświadczenia poniżej.",
+  "d68d810c04a8abd6": "Następna tura użyje wybranego konta.",
+  "69861b27fc01e772": "Dodaj kolejne konto, aby móc się między nimi przełączać.",
   "4bcd32cb12f7639a": [
     "Signed in to ",
     [
@@ -26333,8 +26337,6 @@
     ],
     "? Spowoduje to zatrzymanie działających wątków, które współdzielą to logowanie. Historia wątków zostanie zachowana."
   ],
-  "64e820ec527ef51c": "Zapisane konta",
-  "f9acf16dd68bf464": "Usunąć to konto z listy? Pozostaniesz na nim zalogowany.",
   "25e4a1d72061dd37": "Usunąć to konto z listy? Aby użyć go ponownie, trzeba będzie się na nie zalogować.",
   "16eb9cfd35dd38cd": "Terminal logowania dostawcy nie jest już dostępny.",
   "918e0fc512a9f13b": "Nie udało się wysłać danych wejściowych do terminala logowania dostawcy.",

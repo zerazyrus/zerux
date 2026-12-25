@@ -877,7 +877,8 @@ export function ProviderInstanceCard({
   const summary = enabled
     ? getProviderSummary(effectiveProvider, m)
     : { headline: gt({ context: "provider status" })`Disabled`, detail: null };
-  const authEmail = liveProvider?.auth.email?.trim();
+  // The accounts below tell who is signed in.
+  const authEmail = liveProvider?.accounts ? undefined : liveProvider?.auth.email?.trim();
   const isAuthenticated = enabled && liveProvider?.auth.status === "authenticated";
   const authLabel =
     enabled && liveProvider?.auth.status === "authenticated"

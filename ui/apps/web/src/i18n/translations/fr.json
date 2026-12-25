@@ -21044,6 +21044,8 @@
   "b6475c221b0fa725": "Changer la couleur d’accent",
   "68f5659ea150ca22": "Effacer la couleur",
   "09455633d6d8eb3a": "Couleur d’accent",
+  "99dc2bc33b72657d": "Comptes",
+  "13ff73fc5b7c3003": "Retirer le compte",
   "87a02e918f260b79": "Impossible d’ouvrir le lien du fournisseur.",
   "1dc7d71048455fa8": "Impossible de charger le terminal de connexion. Annulez et relancez la connexion.",
   "1ee0928d28ec4af2": "Terminal de connexion du fournisseur",
@@ -21054,6 +21056,8 @@
   "1930483bf4818623": "Vérification de votre compte…",
   "134a7d9754fc2217": "Terminez la connexion dans le terminal ci-dessous.",
   "effd613ec02d2f4c": "Saisissez vos identifiants ci-dessous.",
+  "d68d810c04a8abd6": "Le prochain tour utilise le compte sélectionné.",
+  "69861b27fc01e772": "Ajoutez un autre compte pour passer de l’un à l’autre.",
   "4bcd32cb12f7639a": [
     "Signed in to ",
     [
@@ -21102,8 +21106,6 @@
     ],
     " ? Cela arrête les fils en cours qui partagent cette connexion. L’historique des fils est conservé."
   ],
-  "64e820ec527ef51c": "Comptes enregistrés",
-  "f9acf16dd68bf464": "Retirer ce compte de la liste ? Vous y restez connecté.",
   "25e4a1d72061dd37": "Retirer ce compte de la liste ? Pour l’utiliser à nouveau, vous devrez vous y reconnecter.",
   "16eb9cfd35dd38cd": "Le terminal de connexion du fournisseur n’est plus disponible.",
   "918e0fc512a9f13b": "Impossible d’envoyer la saisie au terminal de connexion du fournisseur.",

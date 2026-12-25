@@ -21183,6 +21183,8 @@
   "b6475c221b0fa725": "Ändra accentfärg",
   "68f5659ea150ca22": "Rensa färg",
   "09455633d6d8eb3a": "Accentfärg",
+  "99dc2bc33b72657d": "Konton",
+  "13ff73fc5b7c3003": "Ta bort konto",
   "87a02e918f260b79": "Kunde inte öppna leverantörslänken.",
   "1dc7d71048455fa8": "Kunde inte läsa in inloggningsterminalen. Avbryt och försök logga in igen.",
   "1ee0928d28ec4af2": "Leverantörens inloggningsterminal",
@@ -21193,6 +21195,8 @@
   "1930483bf4818623": "Kontrollerar ditt konto…",
   "134a7d9754fc2217": "Slutför inloggningen i terminalen nedan.",
   "effd613ec02d2f4c": "Ange dina autentiseringsuppgifter nedan.",
+  "d68d810c04a8abd6": "Nästa tur använder kontot du väljer.",
+  "69861b27fc01e772": "Lägg till ett konto till för att växla mellan dem.",
   "4bcd32cb12f7639a": [
     "Signed in to ",
     [
@@ -21241,8 +21245,6 @@
     ],
     "? Det stoppar pågående trådar som delar den här inloggningen. Trådhistoriken behålls."
   ],
-  "64e820ec527ef51c": "Sparade konton",
-  "f9acf16dd68bf464": "Ta bort kontot från listan? Du förblir inloggad på det.",
   "25e4a1d72061dd37": "Ta bort kontot från listan? För att använda det igen måste du logga in på det.",
   "16eb9cfd35dd38cd": "Leverantörens inloggningsterminal är inte längre tillgänglig.",
   "918e0fc512a9f13b": "Kunde inte skicka indata till leverantörens inloggningsterminal.",

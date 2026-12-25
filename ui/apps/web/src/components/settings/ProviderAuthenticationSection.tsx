@@ -27,6 +27,7 @@ import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
 import { SettingsRow } from "./settingsLayout";
+import { ProviderAccountList, type ProviderAccountRow } from "./ProviderAccountList";
 import { RedactedSensitiveText } from "./RedactedSensitiveText";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { readProviderAuthCallbackMode } from "./providerSignInRouting";
@@ -90,6 +91,14 @@ export function ProviderAuthenticationSection({
   // OMP keeps one sign-in per model vendor: another adds to them.
   const keepsSignIns = provider.driver === "omp";
   const accounts = provider.accounts;
+  const rows: readonly ProviderAccountRow[] = [
+    ...(signedIn && accounts?.canSave
+      ? [{ id: null, email: provider.auth.email, active: true }]
+      : []),
+    ...(accounts?.saved ?? []),
+  ];
+  // The list tells who is signed in, unless that is by a key and not with an account.
+  const listed = signedIn && rows.some((account) => account.active);
   const vendors = provider.subProviders?.map((vendor) => vendor.name).join(", ");
   const accountDescription = active
     ? auth?.phase === "starting"
@@ -104,17 +113,21 @@ export function ProviderAuthenticationSection({
             : interaction?.type === "credentials"
               ? gt`Enter your credentials below.`
               : gt`Finish signing in in your browser.`))
-    : signedIn
-      ? vendors
-        ? gt`Signed in to ${{ vendors }}.`
-        : gt`Signed in.`
-      : isDiscovering
-        ? gt`Discovering sign-in methods…`
-        : needsExternalSetup
-          ? gt`No in-app sign-in advertised. Follow the provider's docs to finish setup.`
-          : usesCredentials
-            ? gt`Connect on ${{ environment: environmentLabel }} to load models.`
-            : gt`Sign in on ${{ environment: environmentLabel }}.`;
+    : listed
+      ? rows.length > 1
+        ? gt`The next turn uses the account you select.`
+        : gt`Add another account to switch between them.`
+      : signedIn
+        ? vendors
+          ? gt`Signed in to ${{ vendors }}.`
+          : gt`Signed in.`
+        : isDiscovering
+          ? gt`Discovering sign-in methods…`
+          : needsExternalSetup
+            ? gt`No in-app sign-in advertised. Follow the provider's docs to finish setup.`
+            : usesCredentials
+              ? gt`Connect on ${{ environment: environmentLabel }} to load models.`
+              : gt`Sign in on ${{ environment: environmentLabel }}.`;
   const statusMessage = auth?.phase === "failed" ? auth.message : null;
   const disabled = readOnly || pending || query.error !== null || isDiscovering;
   const draftId = `${auth?.flowId ?? ""}:${interaction?.id ?? ""}`;
@@ -187,11 +200,31 @@ export function ProviderAuthenticationSection({
     setDraft({ id: draftId, values: { ...values, [name]: value } });
   }
 
+  const signOutButton =
+    !active && signedIn && (provider.auth.canLogout ?? provider.setup?.canAuthenticate) ? (
+      <Button
+        size={listed ? "xs" : "sm"}
+        variant="ghost"
+        disabled={disabled || !auth}
+        onClick={() => {
+          void ensureLocalApi()
+            .dialogs.confirm(
+              gt`Sign out of ${{ provider: provider.displayName ?? provider.driver }} on ${{ environment: environmentLabel }}? This stops running threads that share this sign-in. Thread history is kept.`,
+            )
+            .then((confirmed) => {
+              if (confirmed) void run(() => logout(target));
+            });
+        }}
+      >
+        <T>Sign out</T>
+      </Button>
+    ) : null;
+
   return (
     <SettingsRow
       title={gt`Account`}
       description={
-        signedIn && !active && provider.auth.email?.trim() ? (
+        signedIn && !active && !listed && provider.auth.email?.trim() ? (
           <span>
             <T>
               Signed in as{" "}
@@ -218,7 +251,7 @@ export function ProviderAuthenticationSection({
       }
       control={
         <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-          {!active && (auth?.methods?.length ?? 0) > 1 ? (
+          {!active && !listed && (auth?.methods?.length ?? 0) > 1 ? (
             <Select
               value={
                 auth?.methods?.some((method) => method.id === methodId)
@@ -334,7 +367,9 @@ export function ProviderAuthenticationSection({
                       input: {
                         instanceId,
                         callbackMode: readProviderAuthCallbackMode(environmentId),
-                        ...(methodId && auth?.methods?.some((method) => method.id === methodId)
+                        ...(!listed &&
+                        methodId &&
+                        auth?.methods?.some((method) => method.id === methodId)
                           ? { methodId }
                           : {}),
                       },
@@ -357,34 +392,7 @@ export function ProviderAuthenticationSection({
                       : gt`Sign in`}
               </Button>
             ) : null}
-            {!active && signedIn && accounts?.canSave ? (
-              <Button
-                size="sm"
-                variant="outline"
-                disabled={disabled}
-                onClick={() => void run(() => saveAccount(target))}
-              >
-                <T>Save account</T>
-              </Button>
-            ) : null}
-            {!active && signedIn && (provider.auth.canLogout ?? provider.setup?.canAuthenticate) ? (
-              <Button
-                size="sm"
-                variant="ghost"
-                disabled={disabled || !auth}
-                onClick={() => {
-                  void ensureLocalApi()
-                    .dialogs.confirm(
-                      gt`Sign out of ${{ provider: provider.displayName ?? provider.driver }} on ${{ environment: environmentLabel }}? This stops running threads that share this sign-in. Thread history is kept.`,
-                    )
-                    .then((confirmed) => {
-                      if (confirmed) void run(() => logout(target));
-                    });
-                }}
-              >
-                <T>Sign out</T>
-              </Button>
-            ) : null}
+            {listed ? null : signOutButton}
           </>
         </div>
       }
@@ -395,65 +403,31 @@ export function ProviderAuthenticationSection({
       (url && (interaction?.type === "browser" ? interaction.acceptsCallback : !interaction)) ||
       error ||
       query.error ||
-      accounts?.saved.length ? (
+      rows.length > 0 ? (
         <>
-          {accounts?.saved.length ? (
-            <ul aria-label={gt`Saved accounts`} className="space-y-1 py-2">
-              {accounts.saved.map((account) => {
-                const input = { environmentId, input: { instanceId, accountId: account.id } };
-                return (
-                  <li key={account.id} className="flex min-h-7 items-center gap-1.5">
-                    <span className="flex min-w-0 flex-1">
-                      {account.email ? (
-                        <RedactedSensitiveText
-                          value={account.email}
-                          ariaLabel={gt`Toggle account email visibility`}
-                          revealTooltip={gt`Click to reveal email`}
-                          hideTooltip={gt`Click to hide email`}
-                          className="truncate"
-                        />
-                      ) : (
-                        <span className="text-xs text-muted-foreground">
-                          <T>Unnamed account</T>
-                        </span>
-                      )}
-                    </span>
-                    {account.active ? (
-                      <span className="px-2 text-xs text-muted-foreground">
-                        <T>In use</T>
-                      </span>
-                    ) : (
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        disabled={disabled || active || !provider.enabled}
-                        onClick={() => void run(() => selectAccount(input))}
-                      >
-                        <T>Select</T>
-                      </Button>
-                    )}
-                    <Button
-                      size="sm"
-                      variant="ghost-muted"
-                      disabled={disabled || active}
-                      onClick={() => {
-                        void ensureLocalApi()
-                          .dialogs.confirm(
-                            account.active
-                              ? gt`Remove this account from the list? You stay signed in to it.`
-                              : gt`Remove this account from the list? To use it again you will have to sign in to it.`,
-                          )
-                          .then((confirmed) => {
-                            if (confirmed) void run(() => removeAccount(input));
-                          });
-                      }}
-                    >
-                      <T>Remove</T>
-                    </Button>
-                  </li>
-                );
-              })}
-            </ul>
+          {rows.length > 0 ? (
+            <ProviderAccountList
+              accounts={rows}
+              disabled={disabled || active}
+              canSelect={provider.enabled}
+              signOut={signOutButton}
+              onSave={() => void run(() => saveAccount(target))}
+              onSelect={(accountId) =>
+                void run(() => selectAccount({ environmentId, input: { instanceId, accountId } }))
+              }
+              onRemove={(accountId) => {
+                void ensureLocalApi()
+                  .dialogs.confirm(
+                    gt`Remove this account from the list? To use it again you will have to sign in to it.`,
+                  )
+                  .then((confirmed) => {
+                    if (confirmed)
+                      void run(() =>
+                        removeAccount({ environmentId, input: { instanceId, accountId } }),
+                      );
+                  });
+              }}
+            />
           ) : null}
           {interaction?.type === "deviceCode" ? (
             <p className="py-2 text-sm text-muted-foreground">

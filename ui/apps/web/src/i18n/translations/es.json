@@ -21219,6 +21219,8 @@
   "b6475c221b0fa725": "Cambiar color de acento",
   "68f5659ea150ca22": "Borrar color",
   "09455633d6d8eb3a": "Color de acento",
+  "99dc2bc33b72657d": "Cuentas",
+  "13ff73fc5b7c3003": "Quitar cuenta",
   "87a02e918f260b79": "No se pudo abrir el enlace del proveedor.",
   "1dc7d71048455fa8": "No se pudo cargar la terminal de inicio de sesión. Cancela y vuelve a intentar iniciar sesión.",
   "1ee0928d28ec4af2": "Terminal de inicio de sesión del proveedor",
@@ -21229,6 +21231,8 @@
   "1930483bf4818623": "Comprobando tu cuenta…",
   "134a7d9754fc2217": "Completa el inicio de sesión en la terminal de abajo.",
   "effd613ec02d2f4c": "Introduce tus credenciales abajo.",
+  "d68d810c04a8abd6": "El siguiente turno usa la cuenta que selecciones.",
+  "69861b27fc01e772": "Añade otra cuenta para cambiar entre ellas.",
   "4bcd32cb12f7639a": [
     "Signed in to ",
     [
@@ -21277,8 +21281,6 @@
     ],
     "? Se detienen los hilos en curso que comparten este inicio de sesión. Se conserva el historial de los hilos."
   ],
-  "64e820ec527ef51c": "Cuentas guardadas",
-  "f9acf16dd68bf464": "¿Quitar esta cuenta de la lista? Seguirás con la sesión iniciada en ella.",
   "25e4a1d72061dd37": "¿Quitar esta cuenta de la lista? Para volver a usarla tendrás que iniciar sesión de nuevo.",
   "16eb9cfd35dd38cd": "La terminal de inicio de sesión del proveedor ya no está disponible.",
   "918e0fc512a9f13b": "No se pudo enviar la entrada a la terminal de inicio de sesión del proveedor.",
