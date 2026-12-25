@@ -6014,7 +6014,7 @@ dependencies = [
 
 [[package]]
 name = "zerux-app"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "arboard",
  "base64 0.22.1",
@@ -6052,7 +6052,7 @@ dependencies = [
 
 [[package]]
 name = "zerux-protocol"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "jsonschema",
  "serde",
@@ -6061,7 +6061,7 @@ dependencies = [
 
 [[package]]
 name = "zerux-server"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "axum",
  "base64 0.22.1",

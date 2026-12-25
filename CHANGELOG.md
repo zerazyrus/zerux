@@ -2,6 +2,11 @@
 
 The `- ` lines under a version are the notes the app shows with its update.
 
+## 0.3.1
+
+- Closing Settings, Usage or a dialog with Esc no longer draws a ring around a button; rings show only while you move with Tab, the arrow keys or F6.
+- After closing Settings or Usage with Esc you can type in the message box right away.
+
 ## 0.3.0
 
 - Zerux runs on Windows 10 and 11 (x64), on Linux (x64, as an AppImage or a .deb) and on Macs with an Intel processor. The app updates itself on all of them, except when installed from the .deb.
