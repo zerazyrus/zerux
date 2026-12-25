@@ -3,13 +3,37 @@
 What a prompt says picks the turn: "approve" runs a command in a terminal after asking, "form"
 asks the user a question, "propose" asks to carry out a plan as OMP does, "arguments" tells what
 it was started with, "hold" waits until it is cancelled; anything else is answered with the
-session's settings and what was sent, after a thought, a plan and a file change."""
+session's settings and what was sent, after a thought, a plan and a file change.
+
+With FAKE_ACP_NEXT it keeps a Google sign-in in a file where `agy` does, and signs in to the one in
+that file. "whoami" tells the account it runs on, "renew" holds and then saves its sign-in again; one
+of an account whose name starts with "dead" does not work."""
 import json
 import os
 import sys
 
 home = os.environ["FAKE_ACP_HOME"]
 signed = os.path.join(home, "signed-in")
+following = os.environ.get("FAKE_ACP_NEXT")
+login = None
+if following:
+    user = os.environ["USERPROFILE" if os.name == "nt" else "HOME"]
+    folder = sys.argv[sys.argv.index("--gemini-dir") + 1] if "--gemini-dir" in sys.argv else os.path.join(user, ".gemini")
+    signed = os.path.join(folder, "antigravity-cli", "antigravity-oauth-token")
+    if os.path.exists(signed):
+        with open(signed) as file:
+            login = file.read()
+
+
+def email():
+    return json.loads(login)["id_token_email"]
+
+
+def keep_login():
+    os.makedirs(os.path.dirname(signed), exist_ok=True)
+    with open(signed, "w") as file:
+        file.write(login)
+
 
 if sys.argv[-1] == "login":
     if input("code? ") != "1234":
@@ -72,7 +96,7 @@ def text(value):
 
 def settings(state):
     with open(signed) as file:
-        gateway = [vendor + "/m" for vendor in json.loads(file.read() or "{}")]
+        gateway = [] if following else [vendor + "/m" for vendor in json.loads(file.read() or "{}")]
     choice = lambda values: [{"value": v, "name": v.title()} for v in values]
     return {
         "configOptions": [
@@ -109,6 +133,14 @@ def prompt(session, state, said):
         return None if answer == {"action": "cancel"} else json.dumps(answer)
     if "arguments" in said:
         return " ".join(sys.argv[1:]) + " " + state["mode"]
+    if "whoami" in said:
+        return email()
+    if "renew" in said:
+        update(session, "agent_message_chunk", content=text("holding"))
+        while json.loads(sys.stdin.readline()).get("method") != "session/cancel":
+            pass
+        keep_login()
+        return None
     if "hold" in said:
         update(session, "agent_message_chunk", content=text("holding"))
         while json.loads(sys.stdin.readline()).get("method") != "session/cancel":
@@ -131,13 +163,20 @@ for line in sys.stdin:
         result = {
             "protocolVersion": 1,
             "agentInfo": {"name": "fake", "version": "1.2.3"},
-            "authMethods": [{"id": "terminal", "name": "In the terminal", "type": "terminal", "args": ["login"]}],
+            "authMethods": [{"id": "terminal", "name": "In the terminal", "type": "terminal", "args": ["login"]}] if not following else [{"id": "oauth-personal", "name": "Google"}],
             "agentCapabilities": {"loadSession": True, "auth": {"logout": {}}, "providers": {}, "sessionCapabilities": {"list": {}, "delete": {}}},
         }
     elif method == "logout":
         os.remove(signed)
         result = {}
-    elif not os.path.exists(signed):
+    elif method == "authenticate":
+        # As `agy` does, it is content with the account it has.
+        if not login:
+            with open(following) as file:
+                login = file.read()
+            keep_login()
+        result = {}
+    elif not (login and not email().startswith("dead") if following else os.path.exists(signed)):
         error = {"code": -32000, "message": "Authentication required"}
     elif method == "session/new":
         # Several of these agents run at once, on the same folder.

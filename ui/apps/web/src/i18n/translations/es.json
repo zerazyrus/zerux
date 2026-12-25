@@ -21262,6 +21262,7 @@
   "d1ed830af3585884": "No se pudo copiar el enlace de inicio de sesión.",
   "e3149348ae6d1a75": "Cancelar inicio de sesión",
   "b8d55740e2ea0ea6": "Add model provider",
+  "783bc75769839629": "Añadir cuenta",
   "dee7577532a78229": "Cambiar de cuenta",
   "8be9d7f3874364ef": "Reintentar inicio de sesión",
   "54696ff0d5fe1b8e": "Conectar",
@@ -21276,6 +21277,9 @@
     ],
     "? Se detienen los hilos en curso que comparten este inicio de sesión. Se conserva el historial de los hilos."
   ],
+  "64e820ec527ef51c": "Cuentas guardadas",
+  "f9acf16dd68bf464": "¿Quitar esta cuenta de la lista? Seguirás con la sesión iniciada en ella.",
+  "25e4a1d72061dd37": "¿Quitar esta cuenta de la lista? Para volver a usarla tendrás que iniciar sesión de nuevo.",
   "16eb9cfd35dd38cd": "La terminal de inicio de sesión del proveedor ya no está disponible.",
   "918e0fc512a9f13b": "No se pudo enviar la entrada a la terminal de inicio de sesión del proveedor.",
   "3dc5298b137a9434": [
@@ -21290,7 +21294,11 @@
   "366e370da9d8b04c": "Abrir navegador",
   "50c877d9fa8db3ec": "Copiar enlace de inicio de sesión",
   "663df6ba60de573b": "Abrir documentación",
+  "3995f924bb3479ee": "Guardar cuenta",
   "78a1a02732fc74e8": "Cerrar sesión",
+  "9a0f18f97eef4b71": "Cuenta sin nombre",
+  "cc0b642bad761dcd": "En uso",
+  "bbfcc1d161e9b2ad": "Seleccionar",
   "cc3ba9e67fbfaf2b": [
     "Introduce el código",
     " ",

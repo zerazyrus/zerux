@@ -2,6 +2,11 @@
 
 The `- ` lines under a version are the notes the app shows with its update.
 
+## Unreleased
+
+- Antigravity keeps several Google accounts: save the one you use, add others, and select one in Settings > Providers without signing in again. A turn that is running stays on its account; the next one uses the account you selected.
+- The Antigravity settings show which account is signed in. Signing in to another account works while one is signed in; before, the button did nothing.
+
 ## 0.3.1
 
 - Closing Settings, Usage or a dialog with Esc no longer draws a ring around a button; rings show only while you move with Tab, the arrow keys or F6.

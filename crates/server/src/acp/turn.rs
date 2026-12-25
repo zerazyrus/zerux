@@ -17,7 +17,7 @@ use super::form::Form;
 use super::policy::{self, Policy, Verdict};
 use super::rpc::{Connection, Failure, Incoming, Launch, NO_METHOD};
 use super::session::{Agent, CALL_WAIT};
-use super::{ANTIGRAVITY_MODEL, Approval, antigravity, is_antigravity, is_omp, DRIVER, Question, launch, message_of, omp};
+use super::{ANTIGRAVITY_MODEL, Approval, accounts, antigravity, is_antigravity, is_omp, DRIVER, Question, launch, message_of, omp};
 use crate::mcp_apps::notes::Unsaid;
 use crate::app_tools;
 use crate::State;
@@ -46,9 +46,10 @@ pub fn start(state: Arc<State>, instance: String, thread_id: String, run_id: Str
     tokio::spawn(async move {
         let lane = state.acp.lane(&thread_id);
         let _lane = lane.lock().await;
-        let stopped = state.acp.begin_run(&thread_id);
+        let stopped = state.acp.begin_run(&thread_id, instances::driver(&state, &instance));
         let result = drive(&state, &instance, &thread_id, &run_id, &prompt, stopped).await;
         state.acp.end_run(&thread_id);
+        accounts::settle(&state, Some(&thread_id)).await;
         queue::give_back(&state, &thread_id, Vec::new(), &mut mailbox).await;
         if let Err(message) = result {
             let driver = instances::driver(&state, &instance).unwrap_or(DRIVER);
@@ -110,6 +111,7 @@ async fn configure(state: &State, agent: &mut Agent, session: &str, setup: &mut 
 async fn drive(state: &Arc<State>, instance: &str, thread_id: &str, run_id: &str, prompt: &Prompt, mut stopped: watch::Receiver<bool>) -> Result<(), String> {
     let plan = agent::plan(state, thread_id, run_id, instance)?;
     let mut launch = launch(state, instance, true).await.map_err(|error| message_of(&error))?;
+    accounts::settle(state, None).await;
     let is_omp = is_omp(state, instance);
     if is_omp {
         launch.args.extend(omp::approval(&plan.runtime_mode, plan.plan_mode));

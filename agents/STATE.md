@@ -12,6 +12,7 @@ Zerux công khai trên GitHub, phát hành ngay trong repo này, chạy ổn v�
 - [ ] Chạy thật với tài khoản Codex và Claude
 
 ## Current
+Đã làm trên `main`, chưa phát hành: lưu và đổi nhiều tài khoản Antigravity (`agents/KNOWLEDGE.md`). Chờ anh thử Add account với tài khoản Google thứ hai.
 0.3.1 (viền focus sau Esc, trả lời câu hỏi của agent) phát hành 25/12/2026: bản đầu tiên GitHub build, ký và đăng cả ba hệ bằng một workflow `release` (`RELEASING.md`).
 0.3.0 thêm Windows, Linux, Mac Intel. Phần chưa có và chưa thử của từng hệ: `agents/KNOWLEDGE.md`.
 0.2.2 (OMP thành provider, đăng nhập và quota CloudGO AI Gateway, xoá thread là xoá hẳn) phát hành 24/12/2026. Antigravity (`agy acp`) và OMP (`omp acp`) đã chạy thật; Codex và Claude chỉ mới chạy với agent giả.

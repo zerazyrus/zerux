@@ -68,6 +68,7 @@ import {
   ProviderAuthCompleteInput,
   ProviderAuthState,
   ProviderAuthStartInput,
+  ProviderAuthAccountInput,
   ProviderAuthRemoveMethodInput,
   ProviderAuthRespondInput,
   ProviderInstallCancelInput,
@@ -566,6 +567,9 @@ export const WS_METHODS = {
   providerAuthCancel: "provider.auth.cancel",
   providerAuthRemoveMethod: "provider.auth.removeMethod",
   providerAuthLogout: "provider.auth.logout",
+  providerAuthSaveAccount: "provider.auth.saveAccount",
+  providerAuthSelectAccount: "provider.auth.selectAccount",
+  providerAuthRemoveAccount: "provider.auth.removeAccount",
   providerAuthSubscribe: "provider.auth.subscribe",
   providerInstallStart: "provider.install.start",
   providerInstallCancel: "provider.install.cancel",
@@ -924,6 +928,24 @@ const WsProviderAuthRemoveMethodRpc = Rpc.make(WS_METHODS.providerAuthRemoveMeth
 
 const WsProviderAuthLogoutRpc = Rpc.make(WS_METHODS.providerAuthLogout, {
   payload: ProviderSetupInput,
+  success: ProviderAuthState,
+  error: ProviderSetupRpcError,
+});
+
+const WsProviderAuthSaveAccountRpc = Rpc.make(WS_METHODS.providerAuthSaveAccount, {
+  payload: ProviderSetupInput,
+  success: ProviderAuthState,
+  error: ProviderSetupRpcError,
+});
+
+const WsProviderAuthSelectAccountRpc = Rpc.make(WS_METHODS.providerAuthSelectAccount, {
+  payload: ProviderAuthAccountInput,
+  success: ProviderAuthState,
+  error: ProviderSetupRpcError,
+});
+
+const WsProviderAuthRemoveAccountRpc = Rpc.make(WS_METHODS.providerAuthRemoveAccount, {
+  payload: ProviderAuthAccountInput,
   success: ProviderAuthState,
   error: ProviderSetupRpcError,
 });
@@ -2699,6 +2721,9 @@ export const WsRpcGroup = RpcGroup.make(
   WsProviderAuthCancelRpc,
   WsProviderAuthRemoveMethodRpc,
   WsProviderAuthLogoutRpc,
+  WsProviderAuthSaveAccountRpc,
+  WsProviderAuthSelectAccountRpc,
+  WsProviderAuthRemoveAccountRpc,
   WsProviderAuthSubscribeRpc,
   WsProviderInstallStartRpc,
   WsProviderInstallCancelRpc,

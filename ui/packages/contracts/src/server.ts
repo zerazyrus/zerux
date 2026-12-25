@@ -89,6 +89,21 @@ export const ServerProviderAuth = Schema.Struct({
 });
 export type ServerProviderAuth = typeof ServerProviderAuth.Type;
 
+/** The accounts saved for a provider that signs in to one at a time. */
+export const ServerProviderAccounts = Schema.Struct({
+  saved: Schema.Array(
+    Schema.Struct({
+      id: TrimmedNonEmptyString,
+      email: Schema.optional(TrimmedNonEmptyString),
+      /** The one the provider is signed in to. */
+      active: Schema.Boolean,
+    }),
+  ),
+  /** The provider is signed in to an account that is not saved. */
+  canSave: Schema.Boolean,
+});
+export type ServerProviderAccounts = typeof ServerProviderAccounts.Type;
+
 export const ServerProviderModel = Schema.Struct({
   slug: TrimmedNonEmptyString,
   name: TrimmedNonEmptyString,
@@ -332,6 +347,7 @@ export const ServerProvider = Schema.Struct({
   installedVersion: Schema.optionalKey(Schema.NullOr(TrimmedNonEmptyString)),
   status: ServerProviderState,
   auth: ServerProviderAuth,
+  accounts: Schema.optional(ServerProviderAccounts),
   checkedAt: IsoDateTime,
   message: Schema.optional(TrimmedNonEmptyString),
   availability: Schema.optional(ServerProviderAvailability),

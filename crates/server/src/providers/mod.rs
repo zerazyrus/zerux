@@ -311,6 +311,12 @@ async fn auth(state: &Arc<State>, tag: &str, instance: &str, payload: &Value) ->
         "cancel" => Ok(auth.cancel(flow_id)),
         // Codex and Claude keep one sign-in per home, which "Sign out" removes
         "removeMethod" => Err(setup_error(instance, "remove-method", "This provider does not keep removable sign-in accounts.")),
+        "saveAccount" | "selectAccount" | "removeAccount" if driver == acp::ANTIGRAVITY => {
+            let account = payload["accountId"].as_str().unwrap_or_default();
+            acp::accounts::command(state, operation, instance, account).await.map_err(|message| auth.error(operation, &message))?;
+            Ok(auth.wire())
+        }
+        "saveAccount" | "selectAccount" | "removeAccount" => Err(setup_error(instance, operation, "This provider does not keep several accounts.")),
         _ if acp::runs(driver) => acp::auth::logout(state, instance).await,
         _ if is_claude => claude::auth::logout(state, instance).await,
         _ => codex::auth::logout(state, instance).await,

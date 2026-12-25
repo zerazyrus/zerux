@@ -21,6 +21,8 @@ const setup = vi.hoisted(() => ({
   respondAuth: vi.fn(),
   cancelAuth: vi.fn(),
   logoutAuth: vi.fn(),
+  selectAccount: vi.fn(),
+  removeAccount: vi.fn(),
   startInstall: vi.fn(),
   cancelInstall: vi.fn(),
   removeInstall: vi.fn(),
@@ -40,6 +42,8 @@ vi.mock(import("../../state/server"), async (original) => {
       respondProviderAuth: setup.respondAuth as never,
       cancelProviderAuth: setup.cancelAuth as never,
       logoutProviderAuth: setup.logoutAuth as never,
+      selectProviderAccount: setup.selectAccount as never,
+      removeProviderAccount: setup.removeAccount as never,
       startProviderInstall: setup.startInstall as never,
       cancelProviderInstall: setup.cancelInstall as never,
       removeProviderInstallation: setup.removeInstall as never,
@@ -173,6 +177,8 @@ function resetSetup() {
     setup.completeAuth,
     setup.cancelAuth,
     setup.logoutAuth,
+    setup.selectAccount,
+    setup.removeAccount,
     setup.startInstall,
     setup.cancelInstall,
     setup.removeInstall,
@@ -207,5 +213,34 @@ describe("Antigravity setup", () => {
       }),
     );
     expect(screen.occurrences("Signed in.")).toBe(1);
+  });
+
+  it("selects a saved account, and removes one only once confirmed", async () => {
+    resetSetup();
+    setup.auth = authState({ phase: "idle", flowId: null, authorizationUrl: null });
+    await using screen = await renderSetup({
+      provider: {
+        ...provider,
+        status: "ready",
+        auth: { status: "authenticated", email: "a@x.test" },
+        accounts: {
+          saved: [
+            { id: "b", email: "b@x.test", active: false },
+            { id: "a", email: "a@x.test", active: true },
+          ],
+          canSave: false,
+        },
+      },
+    });
+    expect(screen.button("Save account")).toBeNull();
+    expect(screen.button("Add account")).not.toBeNull();
+    const input = { environmentId, input: { instanceId, accountId: "b" } };
+    await screen.click("Select");
+    expect(setup.selectAccount).toHaveBeenCalledWith(input);
+    await screen.click("Remove");
+    expect(setup.removeAccount).not.toHaveBeenCalled();
+    setup.confirm.mockResolvedValue(true);
+    await screen.click("Remove");
+    expect(setup.removeAccount).toHaveBeenCalledWith(input);
   });
 });

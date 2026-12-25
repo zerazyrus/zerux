@@ -18,6 +18,9 @@
 - Codex: một tiến trình `codex app-server` dùng chung cho mọi thread, JSON-RPC qua stdio, mở lại bằng `thread/resume`, hoàn tác bằng `thread/revert`.
 - Claude: nói stream-json thẳng với CLI `claude`, mỗi lượt một tiến trình (`--session-id`, rồi `--resume`), hoàn tác bằng `--resume-session-at`. Sau lần dùng cuối của ứng dụng MCP, tiến trình chỉ được giữ 5 phút.
 - Antigravity: `agy acp`, mặc định tắt. `agy` ghi vào `$TMPDIR` không hỏi quyền, nên thử xin quyền phải dùng repo nằm ngoài đó. Agent ACP không chạy được ứng dụng MCP trong chat.
+- Tài khoản Antigravity (`acp/accounts.rs`, `keyring.rs`): `agy` chỉ có một chỗ lưu đăng nhập cho cả máy, đổi tài khoản là ghi đăng nhập khác vào đó, lượt sau mới dùng. Tài khoản đang dùng luôn đọc từ chỗ lưu của `agy`, không nhớ riêng.
+- `authenticate` của `agy` trả về ngay khi đang đăng nhập, nên thêm tài khoản phải chạy với `--gemini-dir` tạm và `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1`. Lượt cũ còn chạy có thể ghi lại đăng nhập cũ: `settle` ghi lại tài khoản đã chọn. Chưa thử với hai tài khoản Google thật, keyring Linux và Windows.
+- Test có Antigravity phải đặt `HOME`, `USERPROFILE` tạm và `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1`, nếu không sẽ đọc Keychain thật.
 - OMP: `omp acp`, mặc định tắt; phần riêng ở `acp/omp.rs`. Đăng nhập là `omp auth-broker login` trong terminal của Settings. OMP đổi model theo chế độ, nên luôn đặt chế độ trước rồi mới đặt model.
 - CloudGO AI Gateway (`acp/cloudgo.rs`): hỏi key, thử key, chạy ckit cài đặt rồi nạp key vào OMP; có ckit thì nút Update chạy `ckit up` thay `omp update`. Địa chỉ gateway do người dùng nhập, không ghi vào repo. Quota đọc ở `/claude/v1/quota` bằng key lấy từ `omp auth export`, đọc lại sau mỗi lượt; `providerIds` giới hạn nó vào model của gateway.
 - Thử cài ckit với `HOME` tạm vẫn đụng Homebrew thật (`brew install gh`): để `/opt/homebrew/bin` trong PATH.

@@ -9,8 +9,10 @@
 //! - [`turn`]: one run of a thread as a prompt, mapped to the UI's records.
 //! - [`policy`], [`form`], [`client`]: answering what the agent asks for.
 //! - [`auth`]: signing in and out.
+//! - [`accounts`]: the Google accounts of Antigravity, and going from one to another.
 //! - [`manage`]: the agent's own sessions and model providers, for the settings.
 
+pub mod accounts;
 pub mod auth;
 pub mod catalog;
 mod antigravity;
@@ -94,6 +96,7 @@ struct Approval {
 
 struct Run {
     stop: watch::Sender<bool>,
+    driver: Option<&'static str>,
     /// The process, once it started, and its program.
     pid: Option<u32>,
     binary: PathBuf,
@@ -109,6 +112,7 @@ pub struct Instance {
 #[derive(Default)]
 pub struct Acp {
     pub catalog: Catalog,
+    accounts: accounts::Accounts,
     instances: Mutex<BTreeMap<String, Arc<Instance>>>,
     /// By app thread.
     runs: Mutex<HashMap<String, Run>>,
@@ -238,6 +242,9 @@ impl Acp {
         if let Some(agent_id) = instances::text(config, "agentId").filter(|id| config["source"] != "local" && catalog::is_id(id)) {
             found["iconUrl"] = json!(format!("https://cdn.agentclientprotocol.com/registry/v1/latest/{agent_id}.svg"));
         }
+        if is_antigravity(state, id) && found["installed"] == true {
+            accounts::describe(state, id, &mut found).await;
+        }
         *lock(&self.instance(id).snapshot) = found.clone();
         state.providers.changed();
         found
@@ -252,10 +259,27 @@ impl Acp {
         Arc::clone(lock(&self.lanes).entry(thread_id.to_owned()).or_default())
     }
 
-    fn begin_run(&self, thread_id: &str) -> watch::Receiver<bool> {
+    fn begin_run(&self, thread_id: &str, driver: Option<&'static str>) -> watch::Receiver<bool> {
         let (stop, stopped) = watch::channel(false);
-        lock(&self.runs).insert(thread_id.to_owned(), Run { stop, pid: None, binary: PathBuf::new() });
+        lock(&self.runs).insert(thread_id.to_owned(), Run { stop, driver, pid: None, binary: PathBuf::new() });
         stopped
+    }
+
+    /// The threads whose turn runs on `driver` now.
+    fn running(&self, driver: &str) -> Vec<String> {
+        lock(&self.runs).iter().filter(|(_, run)| run.driver == Some(driver)).map(|(thread, _)| thread.clone()).collect()
+    }
+
+    /// Reads again who is signed in to Antigravity, without checking the CLI.
+    async fn describe_accounts(&self, state: &State) {
+        for (id, _) in instances::all(state).into_iter().filter(|(_, driver)| *driver == ANTIGRAVITY) {
+            let mut found = self.provider(&id);
+            if found["installed"] == true {
+                accounts::describe(state, &id, &mut found).await;
+                *lock(&self.instance(&id).snapshot) = found;
+            }
+        }
+        state.providers.changed();
     }
 
     fn attach(&self, thread_id: &str, launch: &Launch, pid: Option<u32>) {

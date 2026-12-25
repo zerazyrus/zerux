@@ -221,7 +221,11 @@ async fn antigravity_needs_no_command_from_the_user() {
     let unset = listed["providers"].as_array().unwrap().iter().find(|provider| provider["instanceId"] == "antigravity").unwrap();
     assert_eq!((&unset["status"], &unset["enabled"]), (&json!("disabled"), &json!(false)));
 
-    let environment = json!([{ "name": "FAKE_ACP_HOME", "value": home, "sensitive": false }]);
+    // Not the sign-in of whoever runs the tests.
+    let environment = json!([
+        { "name": "FAKE_ACP_HOME", "value": home, "sensitive": false }, { "name": "AGY_CLI_FORCE_FILE_TOKEN_STORAGE", "value": "1", "sensitive": false },
+        { "name": "HOME", "value": home, "sensitive": false }, { "name": "USERPROFILE", "value": home, "sensitive": false },
+    ]);
     let own = json!({ "driver": "antigravity", "enabled": true, "environment": environment, "config": { "binaryPath": common::fake("fake_acp.py") } });
     let missing = json!({ "driver": "antigravity", "enabled": true, "environment": [{ "name": "PATH", "value": "/nowhere", "sensitive": false }, { "name": "HOME", "value": "/nowhere", "sensitive": false }] });
     ok(&mut ws, 4, "server.updateSettings", json!({ "patch": { "providerInstances": { "antigravity": own, "missing": missing } } })).await;
@@ -241,6 +245,117 @@ async fn antigravity_needs_no_command_from_the_user() {
     let done = until(&mut ws, "t", "answered", |p| run(p, 0) == "completed").await;
     valid("orchestration.getThreadProjection", &done);
     assert_eq!((last(&done), &done["providerThreads"][0]["driver"]), ("small low code 0: first", &json!("antigravity")));
+}
+
+/// A Google sign-in as `agy` keeps it.
+fn google(email: &str, refresh: &str) -> String {
+    json!({ "token": { "access_token": "a", "refresh_token": refresh }, "auth_method": "consumer", "id_token_email": email }).to_string()
+}
+
+async fn antigravity(ws: &mut Socket) -> Value {
+    let refreshed = ok(ws, 5, "server.refreshProviders", json!({ "instanceId": "antigravity" })).await;
+    valid("server.refreshProviders", &refreshed);
+    refreshed["providers"].as_array().unwrap().iter().find(|provider| provider["instanceId"] == "antigravity").unwrap().clone()
+}
+
+/// The saved accounts, the one in use with a star.
+fn accounts(provider: &Value) -> Vec<String> {
+    provider["accounts"]["saved"].as_array().unwrap().iter().map(|account| format!("{}{}", account["email"].as_str().unwrap(), if account["active"] == true { "*" } else { "" })).collect()
+}
+
+fn account(provider: &Value, email: &str) -> Value {
+    let found = provider["accounts"]["saved"].as_array().unwrap().iter().find(|account| account["email"] == email).unwrap();
+    json!({ "instanceId": "antigravity", "accountId": found["id"] })
+}
+
+async fn add_account(ws: &mut Socket) {
+    ok(ws, 6, "provider.auth.start", json!({ "instanceId": "antigravity" })).await;
+    let mut answer = json!(null);
+    for _ in 0..400 {
+        // Refused while the sign-in goes on.
+        answer = call(ws, 7, "provider.auth.selectAccount", json!({ "instanceId": "antigravity", "accountId": "none" })).await;
+        if !answer.to_string().contains("Finish or cancel") {
+            return;
+        }
+        tokio::time::sleep(std::time::Duration::from_millis(25)).await;
+    }
+    panic!("{answer}");
+}
+
+#[tokio::test]
+async fn antigravity_goes_from_one_account_to_another() {
+    let (Setup { mut ws, _server, _dir, root, .. }, home) = agent().await;
+    let token = home.join(".gemini/antigravity-cli/antigravity-oauth-token");
+    let next = root.join("next-login");
+    std::fs::create_dir_all(token.parent().unwrap()).unwrap();
+    std::fs::write(&token, google("a@x.test", "a1")).unwrap();
+    std::fs::write(&next, google("b@x.test", "b1")).unwrap();
+    let environment: Vec<Value> = [("FAKE_ACP_HOME", json!(home)), ("HOME", json!(home)), ("USERPROFILE", json!(home)), ("FAKE_ACP_NEXT", json!(next)), ("AGY_CLI_FORCE_FILE_TOKEN_STORAGE", json!("1"))]
+        .into_iter().map(|(name, value)| json!({ "name": name, "value": value, "sensitive": false })).collect();
+    let own = json!({ "driver": "antigravity", "enabled": true, "environment": environment, "config": { "binaryPath": common::fake("fake_acp.py") } });
+    ok(&mut ws, 4, "server.updateSettings", json!({ "patch": { "providerInstances": { "antigravity": own } } })).await;
+    let launch = |thread: &str, text: &str| json!({
+        "commandId": thread, "projectId": "p1", "threadId": thread, "title": "T", "modelSelection": { "instanceId": "antigravity", "model": "antigravity-default" }, "runtimeMode": "full-access", "interactionMode": "default",
+        "workspaceStrategy": { "type": "root" }, "initialMessage": { "messageId": format!("{thread}-m"), "text": text, "attachments": [] },
+    });
+    let stored = || std::fs::read_to_string(&token).unwrap();
+
+    let found = antigravity(&mut ws).await;
+    assert_eq!((&found["auth"]["email"], &found["accounts"]), (&json!("a@x.test"), &json!({ "saved": [], "canSave": true })));
+    let this = json!({ "instanceId": "antigravity" });
+    valid("provider.auth.saveAccount", &ok(&mut ws, 8, "provider.auth.saveAccount", this.clone()).await);
+    let found = antigravity(&mut ws).await;
+    assert_eq!((accounts(&found), &found["accounts"]["canSave"]), (vec!["a@x.test*".to_owned()], &json!(false)));
+
+    // A turn that began on the first account saves its sign-in again after the second was added.
+    ok(&mut ws, 20, "orchestration.launchThread", launch("old", "renew")).await;
+    let held = until(&mut ws, "old", "holding", |p| last(p) == "holding").await;
+    add_account(&mut ws).await;
+    assert_eq!(accounts(&antigravity(&mut ws).await), ["a@x.test", "b@x.test*"]);
+    assert_eq!(stored(), google("b@x.test", "b1"));
+    ok(&mut ws, 25, "orchestration.dispatchCommand", json!({ "type": "run.interrupt", "commandId": "i", "threadId": "old", "runId": held["runs"][0]["id"] })).await;
+    until(&mut ws, "old", "stopped", |p| run(p, 0) == "interrupted").await;
+    // The next turn waits for the one before in its thread, and so for the account put back.
+    ok(&mut ws, 20, "orchestration.launchThread", launch("new", "whoami")).await;
+    assert_eq!(last(&until(&mut ws, "new", "answered", |p| run(p, 0) == "completed").await), "b@x.test");
+    for _ in 0..200 {
+        if stored() == google("b@x.test", "b1") {
+            break;
+        }
+        tokio::time::sleep(std::time::Duration::from_millis(25)).await;
+    }
+    assert_eq!(stored(), google("b@x.test", "b1"));
+
+    // Back to the first, which signed in anew outside Zerux meanwhile, then away from an unsaved one.
+    let found = antigravity(&mut ws).await;
+    valid("provider.auth.selectAccount", &ok(&mut ws, 9, "provider.auth.selectAccount", account(&found, "a@x.test")).await);
+    std::fs::write(&token, google("a@x.test", "a2")).unwrap();
+    assert_eq!(accounts(&antigravity(&mut ws).await), ["a@x.test*", "b@x.test"]);
+    std::fs::write(&token, google("c@x.test", "c1")).unwrap();
+    ok(&mut ws, 9, "provider.auth.selectAccount", account(&found, "a@x.test")).await;
+    assert_eq!(stored(), google("a@x.test", "a2"));
+    let found = antigravity(&mut ws).await;
+    assert_eq!(accounts(&found), ["a@x.test*", "b@x.test", "c@x.test"]);
+
+    // One that Google no longer takes leaves everything as it was.
+    std::fs::write(&token, google("dead@x.test", "d1")).unwrap();
+    ok(&mut ws, 8, "provider.auth.saveAccount", this.clone()).await;
+    ok(&mut ws, 9, "provider.auth.selectAccount", account(&found, "b@x.test")).await;
+    let found = antigravity(&mut ws).await;
+    let refused = call(&mut ws, 9, "provider.auth.selectAccount", account(&found, "dead@x.test")).await;
+    assert!(refused.to_string().contains("no longer accepts"), "{refused}");
+    assert_eq!(stored(), google("b@x.test", "b1"));
+
+    // Signing out keeps the saved account; removing the one in use does not sign out.
+    ok(&mut ws, 10, "provider.auth.logout", this).await;
+    let found = antigravity(&mut ws).await;
+    assert_eq!((token.exists(), &found["auth"]["status"]), (false, &json!("unauthenticated")));
+    ok(&mut ws, 9, "provider.auth.selectAccount", account(&found, "b@x.test")).await;
+    ok(&mut ws, 11, "provider.auth.removeAccount", account(&found, "b@x.test")).await;
+    let found = antigravity(&mut ws).await;
+    assert_eq!((accounts(&found), &found["accounts"]["canSave"], &found["auth"]["email"]), (vec!["a@x.test".to_owned(), "c@x.test".into(), "dead@x.test".into()], &json!(true), &json!("b@x.test")));
+    let kept = std::fs::read_dir(root.join("data/providers/antigravity")).unwrap().filter(|entry| entry.as_ref().unwrap().path().extension().is_some_and(|kind| kind == "login")).count();
+    assert_eq!(kept, 3);
 }
 
 #[tokio::test]

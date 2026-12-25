@@ -21142,6 +21142,7 @@
   "d1ed830af3585884": "Der Anmeldelink konnte nicht kopiert werden.",
   "e3149348ae6d1a75": "Anmeldung abbrechen",
   "b8d55740e2ea0ea6": "Add model provider",
+  "783bc75769839629": "Konto hinzufügen",
   "dee7577532a78229": "Konto wechseln",
   "8be9d7f3874364ef": "Anmeldung wiederholen",
   "54696ff0d5fe1b8e": "Verbinden",
@@ -21156,6 +21157,9 @@
     ],
     " abmelden? Dadurch werden laufende Threads mit dieser Anmeldung beendet. Der Thread-Verlauf bleibt erhalten."
   ],
+  "64e820ec527ef51c": "Gespeicherte Konten",
+  "f9acf16dd68bf464": "Dieses Konto aus der Liste entfernen? Sie bleiben darin angemeldet.",
+  "25e4a1d72061dd37": "Dieses Konto aus der Liste entfernen? Um es wieder zu verwenden, müssen Sie sich erneut anmelden.",
   "16eb9cfd35dd38cd": "Das Anmeldeterminal des Anbieters ist nicht mehr verfügbar.",
   "918e0fc512a9f13b": "Eingabe konnte nicht an das Anmeldeterminal des Anbieters gesendet werden.",
   "3dc5298b137a9434": [
@@ -21170,7 +21174,11 @@
   "366e370da9d8b04c": "Browser öffnen",
   "50c877d9fa8db3ec": "Anmeldelink kopieren",
   "663df6ba60de573b": "Dokumentation öffnen",
+  "3995f924bb3479ee": "Konto speichern",
   "78a1a02732fc74e8": "Abmelden",
+  "9a0f18f97eef4b71": "Unbenanntes Konto",
+  "cc0b642bad761dcd": "In Verwendung",
+  "bbfcc1d161e9b2ad": "Auswählen",
   "cc3ba9e67fbfaf2b": [
     "Gib den Code",
     " ",

@@ -21087,6 +21087,7 @@
   "d1ed830af3585884": "Impossible de copier le lien de connexion.",
   "e3149348ae6d1a75": "Annuler la connexion",
   "b8d55740e2ea0ea6": "Add model provider",
+  "783bc75769839629": "Ajouter un compte",
   "dee7577532a78229": "Changer de compte",
   "8be9d7f3874364ef": "Réessayer la connexion",
   "54696ff0d5fe1b8e": "Se connecter",
@@ -21101,6 +21102,9 @@
     ],
     " ? Cela arrête les fils en cours qui partagent cette connexion. L’historique des fils est conservé."
   ],
+  "64e820ec527ef51c": "Comptes enregistrés",
+  "f9acf16dd68bf464": "Retirer ce compte de la liste ? Vous y restez connecté.",
+  "25e4a1d72061dd37": "Retirer ce compte de la liste ? Pour l’utiliser à nouveau, vous devrez vous y reconnecter.",
   "16eb9cfd35dd38cd": "Le terminal de connexion du fournisseur n’est plus disponible.",
   "918e0fc512a9f13b": "Impossible d’envoyer la saisie au terminal de connexion du fournisseur.",
   "3dc5298b137a9434": [
@@ -21115,7 +21119,11 @@
   "366e370da9d8b04c": "Ouvrir le navigateur",
   "50c877d9fa8db3ec": "Copier le lien de connexion",
   "663df6ba60de573b": "Ouvrir la documentation",
+  "3995f924bb3479ee": "Enregistrer le compte",
   "78a1a02732fc74e8": "Se déconnecter",
+  "9a0f18f97eef4b71": "Compte sans nom",
+  "cc0b642bad761dcd": "Utilisé",
+  "bbfcc1d161e9b2ad": "Sélectionner",
   "cc3ba9e67fbfaf2b": [
     "Saisissez le code",
     " ",

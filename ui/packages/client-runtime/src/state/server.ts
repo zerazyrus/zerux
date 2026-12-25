@@ -1510,6 +1510,18 @@ export function createServerEnvironmentAtoms<R, E>(
       label: "environment-data:provider:auth-logout",
       tag: WS_METHODS.providerAuthLogout,
     }),
+    saveProviderAccount: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:provider:account-save",
+      tag: WS_METHODS.providerAuthSaveAccount,
+    }),
+    selectProviderAccount: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:provider:account-select",
+      tag: WS_METHODS.providerAuthSelectAccount,
+    }),
+    removeProviderAccount: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:provider:account-remove",
+      tag: WS_METHODS.providerAuthRemoveAccount,
+    }),
     providerInstallState: createEnvironmentRpcSubscriptionAtomFamily(runtime, {
       label: "environment-data:provider:install-state",
       tag: WS_METHODS.providerInstallSubscribe,

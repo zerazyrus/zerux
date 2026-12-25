@@ -106,6 +106,11 @@ export const ProviderAuthRemoveMethodInput = Schema.Struct({
   methodId: SetupOperationId,
 });
 
+export const ProviderAuthAccountInput = Schema.Struct({
+  instanceId: ProviderInstanceId,
+  accountId: SetupOperationId,
+});
+
 export const ProviderAuthRespondInput = Schema.Struct({
   instanceId: ProviderInstanceId,
   flowId: SetupOperationId,

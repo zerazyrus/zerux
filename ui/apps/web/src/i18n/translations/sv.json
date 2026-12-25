@@ -21226,6 +21226,7 @@
   "d1ed830af3585884": "Kunde inte kopiera inloggningslänken.",
   "e3149348ae6d1a75": "Avbryt inloggning",
   "b8d55740e2ea0ea6": "Add model provider",
+  "783bc75769839629": "Lägg till konto",
   "dee7577532a78229": "Byt konto",
   "8be9d7f3874364ef": "Försök logga in igen",
   "54696ff0d5fe1b8e": "Anslut",
@@ -21240,6 +21241,9 @@
     ],
     "? Det stoppar pågående trådar som delar den här inloggningen. Trådhistoriken behålls."
   ],
+  "64e820ec527ef51c": "Sparade konton",
+  "f9acf16dd68bf464": "Ta bort kontot från listan? Du förblir inloggad på det.",
+  "25e4a1d72061dd37": "Ta bort kontot från listan? För att använda det igen måste du logga in på det.",
   "16eb9cfd35dd38cd": "Leverantörens inloggningsterminal är inte längre tillgänglig.",
   "918e0fc512a9f13b": "Kunde inte skicka indata till leverantörens inloggningsterminal.",
   "3dc5298b137a9434": [
@@ -21254,7 +21258,11 @@
   "366e370da9d8b04c": "Öppna webbläsare",
   "50c877d9fa8db3ec": "Kopiera inloggningslänk",
   "663df6ba60de573b": "Öppna dokumentation",
+  "3995f924bb3479ee": "Spara konto",
   "78a1a02732fc74e8": "Logga ut",
+  "9a0f18f97eef4b71": "Namnlöst konto",
+  "cc0b642bad761dcd": "Används",
+  "bbfcc1d161e9b2ad": "Välj",
   "cc3ba9e67fbfaf2b": [
     "Ange koden",
     " ",

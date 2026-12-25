@@ -21250,6 +21250,7 @@
   "d1ed830af3585884": "Could not copy the sign-in link.",
   "e3149348ae6d1a75": "Cancel sign-in",
   "b8d55740e2ea0ea6": "Add model provider",
+  "783bc75769839629": "Add account",
   "dee7577532a78229": "Change account",
   "8be9d7f3874364ef": "Retry sign-in",
   "54696ff0d5fe1b8e": "Connect",
@@ -21264,6 +21265,9 @@
     ],
     "? This stops running threads that share this sign-in. Thread history is kept."
   ],
+  "64e820ec527ef51c": "Saved accounts",
+  "f9acf16dd68bf464": "Remove this account from the list? You stay signed in to it.",
+  "25e4a1d72061dd37": "Remove this account from the list? To use it again you will have to sign in to it.",
   "16eb9cfd35dd38cd": "The provider sign-in terminal is no longer available.",
   "918e0fc512a9f13b": "Could not send input to the provider sign-in terminal.",
   "3dc5298b137a9434": [
@@ -21278,7 +21282,11 @@
   "366e370da9d8b04c": "Open browser",
   "50c877d9fa8db3ec": "Copy sign-in link",
   "663df6ba60de573b": "Open docs",
+  "3995f924bb3479ee": "Save account",
   "78a1a02732fc74e8": "Sign out",
+  "9a0f18f97eef4b71": "Unnamed account",
+  "cc0b642bad761dcd": "In use",
+  "bbfcc1d161e9b2ad": "Select",
   "cc3ba9e67fbfaf2b": [
     "Enter code",
     " ",

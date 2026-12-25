@@ -34,6 +34,7 @@ mod handoff;
 mod instances;
 mod keep_awake;
 mod keybindings;
+mod keyring;
 mod limit_recovery;
 mod live;
 mod mcp_apps;

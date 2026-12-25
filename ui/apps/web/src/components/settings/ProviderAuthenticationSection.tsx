@@ -56,6 +56,9 @@ export function ProviderAuthenticationSection({
   const complete = useAtomCommand(serverEnvironment.completeProviderAuth, commands);
   const cancel = useAtomCommand(serverEnvironment.cancelProviderAuth, commands);
   const logout = useAtomCommand(serverEnvironment.logoutProviderAuth, commands);
+  const saveAccount = useAtomCommand(serverEnvironment.saveProviderAccount, commands);
+  const selectAccount = useAtomCommand(serverEnvironment.selectProviderAccount, commands);
+  const removeAccount = useAtomCommand(serverEnvironment.removeProviderAccount, commands);
   const [methodId, setMethodId] = useState("");
   const [draft, setDraft] = useState({ id: "", values: {} as Record<string, string> });
   const [error, setError] = useState<string | null>(null);
@@ -86,6 +89,7 @@ export function ProviderAuthenticationSection({
     (provider.auth.type === "gemini-api-key" || provider.auth.type === "agent-platform");
   // OMP keeps one sign-in per model vendor: another adds to them.
   const keepsSignIns = provider.driver === "omp";
+  const accounts = provider.accounts;
   const vendors = provider.subProviders?.map((vendor) => vendor.name).join(", ");
   const accountDescription = active
     ? auth?.phase === "starting"
@@ -341,7 +345,9 @@ export function ProviderAuthenticationSection({
                 {signedIn
                   ? keepsSignIns
                     ? gt`Add model provider`
-                    : gt`Change account`
+                    : accounts
+                      ? gt`Add account`
+                      : gt`Change account`
                   : auth?.phase === "failed" || auth?.phase === "cancelled"
                     ? usesCredentials
                       ? gt`Retry connection`
@@ -349,6 +355,16 @@ export function ProviderAuthenticationSection({
                     : usesCredentials
                       ? gt`Connect`
                       : gt`Sign in`}
+              </Button>
+            ) : null}
+            {!active && signedIn && accounts?.canSave ? (
+              <Button
+                size="sm"
+                variant="outline"
+                disabled={disabled}
+                onClick={() => void run(() => saveAccount(target))}
+              >
+                <T>Save account</T>
               </Button>
             ) : null}
             {!active && signedIn && (provider.auth.canLogout ?? provider.setup?.canAuthenticate) ? (
@@ -378,8 +394,67 @@ export function ProviderAuthenticationSection({
       interaction?.type === "deviceCode" ||
       (url && (interaction?.type === "browser" ? interaction.acceptsCallback : !interaction)) ||
       error ||
-      query.error ? (
+      query.error ||
+      accounts?.saved.length ? (
         <>
+          {accounts?.saved.length ? (
+            <ul aria-label={gt`Saved accounts`} className="space-y-1 py-2">
+              {accounts.saved.map((account) => {
+                const input = { environmentId, input: { instanceId, accountId: account.id } };
+                return (
+                  <li key={account.id} className="flex min-h-7 items-center gap-1.5">
+                    <span className="flex min-w-0 flex-1">
+                      {account.email ? (
+                        <RedactedSensitiveText
+                          value={account.email}
+                          ariaLabel={gt`Toggle account email visibility`}
+                          revealTooltip={gt`Click to reveal email`}
+                          hideTooltip={gt`Click to hide email`}
+                          className="truncate"
+                        />
+                      ) : (
+                        <span className="text-xs text-muted-foreground">
+                          <T>Unnamed account</T>
+                        </span>
+                      )}
+                    </span>
+                    {account.active ? (
+                      <span className="px-2 text-xs text-muted-foreground">
+                        <T>In use</T>
+                      </span>
+                    ) : (
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        disabled={disabled || active || !provider.enabled}
+                        onClick={() => void run(() => selectAccount(input))}
+                      >
+                        <T>Select</T>
+                      </Button>
+                    )}
+                    <Button
+                      size="sm"
+                      variant="ghost-muted"
+                      disabled={disabled || active}
+                      onClick={() => {
+                        void ensureLocalApi()
+                          .dialogs.confirm(
+                            account.active
+                              ? gt`Remove this account from the list? You stay signed in to it.`
+                              : gt`Remove this account from the list? To use it again you will have to sign in to it.`,
+                          )
+                          .then((confirmed) => {
+                            if (confirmed) void run(() => removeAccount(input));
+                          });
+                      }}
+                    >
+                      <T>Remove</T>
+                    </Button>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : null}
           {interaction?.type === "deviceCode" ? (
             <p className="py-2 text-sm text-muted-foreground">
               <T>

@@ -26318,6 +26318,7 @@
   "d1ed830af3585884": "Nie udało się skopiować linku logowania.",
   "e3149348ae6d1a75": "Anuluj logowanie",
   "b8d55740e2ea0ea6": "Add model provider",
+  "783bc75769839629": "Dodaj konto",
   "dee7577532a78229": "Zmień konto",
   "8be9d7f3874364ef": "Ponów logowanie",
   "54696ff0d5fe1b8e": "Połącz",
@@ -26332,6 +26333,9 @@
     ],
     "? Spowoduje to zatrzymanie działających wątków, które współdzielą to logowanie. Historia wątków zostanie zachowana."
   ],
+  "64e820ec527ef51c": "Zapisane konta",
+  "f9acf16dd68bf464": "Usunąć to konto z listy? Pozostaniesz na nim zalogowany.",
+  "25e4a1d72061dd37": "Usunąć to konto z listy? Aby użyć go ponownie, trzeba będzie się na nie zalogować.",
   "16eb9cfd35dd38cd": "Terminal logowania dostawcy nie jest już dostępny.",
   "918e0fc512a9f13b": "Nie udało się wysłać danych wejściowych do terminala logowania dostawcy.",
   "3dc5298b137a9434": [
@@ -26346,7 +26350,11 @@
   "366e370da9d8b04c": "Otwórz przeglądarkę",
   "50c877d9fa8db3ec": "Skopiuj link logowania",
   "663df6ba60de573b": "Otwórz dokumentację",
+  "3995f924bb3479ee": "Zapisz konto",
   "78a1a02732fc74e8": "Wyloguj się",
+  "9a0f18f97eef4b71": "Konto bez nazwy",
+  "cc0b642bad761dcd": "W użyciu",
+  "bbfcc1d161e9b2ad": "Wybierz",
   "cc3ba9e67fbfaf2b": [
     "Wpisz kod",
     " ",
