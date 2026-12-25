@@ -23,4 +23,6 @@
     "update_check",
     "update_download",
     "update_install",
+    "remote_state",
+    "remote_set",
 ]

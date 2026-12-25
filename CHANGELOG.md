@@ -2,6 +2,12 @@
 
 The `- ` lines under a version are the notes the app shows with its update.
 
+## Unreleased
+
+- Use Zerux from your phone or another computer: turn on access through Tailscale in Settings > Devices, choose Pair a device and scan the code. Only devices in your own Tailscale network can reach it, and each one has to be paired.
+- Settings > Devices lists the paired devices. Removing one cuts it off at once.
+- Pages of other sites can no longer send requests to Zerux on this computer.
+
 ## 0.4.0
 
 - Antigravity keeps several Google accounts: save the one you use, add others, and select one in Settings > Providers without signing in again. A turn that is running stays on its account; the next one uses the account you selected.

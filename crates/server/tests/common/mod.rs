@@ -29,6 +29,7 @@ pub async fn start() -> (zerux_server::Server, tempfile::TempDir) {
         // Nothing answers there: tests stay off the network.
         downloads_url: Some("http://127.0.0.1:9".into()),
         echo: true,
+        tailscale: Some(fake("fake_tailscale.py").into()),
     })
     .await
     .unwrap();

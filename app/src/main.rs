@@ -122,6 +122,8 @@ macro_rules! handler {
             updater::update_check,
             updater::update_download,
             updater::update_install,
+            desktop::remote_state,
+            desktop::remote_set,
             $($own)*
         ]
     };
@@ -198,6 +200,7 @@ fn main() {
                 tools_dir: None,
                 downloads_url: None,
                 echo: false,
+                tailscale: None,
             };
             let server = tauri::async_runtime::block_on(zerux_server::start(options))?;
             system::serve(app.handle(), &server);

@@ -20266,6 +20266,50 @@
     " min. Los agentes en ejecución se detienen al reiniciarse."
   ],
   "c56b618d212bf018": "Reiniciar y recuperar",
+  "bb82ce2668333249": "Acceso desde otros dispositivos",
+  "47b631704243b2b0": "Usa Zerux en este ordenador desde tu teléfono u otro ordenador, a través de tu red privada de Tailscale. Ambos dispositivos necesitan Tailscale con la misma cuenta. Zerux debe seguir abierto y este ordenador, activo.",
+  "ed458542a4e951bb": "Acceso mediante Tailscale",
+  "d9290b5c6d2f6a81": "Activa primero el acceso mediante Tailscale en la app Zerux de este ordenador.",
+  "c3659d07e98a81eb": "Muestra un código para escanear. Un dispositivo vinculado puede hacer todo lo que tú puedes hacer aquí, incluidas las terminales.",
+  "ff46e58f3a78f21e": "No se pudo crear un código de vinculación",
+  "e904402d645fb1c7": "Dispositivo vinculado",
+  "25b93acb997e0268": "Vincular un dispositivo",
+  "95762b161070e4c9": [
+    [
+      "device"
+    ],
+    " ya puede usar Zerux en este ordenador."
+  ],
+  "d0e693c7212a19b7": "El dispositivo",
+  "9eba9f4ca668fb91": "Escanéalo con la app Zerux o la cámara de tu teléfono. El código funciona una sola vez, durante 10 minutos.",
+  "1beaf4a85c14844b": "Código de vinculación",
+  "b31eb702de819923": "No se pudieron quitar los dispositivos",
+  "30bbb898c5cfde05": "Dispositivos vinculados",
+  "f6f2558f458a9e1f": "Aún no hay dispositivos",
+  "3d0b25ad0eae4c5e": "Los dispositivos que vincules aparecen aquí. Si uno no se usa durante 30 días, hay que volver a vincularlo.",
+  "3285a72e3c54dfb1": "Dispositivo desconocido",
+  "61927273023661df": [
+    "No se pudo quitar ",
+    [
+      "device"
+    ]
+  ],
+  "923433741e1c10a2": "Conectado",
+  "1f5ff7344c9aa43e": [
+    "Último uso: ",
+    [
+      "time"
+    ]
+  ],
+  "6986604c28d5e38a": [
+    "Quitar ",
+    [
+      "device"
+    ]
+  ],
+  "772fd689e339f971": "Vincular un dispositivo",
+  "faea8cca4b85355b": "Quitar todos los demás",
+  "415be9664d98e332": "Este dispositivo",
   "2f712bd044f73b7d": "Comprobando entornos…",
   "cbc8c349c33c0b8b": "Más",
   "f5b66c481aa3e4df": "Editar",
@@ -25012,6 +25056,8 @@
   "415cc4ee0699084f": "anular commit generado solicitud de cambios pr títulos descripciones rama marcador",
   "7d9e001cc8f3d404": "comandos scripts configuración ejecutar servidor de desarrollo checkout worktree zerux.json importar",
   "fa837fdbe5649031": "carpetas seguidas multi repo espacio de trabajo code-workspace volver a escanear añadir carpeta",
+  "15ea68cbc4274a38": "teléfono móvil iphone android acceso remoto red https otro ordenador",
+  "a94d740d36b9d718": "teléfono móvil código qr enlace conectar quitar revocar cerrar sesión sesiones",
   "f820aa6f07a35735": "Proveedores de secretos",
   "59dec694d3e79544": "1password bóveda credenciales clave de api",
   "1530004d22f67c92": "Añadir proveedor de secretos",

@@ -28,6 +28,17 @@ pub fn reveal(app: &AppHandle) {
     }
 }
 
+/// Whether other devices reach this computer's Zerux, and where.
+#[tauri::command]
+pub async fn remote_state(server: tauri::State<'_, zerux_server::Server>) -> Result<serde_json::Value, String> {
+    Ok(server.remote.state().await)
+}
+
+#[tauri::command]
+pub async fn remote_set(server: tauri::State<'_, zerux_server::Server>, enabled: bool) -> Result<serde_json::Value, String> {
+    server.remote.set(enabled).await
+}
+
 /// Called from whichever thread the system reports the click on.
 pub fn notification_clicked(app: &AppHandle, tag: String) {
     let handle = app.clone();

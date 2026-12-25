@@ -130,7 +130,19 @@ async fn serve(socket: WebSocket, state: Arc<State>, session: Session, ack_windo
     let writer = tokio::spawn(write(sink, outbox, parts));
     let connection = Arc::new(Connection { out, ack_window, windows: Mutex::default() });
     let mut running: HashMap<RequestId, (AbortHandle, Arc<Reply>)> = HashMap::new();
-    'read: while let Some(Ok(frame)) = incoming.next().await {
+    let _connected = state.auth.connected(&state.projects.store, &session.id);
+    'read: loop {
+        let frame = tokio::select! {
+            // A device that was revoked is cut off at once, with what it had still to read.
+            () = session.revoked.cancelled() => {
+                writer.abort();
+                break;
+            }
+            next = incoming.next() => match next {
+                Some(Ok(frame)) => frame,
+                _ => break,
+            },
+        };
         let text = match frame {
             Message::Text(text) => text,
             Message::Close(_) => break,

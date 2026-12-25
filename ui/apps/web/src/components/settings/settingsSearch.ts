@@ -32,6 +32,7 @@ export type SettingsPath =
   | "/settings/source-control"
   | "/settings/worktrees"
   | "/settings/secrets"
+  | "/settings/devices"
   | "/settings/maintenance"
   | "/settings/labs"
   | "/settings/about"
@@ -98,6 +99,7 @@ export const SETTINGS_SECTION_LABELS: Readonly<Record<SettingsPath, string>> = {
   "/settings/source-control": msg("Source control & issues"),
   "/settings/worktrees": msg("Worktrees"),
   "/settings/secrets": msg("Secrets"),
+  "/settings/devices": msg("Devices"),
   "/settings/maintenance": msg("Maintenance"),
   "/settings/labs": msg("Labs"),
   "/settings/about": msg("About"),
@@ -145,7 +147,7 @@ const ALL_SETTINGS_NAV_GROUPS: ReadonlyArray<SettingsNavGroup> = [
   },
   {
     heading: msg("Connections"),
-    paths: ["/settings/secrets"],
+    paths: ["/settings/devices", "/settings/secrets"],
   },
   {
     heading: msg("More"),
@@ -1212,6 +1214,19 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("tracked folders multi repo workspace code-workspace rescan add folder")],
   },
   {
+    id: "devices-tailscale",
+    title: msg("Access through Tailscale"),
+    to: "/settings/devices",
+    searchTerms: [msg("phone mobile iphone android remote access network https other computer")],
+    desktop: "setTailscaleServeEnabled",
+  },
+  {
+    id: "devices-pair",
+    title: msg("Pair a device"),
+    to: "/settings/devices",
+    searchTerms: [msg("phone mobile qr code link connect remove revoke sign out sessions")],
+  },
+  {
     id: "secret-providers",
     title: msg("Secret providers"),
     to: "/settings/secrets",
@@ -1252,6 +1267,7 @@ const SETTINGS_CATEGORY_SCOPES: Readonly<Record<SettingsPath, SettingsSearchScop
   "/settings/source-control": "environment-defaults",
   "/settings/worktrees": "project-defaults",
   "/settings/secrets": null,
+  "/settings/devices": null,
   "/settings/scheduled-tasks": null,
   "/settings/tools": null,
   "/settings/maintenance": null,

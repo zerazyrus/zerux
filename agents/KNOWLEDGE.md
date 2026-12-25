@@ -9,6 +9,14 @@
 - Giao diện gửi lại lệnh cùng `commandId` khi mất phản hồi: server phải nhớ biên nhận và trả đúng kết quả cũ.
 - `defaults.json` là mặc định của cài đặt và phím tắt; `settings.json`, `keybindings.json` chỉ lưu phần khác mặc định.
 
+## Thiết bị khác (`auth.rs`, `remote.rs`)
+- Server luôn chỉ nghe loopback; `tailscale serve` nhận HTTPS rồi chuyển vào. Không dùng cổng đang bật Funnel, không lấy cổng người dùng đang phục vụ thứ khác; cổng đã lấy ghi ở `remote-port` để lần mở sau bật lại và tắt đúng cổng.
+- Bật/tắt chỉ từ vỏ app (lệnh Tauri `remote_set`), điện thoại không tự mở được. Mọi phiên có đủ quyền.
+- Thiết bị ghép lưu trong bảng `device_sessions` dạng băm, gia hạn 30 ngày khi còn dùng. Phiên của cửa sổ trên máy chỉ ở bộ nhớ và không gỡ được, vì mỗi lần mở app có mã mới.
+- Cookie trên loopback mang số cổng trong tên (trình duyệt dùng chung cookie giữa các cổng); qua Tailscale tên cố định, để server đổi cổng thì điện thoại vẫn đăng nhập.
+- `guard` chặn Host lạ và Origin khác Host. Ngoại lệ `/api/hooks/`, `/api/assets/` có mã bí mật trong đường dẫn; `/mcp` chỉ cho loopback.
+- App iPhone (`ios/`) là `WKWebView` quanh giao diện web, ký bằng Apple ID miễn phí nên 7 ngày phải chạy lại `scripts/iphone.sh`, và không nhận được thông báo đẩy.
+
 ## Thread
 - Xoá thread là xoá hẳn: `checkpoints::deleted` đóng terminal và preview, bỏ ref, rồi `Threads::purge` chỉ để lại một dòng "Deleted thread" (`threads.purged = 1`). Thread phụ và subagent xoá theo. Thread nguồn giữ nội dung khi còn nhánh sống tách từ nó hoặc còn chờ gộp về; `finish_deletions` dọn nốt lúc khởi động. Phiên của CLI agent không bị đụng tới.
 - SQLite: bảng sự kiện (mỗi sự kiện mang cả bản ghi sau khi đổi) + một projection JSON cho mỗi thread. Nối lại bằng `afterSequence`.
@@ -62,10 +70,11 @@
 - Nhỏ: theo dõi file thay đổi (hiện hỏi lại 3 giây một lần), tìm tên file có dấu lưu dạng tách dấu.
 
 ## Cố ý không làm
-- Danh sách pull request/issue, cloud, giọng nói, nối nhiều máy, điện thoại, MCP gateway, Review guides.
+- Danh sách pull request/issue, cloud, giọng nói, MCP gateway, Review guides.
 - Khối telemetry trong Diagnostics, prompt qua link web.
 
 ## Chưa thử thật
+- Tailscale thật và iPhone thật: mới thử bằng Tailscale giả, proxy HTTPS và Chrome khổ iPhone. App iPhone mới build và ký, chưa chạy lần nào. Gõ tiếng Việt, bàn phím, tai thỏ trên Safari thật chưa xem.
 - Windows và Linux mới chạy trên máy GitHub (cài, mở app, chụp màn hình, test server). Chưa thử: khay hệ thống, bấm thông báo, Wayland, tự cập nhật, agent thật.
 - Mac Intel mới chạy qua Rosetta.
 - Một lượt chat với tài khoản Codex và Claude thật; mới chạy với CLI giả.

@@ -46,6 +46,18 @@
       ]
     },
     {
+      "bundles": ["desktop", "web"],
+      "license": "MIT",
+      "name": "QR Code generator library",
+      "sourceUrl": "https://www.nayuki.io/page/qr-code-generator-library",
+      "generatedNotices": [
+        {
+          "licenseId": "MIT",
+          "copyrights": ["Copyright (c) Project Nayuki."]
+        }
+      ]
+    },
+    {
       "bundles": ["assets", "desktop", "web"],
       "license": "CC0-1.0",
       "name": "Notification Sound 1 by deadrobotmusic",

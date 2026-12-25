@@ -12,6 +12,7 @@ On Windows and Linux there is no browser inside the app yet; on Windows there is
 - `crates/server`: the local server: threads, agents, terminals, git, settings
 - `crates/protocol`: the WebSocket protocol between the UI and the server
 - `ui/`: the web UI (React), served by the server
+- `ios/`: the iPhone app, which shows the UI of a paired computer
 
 ## Build
 
@@ -25,6 +26,16 @@ cd app && cargo tauri build --no-bundle --features custom-protocol
 `ZERUX_DATA_DIR=/tmp/x` keeps a test run away from your own data.
 
 Releases: see [RELEASING.md](RELEASING.md).
+
+### iPhone
+
+Needs Xcode with your Apple ID added, `brew install xcodegen`, and the iPhone connected with a cable and Developer Mode on.
+
+```sh
+scripts/iphone.sh
+```
+
+With a free Apple ID the app opens for 7 days; run the script again after that. It stays paired. The phone's browser works too, without the app: scan the pairing code with the camera.
 
 ## Tests
 

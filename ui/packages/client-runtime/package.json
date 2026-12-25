@@ -311,6 +311,10 @@
       "types": "./src/state/entities.ts",
       "default": "./src/state/entities.ts"
     },
+    "./state/auth": {
+      "types": "./src/state/auth.ts",
+      "default": "./src/state/auth.ts"
+    },
     "./state/filesystem": {
       "types": "./src/state/filesystem.ts",
       "default": "./src/state/filesystem.ts"

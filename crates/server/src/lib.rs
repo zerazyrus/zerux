@@ -50,6 +50,7 @@ mod process;
 mod projects;
 mod providers;
 mod queue;
+mod remote;
 mod restart;
 mod streaming;
 mod suggestions;
@@ -96,6 +97,7 @@ pub use app_tools::Shell;
 pub use app_tools::browser::{Answer, Browser, Ran};
 pub use auth::Auth;
 pub use environment::Environment;
+pub use remote::Remote;
 
 pub struct Options {
     /// The built web UI (`index.html` and `assets/`).
@@ -110,11 +112,15 @@ pub struct Options {
     pub downloads_url: Option<String>,
     /// Offers Echo, the stand-in agent, to try the UI and for tests.
     pub echo: bool,
+    /// Stands in for the `tailscale` program, in tests.
+    pub tailscale: Option<PathBuf>,
 }
 
 pub struct Server {
     pub port: u16,
     pub auth: Arc<Auth>,
+    /// Lets the user's other devices in.
+    pub remote: Arc<Remote>,
     /// Takes the desktop shell's browser, which gives the agents its tools.
     pub browser: Shell,
 }
@@ -163,9 +169,10 @@ pub async fn start(options: Options) -> io::Result<Server> {
     std::fs::create_dir_all(&options.data_dir)?;
     let listener = bind(&options.data_dir.join("port")).await?;
     let port = listener.local_addr()?.port();
-    let auth = Arc::new(Auth::new(port));
     let environment = Environment::load(&options.data_dir)?;
     let store = store::Store::open(&options.data_dir.join("zerux.sqlite")).map_err(io::Error::other)?;
+    let auth = Arc::new(Auth::load(port, &store).map_err(io::Error::other)?);
+    let remote = Arc::new(Remote::new(Arc::clone(&auth), &options.data_dir, options.tailscale.clone()));
     let projects = projects::Projects::new(store);
     let settings = settings::Settings::load(options.data_dir.join("settings.json"), options.echo);
     let keybindings = keybindings::Keybindings::new(options.data_dir.join("keybindings.json"));
@@ -205,7 +212,8 @@ pub async fn start(options: Options) -> io::Result<Server> {
             eprintln!("[server] stopped: {error}");
         }
     });
-    Ok(Server { port, auth, browser })
+    tokio::spawn(Arc::clone(&remote).resume());
+    Ok(Server { port, auth, remote, browser })
 }
 
 /// Reuses the port of the last run when it is free, else takes a new one and remembers it.
@@ -240,6 +248,10 @@ fn router(state: Arc<State>) -> Router {
     Router::new()
         .route("/api/auth/session", get(auth::session))
         .route("/api/auth/browser-session", post(auth::browser_session))
+        .route("/api/auth/pairing-token", post(auth::create_pairing))
+        .route("/api/auth/pairing-links/revoke", post(auth::revoke_pairing))
+        .route("/api/auth/clients/revoke", post(auth::revoke_client))
+        .route("/api/auth/clients/revoke-others", post(auth::revoke_others))
         .route("/.well-known/zerux/environment", get(environment::descriptor))
         .route("/api/orchestration/shell", get(shell))
         .route("/api/hooks/{task}/{token}", any(scheduled::receive))
@@ -250,5 +262,6 @@ fn router(state: Arc<State>) -> Router {
         .route("/api/{*rest}", any(|| async { (StatusCode::NOT_FOUND, Json(json!({ "error": "not found" }))) }))
         .route("/ws", get(rpc::upgrade))
         .fallback_service(ui)
+        .layer(axum::middleware::from_fn_with_state(Arc::clone(&state), auth::guard))
         .with_state(state)
 }

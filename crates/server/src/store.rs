@@ -195,6 +195,15 @@ const MIGRATIONS: &[&str] = &[r#"
     );
 "#, r#"
     ALTER TABLE threads ADD COLUMN purged INTEGER NOT NULL DEFAULT 0;
+"#, r#"
+    CREATE TABLE device_sessions (
+        secret_hash TEXT PRIMARY KEY,
+        session_id TEXT NOT NULL UNIQUE,
+        client_json TEXT NOT NULL,
+        issued_at TEXT NOT NULL,
+        expires_at TEXT NOT NULL,
+        last_connected_at TEXT
+    );
 "#];
 
 /// The migration that added `message_texts`, filled from the threads stored before it.

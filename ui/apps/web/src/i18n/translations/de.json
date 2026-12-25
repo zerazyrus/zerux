@@ -20132,6 +20132,50 @@
     " Min. offline. Laufende Agenten werden beim Neustart beendet."
   ],
   "c56b618d212bf018": "Neu starten und zurückgewinnen",
+  "bb82ce2668333249": "Zugriff von anderen Geräten",
+  "47b631704243b2b0": "Nutze Zerux auf diesem Computer von deinem Handy oder einem anderen Computer aus, über dein privates Tailscale-Netzwerk. Beide Geräte brauchen Tailscale mit demselben Konto. Zerux muss geöffnet und dieser Computer wach bleiben.",
+  "ed458542a4e951bb": "Zugriff über Tailscale",
+  "d9290b5c6d2f6a81": "Aktiviere zuerst den Zugriff über Tailscale in der Zerux-App auf diesem Computer.",
+  "c3659d07e98a81eb": "Zeigt einen Code zum Scannen. Ein gekoppeltes Gerät kann alles, was du hier kannst, auch Terminals nutzen.",
+  "ff46e58f3a78f21e": "Kopplungscode konnte nicht erstellt werden",
+  "e904402d645fb1c7": "Gerät gekoppelt",
+  "25b93acb997e0268": "Gerät koppeln",
+  "95762b161070e4c9": [
+    [
+      "device"
+    ],
+    " kann Zerux auf diesem Computer jetzt nutzen."
+  ],
+  "d0e693c7212a19b7": "Das Gerät",
+  "9eba9f4ca668fb91": "Scanne dies mit der Zerux-App oder der Kamera deines Handys. Der Code funktioniert einmal, 10 Minuten lang.",
+  "1beaf4a85c14844b": "Kopplungscode",
+  "b31eb702de819923": "Geräte konnten nicht entfernt werden",
+  "30bbb898c5cfde05": "Gekoppelte Geräte",
+  "f6f2558f458a9e1f": "Noch keine Geräte",
+  "3d0b25ad0eae4c5e": "Gekoppelte Geräte erscheinen hier. Wird eines 30 Tage nicht genutzt, muss es neu gekoppelt werden.",
+  "3285a72e3c54dfb1": "Unbekanntes Gerät",
+  "61927273023661df": [
+    [
+      "device"
+    ],
+    " konnte nicht entfernt werden"
+  ],
+  "923433741e1c10a2": "Verbunden",
+  "1f5ff7344c9aa43e": [
+    "Zuletzt verwendet: ",
+    [
+      "time"
+    ]
+  ],
+  "6986604c28d5e38a": [
+    [
+      "device"
+    ],
+    " entfernen"
+  ],
+  "772fd689e339f971": "Gerät koppeln",
+  "faea8cca4b85355b": "Alle anderen entfernen",
+  "415be9664d98e332": "Dieses Gerät",
   "2f712bd044f73b7d": "Umgebungen werden geprüft…",
   "cbc8c349c33c0b8b": "Mehr",
   "f5b66c481aa3e4df": "Bearbeiten",
@@ -24897,6 +24941,8 @@
   "415cc4ee0699084f": "überschreiben generiert commit änderungsanfrage pr titel beschreibungen branch bookmark",
   "7d9e001cc8f3d404": "befehle skripte setup ausführen dev-server checkout worktree zerux.json import",
   "fa837fdbe5649031": "verfolgte ordner multi repo arbeitsbereich code-workspace neu scannen ordner hinzufügen",
+  "15ea68cbc4274a38": "Handy Smartphone iPhone Android Fernzugriff Netzwerk HTTPS anderer Computer",
+  "a94d740d36b9d718": "Handy Smartphone QR-Code Link verbinden entfernen widerrufen abmelden Sitzungen",
   "f820aa6f07a35735": "Geheimnisanbieter",
   "59dec694d3e79544": "1password tresor zugangsdaten api-schlüssel",
   "1530004d22f67c92": "Geheimnisanbieter hinzufügen",

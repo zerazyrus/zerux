@@ -20202,6 +20202,50 @@
     " min. Os agentes em execução param quando ele reiniciar."
   ],
   "c56b618d212bf018": "Reiniciar e recuperar",
+  "bb82ce2668333249": "Acesso de outros dispositivos",
+  "47b631704243b2b0": "Use o Zerux deste computador no celular ou em outro computador, pela sua rede privada do Tailscale. Os dois dispositivos precisam do Tailscale com a mesma conta. O Zerux deve ficar aberto e este computador, ativo.",
+  "ed458542a4e951bb": "Acesso pelo Tailscale",
+  "d9290b5c6d2f6a81": "Primeiro ative o acesso pelo Tailscale no app Zerux deste computador.",
+  "c3659d07e98a81eb": "Mostra um código para escanear. Um dispositivo pareado pode fazer tudo o que você faz aqui, inclusive usar terminais.",
+  "ff46e58f3a78f21e": "Não foi possível criar um código de pareamento",
+  "e904402d645fb1c7": "Dispositivo pareado",
+  "25b93acb997e0268": "Parear um dispositivo",
+  "95762b161070e4c9": [
+    [
+      "device"
+    ],
+    " já pode usar o Zerux neste computador."
+  ],
+  "d0e693c7212a19b7": "O dispositivo",
+  "9eba9f4ca668fb91": "Escaneie com o app Zerux ou a câmera do celular. O código funciona uma vez, por 10 minutos.",
+  "1beaf4a85c14844b": "Código de pareamento",
+  "b31eb702de819923": "Não foi possível remover os dispositivos",
+  "30bbb898c5cfde05": "Dispositivos pareados",
+  "f6f2558f458a9e1f": "Nenhum dispositivo ainda",
+  "3d0b25ad0eae4c5e": "Os dispositivos pareados aparecem aqui. Um que fique 30 dias sem uso precisa ser pareado de novo.",
+  "3285a72e3c54dfb1": "Dispositivo desconhecido",
+  "61927273023661df": [
+    "Não foi possível remover ",
+    [
+      "device"
+    ]
+  ],
+  "923433741e1c10a2": "Conectado",
+  "1f5ff7344c9aa43e": [
+    "Último uso: ",
+    [
+      "time"
+    ]
+  ],
+  "6986604c28d5e38a": [
+    "Remover ",
+    [
+      "device"
+    ]
+  ],
+  "772fd689e339f971": "Parear um dispositivo",
+  "faea8cca4b85355b": "Remover todos os outros",
+  "415be9664d98e332": "Este dispositivo",
   "2f712bd044f73b7d": "Verificando ambientes…",
   "cbc8c349c33c0b8b": "Mais",
   "f5b66c481aa3e4df": "Editar",
@@ -24953,6 +24997,8 @@
   "415cc4ee0699084f": "substituir commit gerado solicitação de alteração pr títulos descrições branch bookmark",
   "7d9e001cc8f3d404": "comandos scripts setup executar servidor dev checkout worktree zerux.json importar",
   "fa837fdbe5649031": "pastas rastreadas multi repo workspace code-workspace reescanear adicionar pasta",
+  "15ea68cbc4274a38": "celular telefone iphone android acesso remoto rede https outro computador",
+  "a94d740d36b9d718": "celular telefone código qr link conectar remover revogar sair sessões",
   "f820aa6f07a35735": "Provedores de segredos",
   "59dec694d3e79544": "1password cofre credenciais chave de api",
   "1530004d22f67c92": "Adicionar provedor de segredos",

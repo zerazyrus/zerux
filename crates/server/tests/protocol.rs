@@ -54,7 +54,7 @@ async fn keeps_the_port_of_the_last_run_so_the_ui_keeps_its_origin() {
     let dir = tempfile::tempdir().unwrap();
     // Below the ephemeral range: the OS hands out a just-freed ephemeral port again soon, and
     // another test's server would take it.
-    let options = || zerux_server::Options { ui_dir: dir.path().into(), data_dir: dir.path().into(), cwd: dir.path().into(), tools_dir: None, downloads_url: Some("http://127.0.0.1:9".into()), echo: true };
+    let options = || zerux_server::Options { ui_dir: dir.path().into(), data_dir: dir.path().into(), cwd: dir.path().into(), tools_dir: None, downloads_url: Some("http://127.0.0.1:9".into()), echo: true, tailscale: None };
     // A port seen free can be taken before the server binds it; only that may move it.
     let mut ports = (20_000 + std::process::id() as u16 % 10_000..40_000).filter(|port| std::net::TcpListener::bind(("127.0.0.1", *port)).is_ok()).take(3);
     let (free, _first) = loop {
@@ -313,7 +313,7 @@ async fn a_thread_streams_its_reply_and_survives_a_restart() {
     let ui = dir.path().join("ui");
     std::fs::create_dir_all(&ui).unwrap();
     std::fs::write(ui.join("index.html"), "<!doctype html>").unwrap();
-    let options = || zerux_server::Options { ui_dir: ui.clone(), data_dir: dir.path().join("data"), cwd: dir.path().to_path_buf(), tools_dir: None, downloads_url: Some("http://127.0.0.1:9".into()), echo: true };
+    let options = || zerux_server::Options { ui_dir: ui.clone(), data_dir: dir.path().join("data"), cwd: dir.path().to_path_buf(), tools_dir: None, downloads_url: Some("http://127.0.0.1:9".into()), echo: true, tailscale: None };
     let root = dir.path().to_string_lossy().into_owned();
     let model = json!({ "instanceId": "echo", "model": "echo" });
 
@@ -418,7 +418,7 @@ async fn a_codex_thread_answers_asks_for_approval_and_stops() {
     let fake = common::fake("fake_codex.py");
     let settings = json!({ "providerInstances": { "codex": { "driver": "codex", "config": { "binaryPath": fake } } } });
     std::fs::write(data.join("settings.json"), settings.to_string()).unwrap();
-    let options = || zerux_server::Options { ui_dir: ui.clone(), data_dir: data.clone(), cwd: dir.path().to_path_buf(), tools_dir: None, downloads_url: Some("http://127.0.0.1:9".into()), echo: true };
+    let options = || zerux_server::Options { ui_dir: ui.clone(), data_dir: data.clone(), cwd: dir.path().to_path_buf(), tools_dir: None, downloads_url: Some("http://127.0.0.1:9".into()), echo: true, tailscale: None };
     let root = dir.path().to_string_lossy().into_owned();
     let model = json!({ "instanceId": "codex", "model": "fake-1", "options": [{ "id": "reasoningEffort", "value": "low" }] });
 
@@ -567,7 +567,7 @@ async fn a_claude_thread_answers_asks_for_approval_and_stops() {
     // Without guesses the CLI ends with each turn, so each run opens the session again.
     let settings = json!({ "promptSuggestionsEnabled": false, "providerInstances": { "claudeAgent": { "driver": "claudeAgent", "config": { "binaryPath": fake } } } });
     std::fs::write(data.join("settings.json"), settings.to_string()).unwrap();
-    let options = || zerux_server::Options { ui_dir: ui.clone(), data_dir: data.clone(), cwd: dir.path().to_path_buf(), tools_dir: None, downloads_url: Some("http://127.0.0.1:9".into()), echo: true };
+    let options = || zerux_server::Options { ui_dir: ui.clone(), data_dir: data.clone(), cwd: dir.path().to_path_buf(), tools_dir: None, downloads_url: Some("http://127.0.0.1:9".into()), echo: true, tailscale: None };
     // Resolved, as the CLI's working folder reports it (`/var` is a link on macOS).
     let project = dunce::canonicalize(project).unwrap();
     let root = project.to_string_lossy().into_owned();
@@ -746,7 +746,7 @@ async fn a_terminal_runs_a_shell_and_keeps_its_history() {
     let ui = dir.path().join("ui");
     std::fs::create_dir_all(&ui).unwrap();
     std::fs::write(ui.join("index.html"), "<!doctype html>").unwrap();
-    let options = || zerux_server::Options { ui_dir: ui.clone(), data_dir: dir.path().join("data"), cwd: dir.path().to_path_buf(), tools_dir: None, downloads_url: Some("http://127.0.0.1:9".into()), echo: true };
+    let options = || zerux_server::Options { ui_dir: ui.clone(), data_dir: dir.path().join("data"), cwd: dir.path().to_path_buf(), tools_dir: None, downloads_url: Some("http://127.0.0.1:9".into()), echo: true, tailscale: None };
     let root = dunce::canonicalize(dir.path()).unwrap().to_string_lossy().into_owned();
     let server = zerux_server::start(options()).await.unwrap();
     let mut ui_ws = connect(&server, "").await;

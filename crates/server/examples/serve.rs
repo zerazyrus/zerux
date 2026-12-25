@@ -14,6 +14,7 @@ async fn main() -> std::io::Result<()> {
         tools_dir: None,
         downloads_url: None,
         echo: true,
+        tailscale: std::env::var_os("ZERUX_TAILSCALE").map(PathBuf::from),
     })
     .await?;
     println!("{}", server.pairing_url());

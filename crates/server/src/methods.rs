@@ -13,7 +13,7 @@ use zerux_protocol::Exit;
 
 use crate::projects::Mutation;
 use crate::{State, assets, attachments, editors, files, force_stop, keybindings, orchestration, preview_themes, providers, scheduled, search, secret_requests, settings, text, thread_find, thread_lookup, thread_search, workspace};
-use crate::auth::{PERMISSIONS, SCOPES, Session, iso};
+use crate::auth::{Session, iso};
 use crate::rpc::Reply;
 
 /// Runs one call to its end; streams send their elements through `reply` and run until the
@@ -171,24 +171,7 @@ pub async fn dispatch(state: Arc<State>, session: Session, tag: &str, payload: V
         "subscribeWorktreeSetup" => crate::worktree_setup::subscribe(&state, &payload, reply).await,
         "worktreeSetup.cancel" => crate::worktree_setup::cancel(&state, &payload),
         "projects.ensureScratch" | "projects.createNew" | "projects.createFromThread" | "threads.moveWorkspace" => answer(crate::thread_workspace::command(&state, tag, &payload).await),
-        "subscribeAuthAccess" => {
-            let current = json!({
-                "sessionId": session.id,
-                "subject": "one-time-token",
-                "scopes": SCOPES,
-                "permissions": PERMISSIONS,
-                "method": "browser-session-cookie",
-                "client": { "label": "Zerux", "deviceType": "desktop" },
-                "issuedAt": iso(session.issued_at),
-                "expiresAt": iso(session.expires_at),
-                "lastConnectedAt": iso(Utc::now()),
-                "connected": true,
-                "current": true,
-            });
-            let access = json!({ "pairingLinks": [], "clientSessions": [current] });
-            reply.chunk(vec![json!({ "version": 1, "revision": 1, "type": "snapshot", "payload": access })]).await;
-            pending().await
-        }
+        "subscribeAuthAccess" => state.auth.subscribe(&session, reply).await,
         "server.refreshProviders" | "server.getProviderRuntimeModeLimits" | "server.updateProvider" | "server.getNpmRelease" | "server.reportClientActivity" => {
             providers::command(&state, tag, &payload, reply).await
         }

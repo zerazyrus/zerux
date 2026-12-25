@@ -20222,6 +20222,50 @@
     " min. Agenter som körs stoppas vid omstarten."
   ],
   "c56b618d212bf018": "Starta om och återta",
+  "bb82ce2668333249": "Åtkomst från andra enheter",
+  "47b631704243b2b0": "Använd Zerux på den här datorn från din telefon eller en annan dator, via ditt privata Tailscale-nätverk. Båda enheterna behöver Tailscale, inloggat på samma konto. Zerux måste vara öppet och datorn vaken.",
+  "ed458542a4e951bb": "Åtkomst via Tailscale",
+  "d9290b5c6d2f6a81": "Slå först på åtkomst via Tailscale i Zerux-appen på den här datorn.",
+  "c3659d07e98a81eb": "Visar en kod att skanna. En parkopplad enhet kan göra allt du kan göra här, även använda terminaler.",
+  "ff46e58f3a78f21e": "Kunde inte skapa en parkopplingskod",
+  "e904402d645fb1c7": "Enheten är parkopplad",
+  "25b93acb997e0268": "Parkoppla en enhet",
+  "95762b161070e4c9": [
+    [
+      "device"
+    ],
+    " kan nu använda Zerux på den här datorn."
+  ],
+  "d0e693c7212a19b7": "Enheten",
+  "9eba9f4ca668fb91": "Skanna med Zerux-appen eller telefonens kamera. Koden fungerar en gång, i 10 minuter.",
+  "1beaf4a85c14844b": "Parkopplingskod",
+  "b31eb702de819923": "Kunde inte ta bort enheterna",
+  "30bbb898c5cfde05": "Parkopplade enheter",
+  "f6f2558f458a9e1f": "Inga enheter än",
+  "3d0b25ad0eae4c5e": "Enheter du parkopplar visas här. En som inte används på 30 dagar måste parkopplas igen.",
+  "3285a72e3c54dfb1": "Okänd enhet",
+  "61927273023661df": [
+    "Kunde inte ta bort ",
+    [
+      "device"
+    ]
+  ],
+  "923433741e1c10a2": "Ansluten",
+  "1f5ff7344c9aa43e": [
+    "Användes senast: ",
+    [
+      "time"
+    ]
+  ],
+  "6986604c28d5e38a": [
+    "Ta bort ",
+    [
+      "device"
+    ]
+  ],
+  "772fd689e339f971": "Parkoppla en enhet",
+  "faea8cca4b85355b": "Ta bort alla andra",
+  "415be9664d98e332": "Den här enheten",
   "2f712bd044f73b7d": "Kontrollerar miljöer…",
   "cbc8c349c33c0b8b": "Mer",
   "f5b66c481aa3e4df": "Redigera",
@@ -24983,6 +25027,8 @@
   "415cc4ee0699084f": "åsidosätt genererade commit ändringsbegäran pr titlar beskrivningar gren bokmärke",
   "7d9e001cc8f3d404": "kommandon skript konfiguration kör dev-server utcheckning worktree zerux.json importera",
   "fa837fdbe5649031": "spårade mappar multi repo arbetsyta code-workspace skanna om lägg till mapp",
+  "15ea68cbc4274a38": "telefon mobil iphone android fjärråtkomst nätverk https annan dator",
+  "a94d740d36b9d718": "telefon mobil qr-kod länk anslut ta bort återkalla logga ut sessioner",
   "f820aa6f07a35735": "Hemlighetsleverantörer",
   "59dec694d3e79544": "1password valv autentiseringsuppgifter api-nyckel",
   "1530004d22f67c92": "Lägg till hemlighetsleverantör",

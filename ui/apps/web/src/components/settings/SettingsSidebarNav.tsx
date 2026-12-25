@@ -20,6 +20,7 @@ import {
   PaletteIcon,
   SearchIcon,
   Settings2Icon,
+  SmartphoneIcon,
   WrenchIcon,
   XIcon,
 } from "lucide-react";
@@ -79,6 +80,7 @@ const SETTINGS_SECTION_ICONS: Readonly<
   "/settings/source-control": GitBranchIcon,
   "/settings/worktrees": FolderTreeIcon,
   "/settings/secrets": KeyRoundIcon,
+  "/settings/devices": SmartphoneIcon,
   "/settings/maintenance": WrenchIcon,
   "/settings/labs": FlaskConicalIcon,
   "/settings/about": InfoIcon,

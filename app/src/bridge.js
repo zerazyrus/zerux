@@ -147,13 +147,11 @@
     getLocalEnvironmentEnabled: () => true,
     // The server runs in this process and signs the page in with a cookie.
     getLocalEnvironmentBearerToken: resolved(null),
-    getServerExposureState: resolved({
-      mode: "local-only",
-      endpointUrl: null,
-      advertisedHost: null,
-      tailscaleServeEnabled: false,
-      tailscaleServePort: 443,
-    }),
+    getServerExposureState: () => invoke("remote_state"),
+    setTailscaleServeEnabled: ({ enabled }) =>
+      invoke("remote_set", { enabled }).catch((error) => {
+        throw new Error(String(error));
+      }),
     getAdvertisedEndpoints: resolved([]),
     getWslState: resolved({
       enabled: false,
