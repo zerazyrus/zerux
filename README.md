@@ -24,6 +24,8 @@ cd app && cargo tauri build --no-bundle --features custom-protocol
 
 `ZERUX_DATA_DIR=/tmp/x` keeps a test run away from your own data.
 
+Releases: see [RELEASING.md](RELEASING.md).
+
 ## Tests
 
 ```sh

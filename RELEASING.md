@@ -1,0 +1,44 @@
+# Releasing Zerux
+
+Everything is built, signed and published by GitHub Actions. Nothing is built on your own computer.
+
+## Make a release
+
+1. Raise the version in `Cargo.toml` and `ui/apps/web/package.json`, then run `cargo update -w --offline`.
+2. Add `## X.Y.Z` with `- ` bullets at the top of `CHANGELOG.md`. The app and the release page show these bullets.
+3. Commit as `chore(release): X.Y.Z` and push `main`.
+4. Open Actions > release > **Run workflow**, or run `gh workflow run release.yml`.
+
+The tag `vX.Y.Z` is made at the very end, together with the release. If a step fails, nothing is published: use "Re-run failed jobs", or fix the cause, push and run the workflow again.
+
+To only try the build, untick "Publish", or run `gh workflow run release.yml -f publish=false`. The files are then in the run's artifact `release`.
+
+## What the workflow does
+
+| Job | Does |
+|---|---|
+| `prepare` | Checks the version and the changelog, builds the UI |
+| `build (macos)` | Compiles the programs for Apple Silicon and Intel |
+| `build (windows)`, `build (linux)` | Builds the installers, installs them and starts the app |
+| `publish` | Waits for the tests of this commit, signs everything, publishes the release |
+
+The tests are a workflow of their own, `test.yml`, run on every push to `main`.
+
+| File | Holds |
+|---|---|
+| `.github/workflows/release.yml` | The order of the jobs |
+| `scripts/release.sh` | The steps: version, release notes, compile, package and sign |
+| `scripts/smoke-installed.sh` | Installing and starting the app on Windows and Linux |
+
+## Signing keys
+
+They are secrets of the GitHub environment `release`, which only `main` can read. GitHub never shows a secret again, so keep the originals.
+
+| Secret | Is |
+|---|---|
+| `MACOS_CERTIFICATE`, `MACOS_CERTIFICATE_PASSWORD` | The Apple Development certificate as a .p12 in base64, valid until 2027-11-24 |
+| `UPDATER_KEY`, `UPDATER_KEY_PASSWORD` | The key that signs updates. Without it, installed apps can never be updated again |
+
+## Build on your Mac
+
+`scripts/release.sh local` builds and signs both macOS apps into `dist/release/`. It needs the certificate and the updater key on that Mac, and publishes nothing.

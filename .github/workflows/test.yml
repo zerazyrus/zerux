@@ -2,7 +2,7 @@
 name: test
 on:
   push:
-    branches: [main, "trial/*"]
+    branches: [main]
 permissions:
   contents: read
 concurrency:
@@ -10,10 +10,13 @@ concurrency:
   cancel-in-progress: true
 jobs:
   server:
+    name: server (${{ matrix.system }})
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-22.04]
+        include:
+          - { system: windows, os: windows-latest }
+          - { system: linux, os: ubuntu-22.04 }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
@@ -28,7 +31,7 @@ jobs:
           path: |
             ~/.cargo/registry
             target
-          key: ${{ matrix.os }}-${{ hashFiles('Cargo.lock') }}
+          key: test-${{ matrix.system }}-${{ hashFiles('Cargo.lock') }}
       - run: |
           git config --global init.defaultBranch main
           git config --global core.autocrlf false
