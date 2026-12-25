@@ -22,9 +22,10 @@ To only try the build, untick "Publish", or run `gh workflow run release.yml -f 
 | `prepare` | Checks the version and the changelog, builds the UI |
 | `build (macos)` | Compiles the programs for Apple Silicon and Intel |
 | `build (windows)`, `build (linux)` | Builds the installers, installs them and starts the app |
-| `publish` | Waits for the tests of this commit, signs everything, publishes the release |
+| `test (windows)`, `test (linux)` | Runs the server's tests |
+| `publish` | Only when all of the above passed: signs everything, publishes the release |
 
-The tests are a workflow of their own, `test.yml`, run on every push to `main`.
+This is the only workflow, and it runs only when you start it. Pushing code starts nothing.
 
 | File | Holds |
 |---|---|

@@ -4,7 +4,7 @@
 # by the job "publish" alone. That job compiles nothing, so no dependency's build script runs beside
 # a key.
 name: release
-run-name: ${{ inputs.publish && 'Release' || 'Test build' }} (${{ github.ref_name }})
+run-name: ${{ inputs.publish && 'zerux-release' || 'zerux-release (trial, not published)' }}
 
 on:
   workflow_dispatch:
@@ -59,6 +59,34 @@ jobs:
           name: ui
           path: ui/apps/web/dist
           retention-days: 3
+
+  test:
+    name: test (${{ matrix.system }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { system: windows, os: windows-latest }
+          - { system: linux, os: ubuntu-22.04 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: test-${{ matrix.system }}-${{ hashFiles('Cargo.lock') }}
+      - run: |
+          git config --global init.defaultBranch main
+          git config --global core.autocrlf false
+      - run: cargo test -p zerux-server -p zerux-protocol --no-fail-fast
 
   build:
     name: build (${{ matrix.system }})
@@ -136,24 +164,17 @@ jobs:
           retention-days: 3
 
   publish:
-    needs: [prepare, build]
+    needs: [prepare, test, build]
     # Nothing is compiled here, so an Intel Mac does; GitHub is often out of the others.
     runs-on: macos-26-intel
     timeout-minutes: 30
     environment: release
     permissions:
       contents: write
-      actions: read
-      checks: read
     env:
       GH_TOKEN: ${{ github.token }}
       TAG: v${{ needs.prepare.outputs.version }}
     steps:
-      - name: Check that the tests passed on this commit
-        run: |
-          run=$(gh run list --workflow test.yml --commit "$GITHUB_SHA" --limit 1 --json databaseId --jq '.[0].databaseId')
-          [ -n "$run" ] || { echo "::error::The tests never ran on $GITHUB_SHA"; exit 1; }
-          gh run watch "$run" --exit-status >/dev/null || { echo "::error::The tests failed: run $run"; exit 1; }
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
