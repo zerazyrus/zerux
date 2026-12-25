@@ -143,7 +143,11 @@ export function AppRouteModal({
               const keyboardClose =
                 closeType === "keyboard" || closeReasonRef.current === "imperative-action";
               if (!keyboardClose) return false;
-              if (!opener?.isConnected || opener === document.body) {
+              // WebKit does not focus a clicked button; the workspace area around it takes focus.
+              const areaAroundClick =
+                opener?.matches("[data-workspace-area]:not([data-workspace-keyboard-focus])") &&
+                !opener.closest("[inert]");
+              if (!opener?.isConnected || opener === document.body || areaAroundClick) {
                 // Dismissing a popup on open can remove its focused control.
                 requestWorkspaceContentFocus();
                 return false;

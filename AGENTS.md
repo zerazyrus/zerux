@@ -45,4 +45,5 @@ Before you stop, when the user switches AI/machine, or says "handoff" / "lưu co
 - Sửa code có `#[cfg(windows)]`: kiểm tại chỗ bằng `cargo xwin check -p zerux-server --all-targets --target x86_64-pc-windows-msvc`; test Windows/Linux chạy trên GitHub (`test.yml`) khi đẩy `main` hoặc `trial/*`.
 - `.gitignore` chung của máy bỏ qua `scripts/*` và `CHANGELOG.md`: file mới ở đó phải `git add -f`.
 - Cửa sổ Zerux bị app khác che thì ảnh chụp và cây accessibility ra trắng (WebKit ngừng vẽ), không phải lỗi. Xem log WebKit `window occluded` trước khi đi sửa.
+- Viền focus: WebKit coi mọi focus sau khi bấm phím bất kỳ (cả Esc) là `:focus-visible`, và không focus nút khi bấm chuột. Dùng lớp `focus-visible:` / `has-focus-visible:` hoặc `hasKeyboardFocus` (`ui/apps/web/src/lib/keyboardFocus.ts`), không viết `:focus-visible` thô.
 <!-- ctx-pack:end -->

@@ -1,4 +1,5 @@
 import { THEME_COLOR_ROLES, getThemeColorVariable, type ThemeColorRole } from "../../themePalette";
+import { hasKeyboardFocus } from "~/lib/keyboardFocus";
 
 export type ThemePaintKind = "background" | "border" | "foreground";
 
@@ -374,7 +375,7 @@ function activeVariantUtilities(element: Element): ReadonlyArray<string> {
   const isDark = element.closest(".dark") !== null;
   const isActive = (variant: string, attribute: string, value: string | undefined) => {
     if (variant === "dark" || variant === "light") return (variant === "dark") === isDark;
-    if (variant === "focus-visible") return element.matches(":focus-visible");
+    if (variant === "focus-visible") return hasKeyboardFocus(element);
     const attributeValue = element.getAttribute(`data-${attribute}`);
     return attributeValue !== null && (value === undefined || attributeValue === value);
   };

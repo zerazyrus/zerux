@@ -14,6 +14,9 @@
 /* Window Controls Overlay: active when Electron exposes native titlebar control geometry. */
 @custom-variant wco (&:is(.wco, .wco *));
 
+/* Only focus the keyboard moved, and text fields; see lib/keyboardFocus.ts. */
+@custom-variant focus-visible (&:focus-visible:where(html:not([data-quiet-focus]) *, :read-write));
+
 /* Secondary hovering pointers reveal sidebar actions on touch-primary devices. */
 @custom-variant any-hover {
   @media (any-hover: hover) {
@@ -805,6 +808,10 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(zerux-mo
   ::after {
     outline-offset: -2px;
   }
+  /* The browser's own ring, on controls that style none. */
+  :where(html[data-quiet-focus]) :where(:focus-visible:not(:read-write)) {
+    outline-style: none;
+  }
   /* Base UI's modal backdrop takes no className; below popups (z-130) but above sticky headers. */
   [data-base-ui-inert]:has(+ [data-slot$="-positioner"]) {
     z-index: 129;
@@ -1147,13 +1154,13 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(zerux-mo
     outline: none;
   }
 
-  .settings-slider:focus-visible::-webkit-slider-thumb {
+  html:not([data-quiet-focus]) .settings-slider:focus-visible::-webkit-slider-thumb {
     box-shadow:
       inset 0 0 0 1px var(--background),
       inset 0 0 0 3px var(--contrast-ring);
   }
 
-  .settings-slider:focus-visible::-moz-range-thumb {
+  html:not([data-quiet-focus]) .settings-slider:focus-visible::-moz-range-thumb {
     box-shadow:
       inset 0 0 0 1px var(--background),
       inset 0 0 0 3px var(--contrast-ring);

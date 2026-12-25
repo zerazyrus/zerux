@@ -61,6 +61,7 @@ import {
   useUpdateEverythingRun,
 } from "./updateEverythingRun";
 import { type ReportLocalUpdateError, useUpdateEverything } from "./useUpdateEverything";
+import { hasKeyboardFocus } from "~/lib/keyboardFocus";
 
 type SidebarUpdatePopoverChangeDetails = Parameters<
   NonNullable<ComponentProps<typeof Popover>["onOpenChange"]>
@@ -592,7 +593,7 @@ function SidebarUpdateControl() {
             setReleaseNotesTriggerFocusVisible(false);
           }}
           onFocus={(event) => {
-            const focusVisible = event.currentTarget.matches(":focus-visible");
+            const focusVisible = hasKeyboardFocus(event.currentTarget);
             setReleaseNotesTriggerFocusVisible(focusVisible);
             if (!showReleaseNotesPopover || !focusVisible) return;
             if (suppressReleaseNotesFocusOpen.current) {

@@ -30,6 +30,7 @@ import {
   useTooltipHoldPositionOnExit,
   useTooltipScrollTracker,
 } from "./tooltip";
+import { hasKeyboardFocus } from "~/lib/keyboardFocus";
 
 // Base UI's tooltip timing: open after a rest, reopen at once right after another closed.
 const OPEN_DELAY_MS = 600;
@@ -514,7 +515,7 @@ export function useSharedTooltip(
     onFocus: (event) => {
       // A wrapper's handler sees focus bubble from the control inside it, so check the focused element.
       const focused = event.target instanceof Element ? event.target : event.currentTarget;
-      if (enabled && focused.matches(":focus-visible")) {
+      if (enabled && hasKeyboardFocus(focused)) {
         anchorRef.current = event.currentTarget;
         api.show(event.currentTarget, content, true);
       }

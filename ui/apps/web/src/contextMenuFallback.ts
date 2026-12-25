@@ -3,6 +3,7 @@ import { type M, mSource, msg } from "gt-react";
 
 import { trackSafePolygon, type SafePolygonSide } from "./lib/safePolygon";
 import { focusedThreadPopout } from "./threadPopoutStore";
+import { hasKeyboardFocus } from "./lib/keyboardFocus";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -789,7 +790,8 @@ export function showContextMenuFallback<T extends string>(
     // Text fields always match :focus-visible, so they say nothing about how the menu opened.
     const openedFromKeyboard =
       source === "keyboard" ||
-      (previouslyFocusedElement?.matches(":focus-visible") &&
+      (previouslyFocusedElement !== null &&
+        hasKeyboardFocus(previouslyFocusedElement) &&
         !previouslyFocusedElement.matches('input, textarea, select, [contenteditable="true"]'));
     const firstAction = openedFromKeyboard
       ? menuStack[0]?.querySelector<HTMLButtonElement>("button:not(:disabled)")

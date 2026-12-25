@@ -474,6 +474,7 @@ const ACTIVE_RUN_STATUSES: ReadonlySet<string> = new Set([
 const EMPTY_PROVIDER_MODELS: ServerProvider["models"] = [];
 const EMPTY_USAGE_LIMIT_SOURCES: UsageLimitSourceSnapshots = [];
 import type { CodexArtifactTemplate } from "@zerux/shared/codexArtifactTemplates";
+import { hasKeyboardFocus } from "~/lib/keyboardFocus";
 
 const EMPTY_FEEDBACK_SUBMISSIONS: ReadonlyArray<CodexFeedbackSubmission> = [];
 const EMPTY_PROVIDER_SKILLS: ServerProvider["skills"] = [];
@@ -2513,7 +2514,7 @@ export default function ChatView(props: ChatViewProps) {
           // Tab in from the browser toolbar focuses a new control; switching windows back
           // restores the old one, which still yields to the composer.
           const active = doc.activeElement;
-          if (active !== focusedOnBlur && active?.matches(":focus-visible")) return;
+          if (active !== focusedOnBlur && active && hasKeyboardFocus(active)) return;
           if (
             !isInSideChatPane(doc.activeElement) &&
             shouldRefocusComposerOnWindowFocus(doc.activeElement, doc.getSelection())

@@ -2,6 +2,7 @@ import { parseScopedThreadKey } from "@zerux/client-runtime/environment";
 import { dismissContextMenu } from "../contextMenuFallback";
 import { useRightPanelStore } from "../rightPanelStore";
 import { threadPopoutWindow } from "../threadPopoutStore";
+import { hasKeyboardFocus, showKeyboardFocus, trackKeyboardFocus } from "./keyboardFocus";
 
 const AREA_SELECTOR = "[data-workspace-area]";
 // Excludes non-modal notifications and non-dialog popups; recovery focuses only open dialogs.
@@ -116,7 +117,7 @@ export function createWorkspaceFocusController(doc: Document) {
     element === area ||
     (element.tabIndex < 0 && element.hasAttribute("data-workspace-focus-default"));
   const markKeyboardArea = (target: HTMLElement) => {
-    if (!target.matches(":focus-visible")) return;
+    if (!hasKeyboardFocus(target)) return;
     keyboardArea = target;
     target.setAttribute("data-workspace-keyboard-focus", "");
   };
@@ -138,6 +139,7 @@ export function createWorkspaceFocusController(doc: Document) {
     // Surface history must not retain an unbounded number of detached panel trees.
     if (lastFocused.size > 64) lastFocused.delete(lastFocused.keys().next().value!);
   };
+  const stopKeyboardFocus = trackKeyboardFocus(doc);
   doc.addEventListener("focusin", remember);
 
   const focusArea = (area: HTMLElement, restore = true, nested = true, keepScroll = false) => {
@@ -293,6 +295,7 @@ export function createWorkspaceFocusController(doc: Document) {
           : areas.length - 1
         : (current + direction + areas.length) % areas.length;
     const area = areas[index]!;
+    showKeyboardFocus(doc);
     return focusArea(area, true, false);
   };
 
@@ -439,6 +442,7 @@ export function createWorkspaceFocusController(doc: Document) {
     dispose: () => {
       cancelRequest();
       unmarkKeyboardArea();
+      stopKeyboardFocus();
       doc.removeEventListener("focusin", remember);
       doc.removeEventListener("focusout", recover);
       doc.removeEventListener("pointerdown", onPointerDown, true);

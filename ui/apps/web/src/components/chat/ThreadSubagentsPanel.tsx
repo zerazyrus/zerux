@@ -93,7 +93,7 @@ import {
 const ROW_CLASS =
   "group/subagent-row relative flex w-full items-center gap-2.5 rounded-md py-1.5 pr-1.5 text-left transition-colors hover:bg-accent/60";
 const HOVER_HIDE_CLASS =
-  "transition-opacity group-hover/subagent-row:opacity-0 group-has-[[data-subagent-action]:focus-visible]/subagent-row:opacity-0 pointer-coarse:opacity-0";
+  "transition-opacity group-hover/subagent-row:opacity-0 group-has-[[data-subagent-action]:focus-visible:where(html:not([data-quiet-focus])_*)]/subagent-row:opacity-0 pointer-coarse:opacity-0";
 const TRIGGER_CLASS =
   "flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/70";
 
@@ -329,7 +329,7 @@ function SubagentRowLayout(props: {
             props.endAccessory ? "right-9" : "right-1",
             "[mask-image:linear-gradient(to_right,transparent,black_1rem)]",
             "pointer-events-none opacity-0 group-hover/subagent-row:pointer-events-auto group-hover/subagent-row:opacity-100",
-            "has-[[data-subagent-action]:focus-visible]:pointer-events-auto has-[[data-subagent-action]:focus-visible]:opacity-100",
+            "has-[[data-subagent-action]:focus-visible:where(html:not([data-quiet-focus])_*)]:pointer-events-auto has-[[data-subagent-action]:focus-visible:where(html:not([data-quiet-focus])_*)]:opacity-100",
             "pointer-coarse:pointer-events-auto pointer-coarse:opacity-100",
           )}
         >

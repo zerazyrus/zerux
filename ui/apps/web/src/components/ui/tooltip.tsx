@@ -12,6 +12,7 @@ import {
 import { cn } from "~/lib/utils";
 import { useNativeTitlebarHeight } from "~/lib/windowControlsOverlay";
 import { usePortalContainer } from "./portal-container";
+import { hasKeyboardFocus } from "~/lib/keyboardFocus";
 
 // Base UI's default, restated because a padding object zeroes the sides it omits.
 const COLLISION_PADDING = 5;
@@ -36,7 +37,7 @@ function createTooltipHoverTracker() {
       const tooltip = hovered;
       if (!tooltip) return;
       const focused = tooltip.trigger.ownerDocument.activeElement;
-      if (focused && tooltip.trigger.contains(focused) && focused.matches(":focus-visible")) {
+      if (focused && tooltip.trigger.contains(focused) && hasKeyboardFocus(focused)) {
         return;
       }
       hovered = null;

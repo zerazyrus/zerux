@@ -12,6 +12,7 @@ import {
 
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "../ui/collapsible";
 import { findRevealRef, MarkdownFindContext } from "./markdownFindContext";
+import { hasKeyboardFocus } from "~/lib/keyboardFocus";
 
 const focusOnMount = (element: HTMLElement | null) => {
   if (element && element.ownerDocument.activeElement === element.ownerDocument.body)
@@ -61,7 +62,7 @@ export function MarkdownDetails({
             onPointerEnter={(event) => flushSync(() => setArmed(armMode(event.currentTarget)))}
             // Swapping between mousedown and mouseup drops the click, so only keyboard focus arms.
             onFocus={(event) => {
-              if (!event.currentTarget.matches(":focus-visible")) return;
+              if (!hasKeyboardFocus(event.currentTarget)) return;
               flushSync(() => setArmed("focus"));
             }}
             onClick={(event) => {
