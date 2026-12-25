@@ -12,12 +12,12 @@ Zerux công khai trên GitHub, phát hành ngay trong repo này, chạy ổn v�
 - [ ] Chạy thật với tài khoản Codex và Claude
 
 ## Current
-0.3.1 (viền focus sau Esc) đã nâng số bản, chờ anh bảo thì `gh workflow run release.yml` (quy trình: `RELEASING.md`). Từ bản này GitHub build, ký và đăng cả ba hệ, không cần máy anh.
+0.3.1 (viền focus sau Esc, trả lời câu hỏi của agent) phát hành 25/12/2026: bản đầu tiên GitHub build, ký và đăng cả ba hệ bằng một workflow `release` (`RELEASING.md`).
 0.3.0 thêm Windows, Linux, Mac Intel. Phần chưa có và chưa thử của từng hệ: `agents/KNOWLEDGE.md`.
 0.2.2 (OMP thành provider, đăng nhập và quota CloudGO AI Gateway, xoá thread là xoá hẳn) phát hành 24/12/2026. Antigravity (`agy acp`) và OMP (`omp acp`) đã chạy thật; Codex và Claude chỉ mới chạy với agent giả.
 
 ## Next
-0. Có máy Windows/Linux thật: cài 0.3.0, chạy một agent, thử khay hệ thống, bấm thông báo; khi có bản sau thì thử tự cập nhật.
+0. Có máy Windows/Linux thật: cài 0.3.1, chạy một agent, thử khay hệ thống, bấm thông báo; khi có bản sau thì thử tự cập nhật.
 1. Có tài khoản Codex/Claude: mở app, bật agent trong Settings > Providers, chạy thật mỗi bên một thread có sửa file, xin quyền, dừng giữa chừng; rồi thử ứng dụng MCP, `/goal`, `/compact`. Lỗi thì sửa trong `crates/server/src` và thêm vào test agent giả.
 2. Chưa có tài khoản: hỏi anh chọn giữa giảm RAM/CPU (số đo ở `AGENTS.md`, `agents/KNOWLEDGE.md`) và thêm PMS/SFTP.
 - Chờ anh dùng thử: thread giữ như giao diện gốc (Settled, Archive). Chưa làm màn History (gom mọi thread, Restore thread đã xoá, tự Archive) cho tới khi anh bảo. Delete đã xoá hẳn nội dung (xem `agents/KNOWLEDGE.md`, mục Thread), không khôi phục được.
