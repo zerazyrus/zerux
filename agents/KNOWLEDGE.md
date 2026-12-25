@@ -59,7 +59,7 @@
 - Notarize, ký bản Windows; trình duyệt trong app cho Windows và Linux; bản Windows/Linux cho ARM.
 - Lệnh terminal khác ngoài mở thư mục (tạo thread, quản lý dự án, chạy riêng server).
 - Trình duyệt mặc định, theme bằng file, chính sách quản trị: chờ quyết.
-- Nhỏ: theo dõi file thay đổi (hiện hỏi lại 3 giây một lần), tìm tên file có dấu lưu dạng tách dấu, hạn mức của Antigravity.
+- Nhỏ: theo dõi file thay đổi (hiện hỏi lại 3 giây một lần), tìm tên file có dấu lưu dạng tách dấu.
 
 ## Cố ý không làm
 - Danh sách pull request/issue, cloud, giọng nói, nối nhiều máy, điện thoại, MCP gateway, Review guides.

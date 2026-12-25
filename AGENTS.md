@@ -29,6 +29,8 @@ Before you stop, when the user switches AI/machine, or says "handoff" / "lưu co
 ## Commands
 - Test server: `cargo test --workspace` (agent giả ở `crates/server/tests/fake_*.py`). Build app ký sẵn tại chỗ: `scripts/release.sh local`, ra `dist/release/`.
 - Xem giao diện bằng trình duyệt: `pnpm build` trong `ui/apps/web`, rồi `cargo run -p zerux-server --example serve -- <thư mục dữ liệu>` và mở URL in ra (URL dùng một lần, mở lại phải chạy lại `serve`).
+- Thử giao diện Antigravity không cần `agy` thật: đặt `binaryPath` là `crates/server/tests/fake_acp.py` kèm các biến như test `antigravity_goes_from_one_account_to_another` (`crates/server/tests/acp.rs`).
+- Thay app trong Applications: xem Zerux có tiến trình con không (terminal, agent) và hỏi anh trước khi thoát; bản cũ chuyển vào Thùng rác.
 - Bản dịch: `node ui/scripts/i18n-check.ts` báo khi file dịch lệch với mã nguồn.
 ## Conventions
 - Repo chỉ mang tên Zerux: không nhắc tên sản phẩm gốc của code giao diện ở code, tài liệu, giao diện hay trang tải; ngoại lệ duy nhất là dòng bản quyền trong giấy phép.
@@ -36,7 +38,7 @@ Before you stop, when the user switches AI/machine, or says "handoff" / "lưu co
 - RAM rảnh: mức đã chốt 290 MB, đo 23/12/2026 là 348 MB khi cửa sổ hiện. Khi chạy không cần Node (Node chỉ để build giao diện).
 - Tính năng cần vỏ desktop: giao diện hỏi `hasDesktop("tên")` (`ui/apps/web/src/env.ts`), không dùng `isElectron`. Lệnh Tauri mới phải thêm vào `app/commands.rs` (chung) hoặc `app/commands_{macos,windows,linux}.rs`.
 - Kiểm kiểu giao diện: `cd ui/apps/web && pnpm typecheck`; test: `node_modules/.bin/vp test run --project unit`.
-- Đổi chữ tiếng Anh trên giao diện thì chạy `pnpm i18n:generate` trong `ui/apps/web` (khoá bản dịch là mã băm của câu).
+- Đổi chữ tiếng Anh trên giao diện thì chạy `pnpm i18n:generate` trong `ui/apps/web` (khoá bản dịch là mã băm của câu), rồi dịch câu mới trong 10 file còn lại của `src/i18n/translations`: lệnh kiểm không báo câu chưa dịch.
 - Chạy thử không đụng dữ liệu thật: `ZERUX_DATA_DIR=/tmp/x`; thử cập nhật: `ZERUX_UPDATE_URL` (đặt app ở đường dẫn thật, `/tmp` là symlink nên bị từ chối).
 - Giao diện tự ẩn tính năng server không khai báo: làm xong thì thêm tên vào `CAPABILITIES` (`environment.rs`) hoặc `FEATURES` (`methods.rs`).
 - Phát hành: theo `RELEASING.md` (chỉ khi anh bảo): nâng số bản, ghi `CHANGELOG.md`, đẩy `main`, rồi `gh workflow run release.yml`. Build thử: thêm `-f publish=false`. Tag do workflow tạo ở bước cuối, không tự đẩy tag.
