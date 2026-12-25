@@ -39,8 +39,9 @@ Before you stop, when the user switches AI/machine, or says "handoff" / "lưu co
 - Đổi chữ tiếng Anh trên giao diện thì chạy `pnpm i18n:generate` trong `ui/apps/web` (khoá bản dịch là mã băm của câu).
 - Chạy thử không đụng dữ liệu thật: `ZERUX_DATA_DIR=/tmp/x`; thử cập nhật: `ZERUX_UPDATE_URL` (đặt app ở đường dẫn thật, `/tmp` là symlink nên bị từ chối).
 - Giao diện tự ẩn tính năng server không khai báo: làm xong thì thêm tên vào `CAPABILITIES` (`environment.rs`) hoặc `FEATURES` (`methods.rs`).
-- Phát hành: tăng số bản (`Cargo.toml`, `ui/apps/web/package.json`), ghi `CHANGELOG.md`, commit, rồi `scripts/release.sh --publish` (chỉ khi anh bảo): đẩy tag, máy GitHub build Windows/Linux, runner trên máy anh (`~/actions-runners/zerux-macos`) build Mac, ký tất cả, đăng vào Releases của repo này. Build thử: đẩy nhánh `trial/x` (kèm ảnh chụp app đã cài trên Windows/Linux).
-- Repo công khai: không ghi tên khách hàng, đồng nghiệp hay máy chủ nội bộ vào code, commit, `agents/`. Không thêm trigger `pull_request` vào workflow dùng runner tự host. Chỉ đẩy `main`, tag phát hành và `trial/*`.
+- Phát hành: tăng số bản (`Cargo.toml`, `ui/apps/web/package.json`), ghi `CHANGELOG.md`, commit, rồi `scripts/release.sh --publish` (chỉ khi anh bảo): đẩy tag, máy GitHub build cả ba hệ, job `publish` ký và đăng vào Releases của repo này. Build thử: đẩy nhánh `trial/x`.
+- Khoá ký ở environment `release` trên GitHub (chỉ tag `v*` và `trial/*` đọc được), chỉ job `publish` dùng; job này không được biên dịch hay cài gói của dự án. Chứng chỉ Mac hết hạn 24/11/2027: gia hạn thì nạp lại `MACOS_CERTIFICATE`.
+- Repo công khai: không ghi tên khách hàng, đồng nghiệp hay máy chủ nội bộ vào code, commit, `agents/`. Không dùng runner tự host, không thêm trigger `pull_request_target`. Chỉ đẩy `main`, tag phát hành và `trial/*`.
 - Test `ui/packages/*` (chạy `../../node_modules/.bin/vp test run` trong từng gói) có 12 test và file `threadFeed.test.ts` hỏng từ trước: client-runtime 3, shared 8, contracts 1. Chỉ lo khi số này tăng.
 - Sửa code có `#[cfg(windows)]`: kiểm tại chỗ bằng `cargo xwin check -p zerux-server --all-targets --target x86_64-pc-windows-msvc`; test Windows/Linux chạy trên GitHub (`test.yml`) khi đẩy `main` hoặc `trial/*`.
 - `.gitignore` chung của máy bỏ qua `scripts/*` và `CHANGELOG.md`: file mới ở đó phải `git add -f`.

@@ -1,5 +1,5 @@
 # STATE - in-flight work
-Updated: 2026-12-24 by omp (claude-opus) on zera's Mac
+Updated: 2026-12-25 by omp (claude-opus) on zera's Mac
 
 ## Goal
 Zerux công khai trên GitHub, phát hành ngay trong repo này, chạy ổn với cả Codex, Claude và Antigravity.
@@ -12,7 +12,8 @@ Zerux công khai trên GitHub, phát hành ngay trong repo này, chạy ổn v�
 - [ ] Chạy thật với tài khoản Codex và Claude
 
 ## Current
-0.3.0 thêm Windows, Linux, Mac Intel: GitHub build và test Windows/Linux, runner trên máy anh build Mac rồi ký và đăng. Phần chưa có và chưa thử của từng hệ: `agents/KNOWLEDGE.md`.
+0.3.1 (viền focus sau Esc) đã nâng số bản, chờ anh bảo thì `scripts/release.sh --publish`. Từ bản này GitHub build, ký và đăng cả ba hệ, không cần máy anh.
+0.3.0 thêm Windows, Linux, Mac Intel. Phần chưa có và chưa thử của từng hệ: `agents/KNOWLEDGE.md`.
 0.2.2 (OMP thành provider, đăng nhập và quota CloudGO AI Gateway, xoá thread là xoá hẳn) phát hành 24/12/2026. Antigravity (`agy acp`) và OMP (`omp acp`) đã chạy thật; Codex và Claude chỉ mới chạy với agent giả.
 
 ## Next
@@ -23,6 +24,5 @@ Zerux công khai trên GitHub, phát hành ngay trong repo này, chạy ổn v�
 3. Để sau: chữ ký Developer ID + notarize (hiện người tải phải bấm Open Anyway), trình duyệt mặc định, theme bằng file, chính sách quản trị.
 
 ## Blockers / open questions
-- Phát hành cần máy anh bật: chứng chỉ ký và khoá cập nhật chỉ nằm ở đó, không đưa lên GitHub.
 - Chưa có tài khoản Codex/Claude để thử.
 - Lấy bản cập nhật của giao diện gốc cần hai script đổi tên, chỉ có trên máy anh (`../zerux-upstream/`).
