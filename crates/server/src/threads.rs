@@ -517,13 +517,14 @@ pub enum Answer {
     Answers(Value),
 }
 
-/// The pending request `request_id` answered: the request resolved, and its node and timeline
-/// row done.
+/// The request `request_id` answered: the request resolved, and its node and timeline row done.
+/// The agent has heard the answer by now, and may even have ended the run, which cancels what was
+/// still pending.
 pub fn answer_events(projection: &Value, request_id: &str, answer: &Answer, at: &str) -> Result<Vec<Value>, String> {
     let thread_id = projection["thread"]["id"].as_str().unwrap_or_default();
     let request = array(projection, "runtimeRequests")
         .iter()
-        .find(|r| r["id"] == request_id && r["status"] == "pending")
+        .find(|r| r["id"] == request_id && r["status"] != "resolved")
         .ok_or("This request is no longer waiting for an answer.")?;
     let mut request = request.clone();
     request["status"] = json!("resolved");

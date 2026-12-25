@@ -6,6 +6,7 @@ The `- ` lines under a version are the notes the app shows with its update.
 
 - Closing Settings, Usage or a dialog with Esc no longer draws a ring around a button; rings show only while you move with Tab, the arrow keys or F6.
 - After closing Settings or Usage with Esc you can type in the message box right away.
+- Answering an agent's question no longer shows an error when the agent finishes right after the answer.
 
 ## 0.3.0
 
