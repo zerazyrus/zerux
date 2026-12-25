@@ -1,19 +1,24 @@
 #!/bin/bash
-# Build signed Zerux apps for macOS on this Mac and (with --publish) ship a release for every system.
+# Build signed Zerux apps for macOS and (with --publish) ship a release for every system.
 #
-# Releases live in this repo; the "latest" one serves the in-app updater feed (latest.json). macOS
-# builds run on this Mac, by hand or by its self-hosted runner (.github/workflows/release.yml): the
-# bundle is signed with the keychain identity below so macOS keychain grants survive updates. The
-# Windows and Linux apps come from GitHub's machines (dist/desktop/) and get their update signature here.
+# Releases live in this repo; the "latest" one serves the in-app updater feed (latest.json). A
+# release is made on GitHub's machines (.github/workflows/release.yml); a plain run builds the
+# macOS apps on this Mac. The bundle is signed with the identity below so macOS keychain grants
+# survive updates.
 #
 #   scripts/release.sh             build for macOS and verify into dist/release/
-#   scripts/release.sh --publish   tag v<version> and push it: the runners build and publish it
-#   scripts/release.sh --ci        what the runner does for a tag: build, sign, verify, publish
+#   scripts/release.sh --publish   tag v<version> and push it: GitHub builds and publishes it
+#   scripts/release.sh --compile   GitHub: the macOS programs, unsigned
+#   scripts/release.sh --ci        GitHub, for a tag: bundle those, sign every system, publish
 #   scripts/release.sh --trial     the same for a branch trial/*, without publishing
 #
+# Only --ci and --trial see the signing keys on GitHub, and they compile nothing: a dependency's
+# build script never runs beside a key.
+#
 # Version: [workspace.package] version in Cargo.toml; release notes: the "## <version>" bullets in
-# CHANGELOG.md, and the same version in ui/apps/web/package.json. Updater signing key:
-# ~/.config/zerux/updater.key, its password in the keychain (service net.thezera.zerux.updater-key).
+# CHANGELOG.md, and the same version in ui/apps/web/package.json. Updater signing key: UPDATER_KEY
+# and UPDATER_KEY_PASSWORD, else ~/.config/zerux/updater.key with its password in the keychain
+# (service net.thezera.zerux.updater-key).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -24,11 +29,12 @@ KEY_SERVICE=net.thezera.zerux.updater-key
 OUT=dist/release
 DESKTOP=dist/desktop
 ARCHES="aarch64 x86_64"
+TAURI=${TAURI_CLI:-cargo tauri}
 
 mode=${1:-}
 case "$mode" in
-  "" | --publish | --ci | --trial) ;;
-  *) echo "usage: scripts/release.sh [--publish | --ci | --trial]" >&2; exit 2 ;;
+  "" | --publish | --compile | --ci | --trial) ;;
+  *) echo "usage: scripts/release.sh [--publish | --compile | --ci | --trial]" >&2; exit 2 ;;
 esac
 
 die() { echo "release: $*" >&2; exit 1; }
@@ -55,7 +61,7 @@ if [ "$mode" = --publish ]; then
   if gh release view "$tag" --repo "$REPO" >/dev/null 2>&1; then die "$tag is already released; bump the version"; fi
   git rev-parse -q --verify "refs/tags/$tag" >/dev/null || git tag "$tag"
   git push origin HEAD "refs/tags/$tag"
-  echo "$tag pushed; the runners build and publish it: gh run watch"
+  echo "$tag pushed; GitHub builds and publishes it: gh run watch"
   exit 0
 fi
 if [ "$mode" = --ci ]; then
@@ -63,27 +69,44 @@ if [ "$mode" = --ci ]; then
   gh repo view "$REPO" >/dev/null || die "cannot reach $REPO"
 fi
 
-[ -f "$KEY_FILE" ] || die "missing updater key $KEY_FILE"
-key_password=$(security find-generic-password -s "$KEY_SERVICE" -w 2>/dev/null) ||
-  die "no keychain item '$KEY_SERVICE' (updater key password)"
-security find-identity -v -p codesigning | grep -qF "\"$IDENTITY\"" || die "signing identity not in keychain: $IDENTITY"
 command -v jq >/dev/null || die "jq is required"
 echo "Zerux $v ($(git rev-parse --short HEAD)), macOS"
 
-# --- build ----------------------------------------------------------------------------------
-step "build"
-(cd ui && pnpm install --frozen-lockfile >/dev/null && cd apps/web && ZERUX_WEB_SOURCEMAP=0 pnpm build >/dev/null)
-scripts/crate-licenses.py
-(
-  cd app
-  # CI=true: lay out the dmg without driving Finder.
+# --- compile --------------------------------------------------------------------------------
+compile() {
+  step "compile"
   for arch in $ARCHES; do
     # The app cannot be signed around an unsigned `zerux-cli`, and only arm64 links come signed.
-    TAURI_SIGNING_PRIVATE_KEY="$(cat "$KEY_FILE")" TAURI_SIGNING_PRIVATE_KEY_PASSWORD="$key_password" \
-      CARGO_TARGET_X86_64_APPLE_DARWIN_RUSTFLAGS="-C link-arg=-Wl,-adhoc_codesign" \
-      CI=true cargo tauri build --target "$arch-apple-darwin" --config tauri.release.conf.json --features custom-protocol
+    (cd app && CARGO_TARGET_X86_64_APPLE_DARWIN_RUSTFLAGS="-C link-arg=-Wl,-adhoc_codesign" \
+      $TAURI build --no-bundle --target "$arch-apple-darwin" --features custom-protocol)
   done
-)
+}
+if [ "$mode" = --compile ]; then
+  compile
+  exit 0
+fi
+
+updater_key=${UPDATER_KEY:-$(cat "$KEY_FILE")} || die "missing updater key $KEY_FILE"
+key_password=${UPDATER_KEY_PASSWORD:-$(security find-generic-password -s "$KEY_SERVICE" -w 2>/dev/null)} ||
+  die "no keychain item '$KEY_SERVICE' (updater key password)"
+security find-identity -v -p codesigning | grep -qF "\"$IDENTITY\"" || die "signing identity not in keychain: $IDENTITY"
+with_updater_key() {
+  TAURI_SIGNING_PRIVATE_KEY="$updater_key" TAURI_SIGNING_PRIVATE_KEY_PASSWORD="$key_password" "$@"
+}
+
+if [ -z "$mode" ]; then
+  step "build the UI"
+  (cd ui && pnpm install --frozen-lockfile >/dev/null && cd apps/web && ZERUX_WEB_SOURCEMAP=0 pnpm build >/dev/null)
+  scripts/crate-licenses.py
+  compile
+fi
+
+# --- bundle ---------------------------------------------------------------------------------
+step "bundle and sign"
+for arch in $ARCHES; do
+  # CI=true: lay out the dmg without driving Finder.
+  (cd app && CI=true with_updater_key $TAURI bundle --target "$arch-apple-darwin" --config tauri.release.conf.json --features custom-protocol)
+done
 
 # --- verify and collect ---------------------------------------------------------------------
 rm -rf "$OUT" && mkdir -p "$OUT"
@@ -123,12 +146,11 @@ if [ -n "$mode" ]; then
     file=${pair#*:}
     [ -f "$OUT/$file" ] || die "missing $DESKTOP/$file"
     # The version goes into the signature: the app refuses an update signed for another one.
-    TAURI_SIGNING_PRIVATE_KEY="$(cat "$KEY_FILE")" TAURI_SIGNING_PRIVATE_KEY_PASSWORD="$key_password" \
-      cargo tauri signer sign --app-version "$v" "$OUT/$file" >/dev/null
+    with_updater_key $TAURI signer sign --app-version "$v" "$OUT/$file" >/dev/null
     offer "${pair%%:*}" "$file"
   done
 fi
-unset key_password
+unset updater_key key_password
 jq -n --arg v "$v" --arg notes "$notes" --arg date "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --argjson platforms "$platforms" \
   '{version: $v, notes: $notes, pub_date: $date, platforms: $platforms}' >"$OUT/latest.json"
 (cd "$OUT" && ls -l | awk 'NR > 1 {printf "  %-36s %10s bytes  (%.1f MB)\n", $9, $5, $5 / 1048576}')

@@ -1,10 +1,9 @@
 # A tag vX.Y.Z (scripts/release.sh --publish pushes it) builds Zerux for macOS, Windows and Linux
 # and publishes it as a release of this repo. A branch trial/* only builds and verifies.
 #
-# Windows and Linux are built on GitHub's machines, unsigned. The self-hosted runner is a Mac that
-# holds the signing identity and the updater key in its keychain, so neither is stored on GitHub:
-# it builds for macOS, signs every update and publishes. Never add a pull_request trigger here: it
-# would run other people's code on that Mac.
+# Everything runs on GitHub's machines. The signing certificate and the updater key are secrets of
+# the environment "release", which only v* tags and trial/* branches may use, and only the last
+# job reads them. That job compiles nothing, so no dependency's build script runs beside a key.
 name: release
 
 on:
@@ -104,9 +103,42 @@ jobs:
           retention-days: 3
 
   macos:
-    needs: desktop
-    runs-on: [self-hosted, macOS, ARM64]
-    timeout-minutes: 60
+    needs: ui
+    runs-on: xcode-27
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: ui
+          path: ui/apps/web/dist
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: release-macos-${{ hashFiles('Cargo.lock') }}
+      - name: Compile
+        env:
+          TAURI_CLI: npx --yes @tauri-apps/cli@2.12.6
+        run: |
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin
+          scripts/release.sh --compile
+          # An archive keeps the programs executable.
+          tar -czf macos-programs.tgz target/*-apple-darwin/release/{zerux,zerux-cli}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-programs
+          path: macos-programs.tgz
+          retention-days: 3
+
+  publish:
+    needs: [desktop, macos]
+    runs-on: xcode-27
+    timeout-minutes: 30
+    environment: release
     permissions:
       contents: write
     steps:
@@ -115,14 +147,46 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
+          name: ui
+          path: ui/apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: macos-programs
+          path: dist
+      - uses: actions/download-artifact@v4
+        with:
           pattern: desktop-*
           merge-multiple: true
           path: dist/desktop
-      - name: Build for macOS, sign and verify, then publish a tag
+      - name: Load the signing certificate
+        env:
+          MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
+          MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+        run: |
+          keychain="$RUNNER_TEMP/release.keychain-db"
+          password=$(openssl rand -hex 24)
+          security create-keychain -p "$password" "$keychain"
+          security set-keychain-settings -t 7200 "$keychain"
+          security unlock-keychain -p "$password" "$keychain"
+          base64 -D <<<"$MACOS_CERTIFICATE" >"$RUNNER_TEMP/certificate.p12"
+          security import "$RUNNER_TEMP/certificate.p12" -k "$keychain" -P "$MACOS_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          rm "$RUNNER_TEMP/certificate.p12"
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$password" "$keychain" >/dev/null
+          security list-keychains -d user -s "$keychain" login.keychain-db
+      - name: Bundle and sign, then publish a tag
         env:
           GH_TOKEN: ${{ github.token }}
           MODE: ${{ github.ref_type == 'tag' && '--ci' || '--trial' }}
+          TAURI_CLI: npx --yes @tauri-apps/cli@2.12.6
+          UPDATER_KEY: ${{ secrets.UPDATER_KEY }}
+          UPDATER_KEY_PASSWORD: ${{ secrets.UPDATER_KEY_PASSWORD }}
         run: |
-          # Outside the checkout, which is cleaned on every run.
-          export CARGO_TARGET_DIR="$HOME/.cache/zerux-cargo-target"
-          scripts/release.sh $MODE
+          tar -xzf dist/macos-programs.tgz
+          scripts/release.sh "$MODE"
+      # A trial's apps, to try before the tag.
+      - if: github.ref_type != 'tag'
+        uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: dist/release
+          retention-days: 3
