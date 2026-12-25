@@ -11,6 +11,8 @@ Everything is built, signed and published by GitHub Actions. Nothing is built on
 
 The tag `vX.Y.Z` is made at the very end, together with the release. If a step fails, nothing is published: use "Re-run failed jobs", or fix the cause, push and run the workflow again.
 
+GitHub sometimes has no free Mac and cancels a job after 15 minutes of waiting. "Re-run failed jobs" is the fix; finished jobs are kept.
+
 To only try the build, untick "Publish", or run `gh workflow run release.yml -f publish=false`. The files are then in the run's artifact `release`.
 
 ## What the workflow does
