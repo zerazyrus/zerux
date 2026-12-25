@@ -35,6 +35,7 @@
 - Windows: file vừa ghi có thể bị trình diệt virus giữ, xoá phải thử lại (`terminal::forget`). ConPTY hỏi vị trí con trỏ trước khi chạy, server tự trả lời (`process::after_first_question`). Terminal và script dự án chạy bằng PowerShell.
 - Linux: AppImage đặt biến môi trường cho thư viện của nó; `process::own_variables` gỡ ra trước khi mở chương trình của người dùng. Build trên Ubuntu 22.04 để chạy được trên bản mới hơn.
 - Mac Intel: máy arm64 link ra file x86_64 không có chữ ký sẵn, nên `release.sh` thêm `-adhoc_codesign`, thiếu thì Tauri không ký được app.
+- Bản Mac build trên `macos-15` (SDK 15) vì GitHub hay hết máy `xcode-27`. Khác bản SDK 27 ở ba nút góc cửa sổ nhỏ hơn một chút.
 - Chưa có: trình duyệt trong app và nhập cookie (cả hai), lệnh `zerux` và kéo thư mục vào để thêm dự án (Windows). Bản cài Windows chưa có chữ ký.
 
 ## Vỏ app
