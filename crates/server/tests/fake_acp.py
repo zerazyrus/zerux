@@ -140,7 +140,8 @@ for line in sys.stdin:
     elif not os.path.exists(signed):
         error = {"code": -32000, "message": "Authentication required"}
     elif method == "session/new":
-        session = f"s{len(os.listdir(home))}"
+        # Several of these agents run at once, on the same folder.
+        session = f"s{os.getpid()}-{len(os.listdir(home))}"
         state = {"model": "small", "effort": "low", "mode": "code", "said": [], "servers": [s["name"] for s in params["mcpServers"]]}
         save(session, state)
         result = {"sessionId": session, **settings(state)}
