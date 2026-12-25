@@ -799,7 +799,11 @@ async fn a_terminal_runs_a_shell_and_keeps_its_history() {
     assert_eq!(busy.last().unwrap()["label"], program);
     let interrupt = json!({ "threadId": "t", "terminalId": "term-1", "data": "\u{3}" });
     assert_eq!(call(&mut meta, 4, "terminal.write", interrupt).await["exit"]["_tag"], "Success");
-    read_terminal(&mut ui_ws, "terminal.attach", |i| i["type"] == "activity" && i["hasRunningSubprocess"] == false).await;
+    let mut idle = read_terminal(&mut ui_ws, "terminal.attach", |i| i["type"] == "activity" && i["hasRunningSubprocess"] == false).await;
+    // PowerShell drops what is typed between Ctrl+C and its next prompt.
+    while cfg!(windows) && !output_of(&idle).contains("> ") {
+        idle.extend(read_terminal(&mut ui_ws, "terminal.attach", |i| i["type"] == "output").await);
+    }
     let write = json!({ "threadId": "t", "terminalId": "term-1", "data": "echo after-$((1+1))\r" });
     assert_eq!(call(&mut meta, 4, "terminal.write", write).await["exit"]["_tag"], "Success");
     read_terminal(&mut ui_ws, "terminal.attach", |i| output_of(std::slice::from_ref(i)).contains("after-2")).await;
