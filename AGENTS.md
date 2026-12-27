@@ -16,6 +16,7 @@ Before you stop, when the user switches AI/machine, or says "handoff" / "lưu co
 ### Context index
 - `agents/STATE.md` — in-flight work (always read)
 - `agents/KNOWLEDGE.md` — thiết kế và lý do: giao thức, thread, agent, terminal, git, danh sách đã làm, chưa làm, cố ý không làm, chưa thử thật; đọc khi sửa server hoặc vỏ app
+- `agents/DEVICES.md` — kế hoạch dùng Zerux giữa các thiết bị (server riêng, điện thoại, thông báo đẩy, nhiều máy); đọc khi làm phần này
 <!-- ctx-handoff:end -->
 
 <!-- ctx-pack:begin (durable project knowledge; edit freely) -->
