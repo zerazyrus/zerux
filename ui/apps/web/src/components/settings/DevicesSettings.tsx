@@ -18,7 +18,7 @@ import { getMessages, T, useGT, useMessages } from "gt-react";
 import { CheckIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { hasDesktop } from "~/env";
+import { chooseComputer, hasDesktop } from "~/env";
 import { isLoopbackHostname } from "~/environments/primary/target";
 import { useCopyToClipboard } from "~/hooks/useCopyToClipboard";
 import { useNowMinute } from "~/hooks/useNowMinute";
@@ -94,6 +94,19 @@ function DevicesSettings({ environmentId }: { readonly environmentId: Environmen
   return (
     <SettingsPageContainer>
       {hasDesktop("account") ? <AccountSettings /> : null}
+      {chooseComputer ? (
+        <SettingsSection id="phone" title={gt`This phone`}>
+          <SettingsRow
+            {...searchableSetting("devices-choose")}
+            description={gt`Open Zerux on another of your computers, or sign out of your account.`}
+            control={
+              <Button size="sm" variant="outline" onClick={chooseComputer}>
+                <T>Choose</T>
+              </Button>
+            }
+          />
+        </SettingsSection>
+      ) : null}
       {hasDesktop("setConnectionCatalog") ? <OtherComputersSettings /> : null}
       <SettingsSection id="remote-access" title={gt`Access from other devices`}>
         {canSwitch ? (

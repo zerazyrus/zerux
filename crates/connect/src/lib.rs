@@ -65,7 +65,7 @@ struct SignIn {
     challenge: String,
     /// The computer's own mark, returned to it.
     state: String,
-    port: u16,
+    port: Option<u16>,
     since: Instant,
 }
 
@@ -196,10 +196,10 @@ impl Service {
         };
         let devices: Vec<Device> = computers.iter().map(|computer| self.device(computer)).collect();
         let links = lock(&self.links);
-        for (at, computer) in computers.iter().enumerate() {
-            let Some(link) = links.get(&computer.id) else { continue };
-            let seen = if computer.waiting.is_some() { vec![devices[at].clone()] } else { devices.clone() };
-            link.handle.send(&ToDevice::State { email: computer.email.clone(), own: computer.id.clone(), devices: seen });
+        for computer in &computers {
+            if let Some(link) = links.get(&computer.id) {
+                link.handle.send(&ToDevice::State { email: computer.email.clone(), own: computer.id.clone(), devices: seen_by(computer, &devices) });
+            }
         }
     }
 
@@ -210,11 +210,17 @@ impl Service {
     }
 }
 
+/// What the computer may know of its account's: a waiting one sees only itself.
+fn seen_by(computer: &Computer, devices: &[Device]) -> Vec<Device> {
+    devices.iter().filter(|device| computer.waiting.is_none() || device.id == computer.id).cloned().collect()
+}
+
 #[derive(Deserialize)]
 struct Start {
     challenge: String,
     state: String,
-    port: u16,
+    /// Where Zerux listens on the computer; the phone app has none.
+    port: Option<u16>,
 }
 
 /// The browser comes here from the app, and goes on to Google.
@@ -240,7 +246,7 @@ struct FromGoogle {
     code: Option<String>,
 }
 
-/// Back from Google: on to the Zerux on the computer the browser runs on, and no other.
+/// Back from Google: on to the Zerux on the device the browser runs on, and no other.
 async fn finish_sign_in(State(service): State<Arc<Service>>, Query(answer): Query<FromGoogle>) -> Response {
     let Some(asked) = lock(&service.sign_ins).remove(&answer.state).filter(|one| one.since.elapsed() < SIGN_IN) else {
         return (StatusCode::BAD_REQUEST, "This sign-in took too long. Start again in Zerux.").into_response();
@@ -262,8 +268,9 @@ async fn finish_sign_in(State(service): State<Arc<Service>>, Query(answer): Quer
             }
         },
     };
-    let back = Url::parse_with_params(&format!("http://127.0.0.1:{}/api/account/callback", asked.port), [("state", asked.state), (result.0, result.1)]);
-    Redirect::to(back.expect("a loopback address").as_str()).into_response()
+    let back = asked.port.map_or("zerux://account".to_owned(), |port| format!("http://127.0.0.1:{port}/api/account/callback"));
+    let back = Url::parse_with_params(&back, [("state", asked.state), (result.0, result.1)]);
+    Redirect::to(back.expect("an address").as_str()).into_response()
 }
 
 #[derive(Deserialize)]
@@ -378,6 +385,14 @@ async fn serve(service: Arc<Service>, computer: Computer, socket: WebSocket) {
     }
 }
 
+/// For the phone app, which keeps no tunnel: what `ToDevice::State` tells the computers.
+async fn computers(State(service): State<Arc<Service>>, headers: HeaderMap) -> Result<Response, Problem> {
+    let caller = service.caller(&headers)?;
+    service.store.seen(&caller.id, now())?;
+    let devices: Vec<Device> = service.store.of_account(&caller.account)?.iter().map(|computer| service.device(computer)).collect();
+    Ok(Json(json!({ "email": caller.email, "own": caller.id, "devices": seen_by(&caller, &devices) })).into_response())
+}
+
 /// Asks the other computer for a code that lets the caller in.
 async fn connect(State(service): State<Arc<Service>>, Path(id): Path<String>, headers: HeaderMap) -> Result<Response, Problem> {
     let (caller, other) = service.pair(&headers, &id)?;
@@ -487,6 +502,7 @@ pub async fn start(options: Options) -> io::Result<SocketAddr> {
         .route("/signin/google", get(finish_sign_in))
         .route("/api/token", post(token))
         .route("/api/signout", post(sign_out))
+        .route("/api/computers", get(computers))
         .route("/api/computers/{id}/connect", post(connect))
         .route("/api/computers/{id}/approve", post(approve))
         .route("/api/computers/{id}/remove", post(remove))

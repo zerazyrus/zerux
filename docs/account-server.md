@@ -170,10 +170,13 @@ nginx -t && systemctl reload nginx
 3. On the first computer compare the number and choose **Approve**.
 4. Choose **Connect** beside the other computer.
 
+On the iPhone, `scripts/iphone.sh` installs the app (see the README). Enter the same address there, choose **Sign in with Google** and approve the phone on a computer; then tap a computer to open it. To switch, open Settings > Devices in the app, or hold its icon.
+
 **Let my other computers use this one** decides whether the others may open a computer. To take one out, choose **Remove** on any other: it is signed out and loses its access at once.
 
 ## When something does not work
 
+- **The phone says that it cannot reach the computer**: Zerux is closed there, the computer sleeps, or it does not let others use it. The app tries again by itself.
 - **Google says `redirect_uri_mismatch`**: the address of step 2 is not among the client's redirect URIs. A change there can take some minutes.
 - **It stays at "Getting an address for this computer…"**: see `journalctl -u zerux-connect`. Port 80 of the computer's name has to reach the service.
 - **No computer is left to approve a new one**: on the server run `DATA_DIR=/var/lib/zerux-connect runuser -u zerux-connect -- zerux-connect forget you@gmail.com`, then sign in again on each. The first one gets in by itself.

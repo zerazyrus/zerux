@@ -21,6 +21,9 @@
 - sshd từ chối cả socket nếu `AllowTcpForwarding no` hay có `PermitListen`: phải để `AllowTcpForwarding remote` (triệu chứng: `port forwarding refused`).
 - Ghép qua server riêng: `browser-session` giữ yêu cầu tối đa 50 giây chờ duyệt (iOS bỏ sau 60 giây). Số 4 chữ do thiết bị tự nghĩ, hiện ở hai màn hình, để người dùng trộm mã trước không được duyệt nhầm.
 - Tài khoản Google (`account.rs`, `crates/connect` là dịch vụ, `crates/tunnel` là đường nối chung): máy giữ một WebSocket ra dịch vụ, tin nhắn JSON là chữ, mỗi yêu cầu là một luồng yamux ở dạng nhị phân. Mỗi máy có tên riêng `<16 số hex>.<tên miền>`, suy từ tài khoản và environment id nên đăng nhập lại vẫn thế.
+- App iPhone đăng nhập bằng `ASWebAuthenticationSession`, dịch vụ trả về `zerux://account` khi `/signin` không có `port`; app không giữ đường hầm mà hỏi `GET /api/computers`. Mỗi lần thiết bị của tài khoản kết nối lại thì phiên cũ của nó bị bỏ (`Auth::admit`).
+- App iPhone đặt trang bắt đầu dưới thanh trạng thái (không tràn lên tai thỏ): nút `fixed` của giao diện sẽ nằm dưới đồng hồ. Server trả `index.html` kèm `no-cache`, nếu không WebKit mở trang từ bộ nhớ khi máy tính đã tắt.
+- Thử app iPhone: `xcodebuild -downloadPlatform iOS -architectureVariant arm64` rồi XCUITest trên bản sao của `ios/` có mở HTTP cho `localhost`; Simulator chạy được cả khi Mac khoá màn hình.
 - Connect dùng lại đường ghép máy: dịch vụ xin máy kia một mã sống một phút, gắn với thiết bị của tài khoản (`account_device`) nên khỏi duyệt lần nữa. Gỡ máy khỏi tài khoản thì phiên gắn với nó mất ngay.
 - Chứng chỉ từng tên máy lấy bằng HTTP-01, không dùng wildcard, vì wildcard cần API của nhà cung cấp DNS.
 - Hàng đợi sự kiện của đường hầm không giới hạn: có giới hạn thì khi 20 yêu cầu cùng lúc nó giữ lại câu trả lời bên kia đang chờ, và đường nối rớt.
@@ -86,7 +89,7 @@
 - Khối telemetry trong Diagnostics, prompt qua link web.
 
 ## Chưa thử thật
-- Tailscale thật và iPhone thật: mới thử bằng Tailscale giả, proxy HTTPS và Chrome khổ iPhone. App iPhone mới build và ký, chưa chạy lần nào. Gõ tiếng Việt, bàn phím, tai thỏ trên Safari thật chưa xem.
+- Tailscale thật và iPhone thật: mới thử bằng Tailscale giả, proxy HTTPS và Chrome khổ iPhone. App iPhone đã chạy trọn luồng đăng nhập trên Simulator (Google giả), chưa chạy trên máy thật. Gõ tiếng Việt, bàn phím, tai thỏ trên Safari thật chưa xem.
 - Windows và Linux mới chạy trên máy GitHub (cài, mở app, chụp màn hình, test server). Chưa thử: khay hệ thống, bấm thông báo, Wayland, tự cập nhật, agent thật.
 - Mac Intel mới chạy qua Rosetta.
 - Một lượt chat với tài khoản Codex và Claude thật; mới chạy với CLI giả.

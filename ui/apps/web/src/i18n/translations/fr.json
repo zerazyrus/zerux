@@ -20148,6 +20148,8 @@
     " min. Les agents en cours s’arrêtent au redémarrage."
   ],
   "c56b618d212bf018": "Redémarrer et récupérer",
+  "41833b0e77b1f5a1": "Ce téléphone",
+  "98075ec3a7057b49": "Ouvrez Zerux sur un autre de vos ordinateurs ou déconnectez-vous de votre compte.",
   "bb82ce2668333249": "Accès depuis d’autres appareils",
   "47b631704243b2b0": "Utilisez Zerux sur cet ordinateur depuis votre téléphone ou un autre ordinateur, via votre réseau privé Tailscale. Les deux appareils doivent avoir Tailscale, connecté au même compte. Zerux doit rester ouvert et cet ordinateur en éveil.",
   "ed458542a4e951bb": "Accès via Tailscale",
@@ -20209,6 +20211,7 @@
       "time"
     ]
   ],
+  "b24d1c564aecea08": "Choisir",
   "6986604c28d5e38a": [
     "Retirer ",
     [
@@ -21223,7 +21226,7 @@
   "2ff57f87e8109ebd": "La connexion au fournisseur a échoué. Réessayez.",
   "445d87468187ff0e": "Ce lien de connexion n’est pas une adresse web, il n’a donc pas été ouvert.",
   "fc4d22d805be5987": "Compte",
-  "c64dc02866ef7442": "Connectez-vous avec le même compte Google sur chacun de vos ordinateurs, et ils se trouveront. Un nouvel ordinateur n’entre qu’après votre approbation sur un ordinateur déjà connecté.",
+  "9317bbb1787044ab": "Connectez-vous avec le même compte Google sur chacun de vos ordinateurs et dans l’app iPhone, et ils se trouveront. Un nouvel appareil n’entre qu’après votre approbation sur un ordinateur déjà connecté.",
   "50528e41401a698f": "Méthode de connexion",
   "1327f20ad8a52cb1": "Valeur par défaut du fournisseur",
   "21ed11c81a6d836a": "Copier le lien de connexion",
@@ -24982,6 +24985,8 @@
   "fa837fdbe5649031": "dossiers suivis multi dépôt espace de travail code-workspace réanalyser ajouter dossier",
   "1f398fa1e728a9eb": "Votre compte",
   "86b51bd713d523ff": "google connexion déconnexion ordinateurs lier synchroniser compte serveur",
+  "6d67f965a43149e6": "Choisir un ordinateur",
+  "0bfa128b53fb896c": "changer autre ordinateur compte déconnexion",
   "7c68389f24f9cb06": "Ordinateurs dans cette fenêtre",
   "89b73ef43429f139": "ajouter un autre ordinateur mac windows linux distant machine fils associer lien",
   "15ea68cbc4274a38": "téléphone mobile iphone android accès à distance réseau https autre ordinateur",

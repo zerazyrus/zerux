@@ -20324,6 +20324,8 @@
     " min. Los agentes en ejecución se detienen al reiniciarse."
   ],
   "c56b618d212bf018": "Reiniciar y recuperar",
+  "41833b0e77b1f5a1": "Este teléfono",
+  "98075ec3a7057b49": "Abre Zerux en otro de tus ordenadores o cierra la sesión de tu cuenta.",
   "bb82ce2668333249": "Acceso desde otros dispositivos",
   "47b631704243b2b0": "Usa Zerux en este ordenador desde tu teléfono u otro ordenador, a través de tu red privada de Tailscale. Ambos dispositivos necesitan Tailscale con la misma cuenta. Zerux debe seguir abierto y este ordenador, activo.",
   "ed458542a4e951bb": "Acceso mediante Tailscale",
@@ -20385,6 +20387,7 @@
       "time"
     ]
   ],
+  "b24d1c564aecea08": "Elegir",
   "6986604c28d5e38a": [
     "Quitar ",
     [
@@ -21398,7 +21401,7 @@
   "2ff57f87e8109ebd": "Falló el inicio de sesión del proveedor. Inténtalo de nuevo.",
   "445d87468187ff0e": "Este enlace de inicio de sesión no es una dirección web, así que no se abrió.",
   "fc4d22d805be5987": "Cuenta",
-  "c64dc02866ef7442": "Inicia sesión con la misma cuenta de Google en cada uno de tus ordenadores y se encontrarán entre sí. Uno nuevo solo entra después de que lo apruebes en un ordenador que ya esté dentro.",
+  "9317bbb1787044ab": "Inicia sesión con la misma cuenta de Google en cada uno de tus ordenadores y en la app para iPhone, y se encontrarán entre sí. Un dispositivo nuevo solo entra después de que lo apruebes en un ordenador que ya esté dentro.",
   "50528e41401a698f": "Método de inicio de sesión",
   "1327f20ad8a52cb1": "Predeterminado del proveedor",
   "21ed11c81a6d836a": "Copiar enlace de inicio de sesión",
@@ -25153,6 +25156,8 @@
   "fa837fdbe5649031": "carpetas seguidas multi repo espacio de trabajo code-workspace volver a escanear añadir carpeta",
   "1f398fa1e728a9eb": "Tu cuenta",
   "86b51bd713d523ff": "google iniciar cerrar sesión ordenadores enlazar sincronizar cuenta servidor",
+  "6d67f965a43149e6": "Elegir un ordenador",
+  "0bfa128b53fb896c": "cambiar otro ordenador cuenta cerrar sesión",
   "7c68389f24f9cb06": "Ordenadores en esta ventana",
   "89b73ef43429f139": "añadir otro ordenador mac windows linux remoto equipo hilos vincular enlace",
   "15ea68cbc4274a38": "teléfono móvil iphone android acceso remoto red https otro ordenador",

@@ -416,7 +416,15 @@ impl Auth {
                 })
                 .map_err(|_| Refusal::Store)?;
         }
+        // A device of the account that connects again leaves its last session behind.
+        let old: Vec<String> = match &entry.account_device {
+            None => Vec::new(),
+            device => lock(&self.sessions).values().filter(|other| other.account_device == *device).map(|other| other.session.id.clone()).collect(),
+        };
         lock(&self.sessions).insert(key, entry);
+        if !old.is_empty() {
+            self.revoke(store, |id| old.iter().any(|old| old == id)).map_err(|_| Refusal::Store)?;
+        }
         self.changed();
         Ok((secret, expires_at))
     }

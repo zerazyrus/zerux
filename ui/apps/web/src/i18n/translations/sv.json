@@ -20280,6 +20280,8 @@
     " min. Agenter som körs stoppas vid omstarten."
   ],
   "c56b618d212bf018": "Starta om och återta",
+  "41833b0e77b1f5a1": "Den här telefonen",
+  "98075ec3a7057b49": "Öppna Zerux på en annan av dina datorer eller logga ut från ditt konto.",
   "bb82ce2668333249": "Åtkomst från andra enheter",
   "47b631704243b2b0": "Använd Zerux på den här datorn från din telefon eller en annan dator, via ditt privata Tailscale-nätverk. Båda enheterna behöver Tailscale, inloggat på samma konto. Zerux måste vara öppet och datorn vaken.",
   "ed458542a4e951bb": "Åtkomst via Tailscale",
@@ -20341,6 +20343,7 @@
       "time"
     ]
   ],
+  "b24d1c564aecea08": "Välj",
   "6986604c28d5e38a": [
     "Ta bort ",
     [
@@ -21362,7 +21365,7 @@
   "2ff57f87e8109ebd": "Inloggningen hos leverantören misslyckades. Försök igen.",
   "445d87468187ff0e": "Inloggningslänken är inte en webbadress, så den öppnades inte.",
   "fc4d22d805be5987": "Konto",
-  "c64dc02866ef7442": "Logga in med samma Google-konto på var och en av dina datorer så hittar de varandra. En ny släpps in först när du har godkänt den på en dator som redan är med.",
+  "9317bbb1787044ab": "Logga in med samma Google-konto på var och en av dina datorer och i iPhone-appen så hittar de varandra. En ny enhet släpps in först när du har godkänt den på en dator som redan är med.",
   "50528e41401a698f": "Inloggningsmetod",
   "1327f20ad8a52cb1": "Leverantörens standard",
   "21ed11c81a6d836a": "Kopiera inloggningslänk",
@@ -25124,6 +25127,8 @@
   "fa837fdbe5649031": "spårade mappar multi repo arbetsyta code-workspace skanna om lägg till mapp",
   "1f398fa1e728a9eb": "Ditt konto",
   "86b51bd713d523ff": "google logga in inloggning logga ut datorer länka synka konto server",
+  "6d67f965a43149e6": "Välj en dator",
+  "0bfa128b53fb896c": "byt annan dator konto logga ut",
   "7c68389f24f9cb06": "Datorer i det här fönstret",
   "89b73ef43429f139": "lägg till annan dator mac windows linux fjärr maskin trådar parkoppla länk",
   "15ea68cbc4274a38": "telefon mobil iphone android fjärråtkomst nätverk https annan dator",

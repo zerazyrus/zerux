@@ -86,7 +86,7 @@ export function AccountSettings() {
       <SettingsSection id="account" title={gt`Account`}>
         <SettingsRow
           {...searchableSetting("devices-account")}
-          description={gt`Sign in with the same Google account on each of your computers, and they find each other. A new one gets in only after you approve it on a computer that is in already.`}
+          description={gt`Sign in with the same Google account on each of your computers and in the iPhone app, and they find each other. A new one gets in only after you approve it on a computer that is in already.`}
           status={
             <>
               {signingIn ? gt`Finish signing in in your browser.` : null}
@@ -231,6 +231,8 @@ function DeviceRow({
   const saved = environments.find(
     (environment) => environment.environmentId === device.environmentId,
   );
+  // It uses the computers, and is not used itself.
+  const isPhone = device.os.startsWith("iOS");
   const inUse = saved !== undefined && saved.connection.phase !== "error";
 
   const change = async (title: string, action: (account: Account) => Promise<string | null>) => {
@@ -298,7 +300,9 @@ It is signed out, and can no longer use your other computers through the account
       title={device.name}
       description={device.os}
       status={
-        !current || !device.online
+        isPhone
+          ? null
+          : !current || !device.online
           ? gt`Offline`
           : inUse
             ? gt`In this window`

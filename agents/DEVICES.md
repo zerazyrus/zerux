@@ -48,7 +48,8 @@ Anh thử: từ PC Windows thêm Mac, chat, terminal, gập Mac lại rồi mở
 ## Đăng nhập Google (code xong, chờ anh thử hai máy thật)
 Cách dựng ở `docs/account-server.md`, thiết kế ở `agents/KNOWLEDGE.md`. Đã thử bằng hai server, dịch vụ thật và Google giả: đăng nhập, số chờ, duyệt, Connect, chat, gỡ, đăng nhập lại, đăng xuất, dịch vụ tắt rồi chạy lại.
 - [ ] Đăng nhập bằng Google thật trên Mac và PC Windows.
-- [ ] iPhone: quét mã ghép qua địa chỉ của tài khoản (Google chặn đăng nhập trong web view, nên app iPhone không đăng nhập trực tiếp).
+- [x] App iPhone: đăng nhập Google qua trình duyệt hệ thống, danh sách máy, duyệt máy mới, đổi máy trong Settings > Devices hoặc giữ biểu tượng app.
+- [ ] Đăng nhập Google thật trên iPhone.
 
 ## Giai đoạn 5: chạy ổn lâu dài
 - [ ] Tuỳ chọn mở cùng máy và chạy khi đóng cửa sổ; tuỳ chọn giữ máy thức khi bật truy cập từ xa (hiện chỉ giữ thức khi agent đang chạy).

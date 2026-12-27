@@ -25363,6 +25363,8 @@
     " min. Działające agenty zatrzymują się przy restarcie."
   ],
   "c56b618d212bf018": "Uruchom ponownie i odzyskaj",
+  "41833b0e77b1f5a1": "Ten telefon",
+  "98075ec3a7057b49": "Otwórz Zerux na innym ze swoich komputerów lub wyloguj się z konta.",
   "bb82ce2668333249": "Dostęp z innych urządzeń",
   "47b631704243b2b0": "Używaj Zerux na tym komputerze z telefonu lub innego komputera przez prywatną sieć Tailscale. Oba urządzenia potrzebują Tailscale z tym samym kontem. Zerux musi być otwarty, a ten komputer nie może być uśpiony.",
   "ed458542a4e951bb": "Dostęp przez Tailscale",
@@ -25424,6 +25426,7 @@
       "time"
     ]
   ],
+  "b24d1c564aecea08": "Wybierz",
   "6986604c28d5e38a": [
     "Usuń: ",
     [
@@ -26454,7 +26457,7 @@
   "2ff57f87e8109ebd": "Logowanie u dostawcy nie powiodło się. Spróbuj ponownie.",
   "445d87468187ff0e": "Ten link logowania nie jest adresem internetowym, więc nie został otwarty.",
   "fc4d22d805be5987": "Konto",
-  "c64dc02866ef7442": "Zaloguj się na to samo konto Google na każdym ze swoich komputerów, a odnajdą się nawzajem. Nowy uzyska dostęp dopiero, gdy zatwierdzisz go na komputerze, który już go ma.",
+  "9317bbb1787044ab": "Zaloguj się na to samo konto Google na każdym ze swoich komputerów i w aplikacji na iPhone’a, a odnajdą się nawzajem. Nowe urządzenie uzyska dostęp dopiero, gdy zatwierdzisz je na komputerze, który już go ma.",
   "50528e41401a698f": "Metoda logowania",
   "1327f20ad8a52cb1": "Domyślne dostawcy",
   "21ed11c81a6d836a": "Skopiuj link logowania",
@@ -30484,6 +30487,8 @@
   "fa837fdbe5649031": "śledzone foldery multi repo obszar roboczy code-workspace przeskanuj ponownie dodaj folder",
   "1f398fa1e728a9eb": "Twoje konto",
   "86b51bd713d523ff": "google zaloguj logowanie wyloguj komputery połącz synchronizacja konto serwer",
+  "6d67f965a43149e6": "Wybierz komputer",
+  "0bfa128b53fb896c": "przełącz inny komputer konto wyloguj",
   "7c68389f24f9cb06": "Komputery w tym oknie",
   "89b73ef43429f139": "dodaj inny komputer mac windows linux zdalny maszyna wątki sparuj link",
   "15ea68cbc4274a38": "telefon komórka iphone android dostęp zdalny sieć https inny komputer",

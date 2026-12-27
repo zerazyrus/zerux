@@ -88,7 +88,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use axum::extract::{DefaultBodyLimit, State as Extract};
-use axum::http::{HeaderMap, StatusCode};
+use axum::http::{HeaderMap, HeaderValue, StatusCode, header};
 use axum::response::{IntoResponse, Response};
 use axum::routing::{any, get, post};
 use axum::{Json, Router};
@@ -261,9 +261,19 @@ async fn shell(Extract(state): Extract<Arc<State>>, headers: HeaderMap) -> Respo
     }
 }
 
+/// Without this a browser may show the page from its memory after an update, or while the computer is away.
+async fn check_page(mut response: Response) -> Response {
+    let headers = response.headers_mut();
+    if headers.get(header::CONTENT_TYPE).is_some_and(|kind| kind.as_bytes().starts_with(b"text/html")) {
+        headers.insert(header::CACHE_CONTROL, HeaderValue::from_static("no-cache"));
+    }
+    response
+}
+
 fn router(state: Arc<State>) -> Router {
     let index = state.options.ui_dir.join("index.html");
     let ui = ServeDir::new(&state.options.ui_dir).fallback(ServeFile::new(index));
+    let ui = Router::new().fallback_service(ui).layer(axum::middleware::map_response(check_page));
     Router::new()
         .route("/api/auth/session", get(auth::session))
         .route("/api/auth/browser-session", post(auth::browser_session))

@@ -188,6 +188,63 @@ async fn a_computer_that_was_let_in_uses_another_until_it_is_removed() {
 }
 
 #[tokio::test]
+async fn a_phone_signs_in_and_opens_a_computer() {
+    let dir = tempfile::tempdir().unwrap();
+    let service = Service::start(dir.path(), &google("me@example.com").await, 0);
+    let mac = computer(dir.path(), "mac").await;
+    sign_in(&service, &mac).await;
+    state(&mac, "ready", |state| devices(state).iter().any(|one| one["url"].is_string())).await;
+
+    let verifier = "a secret only the phone knows";
+    let challenge = BASE64_URL_SAFE_NO_PAD.encode(<sha2::Sha256 as sha2::Digest>::digest(verifier));
+    let back = std::sync::Arc::new(std::sync::Mutex::new(None));
+    let seen = back.clone();
+    // The app gets the address of its own scheme from the browser, which opens nothing for it.
+    let browser = Client::builder().redirect(reqwest::redirect::Policy::custom(move |step| {
+        if step.url().scheme() != "zerux" {
+            return step.follow();
+        }
+        *seen.lock().unwrap() = Some(step.url().clone());
+        step.stop()
+    }));
+    browser.build().unwrap().get(format!("{}/signin?challenge={challenge}&state=mark", service.url())).send().await.unwrap();
+    let back = back.lock().unwrap().take().expect("back in the app");
+    let said: HashMap<String, String> = back.query_pairs().into_owned().collect();
+    assert_eq!((back.host_str(), said["state"].as_str()), (Some("account"), "mark"));
+
+    let api = |path: &str| format!("{}/api/{path}", service.url());
+    let fetch = |verifier: &str| Client::new().post(api("token")).json(&json!({ "code": said["code"], "verifier": verifier, "environmentId": "phone", "name": "iPhone", "os": "iOS 19.0" })).send();
+    let token: Value = fetch(verifier).await.unwrap().json().await.unwrap();
+    let token = token["token"].as_str().unwrap();
+    let list = || async { Client::new().get(api("computers")).bearer_auth(token).send().await.unwrap() };
+    let waiting: Value = list().await.json().await.unwrap();
+    assert_eq!((devices(&waiting).len(), devices(&waiting)[0]["waiting"].is_string()), (1, true));
+    let phone = waiting["own"].as_str().unwrap();
+    state(&mac, "the computer is asked", |state| devices(state).len() == 2).await;
+    mac.account.approve(phone).await.unwrap();
+
+    let listed: Value = list().await.json().await.unwrap();
+    let other = devices(&listed).iter().find(|one| one["id"] != phone).unwrap();
+    assert_eq!((other["online"].as_bool(), listed["email"].as_str()), (Some(true), Some("me@example.com")));
+    let connect = || async {
+        let way: Value = Client::new().post(api(&format!("computers/{}/connect", other["id"].as_str().unwrap()))).bearer_auth(token).send().await.unwrap().json().await.unwrap();
+        let url = way["url"].as_str().unwrap().to_owned();
+        let entered = service.at(&url, "/api/auth/browser-session", |url| Client::new().post(url)).header("origin", &url).json(&json!({ "credential": way["code"] })).send().await.unwrap();
+        assert_eq!(entered.status(), 200);
+        (url, entered.headers()["set-cookie"].to_str().unwrap().split(';').next().unwrap().to_owned())
+    };
+    let ((url, first), (_, second)) = (connect().await, connect().await);
+    let shell = |cookie: String| service.at(&url, "/api/orchestration/shell", |url| Client::new().get(url)).header("cookie", cookie).send();
+    assert_eq!(shell(first).await.unwrap().status(), 401, "each time it connects, the last session ends");
+    assert_eq!(shell(second.clone()).await.unwrap().status(), 200);
+
+    mac.account.remove(phone).await.unwrap();
+    assert_eq!(list().await.status(), 401);
+    state(&mac, "the phone is gone", |state| devices(state).len() == 1).await;
+    assert_eq!(shell(second).await.unwrap().status(), 401);
+}
+
+#[tokio::test]
 async fn others_do_not_get_in() {
     let dir = tempfile::tempdir().unwrap();
     let service = Service::start(dir.path(), &google("other@example.com").await, 0);
@@ -218,7 +275,8 @@ async fn access_can_be_turned_off_and_comes_back_after_an_outage() {
     let ready = |state: &Value| state["status"] == "connected" && devices(state).iter().any(|one| one["url"].is_string());
     let url = devices(&state(&mac, "ready", ready).await)[0]["url"].as_str().unwrap().to_owned();
     let page = |service: &Service| service.at(&url, "/", |url| Client::new().get(url)).send();
-    assert_eq!(page(&service).await.unwrap().status(), 200);
+    let shown = page(&service).await.unwrap();
+    assert_eq!((shown.status().as_u16(), shown.headers()["cache-control"].to_str().unwrap()), (200, "no-cache"), "a page from memory would hide that it is away");
 
     // A code read off the screen still needs the user here.
     let cookie = common::sign_in(&mac).await;

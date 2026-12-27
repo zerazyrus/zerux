@@ -1,11 +1,13 @@
+import SwiftUI
 import UIKit
 
 @main
 final class AppDelegate: UIResponder, UIApplicationDelegate {}
 
-/// Shows the paired computer, or the way to pair with one.
+/// Shows the computer last used, or the way to one.
 final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
+    private let account = Account()
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options: UIScene.ConnectionOptions) {
         guard let scene = scene as? UIWindowScene else { return }
@@ -13,30 +15,43 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         self.window = window
         if let home = Computer.saved, options.shortcutItem == nil {
             open(home)
+            // The account forgets a phone it does not hear from for months.
+            Task { await account.refresh() }
         } else {
-            pair()
+            choose()
         }
         window.makeKeyAndVisible()
     }
 
     func windowScene(_ scene: UIWindowScene, performActionFor item: UIApplicationShortcutItem, completionHandler: @escaping (Bool) -> Void) {
-        pair()
+        choose()
         completionHandler(true)
     }
 
+    private func choose() {
+        window?.rootViewController = UIHostingController(rootView: ComputersView(
+            account: account,
+            open: { [weak self] link in self?.enter(link) },
+            pair: { [weak self] in self?.pair() }
+        ))
+    }
+
     private func pair() {
-        window?.rootViewController = PairController { [weak self] link in
-            Computer.saved = Computer.home(of: link)
-            self?.open(link)
-        }
+        let controller = PairController { [weak self] link in self?.enter(link) }
+        window?.rootViewController?.present(controller, animated: true)
+    }
+
+    private func enter(_ link: URL) {
+        Computer.saved = Computer.home(of: link)
+        open(link)
     }
 
     private func open(_ url: URL) {
-        window?.rootViewController = PageController(url: url) { [weak self] in self?.pair() }
+        window?.rootViewController = PageController(url: url) { [weak self] in self?.choose() }
     }
 }
 
-/// The address of the paired computer. The sign-in itself is a cookie WebKit keeps.
+/// The address of the computer last used. The sign-in itself is a cookie WebKit keeps.
 enum Computer {
     private static let key = "computer"
 
@@ -59,7 +74,7 @@ enum Computer {
     }
 
     /// Without HTTPS the sign-in could be read on the way. A simulator is on the computer itself.
-    private static func isSafe(_ url: URL) -> Bool {
+    static func isSafe(_ url: URL) -> Bool {
         #if targetEnvironment(simulator)
         if url.host() == "127.0.0.1" { return true }
         #endif

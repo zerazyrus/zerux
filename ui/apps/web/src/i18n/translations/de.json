@@ -20190,6 +20190,8 @@
     " Min. offline. Laufende Agenten werden beim Neustart beendet."
   ],
   "c56b618d212bf018": "Neu starten und zurückgewinnen",
+  "41833b0e77b1f5a1": "Dieses Telefon",
+  "98075ec3a7057b49": "Öffne Zerux auf einem anderen deiner Computer oder melde dich von deinem Konto ab.",
   "bb82ce2668333249": "Zugriff von anderen Geräten",
   "47b631704243b2b0": "Nutze Zerux auf diesem Computer von deinem Handy oder einem anderen Computer aus, über dein privates Tailscale-Netzwerk. Beide Geräte brauchen Tailscale mit demselben Konto. Zerux muss geöffnet und dieser Computer wach bleiben.",
   "ed458542a4e951bb": "Zugriff über Tailscale",
@@ -20249,6 +20251,7 @@
       "time"
     ]
   ],
+  "b24d1c564aecea08": "Auswählen",
   "6986604c28d5e38a": [
     [
       "device"
@@ -21276,7 +21279,7 @@
   "2ff57f87e8109ebd": "Anmeldung beim Anbieter fehlgeschlagen. Versuch es erneut.",
   "445d87468187ff0e": "Dieser Anmeldelink ist keine Webadresse und wurde daher nicht geöffnet.",
   "fc4d22d805be5987": "Konto",
-  "c64dc02866ef7442": "Melde dich auf jedem deiner Computer mit demselben Google-Konto an, dann finden sie einander. Ein neuer kommt erst hinein, wenn du ihn auf einem bereits angemeldeten Computer bestätigst.",
+  "9317bbb1787044ab": "Melde dich auf jedem deiner Computer und in der iPhone-App mit demselben Google-Konto an, dann finden sie einander. Ein neues Gerät kommt erst hinein, wenn du es auf einem bereits angemeldeten Computer bestätigst.",
   "50528e41401a698f": "Anmeldemethode",
   "1327f20ad8a52cb1": "Anbieterstandard",
   "21ed11c81a6d836a": "Anmeldelink kopieren",
@@ -25036,6 +25039,8 @@
   "fa837fdbe5649031": "verfolgte ordner multi repo arbeitsbereich code-workspace neu scannen ordner hinzufügen",
   "1f398fa1e728a9eb": "Dein Konto",
   "86b51bd713d523ff": "google anmelden login abmelden computer verbinden synchronisieren konto server",
+  "6d67f965a43149e6": "Computer auswählen",
+  "0bfa128b53fb896c": "wechseln anderer computer konto abmelden",
   "7c68389f24f9cb06": "Computer in diesem Fenster",
   "89b73ef43429f139": "weiteren anderen computer hinzufügen mac windows linux entfernt rechner threads koppeln link",
   "15ea68cbc4274a38": "Handy Smartphone iPhone Android Fernzugriff Netzwerk HTTPS anderer Computer",

@@ -1,4 +1,4 @@
-import { hasDesktop, isElectron } from "~/env";
+import { chooseComputer, hasDesktop, isElectron } from "~/env";
 import { isMacPlatform, normalizeSearchText } from "~/lib/utils";
 import { STATIC_KEYBINDING_COMMANDS, type KeybindingCommand } from "@zerux/contracts";
 import type { DesktopBridge, EnvironmentId } from "@zerux/contracts";
@@ -56,6 +56,8 @@ export interface SettingsSearchItem {
   readonly desktopOnly?: boolean;
   /** Only where the desktop shell has this capability. */
   readonly desktop?: keyof DesktopBridge;
+  /** Only in the phone app. */
+  readonly phoneOnly?: boolean;
   readonly macOnly?: boolean;
   readonly secretProvidersOnly?: boolean;
   /** Shown when Tools is available on a connected environment. */
@@ -1219,6 +1221,13 @@ const SETTINGS_SEARCH_ITEMS = [
     desktop: "account",
   },
   {
+    id: "devices-choose",
+    title: msg("Choose a computer"),
+    to: "/settings/devices",
+    searchTerms: [msg("switch another computer account sign out")],
+    phoneOnly: true,
+  },
+  {
     id: "devices-other-computers",
     title: msg("Computers in this window"),
     to: "/settings/devices",
@@ -1437,6 +1446,7 @@ export function settingsForThisPlatform(
       existsHere(item.to) &&
       (isElectron || item.desktopOnly !== true) &&
       (item.desktop === undefined || hasDesktop(item.desktop)) &&
+      (!item.phoneOnly || chooseComputer !== undefined) &&
       (!item.macOnly || isMacPlatform(platform)),
   );
 }

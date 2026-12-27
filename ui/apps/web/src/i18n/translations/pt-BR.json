@@ -20260,6 +20260,8 @@
     " min. Os agentes em execução param quando ele reiniciar."
   ],
   "c56b618d212bf018": "Reiniciar e recuperar",
+  "41833b0e77b1f5a1": "Este telefone",
+  "98075ec3a7057b49": "Abra o Zerux em outro dos seus computadores ou saia da sua conta.",
   "bb82ce2668333249": "Acesso de outros dispositivos",
   "47b631704243b2b0": "Use o Zerux deste computador no celular ou em outro computador, pela sua rede privada do Tailscale. Os dois dispositivos precisam do Tailscale com a mesma conta. O Zerux deve ficar aberto e este computador, ativo.",
   "ed458542a4e951bb": "Acesso pelo Tailscale",
@@ -20321,6 +20323,7 @@
       "time"
     ]
   ],
+  "b24d1c564aecea08": "Escolher",
   "6986604c28d5e38a": [
     "Remover ",
     [
@@ -21338,7 +21341,7 @@
   "2ff57f87e8109ebd": "O login no provedor falhou. Tente novamente.",
   "445d87468187ff0e": "Este link de login não é um endereço web, então não foi aberto.",
   "fc4d22d805be5987": "Conta",
-  "c64dc02866ef7442": "Entre com a mesma conta do Google em cada um dos seus computadores, e eles se encontrarão. Um novo só entra depois que você o aprovar em um computador que já esteja na conta.",
+  "9317bbb1787044ab": "Entre com a mesma conta do Google em cada um dos seus computadores e no app para iPhone, e eles se encontrarão. Um dispositivo novo só entra depois que você o aprovar em um computador que já esteja na conta.",
   "50528e41401a698f": "Método de login",
   "1327f20ad8a52cb1": "Padrão do provedor",
   "21ed11c81a6d836a": "Copiar link de login",
@@ -25094,6 +25097,8 @@
   "fa837fdbe5649031": "pastas rastreadas multi repo workspace code-workspace reescanear adicionar pasta",
   "1f398fa1e728a9eb": "Sua conta",
   "86b51bd713d523ff": "google entrar login sair computadores vincular sincronizar conta servidor",
+  "6d67f965a43149e6": "Escolher um computador",
+  "0bfa128b53fb896c": "trocar outro computador conta sair",
   "7c68389f24f9cb06": "Computadores nesta janela",
   "89b73ef43429f139": "adicionar outro computador mac windows linux remoto máquina threads parear link",
   "15ea68cbc4274a38": "celular telefone iphone android acesso remoto rede https outro computador",

@@ -23,9 +23,9 @@ targets:
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         UIApplicationShortcutItems:
-          - UIApplicationShortcutItemType: pair
-            UIApplicationShortcutItemTitle: Pair with a computer
-            UIApplicationShortcutItemIconSymbolName: qrcode.viewfinder
+          - UIApplicationShortcutItemType: computers
+            UIApplicationShortcutItemTitle: Choose a computer
+            UIApplicationShortcutItemIconSymbolName: laptopcomputer
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
           UISceneConfigurations:

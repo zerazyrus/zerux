@@ -20305,6 +20305,8 @@
     " min. Running agents stop when it restarts."
   ],
   "c56b618d212bf018": "Restart and reclaim",
+  "41833b0e77b1f5a1": "This phone",
+  "98075ec3a7057b49": "Open Zerux on another of your computers, or sign out of your account.",
   "bb82ce2668333249": "Access from other devices",
   "47b631704243b2b0": "Use Zerux on this computer from your phone or another computer, over your private Tailscale network. Both devices need Tailscale, signed in to the same account. Zerux has to stay open, and this computer awake.",
   "ed458542a4e951bb": "Access through Tailscale",
@@ -20366,6 +20368,7 @@
       "time"
     ]
   ],
+  "b24d1c564aecea08": "Choose",
   "6986604c28d5e38a": [
     "Remove ",
     [
@@ -21386,7 +21389,7 @@
   "2ff57f87e8109ebd": "Provider sign-in failed. Try again.",
   "445d87468187ff0e": "This sign-in link is not a web address, so it was not opened.",
   "fc4d22d805be5987": "Account",
-  "c64dc02866ef7442": "Sign in with the same Google account on each of your computers, and they find each other. A new one gets in only after you approve it on a computer that is in already.",
+  "9317bbb1787044ab": "Sign in with the same Google account on each of your computers and in the iPhone app, and they find each other. A new one gets in only after you approve it on a computer that is in already.",
   "50528e41401a698f": "Sign-in method",
   "1327f20ad8a52cb1": "Provider default",
   "21ed11c81a6d836a": "Copy sign-in link",
@@ -25152,6 +25155,8 @@
   "fa837fdbe5649031": "tracked folders multi repo workspace code-workspace rescan add folder",
   "1f398fa1e728a9eb": "Your account",
   "86b51bd713d523ff": "google sign in login log out computers link sync account server",
+  "6d67f965a43149e6": "Choose a computer",
+  "0bfa128b53fb896c": "switch another computer account sign out",
   "7c68389f24f9cb06": "Computers in this window",
   "89b73ef43429f139": "add another computer mac windows linux remote machine threads pair link",
   "15ea68cbc4274a38": "phone mobile iphone android remote access network https other computer",
