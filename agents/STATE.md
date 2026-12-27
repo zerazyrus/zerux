@@ -14,17 +14,15 @@ Dùng Zerux giữa các thiết bị. Kế hoạch đầy đủ và danh sách v
 - [ ] Giai đoạn 5: chạy ổn lâu dài, phát hành
 
 ## Current
-- Giai đoạn 1 và 4 đã commit tại chỗ, chưa đẩy, chưa phát hành. Server của anh đã cấu hình; `authorized_keys` ở đó đang trống, chờ khoá của Mac thật.
-- Bản Zerux trong Applications còn là 0.4.0, chưa có tính năng này.
+- Giai đoạn 1 và 4 đã đẩy lên `main` (`9a424ba`), chưa phát hành; Mac của anh đã chạy bản này, đường server riêng đã nối. Bộ cài Windows thử: run 52057876552, artifact `build-windows` (hết hạn 2026-12-30). Bản này vẫn mang số 0.4.0. Dữ liệu trước khi đổi app: `~/.zerux-backup-20261227`.
 
 ## Next
-1. Anh đồng ý thì build (`scripts/release.sh local`) và thay app trong Applications; chép khoá từ Settings > Devices lên server; bật đường server riêng.
-2. Anh cho đẩy `main` thì chạy `gh workflow run release.yml -f publish=false` lấy bộ cài Windows; trên PC: Settings > Devices > Add a computer, dán link của Mac, duyệt ở Mac.
-3. Cài app iPhone (`scripts/iphone.sh`, cần cáp và Developer Mode), ghép, thử trên 4G, tắt bật Wi-Fi của Mac.
-4. Sửa theo kết quả thử rồi sang giai đoạn 2.
-5. Khi có dịp: chạy thật Codex và Claude; thử bản Windows/Linux thật.
+1. Anh cài bản thử trên PC Windows: Settings > Devices > Add a computer, dán link của Mac, duyệt ở Mac.
+2. Cài app iPhone (`scripts/iphone.sh`, cần cáp và Developer Mode), ghép, thử trên 4G, tắt bật Wi-Fi của Mac.
+3. Sửa theo kết quả thử rồi sang giai đoạn 2.
+4. Khi có dịp: chạy thật Codex và Claude; thử bản Windows/Linux thật.
 
 ## Blockers / open questions
-- Cần anh thử trên iPhone và PC Windows thật, cho phép thay app đang chạy và đẩy `main`.
+- Cần anh thử trên iPhone và PC Windows thật.
 - Trước giai đoạn 3: anh chọn đường thông báo (xem `agents/DEVICES.md`).
 - Chưa có tài khoản Codex/Claude để thử.
