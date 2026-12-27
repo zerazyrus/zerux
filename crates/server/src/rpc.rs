@@ -108,7 +108,11 @@ pub async fn upgrade(
     headers: HeaderMap,
     ws: WebSocketUpgrade,
 ) -> Response {
-    let Some(session) = state.auth.session(&headers) else {
+    let session = match params.get("wsTicket") {
+        Some(ticket) => state.auth.redeem(ticket),
+        None => state.auth.session(&headers),
+    };
+    let Some(session) = session else {
         return StatusCode::UNAUTHORIZED.into_response();
     };
     let protocol = params.get("orchestrationProtocol").and_then(|v| v.parse::<u32>().ok());

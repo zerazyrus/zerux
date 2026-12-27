@@ -25,6 +25,8 @@ export { RemoteEnvironmentAuthUndeclaredStatusError } from "../rpc/http.ts";
 export type RemoteEnvironmentAuthError = RemoteEnvironmentRequestError;
 
 const DEFAULT_REMOTE_REQUEST_TIMEOUT_MS = 10_000;
+/** A host answers only once its user approved the device, for which it allows 50 seconds. */
+const APPROVAL_REQUEST_TIMEOUT_MS = 60_000;
 const isUndeclaredStatusError = Schema.is(RemoteEnvironmentAuthUndeclaredStatusError);
 
 const clientMetadataTokenExchangeFields = (
@@ -122,12 +124,17 @@ export const bootstrapRemoteBearerSession = Effect.fn(
   readonly credential: string;
   readonly scopes?: ReadonlyArray<AuthEnvironmentScope>;
   readonly clientMetadata?: AuthClientPresentationMetadata;
+  /** The number this device shows while the host's user decides whether to let it in. */
+  readonly verificationCode?: string;
   readonly timeoutMs?: number;
 }) {
   const client = yield* makeEnvironmentHttpApiGroupClient(input.httpBaseUrl, "auth");
   return yield* executeEnvironmentHttpRequest(
     environmentEndpointUrl(input.httpBaseUrl, "/oauth/token"),
-    input.timeoutMs ?? DEFAULT_REMOTE_REQUEST_TIMEOUT_MS,
+    input.timeoutMs ??
+      (input.verificationCode === undefined
+        ? DEFAULT_REMOTE_REQUEST_TIMEOUT_MS
+        : APPROVAL_REQUEST_TIMEOUT_MS),
     client.token({
       headers: {},
       payload: {
@@ -137,6 +144,7 @@ export const bootstrapRemoteBearerSession = Effect.fn(
         requested_token_type: AuthAccessTokenType,
         ...(input.scopes ? { scope: encodeOAuthScope(input.scopes) } : {}),
         ...clientMetadataTokenExchangeFields(input.clientMetadata),
+        ...(input.verificationCode ? { verification_code: input.verificationCode } : {}),
       },
     }),
   );

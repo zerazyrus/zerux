@@ -1,4 +1,5 @@
-//! Who may use this server: a one-time pairing code, traded for a session cookie.
+//! Who may use this server: a one-time pairing code, traded for a session cookie, or for a token
+//! by the Zerux of another computer, whose page comes from an address of its own.
 //!
 //! The window on this computer gets a session that lives as long as the server. A device paired
 //! from Settings gets one that is kept, as a hash, until it is revoked or unused for 30 days.
@@ -6,12 +7,15 @@
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex, MutexGuard};
 
-use axum::Json;
-use axum::extract::{Request, State as Extract};
-use axum::http::header::{COOKIE, HOST, ORIGIN, SET_COOKIE, USER_AGENT};
-use axum::http::{HeaderMap, StatusCode};
+use axum::extract::{Path, Request, State as Extract};
+use axum::http::header::{
+    ACCESS_CONTROL_ALLOW_HEADERS, ACCESS_CONTROL_ALLOW_METHODS, ACCESS_CONTROL_ALLOW_ORIGIN, ACCESS_CONTROL_MAX_AGE, ACCESS_CONTROL_REQUEST_HEADERS, AUTHORIZATION, COOKIE, HOST, ORIGIN, SET_COOKIE,
+    USER_AGENT,
+};
+use axum::http::{HeaderMap, HeaderValue, Method, StatusCode};
 use axum::middleware::Next;
 use axum::response::{IntoResponse, Response};
+use axum::{Form, Json};
 use chrono::{DateTime, Duration, SecondsFormat, Utc};
 use rusqlite::params;
 use serde::Deserialize;
@@ -31,6 +35,11 @@ const PAIRING_MINUTES: i64 = 10;
 const MAX_WRONG_CODES: usize = 10;
 /// How long a device waits to be let in. Phones give a request up after a minute.
 const APPROVAL_SECONDS: i64 = 50;
+/// How long a ticket opens a socket.
+const TICKET_SECONDS: i64 = 60;
+const COOKIE_METHOD: &str = "browser-session-cookie";
+const TOKEN_METHOD: &str = "bearer-access-token";
+const ACCESS_TOKEN: &str = "urn:ietf:params:oauth:token-type:access_token";
 const CODE_ALPHABET: &[u8] = b"ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
 /// What a session may do. Zerux has one user, so every session gets all of it.
@@ -74,6 +83,8 @@ struct Entry {
     session: Session,
     /// A paired device, kept across restarts; else the window on this computer.
     paired: bool,
+    /// `COOKIE_METHOD` or `TOKEN_METHOD`.
+    method: String,
     client: Value,
     issued_at: DateTime<Utc>,
     last_connected_at: Option<DateTime<Utc>>,
@@ -108,9 +119,11 @@ pub struct Auth {
     port: u16,
     cookie_name: String,
     pairings: Mutex<HashMap<String, Pairing>>,
-    /// By the hash of the secret in the cookie.
+    /// By the hash of the secret in the cookie or token.
     sessions: Mutex<HashMap<String, Entry>>,
     wrong_codes: Mutex<Vec<DateTime<Utc>>>,
+    /// For sockets, which cannot send a token: the key of the session each opens one for.
+    tickets: Mutex<HashMap<String, (String, DateTime<Utc>)>>,
     /// By the id of the pairing.
     waiting: Mutex<HashMap<String, Waiting>>,
     /// The names other devices reach this server by, while those ways are on.
@@ -180,18 +193,35 @@ fn host(headers: &HeaderMap) -> &str {
     headers.get(HOST).and_then(|v| v.to_str().ok()).unwrap_or_default()
 }
 
+fn random_secret() -> String {
+    random_text(43, b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_")
+}
+
+fn bearer(headers: &HeaderMap) -> Option<&str> {
+    headers.get(AUTHORIZATION)?.to_str().ok()?.strip_prefix("Bearer ")
+}
+
+/// Where an admitted request comes from.
+enum Caller {
+    /// The server's own page, or no page at all.
+    Own,
+    /// The page of the Zerux on another computer.
+    OtherComputer,
+}
+
 impl Auth {
     pub fn load(port: u16, store: &Store) -> rusqlite::Result<Self> {
         let now = Utc::now();
         let sessions = store.with(|conn| {
             conn.execute("DELETE FROM device_sessions WHERE expires_at <= ?1", [iso(now)])?;
-            let mut statement = conn.prepare("SELECT secret_hash, session_id, client_json, issued_at, expires_at, last_connected_at FROM device_sessions")?;
+            let mut statement = conn.prepare("SELECT secret_hash, session_id, client_json, issued_at, expires_at, last_connected_at, method FROM device_sessions")?;
             let rows = statement.query_map([], |row| {
                 let (issued, expires): (String, String) = (row.get(3)?, row.get(4)?);
                 let last: Option<String> = row.get(5)?;
                 let entry = Entry {
                     session: Session { id: row.get(1)?, expires_at: time(&expires).unwrap_or(now), revoked: CancellationToken::new() },
                     paired: true,
+                    method: row.get(6)?,
                     client: serde_json::from_str(&row.get::<_, String>(2)?).unwrap_or_else(|_| json!({ "deviceType": "unknown" })),
                     issued_at: time(&issued).unwrap_or(now),
                     last_connected_at: last.as_deref().and_then(time),
@@ -207,6 +237,7 @@ impl Auth {
             pairings: Mutex::default(),
             sessions: Mutex::new(sessions),
             wrong_codes: Mutex::default(),
+            tickets: Mutex::default(),
             waiting: Mutex::default(),
             remote_hosts: Mutex::default(),
             changes: watch::Sender::new(1),
@@ -233,28 +264,40 @@ impl Auth {
         !is_loopback(host_name(host(headers)))
     }
 
-    /// Whether the request names this server and does not come from a page of another site.
+    /// Who asks, if the request names this server and does not come from a page of another site.
     /// The first stops a site whose name was pointed at this computer, the second one that
     /// would use the cookie the browser holds.
-    fn admits(&self, path: &str, headers: &HeaderMap) -> bool {
+    fn admits(&self, request: &Request) -> Option<Caller> {
+        let (path, headers) = (request.uri().path(), request.headers());
         // These carry a secret in their path: webhooks come through any tunnel, and a previewed
         // page has an origin of its own.
         if path.starts_with("/api/hooks/") || path.starts_with("/api/assets/") {
-            return true;
+            return Some(Caller::Own);
         }
         let host = host(headers).to_ascii_lowercase();
         let name = host_name(&host);
         if !is_loopback(name) && !lock(&self.remote_hosts).values().any(|host| host == name) {
-            return false;
+            return None;
         }
         // Only the agents on this computer use the app's tools.
         if path == "/mcp" && !is_loopback(name) {
-            return false;
+            return None;
         }
-        match headers.get(ORIGIN).map(|origin| origin.to_str().unwrap_or_default().to_ascii_lowercase()) {
-            None => true,
-            Some(origin) => origin.split_once("://").is_some_and(|(scheme, site)| matches!(scheme, "http" | "https") && site == host),
+        let Some(origin) = headers.get(ORIGIN) else { return Some(Caller::Own) };
+        let origin = origin.to_str().ok()?.to_ascii_lowercase();
+        let (scheme, site) = origin.split_once("://").filter(|(scheme, _)| matches!(*scheme, "http" | "https"))?;
+        if site == host {
+            return Some(Caller::Own);
         }
+        // Zerux's window has a loopback address on every computer. Its cookie never counts here.
+        let has_secret = || {
+            bearer(headers).is_some()
+                || path.starts_with("/api/attachments/upload/")
+                || path == "/ws" && request.uri().query().is_some_and(|query| query.split('&').any(|part| part.starts_with("wsTicket=")))
+        };
+        let open = path == "/.well-known/zerux/environment" || path == "/oauth/token";
+        let asks = request.method() == Method::OPTIONS;
+        (scheme == "http" && is_loopback(host_name(site)) && path != "/mcp" && (open || asks || has_secret())).then_some(Caller::OtherComputer)
     }
 
     /// A code that signs the window on this computer in, once.
@@ -293,7 +336,7 @@ impl Auth {
 
     /// Waits until the user lets the device in. The page is open to the internet on this way, so
     /// a code someone saw over a shoulder must not be enough.
-    async fn approved(&self, pairing: &Pairing, check: Option<String>, headers: &HeaderMap) -> Result<(), Refusal> {
+    async fn approved(&self, pairing: &Pairing, check: Option<String>, client: Value) -> Result<(), Refusal> {
         /// Also when the device hangs up.
         struct Leave<'a>(&'a Auth, &'a str);
         impl Drop for Leave<'_> {
@@ -304,7 +347,7 @@ impl Auth {
         }
         let check = check.filter(|check| (4..=8).contains(&check.len()) && check.bytes().all(|b| b.is_ascii_alphanumeric())).ok_or(Refusal::NotApproved)?;
         let (approve, answer) = oneshot::channel();
-        let waiting = Waiting { check, client: client(headers, pairing.label.as_deref()), since: Utc::now(), approve };
+        let waiting = Waiting { check, client, since: Utc::now(), approve };
         lock(&self.waiting).insert(pairing.id.clone(), waiting);
         let _leave = Leave(self, &pairing.id);
         self.changed();
@@ -314,14 +357,26 @@ impl Auth {
         }
     }
 
-    /// Opens a session for the pairing: the secret for the cookie, and when it ends.
-    fn admit(&self, store: &Store, pairing: &Pairing, headers: &HeaderMap) -> Result<(String, DateTime<Utc>), Refusal> {
+    /// Trades a code for a session, once the user lets the device in where that is needed.
+    /// `describe` tells of the device, given the label the code was made for.
+    async fn enter(&self, store: &Store, headers: &HeaderMap, code: &str, check: Option<String>, method: &str, describe: impl Fn(Option<&str>) -> Value) -> Result<(String, DateTime<Utc>), Refusal> {
+        let pairing = self.claim(&code.trim().to_ascii_uppercase(), headers)?;
+        let client = describe(pairing.label.as_deref());
+        if self.came_by(Route::OwnServer, headers) {
+            self.approved(&pairing, check, client.clone()).await?;
+        }
+        self.admit(store, &pairing, method, client)
+    }
+
+    /// Opens a session for the pairing: its secret, and when it ends.
+    fn admit(&self, store: &Store, pairing: &Pairing, method: &str, client: Value) -> Result<(String, DateTime<Utc>), Refusal> {
         let now = Utc::now();
-        let secret = random_text(43, b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_");
+        let secret = random_secret();
         let entry = Entry {
             session: Session { id: uuid::Uuid::new_v4().to_string(), expires_at: now + Duration::days(SESSION_DAYS), revoked: CancellationToken::new() },
             paired: pairing.expires_at.is_some(),
-            client: if pairing.expires_at.is_some() { client(headers, pairing.label.as_deref()) } else { json!({ "label": "Zerux", "deviceType": "desktop" }) },
+            method: method.to_owned(),
+            client: if pairing.expires_at.is_some() { client } else { json!({ "label": "Zerux", "deviceType": "desktop" }) },
             issued_at: now,
             last_connected_at: None,
             sockets: 0,
@@ -331,8 +386,8 @@ impl Auth {
             store
                 .with(|conn| {
                     conn.execute(
-                        "INSERT INTO device_sessions (secret_hash, session_id, client_json, issued_at, expires_at) VALUES (?1, ?2, ?3, ?4, ?5)",
-                        params![key, entry.session.id, entry.client.to_string(), iso(now), iso(expires_at)],
+                        "INSERT INTO device_sessions (secret_hash, session_id, client_json, issued_at, expires_at, method) VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+                        params![key, entry.session.id, entry.client.to_string(), iso(now), iso(expires_at), entry.method],
                     )
                 })
                 .map_err(|_| Refusal::Store)?;
@@ -358,26 +413,49 @@ impl Auth {
             .find_map(|pair| pair.trim().strip_prefix(name)?.strip_prefix('='))
     }
 
-    /// The live session named by the request's cookie.
-    pub fn session(&self, headers: &HeaderMap) -> Option<Session> {
-        let key = hash(self.secret(headers)?);
-        lock(&self.sessions).get(&key).map(|entry| entry.session.clone()).filter(|session| session.expires_at > Utc::now())
+    fn live(&self, key: &str) -> Option<Session> {
+        lock(&self.sessions).get(key).map(|entry| entry.session.clone()).filter(|session| session.expires_at > Utc::now())
     }
 
-    /// Moves the end of a session in use, at most once a day: the cookie to send again.
-    fn renew(&self, store: &Store, headers: &HeaderMap) -> Option<String> {
-        let (secret, now) = (self.secret(headers)?, Utc::now());
-        let (key, end) = (hash(secret), now + Duration::days(SESSION_DAYS));
+    /// The live session named by the request's token, else by its cookie.
+    pub fn session(&self, headers: &HeaderMap) -> Option<Session> {
+        self.live(&hash(bearer(headers).or_else(|| self.secret(headers))?))
+    }
+
+    /// Moves the end of a session in use, at most once a day. Whether it did.
+    fn renew(&self, store: &Store, secret: &str) -> bool {
+        let (key, now) = (hash(secret), Utc::now());
+        let end = now + Duration::days(SESSION_DAYS);
         {
             let mut sessions = lock(&self.sessions);
-            let entry = sessions.get_mut(&key)?;
+            let Some(entry) = sessions.get_mut(&key) else { return false };
             if entry.session.expires_at <= now || end - entry.session.expires_at < Duration::days(1) {
-                return None;
+                return false;
             }
             entry.session.expires_at = end;
         }
         let _ = store.with(|conn| conn.execute("UPDATE device_sessions SET expires_at = ?2 WHERE secret_hash = ?1", params![key, iso(end)]));
-        Some(self.cookie(secret, headers))
+        true
+    }
+
+    /// A ticket for one socket of the session the token names, and when it ends.
+    fn ticket(&self, store: &Store, headers: &HeaderMap) -> Option<(String, DateTime<Utc>)> {
+        let secret = bearer(headers)?;
+        let key = hash(secret);
+        self.live(&key)?;
+        self.renew(store, secret);
+        let (ticket, now) = (random_secret(), Utc::now());
+        let end = now + Duration::seconds(TICKET_SECONDS);
+        let mut tickets = lock(&self.tickets);
+        tickets.retain(|_, (_, end)| *end > now);
+        tickets.insert(ticket.clone(), (key, end));
+        Some((ticket, end))
+    }
+
+    /// The session a ticket opens a socket for, which uses the ticket up.
+    pub fn redeem(&self, ticket: &str) -> Option<Session> {
+        let (key, end) = lock(&self.tickets).remove(ticket)?;
+        if end > Utc::now() { self.live(&key) } else { None }
     }
 
     fn cookie(&self, secret: &str, headers: &HeaderMap) -> String {
@@ -423,7 +501,7 @@ impl Auth {
         json!({
             "policy": if !lock(&self.remote_hosts).is_empty() { "remote-reachable" } else { "loopback-browser" },
             "bootstrapMethods": ["one-time-token"],
-            "sessionMethods": ["browser-session-cookie"],
+            "sessionMethods": [COOKIE_METHOD, TOKEN_METHOD],
             "sessionCookieName": self.cookie_name,
             "serverUpdateScope": "environment:maintain",
         })
@@ -460,7 +538,7 @@ impl Auth {
                     "subject": if entry.paired { "one-time-token" } else { "desktop" },
                     "scopes": SCOPES,
                     "permissions": PERMISSIONS,
-                    "method": "browser-session-cookie",
+                    "method": entry.method,
                     "client": entry.client,
                     "issuedAt": iso(entry.issued_at),
                     "expiresAt": iso(entry.session.expires_at),
@@ -537,22 +615,38 @@ impl IntoResponse for Refusal {
 
 /// Refuses what was not meant for this server, before anything else sees it.
 pub async fn guard(Extract(state): Extract<Arc<State>>, request: Request, next: Next) -> Response {
-    if !state.auth.admits(request.uri().path(), request.headers()) {
-        return (StatusCode::FORBIDDEN, Json(json!({ "error": "This address or page may not use Zerux." }))).into_response();
+    let mut request = request;
+    match state.auth.admits(&request) {
+        None => (StatusCode::FORBIDDEN, Json(json!({ "error": "This address or page may not use Zerux." }))).into_response(),
+        Some(Caller::Own) => next.run(request).await,
+        Some(Caller::OtherComputer) => {
+            let mut response = if request.method() == Method::OPTIONS {
+                let asked = request.headers().get(ACCESS_CONTROL_REQUEST_HEADERS).cloned().unwrap_or(HeaderValue::from_static(""));
+                let allowed = [(ACCESS_CONTROL_ALLOW_METHODS, HeaderValue::from_static("GET, POST")), (ACCESS_CONTROL_ALLOW_HEADERS, asked), (ACCESS_CONTROL_MAX_AGE, HeaderValue::from_static("600"))];
+                (StatusCode::NO_CONTENT, allowed).into_response()
+            } else {
+                request.headers_mut().remove(COOKIE);
+                next.run(request).await
+            };
+            // Any page may read the answer, which without a cookie holds only what a secret gave.
+            response.headers_mut().insert(ACCESS_CONTROL_ALLOW_ORIGIN, HeaderValue::from_static("*"));
+            response
+        }
     }
-    next.run(request).await
 }
 
 pub async fn session(Extract(state): Extract<Arc<State>>, headers: HeaderMap) -> Response {
     let auth = &state.auth;
-    let renewed = auth.renew(&state.projects.store, &headers);
+    let token = bearer(&headers);
+    let secret = token.or_else(|| auth.secret(&headers));
+    let renewed = secret.filter(|secret| auth.renew(&state.projects.store, secret) && token.is_none()).map(|secret| auth.cookie(secret, &headers));
     let body = match auth.session(&headers) {
         Some(s) => json!({
             "authenticated": true,
             "auth": auth.descriptor(),
             "scopes": SCOPES,
             "permissions": PERMISSIONS,
-            "sessionMethod": "browser-session-cookie",
+            "sessionMethod": if token.is_some() { TOKEN_METHOD } else { COOKIE_METHOD },
             "sessionId": s.id,
             "expiresAt": iso(s.expires_at),
         }),
@@ -573,14 +667,8 @@ pub struct Credential {
 
 pub async fn browser_session(Extract(state): Extract<Arc<State>>, headers: HeaderMap, Json(body): Json<Credential>) -> Response {
     let auth = &state.auth;
-    let enter = async {
-        let pairing = auth.claim(&body.credential.trim().to_ascii_uppercase(), &headers)?;
-        if auth.came_by(Route::OwnServer, &headers) {
-            auth.approved(&pairing, body.verification_code, &headers).await?;
-        }
-        auth.admit(&state.projects.store, &pairing, &headers)
-    };
-    let (secret, expires_at) = match enter.await {
+    let entered = auth.enter(&state.projects.store, &headers, &body.credential, body.verification_code, COOKIE_METHOD, |label| client(&headers, label));
+    let (secret, expires_at) = match entered.await {
         Ok(session) => session,
         Err(refusal) => return refusal.into_response(),
     };
@@ -588,10 +676,68 @@ pub async fn browser_session(Extract(state): Extract<Arc<State>>, headers: Heade
         "authenticated": true,
         "scopes": SCOPES,
         "permissions": PERMISSIONS,
-        "sessionMethod": "browser-session-cookie",
+        "sessionMethod": COOKIE_METHOD,
         "expiresAt": iso(expires_at),
     });
     ([(SET_COOKIE, state.auth.cookie(&secret, &headers))], Json(body)).into_response()
+}
+
+#[derive(Deserialize)]
+pub struct TokenRequest {
+    grant_type: String,
+    subject_token: String,
+    subject_token_type: String,
+    requested_token_type: String,
+    scope: Option<String>,
+    client_label: Option<String>,
+    client_device_type: Option<String>,
+    client_os: Option<String>,
+    verification_code: Option<String>,
+}
+
+/// Trades a pairing code for a token, which the Zerux of another computer keeps.
+pub async fn token(Extract(state): Extract<Arc<State>>, headers: HeaderMap, Form(body): Form<TokenRequest>) -> Response {
+    let known = body.grant_type == "urn:ietf:params:oauth:grant-type:token-exchange"
+        && body.subject_token_type == "urn:zerux:params:oauth:token-type:environment-bootstrap"
+        && body.requested_token_type == ACCESS_TOKEN;
+    // As for codes: no session can be given less than everything.
+    if !known || body.scope.is_some() {
+        return Refusal::Scopes.into_response();
+    }
+    let say = |text: &Option<String>| text.as_deref().map(|text| text.trim().chars().take(80).collect::<String>()).filter(|text| !text.is_empty());
+    let kind = body.client_device_type.as_deref().filter(|kind| ["desktop", "mobile", "tablet"].contains(kind)).unwrap_or("unknown");
+    let describe = |label: Option<&str>| {
+        let mut client = json!({ "deviceType": kind });
+        for (key, value) in [("label", label.map(str::to_owned).or_else(|| say(&body.client_label))), ("os", say(&body.client_os))] {
+            if let Some(value) = value {
+                client[key] = json!(value);
+            }
+        }
+        client
+    };
+    match state.auth.enter(&state.projects.store, &headers, &body.subject_token, body.verification_code.clone(), TOKEN_METHOD, describe).await {
+        Ok((secret, expires_at)) => Json(json!({
+            "access_token": secret,
+            "issued_token_type": ACCESS_TOKEN,
+            "token_type": "Bearer",
+            "expires_in": (expires_at - Utc::now()).num_seconds(),
+            "scope": SCOPES.join(" "),
+        }))
+        .into_response(),
+        Err(refusal) => refusal.into_response(),
+    }
+}
+
+/// A ticket to open one socket with, as a page can send no token along with it.
+pub async fn ticket(Extract(state): Extract<Arc<State>>, Path(purpose): Path<String>, headers: HeaderMap) -> Response {
+    if purpose != "rpc" {
+        return StatusCode::NOT_FOUND.into_response();
+    }
+    match state.auth.ticket(&state.projects.store, &headers) {
+        Some((ticket, end)) => Json(json!({ "ticket": ticket, "expiresAt": iso(end) })).into_response(),
+        None if bearer(&headers).is_some() => Refusal::Wrong.into_response(),
+        None => Refusal::NoSession.into_response(),
+    }
 }
 
 pub async fn create_pairing(Extract(state): Extract<Arc<State>>, headers: HeaderMap, Json(input): Json<Value>) -> Response {

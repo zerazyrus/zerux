@@ -204,6 +204,8 @@ const MIGRATIONS: &[&str] = &[r#"
         expires_at TEXT NOT NULL,
         last_connected_at TEXT
     );
+"#, r#"
+    ALTER TABLE device_sessions ADD COLUMN method TEXT NOT NULL DEFAULT 'browser-session-cookie';
 "#];
 
 /// The migration that added `message_texts`, filled from the threads stored before it.

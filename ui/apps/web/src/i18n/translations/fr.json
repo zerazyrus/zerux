@@ -5622,6 +5622,16 @@
     ],
     ", une autre machine. Ajoutez-la plutôt comme environnement distinct."
   ],
+  "433527daf26be6c9": [
+    "Zerux n’a pas répondu à l’adresse ",
+    [
+      "host"
+    ],
+    ". Vérifiez l’adresse, et que Zerux est ouvert sur cet ordinateur avec l’accès depuis d’autres appareils activé."
+  ],
+  "44f4cd9c25d4369a": "Ce lien est celui de cet ordinateur. Créez-en un sur l’autre.",
+  "1017c7b83b7cfb44": "L’autre ordinateur n’a pas approuvé celui-ci. Créez-y un nouveau code d’association.",
+  "b4720ddc8b679fc1": "Ce code d’association est incorrect ou a déjà servi. Créez-en un nouveau là-bas.",
   "d6df9705e777b94f": "Seule une adresse trouvée par Zerux Connect peut être associée directement.",
   "9e0bfb0117e752dd": "L’URL de l’environnement n’est pas valide.",
   "78b74c9039fcde9a": "Seuls les environnements bearer enregistrés peuvent être modifiés.",
@@ -5661,12 +5671,12 @@
   "9dbe8b76006179c9": "Échec de la connexion",
   "d6cc08524015978e": "En attente d’approbation",
   "1519e7e4a83d00bb": "Échec de la connexion. Reconnexion...",
-  "d1e6755c9ba29266": [
+  "6562778a2c109c49": [
     "Cette adresse prétend être ",
     [
       "host"
     ],
-    ", déjà enregistré. Ajoutez-la plutôt comme route depuis les paramètres de cet environnement."
+    ", qui est déjà enregistré. Retirez-le d’abord pour utiliser cette adresse."
   ],
   "dbd54874f8c4c135": "L’ordre des routes doit lister chaque route enregistrée une seule fois.",
   "35ae3cbd471897be": [
@@ -17633,6 +17643,34 @@
   "9c6f5ea8d239c0b5": "Le fork a été créé, mais les données de son fil ne sont pas parvenues à ce client. Reconnectez-vous et essayez de l’ouvrir depuis la barre latérale.",
   "073385b60f0e5c2c": "Les limites d’utilisation ne sont pas disponibles pour ce fournisseur",
   "2972f2817ea47c52": "Connexion…",
+  "80097b4e46216233": "Sa version de Zerux ne correspond pas à celle-ci",
+  "1e3957ef9a583c90": "Autres ordinateurs",
+  "3e86187c53cdb039": "Travaillez avec les fils d’un autre ordinateur dans cette fenêtre. Sur cet ordinateur, activez l’un des moyens ci-dessous, puis choisissez Associer un appareil.",
+  "b867904ae4391824": [
+    "Impossible de modifier ",
+    [
+      "computer"
+    ]
+  ],
+  "c473f964f3e7b04f": [
+    "Retirer ",
+    [
+      "computer"
+    ],
+    " de cet ordinateur ?\nSes fils restent là-bas. Pour les revoir ici, il faudra l’associer à nouveau."
+  ],
+  "2b2a670d42a82cb0": "Désactivé",
+  "bc3c6d7e871aec97": [
+    "Utiliser ",
+    [
+      "computer"
+    ]
+  ],
+  "4088988687df4553": "Ajouter un ordinateur",
+  "e81cadcb2d949262": "Collez le lien affiché par Associer un appareil sur l’autre ordinateur, ou saisissez son adresse et son code.",
+  "ea87b8c466ac6fe5": "Lien ou adresse",
+  "7ebb23e6bf9b19e8": "Code d’association",
+  "616d605d77fb3d84": "Si l’autre ordinateur le demande, approuvez là-bas. Il affiche le même nombre :",
   "2b1b1c6741d8fcfd": "Accédez à Zerux sur votre propre domaine, sans rien installer sur l’autre appareil. Zerux garde un tunnel SSH ouvert vers votre serveur. Quiconque contrôle ce serveur pourrait contrôler cet ordinateur par son biais : n’utilisez qu’un serveur de confiance.",
   "60d8d304f79c4652": "Accès via votre propre serveur",
   "63b50ce63b8e560b": "Copier la commande de clé",
@@ -18937,6 +18975,7 @@
   "a15d8f497c773044": "Adresse DNS introuvable",
   "e56ce431ecd565b8": "Connexion refusée",
   "eda8db4e1c5c3623": "Impossible d’atteindre ce port sur l’environnement",
+  "86deff0fbe40b27d": "Cette adresse est celle de l’autre ordinateur, inaccessible d’ici",
   "745e5f986ecdbf3d": "La connexion a été réinitialisée",
   "97ba8746cc9e95ad": "La connexion a été fermée",
   "aa2bccb8210fafaa": "Délai de connexion dépassé",
@@ -20157,6 +20196,7 @@
   ],
   "34a4d531a6169028": "Refuser",
   "772fd689e339f971": "Associer un appareil",
+  "be8c3a940b3fee13": "Sur un autre ordinateur, utilisez le lien, ou saisissez cette adresse et ce code :",
   "faea8cca4b85355b": "Retirer tous les autres",
   "415be9664d98e332": "Cet appareil",
   "2f712bd044f73b7d": "Vérification des environnements…",
@@ -24916,6 +24956,8 @@
   "415cc4ee0699084f": "remplacer commit généré demande de modification pr titres descriptions branche signet",
   "7d9e001cc8f3d404": "commandes scripts configuration exécuter serveur de dev extraction worktree zerux.json importer",
   "fa837fdbe5649031": "dossiers suivis multi dépôt espace de travail code-workspace réanalyser ajouter dossier",
+  "7c68389f24f9cb06": "Ordinateurs dans cette fenêtre",
+  "89b73ef43429f139": "ajouter un autre ordinateur mac windows linux distant machine fils associer lien",
   "15ea68cbc4274a38": "téléphone mobile iphone android accès à distance réseau https autre ordinateur",
   "3e52ebcbf0ef9511": "téléphone mobile accès distant ssh tunnel vps domaine nginx proxy inverse serveur personnel",
   "a94d740d36b9d718": "téléphone mobile code qr lien connecter retirer révoquer déconnexion sessions",

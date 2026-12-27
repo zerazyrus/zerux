@@ -37,14 +37,12 @@ Làm trong `WKWebView` của app. Kiểm: chạy các luồng trên WebKit cỡ 
 - [ ] Mặc định nội dung chỉ có tên thread, không có nội dung chat. Bật tắt theo từng thiết bị.
 Kiểm: máy nhận giả lập giải mã được; iPhone thật lúc khoá màn hình.
 
-## Giai đoạn 4: nhiều máy tính trong một cửa sổ
-- [ ] Server: `/oauth/token` (đổi mã ghép lấy token), `/api/auth/websocket-ticket`, nhận `Authorization: Bearer`; CORS chỉ cho đường dùng token, không bao giờ cho cookie. `guard` vẫn chặn trang lạ dùng cookie.
-- [ ] Token của máy khác lưu trong chỗ giữ mật khẩu của hệ điều hành, không để trong trang web.
-- [ ] Màn Settings > Environments: thêm máy bằng link ghép, đổi tên, tắt, gỡ, xem lỗi kết nối. Bỏ bản đồ, tài khoản cloud, cân bằng tải.
-- [ ] Sidebar gộp thread mọi máy, có nhãn máy; gộp dự án cùng git remote; chọn máy khi tạo thread. Máy tắt thì thread cũ vẫn thấy, chỉ đọc.
-- [ ] Hai máy khác phiên bản: báo máy nào cần cập nhật thay vì lỗi lạ.
-- [ ] Soát chỗ đang ngầm hiểu chỉ có một máy: đường dẫn file, terminal, Usage, cập nhật, thông báo.
-Kiểm: hai server thật trên một máy, một cái bị tắt giữa chừng; trang lạ không dùng được token hay cookie.
+## Giai đoạn 4: nhiều máy tính trong một cửa sổ (code xong, chờ anh thử PC Windows)
+Thiết kế ở `agents/KNOWLEDGE.md`. Đã thử bằng hai server trên một máy: thêm bằng link hoặc địa chỉ và mã, duyệt bằng số, dự án, chat, ảnh, file, terminal, tắt máy kia giữa chừng rồi tự nối lại (khoảng 5 giây), tắt, gỡ, thu hồi, ghép lại.
+- Chỗ thêm máy nằm trong Settings > Devices, chỉ hiện trong app desktop. Không có đổi tên máy.
+- [ ] Mở `localhost` của máy kia (đường hầm cho trang xem trước): hiện báo không mở được, không mở nhầm localhost của máy này.
+- [ ] Hai máy khác phiên bản: xem câu báo khi có hai bản khác nhau thật.
+Anh thử: từ PC Windows thêm Mac, chat, terminal, gập Mac lại rồi mở ra.
 
 ## Giai đoạn 5: chạy ổn lâu dài
 - [ ] Tuỳ chọn mở cùng máy và chạy khi đóng cửa sổ; tuỳ chọn giữ máy thức khi bật truy cập từ xa (hiện chỉ giữ thức khi agent đang chạy).

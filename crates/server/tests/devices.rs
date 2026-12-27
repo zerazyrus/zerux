@@ -276,3 +276,111 @@ async fn the_tunnel_comes_back_and_says_what_is_wrong() {
         panic!("ssh outlives the tunnel");
     }
 }
+
+/// The window of the Zerux on another computer.
+const OTHER: &str = "http://127.0.0.1:51234";
+
+fn exchange(server: &zerux_server::Server, host: &str, code: &str, origin: &str) -> RequestBuilder {
+    Client::new().post(format!("http://127.0.0.1:{}/oauth/token", server.port)).header("host", host).header("origin", origin).form(&[
+        ("grant_type", "urn:ietf:params:oauth:grant-type:token-exchange"),
+        ("subject_token", code),
+        ("subject_token_type", "urn:zerux:params:oauth:token-type:environment-bootstrap"),
+        ("requested_token_type", "urn:ietf:params:oauth:token-type:access_token"),
+        ("client_label", "Office PC"),
+        ("client_device_type", "desktop"),
+        ("client_os", "Windows"),
+        ("verification_code", "4821"),
+    ])
+}
+
+async fn by_ticket(server: &zerux_server::Server, ticket: &str, origin: &str) -> Option<Socket> {
+    let mut request = format!("ws://127.0.0.1:{}/ws?orchestrationProtocol=2&wsTicket={ticket}", server.port).into_client_request().unwrap();
+    for (name, value) in [("host", AWAY), ("origin", origin)] {
+        request.headers_mut().insert(name, HeaderValue::from_str(value).unwrap());
+    }
+    tokio_tungstenite::connect_async(request).await.map(|(ws, _)| ws).ok()
+}
+
+#[tokio::test]
+async fn another_computer_uses_a_token_from_its_own_page() {
+    let dir = tempfile::tempdir().unwrap();
+    let token = {
+        let server = zerux_server::start(options(dir.path())).await.unwrap();
+        server.remote.set(true).await.unwrap();
+        let window = sign_in(&server).await;
+        let good = code(&server, &window).await;
+        let evil = exchange(&server, AWAY, &good, "https://evil.example").send().await.unwrap();
+        assert_eq!(evil.status(), 403);
+        let answer = exchange(&server, AWAY, &good, OTHER).send().await.unwrap();
+        assert_eq!((answer.status().as_u16(), answer.headers()["access-control-allow-origin"].to_str().unwrap()), (200, "*"));
+        assert!(answer.headers().get("access-control-allow-credentials").is_none() && answer.headers().get("set-cookie").is_none());
+        let answer: Value = answer.json().await.unwrap();
+        assert_eq!(answer["token_type"], "Bearer");
+        assert_eq!(exchange(&server, AWAY, &good, OTHER).send().await.unwrap().status(), 401);
+        answer["access_token"].as_str().unwrap().to_owned()
+    };
+    // Kept across a restart, and still a token there.
+    let server = zerux_server::start(options(dir.path())).await.unwrap();
+    server.remote.set(true).await.unwrap();
+    let base = format!("http://127.0.0.1:{}", server.port);
+    let page = |call: RequestBuilder| call.header("host", AWAY).header("origin", OTHER);
+
+    let asked = page(Client::new().request(reqwest::Method::OPTIONS, format!("{base}/api/orchestration/shell"))).header("access-control-request-headers", "authorization,b3").send().await.unwrap();
+    assert_eq!((asked.status().as_u16(), asked.headers()["access-control-allow-headers"].to_str().unwrap()), (204, "authorization,b3"));
+    assert!(page(Client::new().get(format!("{base}/.well-known/zerux/environment"))).send().await.unwrap().status().is_success());
+    // The cookie of the browser is no use from there, alone or beside a wrong token.
+    let phone = pair(&server, &sign_in(&server).await).await;
+    let shell = || page(Client::new().get(format!("{base}/api/orchestration/shell")));
+    assert_eq!(shell().header("cookie", &phone).send().await.unwrap().status(), 403);
+    assert_eq!(shell().header("cookie", &phone).bearer_auth("wrong").send().await.unwrap().status(), 401);
+    assert_eq!(shell().bearer_auth(&token).send().await.unwrap().status(), 200);
+    let tools = Client::new().post(format!("{base}/mcp")).header("origin", OTHER).bearer_auth(&token).json(&json!({})).send().await.unwrap();
+    assert_eq!(tools.status(), 403);
+
+    let ticket = async |token: &str| page(Client::new().post(format!("{base}/api/auth/websocket-ticket/rpc"))).bearer_auth(token).send().await.unwrap();
+    assert_eq!(ticket("wrong").await.status(), 401);
+    let made: Value = ticket(&token).await.json().await.unwrap();
+    let made = made["ticket"].as_str().unwrap();
+    assert!(by_ticket(&server, "wrong", OTHER).await.is_none());
+    assert!(by_ticket(&server, made, "https://evil.example").await.is_none());
+    let mut held = by_ticket(&server, made, OTHER).await.expect("the ticket opens a socket");
+    assert!(by_ticket(&server, made, OTHER).await.is_none(), "a ticket works once");
+
+    let listed = devices(&mut held).await;
+    let own = listed.iter().find(|device| device["current"] == true).unwrap();
+    assert_eq!((own["client"]["label"].as_str(), own["client"]["os"].as_str(), own["method"].as_str()), (Some("Office PC"), Some("Windows"), Some("bearer-access-token")));
+    let unused: Value = ticket(&token).await.json().await.unwrap();
+    let window = sign_in(&server).await;
+    let revoked = Client::new().post(format!("{base}/api/auth/clients/revoke")).header("cookie", &window).json(&json!({ "sessionId": own["sessionId"] })).send().await.unwrap();
+    assert_eq!(revoked.status(), 200);
+    let ended = tokio::time::timeout(std::time::Duration::from_secs(5), async { while let Some(Ok(_)) = held.next().await {} }).await;
+    assert!(ended.is_ok(), "its socket is closed");
+    assert_eq!(shell().bearer_auth(&token).send().await.unwrap().status(), 401);
+    assert!(by_ticket(&server, unused["ticket"].as_str().unwrap(), OTHER).await.is_none(), "a ticket ends with its session");
+}
+
+#[tokio::test]
+async fn another_computer_waits_for_approval_through_the_own_server() {
+    let dir = tempfile::tempdir().unwrap();
+    let server = zerux_server::start(options(dir.path())).await.unwrap();
+    let window = sign_in(&server).await;
+    server.own_server.set(true, OWN, "zerux@example.com").await.unwrap();
+    tunnel(&server, "connected").await;
+    let answer = tokio::spawn(exchange(&server, OWN, &code(&server, &window).await, OTHER).send());
+    let local = format!("http://127.0.0.1:{}", server.port);
+    let link = loop {
+        let mut ws = socket(&server, &window, &local[7..], &local).await.unwrap();
+        let chunk = call(&mut ws, 91, "subscribeAuthAccess", json!({})).await;
+        let links = chunk["values"][0]["payload"]["pairingLinks"].as_array().unwrap().clone();
+        if let Some(link) = links.into_iter().find(|link| !link["connectDeviceRequest"].is_null()) {
+            break link;
+        }
+        tokio::time::sleep(std::time::Duration::from_millis(20)).await;
+    };
+    assert_eq!((link["connectDeviceRequest"]["client"]["label"].as_str(), link["connectDeviceRequest"]["verificationCode"].as_str()), (Some("Office PC"), Some("4821")));
+    assert!(!answer.is_finished());
+    Client::new().post(format!("{local}/api/auth/pairing-links/revoke")).header("cookie", &window).json(&json!({ "id": link["id"] })).send().await.unwrap();
+    let refused = answer.await.unwrap().unwrap();
+    assert_eq!(refused.status(), 500);
+    assert!(refused.json::<Value>().await.unwrap()["access_token"].is_null());
+}

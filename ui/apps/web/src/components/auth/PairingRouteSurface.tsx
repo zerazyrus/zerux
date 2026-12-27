@@ -9,6 +9,7 @@ import {
   stripPairingTokenFromUrl,
   submitServerAuthCredential,
 } from "../../environments/primary";
+import { makeVerificationCode } from "../../lib/verificationCode";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { StandalonePage, StandalonePageHeader } from "../ui/standalone-page";
@@ -25,10 +26,6 @@ export function PairingPendingSurface() {
     </StandalonePage>
   );
 }
-
-/** Four digits to compare on both screens, so nobody else is approved in this device's place. */
-const makeVerificationCode = () =>
-  String(1000 + (crypto.getRandomValues(new Uint32Array(1))[0]! % 9000));
 
 const APPROVAL_HINT_DELAY_MS = 800;
 

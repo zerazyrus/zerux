@@ -21,6 +21,7 @@ mod worktree_setup;
 mod acp;
 mod claude;
 mod codex;
+mod connections;
 mod command_output;
 mod defaults;
 mod diagnostics;
@@ -97,6 +98,7 @@ pub use agent::login_path;
 pub use app_tools::Shell;
 pub use app_tools::browser::{Answer, Browser, Ran};
 pub use auth::Auth;
+pub use connections::Connections;
 pub use environment::Environment;
 pub use own_server::OwnServer;
 pub use remote::Remote;
@@ -126,6 +128,8 @@ pub struct Server {
     /// Lets the user's other devices in.
     pub remote: Arc<Remote>,
     pub own_server: Arc<OwnServer>,
+    /// The other computers whose Zerux the window uses.
+    pub connections: Connections,
     /// Takes the desktop shell's browser, which gives the agents its tools.
     pub browser: Shell,
 }
@@ -175,6 +179,7 @@ pub async fn start(options: Options) -> io::Result<Server> {
     let listener = bind(&options.data_dir.join("port")).await?;
     let port = listener.local_addr()?.port();
     let environment = Environment::load(&options.data_dir)?;
+    let connections = Connections::new(&options.data_dir, &environment.id);
     let store = store::Store::open(&options.data_dir.join("zerux.sqlite")).map_err(io::Error::other)?;
     let auth = Arc::new(Auth::load(port, &store).map_err(io::Error::other)?);
     let remote = Arc::new(Remote::new(Arc::clone(&auth), &options.data_dir, options.tailscale.clone()));
@@ -220,7 +225,7 @@ pub async fn start(options: Options) -> io::Result<Server> {
     });
     tokio::spawn(Arc::clone(&remote).resume());
     own_server.start();
-    Ok(Server { port, auth, remote, own_server, browser })
+    Ok(Server { port, auth, remote, own_server, connections, browser })
 }
 
 /// Reuses the port of the last run when it is free, else takes a new one and remembers it.
@@ -255,6 +260,8 @@ fn router(state: Arc<State>) -> Router {
     Router::new()
         .route("/api/auth/session", get(auth::session))
         .route("/api/auth/browser-session", post(auth::browser_session))
+        .route("/oauth/token", post(auth::token))
+        .route("/api/auth/websocket-ticket/{purpose}", post(auth::ticket))
         .route("/api/auth/pairing-token", post(auth::create_pairing))
         .route("/api/auth/pairing-links/revoke", post(auth::revoke_pairing))
         .route("/api/auth/connect-devices/approve", post(auth::approve))

@@ -27,7 +27,7 @@
    "keepAwakeWhileAgentsWork": true,
    "requireConnectDeviceApproval": false,
    "enableAgentBrowserAccess": true,
-   "enablePreviewTunnel": true,
+   "enablePreviewTunnel": false,
    "projectAgentBrowserAccessOverrides": {},
    "defaultAutoPull": false,
    "defaultProjectScripts": [],
@@ -191,7 +191,7 @@
    "mcpServers",
    "disabledSkills"
   ],
-  "digest": "2a85f1df5fb7e66e"
+  "digest": "6178482ad2c361d5"
  },
  "keybindings": {
   "maxCount": 256,

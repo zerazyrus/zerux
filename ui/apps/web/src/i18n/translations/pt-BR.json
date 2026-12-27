@@ -5720,6 +5720,16 @@
     ],
     ", outra máquina. Adicione-a como um ambiente próprio."
   ],
+  "433527daf26be6c9": [
+    "O Zerux não respondeu em ",
+    [
+      "host"
+    ],
+    ". Confira o endereço e se o Zerux está aberto naquele computador com o acesso de outros dispositivos ativado."
+  ],
+  "44f4cd9c25d4369a": "Esse link é deste computador. Crie um no outro.",
+  "1017c7b83b7cfb44": "O outro computador não aprovou este. Crie um novo código de pareamento lá.",
+  "b4720ddc8b679fc1": "Este código de pareamento está errado ou já foi usado. Crie um novo lá.",
   "d6df9705e777b94f": "Só é possível parear diretamente um endereço encontrado pelo Zerux Connect.",
   "9e0bfb0117e752dd": "A URL do ambiente é inválida.",
   "78b74c9039fcde9a": "Só é possível editar ambientes bearer salvos.",
@@ -5759,12 +5769,12 @@
   "9dbe8b76006179c9": "Falha na conexão",
   "d6cc08524015978e": "Aguardando aprovação",
   "1519e7e4a83d00bb": "Falha ao conectar. Reconectando...",
-  "d1e6755c9ba29266": [
-    "Esse endereço afirma ser ",
+  "6562778a2c109c49": [
+    "Esse endereço diz ser ",
     [
       "host"
     ],
-    ", que já está salvo. Adicione-o como uma rota nas configurações desse ambiente."
+    ", que já está salvo. Remova-o primeiro para usar este endereço."
   ],
   "dbd54874f8c4c135": "A ordem das rotas precisa listar cada rota salva uma vez.",
   "35ae3cbd471897be": [
@@ -17740,6 +17750,34 @@
   "9c6f5ea8d239c0b5": "O fork foi criado, mas os dados da thread não chegaram a este cliente. Reconecte e tente abri-la pela barra lateral.",
   "073385b60f0e5c2c": "Os limites de uso não estão disponíveis para este provedor",
   "2972f2817ea47c52": "Conectando…",
+  "80097b4e46216233": "A versão do Zerux dele não combina com esta",
+  "1e3957ef9a583c90": "Outros computadores",
+  "3e86187c53cdb039": "Trabalhe com as threads de outro computador nesta janela. Naquele computador, ative uma das opções abaixo e escolha Parear um dispositivo.",
+  "b867904ae4391824": [
+    "Não foi possível alterar ",
+    [
+      "computer"
+    ]
+  ],
+  "c473f964f3e7b04f": [
+    "Remover ",
+    [
+      "computer"
+    ],
+    " deste computador?\nAs threads continuam lá. Para vê-las aqui de novo, será preciso parear outra vez."
+  ],
+  "2b2a670d42a82cb0": "Desativado",
+  "bc3c6d7e871aec97": [
+    "Usar ",
+    [
+      "computer"
+    ]
+  ],
+  "4088988687df4553": "Adicionar um computador",
+  "e81cadcb2d949262": "Cole o link que Parear um dispositivo mostra no outro computador, ou digite o endereço e o código dele.",
+  "ea87b8c466ac6fe5": "Link ou endereço",
+  "7ebb23e6bf9b19e8": "Código de pareamento",
+  "616d605d77fb3d84": "Se o outro computador perguntar, aprove lá. Ele mostra o mesmo número:",
   "2b1b1c6741d8fcfd": "Acesse o Zerux no seu próprio domínio, sem instalar nada no outro dispositivo. O Zerux mantém um túnel SSH aberto até o seu servidor. Quem controla esse servidor poderia controlar este computador por ele, então use apenas um em que você confia.",
   "60d8d304f79c4652": "Acesso pelo seu próprio servidor",
   "63b50ce63b8e560b": "Copiar comando da chave",
@@ -19049,6 +19087,7 @@
   "a15d8f497c773044": "Não foi possível encontrar o endereço DNS",
   "e56ce431ecd565b8": "Conexão recusada",
   "eda8db4e1c5c3623": "Não foi possível acessar esta porta no ambiente",
+  "86deff0fbe40b27d": "Este endereço é do outro computador e não pode ser acessado daqui",
   "745e5f986ecdbf3d": "A conexão foi redefinida",
   "97ba8746cc9e95ad": "A conexão foi fechada",
   "aa2bccb8210fafaa": "A conexão atingiu o tempo limite",
@@ -20269,6 +20308,7 @@
   ],
   "34a4d531a6169028": "Recusar",
   "772fd689e339f971": "Parear um dispositivo",
+  "be8c3a940b3fee13": "Em outro computador, use o link ou digite este endereço e este código:",
   "faea8cca4b85355b": "Remover todos os outros",
   "415be9664d98e332": "Este dispositivo",
   "2f712bd044f73b7d": "Verificando ambientes…",
@@ -25028,6 +25068,8 @@
   "415cc4ee0699084f": "substituir commit gerado solicitação de alteração pr títulos descrições branch bookmark",
   "7d9e001cc8f3d404": "comandos scripts setup executar servidor dev checkout worktree zerux.json importar",
   "fa837fdbe5649031": "pastas rastreadas multi repo workspace code-workspace reescanear adicionar pasta",
+  "7c68389f24f9cb06": "Computadores nesta janela",
+  "89b73ef43429f139": "adicionar outro computador mac windows linux remoto máquina threads parear link",
   "15ea68cbc4274a38": "celular telefone iphone android acesso remoto rede https outro computador",
   "3e52ebcbf0ef9511": "telefone celular acesso remoto ssh túnel vps domínio nginx proxy reverso servidor próprio",
   "a94d740d36b9d718": "celular telefone código qr link conectar remover revogar sair sessões",

@@ -102,6 +102,7 @@ pub trait Events {
     fn changed(&self);
     fn started(&self);
     fn committed(&self);
+    fn refuses(&self, url: &Url, whole_tab: bool) -> bool;
     fn failed(&self, error: &NSError);
     fn crashed(&self);
     fn message(&self, body: &str);
@@ -423,6 +424,10 @@ impl Delegate {
             return WKNavigationActionPolicy::Download;
         }
         let Some(url) = url.and_then(|url| Url::parse(&url.to_string()).ok()) else { return WKNavigationActionPolicy::Allow };
+        let whole_tab = unsafe { action.targetFrame().is_some_and(|frame| frame.isMainFrame()) };
+        if self.ivars().tab.as_ref().is_some_and(|tab| tab.refuses(&url, whole_tab)) {
+            return WKNavigationActionPolicy::Cancel;
+        }
         match url.scheme() {
             "http" | "https" if link && own_window && keys.contains(NSEventModifierFlags::Command) && self.ivars().tab.is_some() => {
                 self.tab(|tab| tab.open_link(&url, !keys.contains(NSEventModifierFlags::Shift)));

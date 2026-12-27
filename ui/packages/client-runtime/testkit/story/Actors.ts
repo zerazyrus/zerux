@@ -311,6 +311,7 @@ export const Client = {
       readonly pairingUrl?: string;
       readonly pairingCode?: string;
       readonly expectedEnvironmentId?: EnvironmentId;
+      readonly expectRefusal?: boolean;
     },
   ): StoryStep {
     return doStep(`pair with ${ref.environmentId}`, (state) =>
@@ -327,7 +328,7 @@ export const Client = {
             ? {}
             : { expectedEnvironmentId: options.expectedEnvironmentId }),
         })
-        .pipe(Effect.asVoid),
+        .pipe(options?.expectRefusal === true ? Effect.flip : Effect.asVoid, Effect.asVoid),
     );
   },
 

@@ -5718,6 +5718,16 @@
     ],
     ", en annan dator. Lägg till den som en egen miljö i stället."
   ],
+  "433527daf26be6c9": [
+    "Zerux svarade inte på ",
+    [
+      "host"
+    ],
+    ". Kontrollera adressen och att Zerux är öppet på den datorn med åtkomst från andra enheter påslagen."
+  ],
+  "44f4cd9c25d4369a": "Den länken gäller den här datorn. Skapa en på den andra.",
+  "1017c7b83b7cfb44": "Den andra datorn godkände inte den här. Skapa en ny parkopplingskod där.",
+  "b4720ddc8b679fc1": "Parkopplingskoden är fel eller har redan använts. Skapa en ny där.",
   "d6df9705e777b94f": "Bara en adress som Zerux Connect hittat kan parkopplas direkt.",
   "9e0bfb0117e752dd": "Miljöns URL är ogiltig.",
   "78b74c9039fcde9a": "Bara sparade bearer-miljöer kan redigeras.",
@@ -5757,12 +5767,12 @@
   "9dbe8b76006179c9": "Anslutningen misslyckades",
   "d6cc08524015978e": "Väntar på godkännande",
   "1519e7e4a83d00bb": "Det gick inte att ansluta. Återansluter...",
-  "d1e6755c9ba29266": [
-    "Den adressen påstår sig vara ",
+  "6562778a2c109c49": [
+    "Adressen uppger sig vara ",
     [
       "host"
     ],
-    ", som redan är sparad. Lägg till den som en rutt från den miljöns inställningar i stället."
+    ", som redan är sparad. Ta bort den först för att använda adressen."
   ],
   "dbd54874f8c4c135": "Ruttordningen måste ta med varje sparad rutt en gång.",
   "35ae3cbd471897be": [
@@ -17765,6 +17775,34 @@
   "9c6f5ea8d239c0b5": "Forken skapades, men dess tråddata nådde inte den här klienten. Återanslut och försök öppna den från sidofältet.",
   "073385b60f0e5c2c": "Användningsgränser är inte tillgängliga för den här leverantören",
   "2972f2817ea47c52": "Ansluter…",
+  "80097b4e46216233": "Dess version av Zerux passar inte den här",
+  "1e3957ef9a583c90": "Andra datorer",
+  "3e86187c53cdb039": "Arbeta med en annan dators trådar i det här fönstret. Slå på ett av sätten nedan på den datorn och välj sedan Parkoppla en enhet.",
+  "b867904ae4391824": [
+    "Det gick inte att ändra ",
+    [
+      "computer"
+    ]
+  ],
+  "c473f964f3e7b04f": [
+    "Ta bort ",
+    [
+      "computer"
+    ],
+    " från den här datorn?\nTrådarna finns kvar där. För att se dem här igen måste du parkoppla på nytt."
+  ],
+  "2b2a670d42a82cb0": "Avstängd",
+  "bc3c6d7e871aec97": [
+    "Använd ",
+    [
+      "computer"
+    ]
+  ],
+  "4088988687df4553": "Lägg till en dator",
+  "e81cadcb2d949262": "Klistra in länken som Parkoppla en enhet visar på den andra datorn, eller skriv dess adress och kod.",
+  "ea87b8c466ac6fe5": "Länk eller adress",
+  "7ebb23e6bf9b19e8": "Parkopplingskod",
+  "616d605d77fb3d84": "Om den andra datorn frågar, godkänn där. Den visar samma nummer:",
   "2b1b1c6741d8fcfd": "Nå Zerux på din egen domän utan att installera något på den andra enheten. Zerux håller en SSH-tunnel till din server öppen. Den som styr servern skulle kunna styra den här datorn genom den, så använd bara en du litar på.",
   "60d8d304f79c4652": "Åtkomst via din egen server",
   "63b50ce63b8e560b": "Kopiera nyckelkommando",
@@ -19077,6 +19115,7 @@
   "a15d8f497c773044": "DNS-adressen kunde inte hittas",
   "e56ce431ecd565b8": "Anslutningen nekades",
   "eda8db4e1c5c3623": "Det gick inte att nå den här porten i miljön",
+  "86deff0fbe40b27d": "Adressen hör till den andra datorn och kan inte nås härifrån",
   "745e5f986ecdbf3d": "Anslutningen återställdes",
   "97ba8746cc9e95ad": "Anslutningen stängdes",
   "aa2bccb8210fafaa": "Anslutningen fick timeout",
@@ -20289,6 +20328,7 @@
   ],
   "34a4d531a6169028": "Neka",
   "772fd689e339f971": "Parkoppla en enhet",
+  "be8c3a940b3fee13": "På en annan dator: använd länken, eller skriv den här adressen och koden:",
   "faea8cca4b85355b": "Ta bort alla andra",
   "415be9664d98e332": "Den här enheten",
   "2f712bd044f73b7d": "Kontrollerar miljöer…",
@@ -25058,6 +25098,8 @@
   "415cc4ee0699084f": "åsidosätt genererade commit ändringsbegäran pr titlar beskrivningar gren bokmärke",
   "7d9e001cc8f3d404": "kommandon skript konfiguration kör dev-server utcheckning worktree zerux.json importera",
   "fa837fdbe5649031": "spårade mappar multi repo arbetsyta code-workspace skanna om lägg till mapp",
+  "7c68389f24f9cb06": "Datorer i det här fönstret",
+  "89b73ef43429f139": "lägg till annan dator mac windows linux fjärr maskin trådar parkoppla länk",
   "15ea68cbc4274a38": "telefon mobil iphone android fjärråtkomst nätverk https annan dator",
   "3e52ebcbf0ef9511": "telefon mobil fjärråtkomst ssh tunnel vps domän nginx omvänd proxy egen server",
   "a94d740d36b9d718": "telefon mobil qr-kod länk anslut ta bort återkalla logga ut sessioner",

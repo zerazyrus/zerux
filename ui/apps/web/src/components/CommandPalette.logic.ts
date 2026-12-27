@@ -890,6 +890,7 @@ export interface AddProjectEnvironmentOption {
   readonly pinned?: boolean;
   readonly isConnected: boolean;
   readonly status: string;
+  readonly displayUrl: string | null;
 }
 
 export type AddProjectCloneFlow =

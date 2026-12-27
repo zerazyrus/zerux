@@ -159,6 +159,11 @@
           throw new Error(String(error));
         }),
     },
+    getConnectionCatalog: () => invoke("connections_get"),
+    setConnectionCatalog: (document) =>
+      invoke("connections_set", { document }).catch((error) => {
+        throw new Error(String(error));
+      }),
     getAdvertisedEndpoints: resolved([]),
     getWslState: resolved({
       enabled: false,

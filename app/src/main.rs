@@ -126,6 +126,8 @@ macro_rules! handler {
             desktop::remote_set,
             desktop::own_server_state,
             desktop::own_server_set,
+            desktop::connections_get,
+            desktop::connections_set,
             $($own)*
         ]
     };

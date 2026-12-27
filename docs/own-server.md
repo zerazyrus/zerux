@@ -69,7 +69,7 @@ server {
     proxy_read_timeout 3600s;
     proxy_send_timeout 3600s;
 
-    location = /api/auth/browser-session {
+    location ~ ^/(api/auth/browser-session|oauth/token)$ {
         limit_req zone=zerux_auth burst=10 nodelay;
         limit_req_status 429;
         proxy_pass http://unix:/run/zerux/zerux.example.com.sock;

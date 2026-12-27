@@ -66,6 +66,10 @@ export interface PairingConnectionInput {
   readonly host?: string;
   readonly pairingCode?: string;
   readonly expectedEnvironmentId?: EnvironmentId;
+  /** The number to compare on both screens where the host asks its user to approve. */
+  readonly verificationCode?: string;
+  /** What the host lists this device as, in place of the app's name. */
+  readonly clientLabel?: string;
 }
 
 export interface SshConnectionInput {
@@ -154,7 +158,18 @@ const preparePairingRegistration = Effect.fn(
   const presentation = yield* ClientCapabilities.ClientPresentation;
   const descriptor = yield* fetchRemoteEnvironmentDescriptor({
     httpBaseUrl: target.httpBaseUrl,
-  }).pipe(Effect.mapError(mapRemoteEnvironmentError));
+  }).pipe(
+    Effect.mapError((error) => {
+      const mapped = mapRemoteEnvironmentError(error);
+      if (mapped._tag !== "ConnectionTransientError") return mapped;
+      return new ConnectionTransientError({
+        reason: mapped.reason,
+        ...translatableDetail(
+          msg`Zerux did not answer at ${{ host: new URL(target.httpBaseUrl).host }}. Check the address, and that Zerux is open on that computer with access from other devices turned on.`,
+        ),
+      });
+    }),
+  );
   // Checked before redeeming the one-time code, so a wrong link is not spent.
   if (
     input.expectedEnvironmentId !== undefined &&
@@ -180,6 +195,13 @@ const preparePairingRegistration = Effect.fn(
   // The registry checks again under its lease; this early check keeps a refused code unspent.
   if (input.expectedEnvironmentId === undefined) {
     const registry = yield* EnvironmentRegistry.EnvironmentRegistry;
+    const saved = (yield* SubscriptionRef.get(registry.entries)).get(descriptor.environmentId);
+    if (saved?.target._tag === "PrimaryConnectionTarget") {
+      return yield* new ConnectionBlockedError({
+        reason: "configuration",
+        ...translatableDetail(msg("That link is for this computer. Make one on the other one.")),
+      });
+    }
     yield* registry.assertKnownAddress({ ...route, profile: Option.some(route.profile) });
   }
   const compatibilityError = orchestrationProtocolCompatibilityError(descriptor);
@@ -224,8 +246,28 @@ const preparePairingRegistration = Effect.fn(
   const access = yield* bootstrapRemoteBearerSession({
     httpBaseUrl: target.httpBaseUrl,
     credential: target.credential,
-    clientMetadata: presentation.metadata,
-  }).pipe(Effect.mapError(mapRemoteEnvironmentError));
+    clientMetadata: {
+      ...presentation.metadata,
+      ...(input.clientLabel ? { label: input.clientLabel } : {}),
+    },
+    ...(input.verificationCode ? { verificationCode: input.verificationCode } : {}),
+  }).pipe(
+    Effect.mapError((error) => {
+      const refusal =
+        error._tag === "EnvironmentInternalError" &&
+        error.reason === "connect_device_approve_failed"
+          ? msg("The other computer did not approve this one. Make a new pairing code there.")
+          : error._tag === "EnvironmentAuthInvalidError" && error.reason === "invalid_credential"
+            ? msg("This pairing code is wrong or was used already. Make a new one there.")
+            : null;
+      return refusal === null
+        ? mapRemoteEnvironmentError(error)
+        : new ConnectionBlockedError({
+            reason: "authentication",
+            ...translatableDetail(refusal),
+          });
+    }),
+  );
 
   return new BearerConnectionRegistration({
     ...route,

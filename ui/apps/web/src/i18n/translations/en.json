@@ -5713,6 +5713,16 @@
     ],
     ", a different machine. Add it as its own environment instead."
   ],
+  "433527daf26be6c9": [
+    "Zerux did not answer at ",
+    [
+      "host"
+    ],
+    ". Check the address, and that Zerux is open on that computer with access from other devices turned on."
+  ],
+  "44f4cd9c25d4369a": "That link is for this computer. Make one on the other one.",
+  "1017c7b83b7cfb44": "The other computer did not approve this one. Make a new pairing code there.",
+  "b4720ddc8b679fc1": "This pairing code is wrong or was used already. Make a new one there.",
   "d6df9705e777b94f": "Only an address Zerux Connect found can be paired directly.",
   "9e0bfb0117e752dd": "The environment URL is invalid.",
   "78b74c9039fcde9a": "Only saved bearer environments can be edited.",
@@ -5752,12 +5762,12 @@
   "9dbe8b76006179c9": "Connection failed",
   "d6cc08524015978e": "Waiting for approval",
   "1519e7e4a83d00bb": "Failed to connect. Reconnecting...",
-  "d1e6755c9ba29266": [
+  "6562778a2c109c49": [
     "That address claims to be ",
     [
       "host"
     ],
-    ", which is already saved. Add it as a route from that environment's settings instead."
+    ", which is already saved. Remove that one first to use this address."
   ],
   "dbd54874f8c4c135": "The route order must list every saved route once.",
   "35ae3cbd471897be": [
@@ -17778,6 +17788,34 @@
   "9c6f5ea8d239c0b5": "The fork was created, but its thread data did not reach this client. Reconnect and try opening it from the sidebar.",
   "073385b60f0e5c2c": "Usage limits are unavailable for this provider",
   "2972f2817ea47c52": "Connecting…",
+  "80097b4e46216233": "Its version of Zerux does not match this one",
+  "1e3957ef9a583c90": "Other computers",
+  "3e86187c53cdb039": "Work with the threads of another computer in this window. On that computer, turn on one of the ways below, then choose Pair a device.",
+  "b867904ae4391824": [
+    "Could not change ",
+    [
+      "computer"
+    ]
+  ],
+  "c473f964f3e7b04f": [
+    "Remove ",
+    [
+      "computer"
+    ],
+    " from this computer?\nIts threads stay there. To see them here again you have to pair again."
+  ],
+  "2b2a670d42a82cb0": "Turned off",
+  "bc3c6d7e871aec97": [
+    "Use ",
+    [
+      "computer"
+    ]
+  ],
+  "4088988687df4553": "Add a computer",
+  "e81cadcb2d949262": "Paste the link that Pair a device shows on the other computer, or type its address and code.",
+  "ea87b8c466ac6fe5": "Link or address",
+  "7ebb23e6bf9b19e8": "Pairing code",
+  "616d605d77fb3d84": "If the other computer asks, approve there. It shows the same number:",
   "2b1b1c6741d8fcfd": "Reach Zerux at your own domain, with nothing to install on the other device. Zerux keeps an SSH tunnel to your server open. Whoever controls that server could control this computer through it, so use only one you trust.",
   "60d8d304f79c4652": "Access through your own server",
   "63b50ce63b8e560b": "Copy key command",
@@ -19092,6 +19130,7 @@
   "a15d8f497c773044": "DNS address could not be found",
   "e56ce431ecd565b8": "Connection refused",
   "eda8db4e1c5c3623": "Could not reach this port on the environment",
+  "86deff0fbe40b27d": "This address belongs to the other computer, which is not reachable here",
   "745e5f986ecdbf3d": "Connection was reset",
   "97ba8746cc9e95ad": "Connection was closed",
   "aa2bccb8210fafaa": "Connection timed out",
@@ -20314,6 +20353,7 @@
   ],
   "34a4d531a6169028": "Refuse",
   "772fd689e339f971": "Pair a device",
+  "be8c3a940b3fee13": "On another computer, use the link, or type this address and code:",
   "faea8cca4b85355b": "Remove all others",
   "415be9664d98e332": "This device",
   "2f712bd044f73b7d": "Checking environments…",
@@ -25086,6 +25126,8 @@
   "415cc4ee0699084f": "override generated commit change request pr titles descriptions branch bookmark",
   "7d9e001cc8f3d404": "commands scripts setup run dev server checkout worktree zerux.json import",
   "fa837fdbe5649031": "tracked folders multi repo workspace code-workspace rescan add folder",
+  "7c68389f24f9cb06": "Computers in this window",
+  "89b73ef43429f139": "add another computer mac windows linux remote machine threads pair link",
   "15ea68cbc4274a38": "phone mobile iphone android remote access network https other computer",
   "3e52ebcbf0ef9511": "phone remote access ssh tunnel vps domain nginx reverse proxy",
   "a94d740d36b9d718": "phone mobile qr code link connect remove revoke sign out sessions",

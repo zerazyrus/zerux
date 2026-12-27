@@ -39,6 +39,7 @@ import {
 import { QRCodeSvg } from "../ui/qr-code";
 import { Switch } from "../ui/switch";
 import { toastManager } from "../ui/toast";
+import { OtherComputersSettings } from "./OtherComputersSettings";
 import { OwnServerSettings } from "./OwnServerSettings";
 import { SettingsPageContainer, SettingsRow, SettingsSection } from "./settingsLayout";
 import { useSearchableSetting } from "./settingsSearch";
@@ -91,6 +92,7 @@ function DevicesSettings({ environmentId }: { readonly environmentId: Environmen
 
   return (
     <SettingsPageContainer>
+      {hasDesktop("setConnectionCatalog") ? <OtherComputersSettings /> : null}
       <SettingsSection id="remote-access" title={gt`Access from other devices`}>
         {canSwitch ? (
           <SettingsRow
@@ -258,7 +260,7 @@ function PairButton({
                   : gt`Scan this with the Zerux app or the camera of your phone. The code works once, for 10 minutes.`}
             </DialogDescription>
           </DialogHeader>
-          <DialogPanel className="flex justify-center">
+          <DialogPanel className="flex flex-col items-center gap-3">
             {device ? (
               <CheckIcon aria-hidden className="size-12 text-success-foreground" />
             ) : waiting ? (
@@ -266,13 +268,23 @@ function PairButton({
                 {waiting.connectDeviceRequest?.verificationCode}
               </span>
             ) : (
-              <QRCodeSvg
-                value={link}
-                size={232}
-                level="M"
-                marginSize={3}
-                title={gt`Pairing code`}
-              />
+              <>
+                <QRCodeSvg
+                  value={link}
+                  size={232}
+                  level="M"
+                  marginSize={3}
+                  title={gt`Pairing code`}
+                />
+                <p className="text-center text-xs text-muted-foreground">
+                  <T>On another computer, use the link, or type this address and code:</T>
+                </p>
+                <p className="select-text text-center font-mono text-sm">
+                  {address?.replace(/^https:\/\//, "")}
+                  <br />
+                  {pairing?.credential.credential}
+                </p>
+              </>
             )}
           </DialogPanel>
           <DialogFooter>

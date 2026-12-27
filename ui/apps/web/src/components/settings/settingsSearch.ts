@@ -1212,6 +1212,13 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("tracked folders multi repo workspace code-workspace rescan add folder")],
   },
   {
+    id: "devices-other-computers",
+    title: msg("Computers in this window"),
+    to: "/settings/devices",
+    searchTerms: [msg("add another computer mac windows linux remote machine threads pair link")],
+    desktop: "setConnectionCatalog",
+  },
+  {
     id: "devices-tailscale",
     title: msg("Access through Tailscale"),
     to: "/settings/devices",

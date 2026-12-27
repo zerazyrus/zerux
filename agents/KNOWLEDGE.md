@@ -13,6 +13,9 @@
 - Server luôn chỉ nghe loopback; `tailscale serve` nhận HTTPS rồi chuyển vào. Không dùng cổng đang bật Funnel, không lấy cổng người dùng đang phục vụ thứ khác; cổng đã lấy ghi ở `remote-port` để lần mở sau bật lại và tắt đúng cổng.
 - Bật/tắt chỉ từ vỏ app (lệnh Tauri `remote_set`), điện thoại không tự mở được. Mọi phiên có đủ quyền.
 - Thiết bị ghép lưu trong bảng `device_sessions` dạng băm, gia hạn 30 ngày khi còn dùng. Phiên của cửa sổ trên máy chỉ ở bộ nhớ và không gỡ được, vì mỗi lần mở app có mã mới.
+- Nhiều máy trong một cửa sổ: trang của Zerux máy khác có origin `http://127.0.0.1:<cổng>`, nên `Auth::admits` chỉ cho origin loopback vào, chỉ bằng token, vé hoặc link có chữ ký; cookie bị gỡ khỏi yêu cầu đó, trang internet luôn bị từ chối. Token mở socket bằng vé dùng một lần, sống 60 giây.
+- Danh sách máy khác: `connections.rs` để token trong keyring của hệ điều hành, phần còn lại ở `connections.json`. Không khai `accessTokenRenewal`/`sessionKeyPairing`, nên giao diện dùng Bearer thường, không DPoP.
+- `localhost` trong thread của máy khác không phải localhost máy này: vỏ macOS chặn (phân vùng có đuôi `|elsewhere`, `preview.rs`), và `enablePreviewTunnel` mặc định tắt vì server chưa có đường hầm.
 - Cookie trên loopback mang số cổng trong tên (trình duyệt dùng chung cookie giữa các cổng); qua Tailscale tên cố định, để server đổi cổng thì điện thoại vẫn đăng nhập.
 - Server riêng (`own_server.rs`): `ssh -R /run/zerux/<tên miền>.sock:127.0.0.1:<cổng>`, socket nằm trong thư mục chỉ nginx vào được. "Connected" đọc từ dòng `remote forward success` của `ssh -v`. Chết theo Zerux: Unix qua ống stdin của `sh` bọc ngoài, Windows qua job `KILL_ON_JOB_CLOSE`.
 - sshd từ chối cả socket nếu `AllowTcpForwarding no` hay có `PermitListen`: phải để `AllowTcpForwarding remote` (triệu chứng: `port forwarding refused`).

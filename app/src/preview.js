@@ -250,15 +250,16 @@ const installPreview = ({ invoke, on, zoom }) => {
     openDevTools: (tabId) => tab(tabId, "devTools"),
     clearCookies: (_environment, profileId) => invoke("preview_clear", { partition: partition(profileId), cache: false }),
     clearCache: (_environment, profileId) => invoke("preview_clear", { partition: partition(profileId), cache: true }),
-    getPreviewConfig: (_environment, profileId) =>
-      Promise.resolve({ partition: partition(profileId), webPreferences: "", preloadUrl: "zerux:guest" }),
-    // The server is on this computer, so its ports need no tunnel and no forwarding.
+    // `ELSEWHERE` in preview.rs: the thread is on another computer, whose localhost is not this one's.
+    getPreviewConfig: (_environment, profileId, elsewhere) =>
+      Promise.resolve({ partition: partition(profileId) + (elsewhere ? "|elsewhere" : ""), webPreferences: "", preloadUrl: "zerux:guest" }),
+    // Ports of this computer need no tunnel; those of another one cannot be reached yet.
     onTunnelAccessRequest: noSubscription,
     resolveTunnelAccess: nothing,
-    forwardPort: () => Promise.reject(new Error("This port is already on this computer.")),
+    forwardPort: () => Promise.reject(new Error("This port cannot be reached from here.")),
     stopPortForward: nothing,
     listPortForwards: () => Promise.resolve([]),
-    sharesLoopback: () => Promise.resolve(true),
+    sharesLoopback: () => Promise.resolve(false),
     onPortForwards: noSubscription,
     listBrowserImportSources: () => invoke("cookie_sources"),
     importBrowserCookies: ({ sourceId, sourceProfileDirectory, targetProfileId }) =>

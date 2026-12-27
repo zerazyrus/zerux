@@ -9,6 +9,7 @@ mod view;
 
 use std::cell::{Cell, OnceCell, RefCell};
 use std::collections::HashMap;
+use std::net::IpAddr;
 use std::path::{Path, PathBuf};
 use std::ptr::null_mut;
 use std::rc::Rc;
@@ -75,6 +76,8 @@ struct Tab {
     icon: RefCell<Option<Value>>,
     pick: RefCell<Option<oneshot::Sender<Value>>>,
     may_send: Cell<bool>,
+    /// Its thread runs on another computer, whose localhost this one must not stand in for.
+    elsewhere: Cell<bool>,
     /// The options of the running recording.
     recording: RefCell<Option<Value>>,
     /// The window of a tab taken out of the app.
@@ -374,6 +377,8 @@ impl Tab {
 
     fn attach(self: &Rc<Self>, main: MainThreadMarker, url: &str, partition: &str) -> u32 {
         self.detach();
+        let (partition, elsewhere) = partition.strip_suffix(ELSEWHERE).map_or((partition, false), |partition| (partition, true));
+        self.elsewhere.set(elsewhere);
         let number = SHARED.with(|shared| {
             shared.last_number.set(shared.last_number.get() + 1);
             shared.last_number.get()
@@ -479,6 +484,16 @@ impl view::Events for std::rc::Weak<Tab> {
         tab.failure.take();
         tab.committed.set(false);
         tab.publish();
+    }
+
+    /// Whether a page may be shown here. Says why where the tab itself was to show it.
+    fn refuses(&self, url: &Url, whole_tab: bool) -> bool {
+        let Some(tab) = self.upgrade().filter(|tab| tab.elsewhere.get() && is_local(url)) else { return false };
+        if whole_tab {
+            tab.failure.replace(Some(json!({ "kind": "LoadFailed", "url": url.as_str(), "title": "", "code": -109, "description": "ERR_OTHER_COMPUTER" })));
+            tab.publish();
+        }
+        true
     }
 
     fn committed(&self) {
@@ -595,6 +610,16 @@ fn world(main: MainThreadMarker) -> Retained<WKContentWorld> {
     unsafe { WKContentWorld::worldWithName(ns_string!("zerux"), main) }
 }
 
+/// Ends the partition of a tab whose thread runs on another computer; see preview.js.
+const ELSEWHERE: &str = "|elsewhere";
+
+/// Whether the address names the computer it is opened on.
+fn is_local(url: &Url) -> bool {
+    let host = url.host_str().unwrap_or_default();
+    let ip = host.trim_matches(['[', ']']).parse::<IpAddr>();
+    ip.map_or(host == "localhost" || host.ends_with(".localhost"), |ip| ip.is_loopback() || ip.is_unspecified())
+}
+
 /// Cookies and storage of one browser profile. Before macOS 14 all profiles share one store.
 pub fn data_store(main: MainThreadMarker, partition: &str) -> Retained<WKWebsiteDataStore> {
     let id = Uuid::new_v5(&Uuid::NAMESPACE_URL, partition.as_bytes());
@@ -685,6 +710,7 @@ pub fn preview_tab(app: AppHandle, tab_id: String, action: Action) {
             icon: RefCell::default(),
             pick: RefCell::default(),
             may_send: Cell::default(),
+            elsewhere: Cell::default(),
             recording: RefCell::default(),
             panel: RefCell::default(),
             place: RefCell::default(),

@@ -5617,6 +5617,16 @@
     ],
     ", einem anderen Rechner. Füge sie stattdessen als eigene Umgebung hinzu."
   ],
+  "433527daf26be6c9": [
+    "Zerux hat unter ",
+    [
+      "host"
+    ],
+    " nicht geantwortet. Prüfe die Adresse und ob Zerux auf jenem Computer geöffnet und der Zugriff von anderen Geräten eingeschaltet ist."
+  ],
+  "44f4cd9c25d4369a": "Dieser Link gehört zu diesem Computer. Erstelle einen auf dem anderen.",
+  "1017c7b83b7cfb44": "Der andere Computer hat diesen nicht zugelassen. Erstelle dort einen neuen Kopplungscode.",
+  "b4720ddc8b679fc1": "Dieser Kopplungscode ist falsch oder wurde schon benutzt. Erstelle dort einen neuen.",
   "d6df9705e777b94f": "Nur eine Adresse, die Zerux Connect gefunden hat, kann direkt gekoppelt werden.",
   "9e0bfb0117e752dd": "Die URL der Umgebung ist ungültig.",
   "78b74c9039fcde9a": "Nur gespeicherte Bearer-Umgebungen können bearbeitet werden.",
@@ -5656,12 +5666,12 @@
   "9dbe8b76006179c9": "Verbindung fehlgeschlagen",
   "d6cc08524015978e": "Wartet auf Genehmigung",
   "1519e7e4a83d00bb": "Verbindung fehlgeschlagen. Verbinde neu...",
-  "d1e6755c9ba29266": [
+  "6562778a2c109c49": [
     "Diese Adresse gibt sich als ",
     [
       "host"
     ],
-    " aus, das bereits gespeichert ist. Füge sie stattdessen in den Einstellungen dieser Umgebung als Route hinzu."
+    " aus, das bereits gespeichert ist. Entferne es zuerst, um diese Adresse zu verwenden."
   ],
   "dbd54874f8c4c135": "Die Routenreihenfolge muss jede gespeicherte Route genau einmal enthalten.",
   "35ae3cbd471897be": [
@@ -17666,6 +17676,33 @@
   "9c6f5ea8d239c0b5": "Der Fork wurde erstellt, aber seine Thread-Daten haben diesen Client nicht erreicht. Verbinde dich neu und versuche, ihn über die Seitenleiste zu öffnen.",
   "073385b60f0e5c2c": "Nutzungslimits sind für diesen Anbieter nicht verfügbar",
   "2972f2817ea47c52": "Verbinde…",
+  "80097b4e46216233": "Die Zerux-Version dort passt nicht zu dieser",
+  "1e3957ef9a583c90": "Andere Computer",
+  "3e86187c53cdb039": "Arbeite in diesem Fenster mit den Threads eines anderen Computers. Schalte auf jenem Computer einen der Wege unten ein und wähle dann „Gerät koppeln“.",
+  "b867904ae4391824": [
+    [
+      "computer"
+    ],
+    " konnte nicht geändert werden"
+  ],
+  "c473f964f3e7b04f": [
+    [
+      "computer"
+    ],
+    " von diesem Computer entfernen?\nDie Threads bleiben dort. Um sie hier wieder zu sehen, musst du neu koppeln."
+  ],
+  "2b2a670d42a82cb0": "Ausgeschaltet",
+  "bc3c6d7e871aec97": [
+    [
+      "computer"
+    ],
+    " verwenden"
+  ],
+  "4088988687df4553": "Computer hinzufügen",
+  "e81cadcb2d949262": "Füge den Link ein, den „Gerät koppeln“ auf dem anderen Computer zeigt, oder gib Adresse und Code ein.",
+  "ea87b8c466ac6fe5": "Link oder Adresse",
+  "7ebb23e6bf9b19e8": "Kopplungscode",
+  "616d605d77fb3d84": "Falls der andere Computer nachfragt, bestätige dort. Er zeigt dieselbe Zahl:",
   "2b1b1c6741d8fcfd": "Erreiche Zerux unter deiner eigenen Domain, ohne etwas auf dem anderen Gerät zu installieren. Zerux hält einen SSH-Tunnel zu deinem Server offen. Wer diesen Server kontrolliert, könnte darüber diesen Computer steuern. Nutze also nur einen, dem du vertraust.",
   "60d8d304f79c4652": "Zugriff über deinen eigenen Server",
   "63b50ce63b8e560b": "Schlüsselbefehl kopieren",
@@ -18976,6 +19013,7 @@
   "a15d8f497c773044": "DNS-Adresse konnte nicht gefunden werden",
   "e56ce431ecd565b8": "Verbindung abgelehnt",
   "eda8db4e1c5c3623": "Dieser Port war in der Umgebung nicht erreichbar",
+  "86deff0fbe40b27d": "Diese Adresse gehört zum anderen Computer und ist von hier nicht erreichbar",
   "745e5f986ecdbf3d": "Verbindung wurde zurückgesetzt",
   "97ba8746cc9e95ad": "Verbindung wurde geschlossen",
   "aa2bccb8210fafaa": "Zeitüberschreitung der Verbindung",
@@ -20198,6 +20236,7 @@
   ],
   "34a4d531a6169028": "Ablehnen",
   "772fd689e339f971": "Gerät koppeln",
+  "be8c3a940b3fee13": "Verwende auf einem anderen Computer den Link oder gib diese Adresse und diesen Code ein:",
   "faea8cca4b85355b": "Alle anderen entfernen",
   "415be9664d98e332": "Dieses Gerät",
   "2f712bd044f73b7d": "Umgebungen werden geprüft…",
@@ -24971,6 +25010,8 @@
   "415cc4ee0699084f": "überschreiben generiert commit änderungsanfrage pr titel beschreibungen branch bookmark",
   "7d9e001cc8f3d404": "befehle skripte setup ausführen dev-server checkout worktree zerux.json import",
   "fa837fdbe5649031": "verfolgte ordner multi repo arbeitsbereich code-workspace neu scannen ordner hinzufügen",
+  "7c68389f24f9cb06": "Computer in diesem Fenster",
+  "89b73ef43429f139": "weiteren anderen computer hinzufügen mac windows linux entfernt rechner threads koppeln link",
   "15ea68cbc4274a38": "Handy Smartphone iPhone Android Fernzugriff Netzwerk HTTPS anderer Computer",
   "3e52ebcbf0ef9511": "telefon handy fernzugriff ssh tunnel vps domain nginx reverse proxy eigener server",
   "a94d740d36b9d718": "Handy Smartphone QR-Code Link verbinden entfernen widerrufen abmelden Sitzungen",

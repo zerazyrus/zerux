@@ -9135,6 +9135,16 @@
     ],
     ", innej maszyny. Dodaj go zamiast tego jako osobne środowisko."
   ],
+  "433527daf26be6c9": [
+    "Zerux nie odpowiedział pod adresem ",
+    [
+      "host"
+    ],
+    ". Sprawdź adres oraz czy Zerux jest otwarty na tamtym komputerze, a dostęp z innych urządzeń włączony."
+  ],
+  "44f4cd9c25d4369a": "Ten link dotyczy tego komputera. Utwórz go na tym drugim.",
+  "1017c7b83b7cfb44": "Drugi komputer nie zatwierdził tego. Utwórz tam nowy kod parowania.",
+  "b4720ddc8b679fc1": "Ten kod parowania jest błędny lub został już użyty. Utwórz tam nowy.",
   "d6df9705e777b94f": "Bezpośrednio można sparować tylko adres znaleziony przez Zerux Connect.",
   "9e0bfb0117e752dd": "Adres URL środowiska jest nieprawidłowy.",
   "78b74c9039fcde9a": "Edytować można tylko środowiska z zapisanym tokenem bearer.",
@@ -9174,12 +9184,12 @@
   "9dbe8b76006179c9": "Połączenie nie powiodło się",
   "d6cc08524015978e": "Oczekiwanie na zatwierdzenie",
   "1519e7e4a83d00bb": "Nie udało się połączyć. Ponowne łączenie...",
-  "d1e6755c9ba29266": [
+  "6562778a2c109c49": [
     "Ten adres podaje się za ",
     [
       "host"
     ],
-    ", który jest już zapisany. Dodaj go zamiast tego jako trasę z ustawień tego środowiska."
+    ", który jest już zapisany. Najpierw go usuń, aby użyć tego adresu."
   ],
   "dbd54874f8c4c135": "Kolejność tras musi zawierać każdą zapisaną trasę dokładnie raz.",
   "35ae3cbd471897be": [
@@ -22477,6 +22487,34 @@
   "9c6f5ea8d239c0b5": "Fork został utworzony, ale jego dane wątku nie dotarły do tego klienta. Połącz się ponownie i spróbuj otworzyć go z paska bocznego.",
   "073385b60f0e5c2c": "Limity użycia są niedostępne dla tego dostawcy",
   "2972f2817ea47c52": "Łączenie…",
+  "80097b4e46216233": "Wersja Zerux na nim nie pasuje do tej",
+  "1e3957ef9a583c90": "Inne komputery",
+  "3e86187c53cdb039": "Pracuj w tym oknie z wątkami innego komputera. Na tamtym komputerze włącz jeden z poniższych sposobów, a potem wybierz Sparuj urządzenie.",
+  "b867904ae4391824": [
+    "Nie udało się zmienić ",
+    [
+      "computer"
+    ]
+  ],
+  "c473f964f3e7b04f": [
+    "Usunąć ",
+    [
+      "computer"
+    ],
+    " z tego komputera?\nWątki pozostaną tam. Aby znów je tu zobaczyć, trzeba sparować ponownie."
+  ],
+  "2b2a670d42a82cb0": "Wyłączony",
+  "bc3c6d7e871aec97": [
+    "Używaj ",
+    [
+      "computer"
+    ]
+  ],
+  "4088988687df4553": "Dodaj komputer",
+  "e81cadcb2d949262": "Wklej link pokazany przez Sparuj urządzenie na drugim komputerze albo wpisz jego adres i kod.",
+  "ea87b8c466ac6fe5": "Link lub adres",
+  "7ebb23e6bf9b19e8": "Kod parowania",
+  "616d605d77fb3d84": "Jeśli drugi komputer zapyta, zatwierdź tam. Pokazuje ten sam numer:",
   "2b1b1c6741d8fcfd": "Korzystaj z Zerux pod własną domeną, bez instalowania czegokolwiek na drugim urządzeniu. Zerux utrzymuje otwarty tunel SSH do Twojego serwera. Kto kontroluje ten serwer, mógłby przez niego sterować tym komputerem, więc używaj tylko zaufanego.",
   "60d8d304f79c4652": "Dostęp przez własny serwer",
   "63b50ce63b8e560b": "Kopiuj polecenie z kluczem",
@@ -24017,6 +24055,7 @@
   "a15d8f497c773044": "Nie znaleziono adresu DNS",
   "e56ce431ecd565b8": "Połączenie odrzucone",
   "eda8db4e1c5c3623": "Nie można uzyskać dostępu do tego portu w środowisku",
+  "86deff0fbe40b27d": "Ten adres należy do drugiego komputera i nie jest stąd osiągalny",
   "745e5f986ecdbf3d": "Połączenie zostało zresetowane",
   "97ba8746cc9e95ad": "Połączenie zostało zamknięte",
   "aa2bccb8210fafaa": "Przekroczono limit czasu połączenia",
@@ -25372,6 +25411,7 @@
   ],
   "34a4d531a6169028": "Odrzuć",
   "772fd689e339f971": "Sparuj urządzenie",
+  "be8c3a940b3fee13": "Na innym komputerze użyj linku albo wpisz ten adres i kod:",
   "faea8cca4b85355b": "Usuń wszystkie pozostałe",
   "415be9664d98e332": "To urządzenie",
   "2f712bd044f73b7d": "Sprawdzanie środowisk…",
@@ -30418,6 +30458,8 @@
   "415cc4ee0699084f": "nadpisz generowane commit change request pr tytuły opisy gałąź zakładka",
   "7d9e001cc8f3d404": "komendy skrypty konfiguracja uruchom serwer dev checkout worktree zerux.json import",
   "fa837fdbe5649031": "śledzone foldery multi repo obszar roboczy code-workspace przeskanuj ponownie dodaj folder",
+  "7c68389f24f9cb06": "Komputery w tym oknie",
+  "89b73ef43429f139": "dodaj inny komputer mac windows linux zdalny maszyna wątki sparuj link",
   "15ea68cbc4274a38": "telefon komórka iphone android dostęp zdalny sieć https inny komputer",
   "3e52ebcbf0ef9511": "telefon komórka dostęp zdalny ssh tunel vps domena nginx odwrotne proxy własny serwer",
   "a94d740d36b9d718": "telefon komórka kod qr link połącz usuń cofnij wyloguj sesje",

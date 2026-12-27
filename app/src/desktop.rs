@@ -50,6 +50,17 @@ pub async fn own_server_set(server: tauri::State<'_, zerux_server::Server>, enab
     server.own_server.set(enabled, &domain, &address).await
 }
 
+/// What the page keeps about the other computers it uses.
+#[tauri::command]
+pub async fn connections_get(server: tauri::State<'_, zerux_server::Server>) -> Result<Option<String>, String> {
+    server.connections.get().await
+}
+
+#[tauri::command]
+pub async fn connections_set(server: tauri::State<'_, zerux_server::Server>, document: String) -> Result<bool, String> {
+    server.connections.set(&document).await
+}
+
 /// Called from whichever thread the system reports the click on.
 pub fn notification_clicked(app: &AppHandle, tag: String) {
     let handle = app.clone();
