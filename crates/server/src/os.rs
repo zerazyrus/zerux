@@ -210,6 +210,18 @@ mod system {
 
 pub use system::*;
 
+/// Replaces a file in one step with one only the user can read.
+pub fn write_private(path: &Path, bytes: &[u8]) -> io::Result<()> {
+    use std::io::Write;
+    let staged = path.with_extension("tmp");
+    let mut file = private(OpenOptions::new().write(true).create(true).truncate(true)).open(&staged)?;
+    // A file left by a crash keeps its old mode.
+    make_private(&staged)?;
+    file.write_all(bytes)?;
+    file.sync_all()?;
+    std::fs::rename(&staged, path)
+}
+
 /// When the file was last written, in milliseconds since 1970.
 pub fn modified_ms(meta: &Metadata) -> i64 {
     let since = |at: std::time::SystemTime| at.duration_since(std::time::UNIX_EPOCH).ok();

@@ -17643,6 +17643,16 @@
   "9c6f5ea8d239c0b5": "Le fork a été créé, mais les données de son fil ne sont pas parvenues à ce client. Reconnectez-vous et essayez de l’ouvrir depuis la barre latérale.",
   "073385b60f0e5c2c": "Les limites d’utilisation ne sont pas disponibles pour ce fournisseur",
   "2972f2817ea47c52": "Connexion…",
+  "fba8ee17bacc773e": "Sur un ordinateur déjà connecté, ouvrez Réglages > Appareils et approuvez celui-ci. Le même numéro y est affiché.",
+  "7d8abf76f5a00790": "Autoriser mes autres ordinateurs à utiliser celui-ci",
+  "28751f67ed97b20b": "Ils peuvent faire tout ce que vous pouvez faire ici, terminaux compris. Zerux doit rester ouvert et cet ordinateur éveillé.",
+  "afe42db76cb1da4e": "Obtention d’une adresse pour cet ordinateur…",
+  "557ddbedd27aeac7": [
+    "Impossible de se connecter à ",
+    [
+      "computer"
+    ]
+  ],
   "80097b4e46216233": "Sa version de Zerux ne correspond pas à celle-ci",
   "1e3957ef9a583c90": "Autres ordinateurs",
   "3e86187c53cdb039": "Travaillez avec les fils d’un autre ordinateur dans cette fenêtre. Sur cet ordinateur, activez l’un des moyens ci-dessous, puis choisissez Associer un appareil.",
@@ -19969,6 +19979,7 @@
   "a6e25aea263fd7b0": "Zerux télécharge et gère Codex pour vous.",
   "66f98835467ce801": "Finalisation de la connexion...",
   "ba40572040ee5f0f": "Terminez la connexion dans votre navigateur.",
+  "4bc7eab0ea452833": "Se déconnecter sur cet ordinateur ?\nVos autres ordinateurs ne pourront plus utiliser celui-ci via le compte.",
   "ed66a38561f3551f": "Afficher/masquer l’adresse e-mail du compte",
   "b7dfcbdfda54b4e4": "Cliquez pour afficher l’adresse e-mail",
   "7d0ec1fcdf687fe3": "Cliquez pour masquer l’adresse e-mail",
@@ -20143,6 +20154,13 @@
   "1bacb202d38b0b04": "Activez d’abord l’un des accès ci-dessus dans l’app Zerux de cet ordinateur.",
   "c3659d07e98a81eb": "Affiche un code à scanner. Un appareil associé peut faire tout ce que vous pouvez faire ici, terminaux compris.",
   "970430941d52d1ea": "Impossible de répondre à l’appareil",
+  "163ef6bd33975ed2": [
+    "Retirer ",
+    [
+      "computer"
+    ],
+    " de votre compte ?\nIl sera déconnecté et ne pourra plus utiliser vos autres ordinateurs via le compte."
+  ],
   "ff46e58f3a78f21e": "Impossible de créer un code d’association",
   "e904402d645fb1c7": "Appareil associé",
   "ba030a9dc9c91072": [
@@ -20172,6 +20190,9 @@
     ],
     "."
   ],
+  "3a6c5be23886a124": "Dans cette fenêtre",
+  "b700919b0b439148": "En ligne",
+  "d4e6de01ff055362": "En ligne, mais n’autorise pas les autres ordinateurs à l’utiliser",
   "f6f2558f458a9e1f": "Aucun appareil pour l’instant",
   "3d0b25ad0eae4c5e": "Les appareils associés apparaissent ici. Un appareil inutilisé pendant 30 jours doit être associé à nouveau.",
   "3285a72e3c54dfb1": "Appareil inconnu",
@@ -20194,6 +20215,8 @@
       "device"
     ]
   ],
+  "5beeeeaf6cb27bb8": "Se connecter avec Google",
+  "ffc018889feb793d": "Serveur de compte",
   "34a4d531a6169028": "Refuser",
   "772fd689e339f971": "Associer un appareil",
   "be8c3a940b3fee13": "Sur un autre ordinateur, utilisez le lien, ou saisissez cette adresse et ce code :",
@@ -21200,6 +21223,7 @@
   "2ff57f87e8109ebd": "La connexion au fournisseur a échoué. Réessayez.",
   "445d87468187ff0e": "Ce lien de connexion n’est pas une adresse web, il n’a donc pas été ouvert.",
   "fc4d22d805be5987": "Compte",
+  "c64dc02866ef7442": "Connectez-vous avec le même compte Google sur chacun de vos ordinateurs, et ils se trouveront. Un nouvel ordinateur n’entre qu’après votre approbation sur un ordinateur déjà connecté.",
   "50528e41401a698f": "Méthode de connexion",
   "1327f20ad8a52cb1": "Valeur par défaut du fournisseur",
   "21ed11c81a6d836a": "Copier le lien de connexion",
@@ -24956,6 +24980,8 @@
   "415cc4ee0699084f": "remplacer commit généré demande de modification pr titres descriptions branche signet",
   "7d9e001cc8f3d404": "commandes scripts configuration exécuter serveur de dev extraction worktree zerux.json importer",
   "fa837fdbe5649031": "dossiers suivis multi dépôt espace de travail code-workspace réanalyser ajouter dossier",
+  "1f398fa1e728a9eb": "Votre compte",
+  "86b51bd713d523ff": "google connexion déconnexion ordinateurs lier synchroniser compte serveur",
   "7c68389f24f9cb06": "Ordinateurs dans cette fenêtre",
   "89b73ef43429f139": "ajouter un autre ordinateur mac windows linux distant machine fils associer lien",
   "15ea68cbc4274a38": "téléphone mobile iphone android accès à distance réseau https autre ordinateur",

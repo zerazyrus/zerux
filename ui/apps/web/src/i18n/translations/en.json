@@ -17788,6 +17788,16 @@
   "9c6f5ea8d239c0b5": "The fork was created, but its thread data did not reach this client. Reconnect and try opening it from the sidebar.",
   "073385b60f0e5c2c": "Usage limits are unavailable for this provider",
   "2972f2817ea47c52": "Connecting…",
+  "fba8ee17bacc773e": "On a computer that is signed in already, open Settings > Devices and approve this one. It shows the same number.",
+  "7d8abf76f5a00790": "Let my other computers use this one",
+  "28751f67ed97b20b": "They can do everything you can do here, terminals included. Zerux has to stay open, and this computer awake.",
+  "afe42db76cb1da4e": "Getting an address for this computer…",
+  "557ddbedd27aeac7": [
+    "Could not connect to ",
+    [
+      "computer"
+    ]
+  ],
   "80097b4e46216233": "Its version of Zerux does not match this one",
   "1e3957ef9a583c90": "Other computers",
   "3e86187c53cdb039": "Work with the threads of another computer in this window. On that computer, turn on one of the ways below, then choose Pair a device.",
@@ -20126,6 +20136,7 @@
   "a6e25aea263fd7b0": "Zerux downloads and manages Codex for you.",
   "66f98835467ce801": "Finishing sign-in...",
   "ba40572040ee5f0f": "Finish signing in in your browser.",
+  "4bc7eab0ea452833": "Sign out on this computer?\nYour other computers can no longer use this one through the account.",
   "ed66a38561f3551f": "Toggle account email visibility",
   "b7dfcbdfda54b4e4": "Click to reveal email",
   "7d0ec1fcdf687fe3": "Click to hide email",
@@ -20300,6 +20311,13 @@
   "1bacb202d38b0b04": "Turn on one of the ways above in the Zerux app on this computer first.",
   "c3659d07e98a81eb": "Shows a code to scan. A paired device can do everything you can do here, terminals included.",
   "970430941d52d1ea": "Could not answer the device",
+  "163ef6bd33975ed2": [
+    "Remove ",
+    [
+      "computer"
+    ],
+    " from your account?\nIt is signed out, and can no longer use your other computers through the account."
+  ],
   "ff46e58f3a78f21e": "Could not make a pairing code",
   "e904402d645fb1c7": "Device paired",
   "ba030a9dc9c91072": [
@@ -20329,6 +20347,9 @@
     ],
     "."
   ],
+  "3a6c5be23886a124": "In this window",
+  "b700919b0b439148": "Online",
+  "d4e6de01ff055362": "Online, but it does not let other computers use it",
   "f6f2558f458a9e1f": "No devices yet",
   "3d0b25ad0eae4c5e": "A device you pair is listed here. One that is not used for 30 days has to pair again.",
   "3285a72e3c54dfb1": "Unknown device",
@@ -20351,6 +20372,8 @@
       "device"
     ]
   ],
+  "5beeeeaf6cb27bb8": "Sign in with Google",
+  "ffc018889feb793d": "Account server",
   "34a4d531a6169028": "Refuse",
   "772fd689e339f971": "Pair a device",
   "be8c3a940b3fee13": "On another computer, use the link, or type this address and code:",
@@ -21363,6 +21386,7 @@
   "2ff57f87e8109ebd": "Provider sign-in failed. Try again.",
   "445d87468187ff0e": "This sign-in link is not a web address, so it was not opened.",
   "fc4d22d805be5987": "Account",
+  "c64dc02866ef7442": "Sign in with the same Google account on each of your computers, and they find each other. A new one gets in only after you approve it on a computer that is in already.",
   "50528e41401a698f": "Sign-in method",
   "1327f20ad8a52cb1": "Provider default",
   "21ed11c81a6d836a": "Copy sign-in link",
@@ -25126,6 +25150,8 @@
   "415cc4ee0699084f": "override generated commit change request pr titles descriptions branch bookmark",
   "7d9e001cc8f3d404": "commands scripts setup run dev server checkout worktree zerux.json import",
   "fa837fdbe5649031": "tracked folders multi repo workspace code-workspace rescan add folder",
+  "1f398fa1e728a9eb": "Your account",
+  "86b51bd713d523ff": "google sign in login log out computers link sync account server",
   "7c68389f24f9cb06": "Computers in this window",
   "89b73ef43429f139": "add another computer mac windows linux remote machine threads pair link",
   "15ea68cbc4274a38": "phone mobile iphone android remote access network https other computer",

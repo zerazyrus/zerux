@@ -17804,6 +17804,16 @@
   "9c6f5ea8d239c0b5": "Se creó la bifurcación, pero los datos de su hilo no llegaron a este cliente. Vuelve a conectar y prueba a abrirla desde la barra lateral.",
   "073385b60f0e5c2c": "Los límites de uso no están disponibles para este proveedor",
   "2972f2817ea47c52": "Conectando…",
+  "fba8ee17bacc773e": "En un ordenador que ya tenga la sesión iniciada, abre Ajustes > Dispositivos y aprueba este. Muestra el mismo número.",
+  "7d8abf76f5a00790": "Permitir que mis otros ordenadores usen este",
+  "28751f67ed97b20b": "Pueden hacer todo lo que tú puedes hacer aquí, incluidas las terminales. Zerux debe seguir abierto y este ordenador, activo.",
+  "afe42db76cb1da4e": "Obteniendo una dirección para este ordenador…",
+  "557ddbedd27aeac7": [
+    "No se pudo conectar con ",
+    [
+      "computer"
+    ]
+  ],
   "80097b4e46216233": "Su versión de Zerux no coincide con esta",
   "1e3957ef9a583c90": "Otros ordenadores",
   "3e86187c53cdb039": "Trabaja con los hilos de otro ordenador en esta ventana. En ese ordenador, activa una de las opciones de abajo y elige Vincular un dispositivo.",
@@ -20145,6 +20155,7 @@
   "a6e25aea263fd7b0": "Zerux descarga y gestiona Codex por ti.",
   "66f98835467ce801": "Terminando el inicio de sesión...",
   "ba40572040ee5f0f": "Termina de iniciar sesión en tu navegador.",
+  "4bc7eab0ea452833": "¿Cerrar sesión en este ordenador?\nTus otros ordenadores ya no podrán usar este a través de la cuenta.",
   "ed66a38561f3551f": "Mostrar u ocultar el correo de la cuenta",
   "b7dfcbdfda54b4e4": "Clic para mostrar el correo",
   "7d0ec1fcdf687fe3": "Clic para ocultar el correo",
@@ -20319,6 +20330,13 @@
   "1bacb202d38b0b04": "Activa primero una de las opciones de arriba en la app Zerux de este ordenador.",
   "c3659d07e98a81eb": "Muestra un código para escanear. Un dispositivo vinculado puede hacer todo lo que tú puedes hacer aquí, incluidas las terminales.",
   "970430941d52d1ea": "No se pudo responder al dispositivo",
+  "163ef6bd33975ed2": [
+    "¿Quitar ",
+    [
+      "computer"
+    ],
+    " de tu cuenta?\nSe cerrará su sesión y ya no podrá usar tus otros ordenadores a través de la cuenta."
+  ],
   "ff46e58f3a78f21e": "No se pudo crear un código de vinculación",
   "e904402d645fb1c7": "Dispositivo vinculado",
   "ba030a9dc9c91072": [
@@ -20348,6 +20366,9 @@
     ],
     "."
   ],
+  "3a6c5be23886a124": "En esta ventana",
+  "b700919b0b439148": "En línea",
+  "d4e6de01ff055362": "En línea, pero no permite que otros ordenadores lo usen",
   "f6f2558f458a9e1f": "Aún no hay dispositivos",
   "3d0b25ad0eae4c5e": "Los dispositivos que vincules aparecen aquí. Si uno no se usa durante 30 días, hay que volver a vincularlo.",
   "3285a72e3c54dfb1": "Dispositivo desconocido",
@@ -20370,6 +20391,8 @@
       "device"
     ]
   ],
+  "5beeeeaf6cb27bb8": "Iniciar sesión con Google",
+  "ffc018889feb793d": "Servidor de cuentas",
   "34a4d531a6169028": "Rechazar",
   "772fd689e339f971": "Vincular un dispositivo",
   "be8c3a940b3fee13": "En otro ordenador, usa el enlace o escribe esta dirección y este código:",
@@ -21375,6 +21398,7 @@
   "2ff57f87e8109ebd": "Falló el inicio de sesión del proveedor. Inténtalo de nuevo.",
   "445d87468187ff0e": "Este enlace de inicio de sesión no es una dirección web, así que no se abrió.",
   "fc4d22d805be5987": "Cuenta",
+  "c64dc02866ef7442": "Inicia sesión con la misma cuenta de Google en cada uno de tus ordenadores y se encontrarán entre sí. Uno nuevo solo entra después de que lo apruebes en un ordenador que ya esté dentro.",
   "50528e41401a698f": "Método de inicio de sesión",
   "1327f20ad8a52cb1": "Predeterminado del proveedor",
   "21ed11c81a6d836a": "Copiar enlace de inicio de sesión",
@@ -25127,6 +25151,8 @@
   "415cc4ee0699084f": "anular commit generado solicitud de cambios pr títulos descripciones rama marcador",
   "7d9e001cc8f3d404": "comandos scripts configuración ejecutar servidor de desarrollo checkout worktree zerux.json importar",
   "fa837fdbe5649031": "carpetas seguidas multi repo espacio de trabajo code-workspace volver a escanear añadir carpeta",
+  "1f398fa1e728a9eb": "Tu cuenta",
+  "86b51bd713d523ff": "google iniciar cerrar sesión ordenadores enlazar sincronizar cuenta servidor",
   "7c68389f24f9cb06": "Ordenadores en esta ventana",
   "89b73ef43429f139": "añadir otro ordenador mac windows linux remoto equipo hilos vincular enlace",
   "15ea68cbc4274a38": "teléfono móvil iphone android acceso remoto red https otro ordenador",

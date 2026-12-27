@@ -86,6 +86,7 @@ struct Entry {
     /// `COOKIE_METHOD` or `TOKEN_METHOD`.
     method: String,
     client: Value,
+    account_device: Option<String>,
     issued_at: DateTime<Utc>,
     last_connected_at: Option<DateTime<Utc>>,
     sockets: usize,
@@ -97,6 +98,8 @@ struct Pairing {
     expires_at: Option<DateTime<Utc>>,
     created_at: DateTime<Utc>,
     label: Option<String>,
+    /// The computer of the user's account it was made for, which was let in there already.
+    account_device: Option<String>,
 }
 
 /// A way other devices reach this server.
@@ -104,6 +107,7 @@ struct Pairing {
 pub enum Route {
     Tailscale,
     OwnServer,
+    Account,
 }
 
 /// A device with a right code that the user has still to let in.
@@ -185,7 +189,7 @@ fn host_name(authority: &str) -> &str {
     }
 }
 
-fn is_loopback(host: &str) -> bool {
+pub(crate) fn is_loopback(host: &str) -> bool {
     ["127.0.0.1", "localhost", "[::1]"].contains(&host)
 }
 
@@ -193,7 +197,7 @@ fn host(headers: &HeaderMap) -> &str {
     headers.get(HOST).and_then(|v| v.to_str().ok()).unwrap_or_default()
 }
 
-fn random_secret() -> String {
+pub(crate) fn random_secret() -> String {
     random_text(43, b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_")
 }
 
@@ -214,7 +218,7 @@ impl Auth {
         let now = Utc::now();
         let sessions = store.with(|conn| {
             conn.execute("DELETE FROM device_sessions WHERE expires_at <= ?1", [iso(now)])?;
-            let mut statement = conn.prepare("SELECT secret_hash, session_id, client_json, issued_at, expires_at, last_connected_at, method FROM device_sessions")?;
+            let mut statement = conn.prepare("SELECT secret_hash, session_id, client_json, issued_at, expires_at, last_connected_at, method, account_device FROM device_sessions")?;
             let rows = statement.query_map([], |row| {
                 let (issued, expires): (String, String) = (row.get(3)?, row.get(4)?);
                 let last: Option<String> = row.get(5)?;
@@ -223,6 +227,7 @@ impl Auth {
                     paired: true,
                     method: row.get(6)?,
                     client: serde_json::from_str(&row.get::<_, String>(2)?).unwrap_or_else(|_| json!({ "deviceType": "unknown" })),
+                    account_device: row.get(7)?,
                     issued_at: time(&issued).unwrap_or(now),
                     last_connected_at: last.as_deref().and_then(time),
                     sockets: 0,
@@ -302,12 +307,29 @@ impl Auth {
 
     /// A code that signs the window on this computer in, once.
     pub fn mint_pairing_token(&self) -> String {
-        self.pair(None, None).0
+        self.pair(None, None, None).0
     }
 
-    fn pair(&self, label: Option<String>, lifetime: Option<Duration>) -> (String, String) {
+    /// A code for another computer of the user's account.
+    pub(crate) fn pair_account_device(&self, device: String, name: String) -> String {
+        self.pair(Some(name), Some(Duration::minutes(1)), Some(device)).0
+    }
+
+    /// Ends the sessions of computers that are no longer in the account.
+    pub(crate) fn keep_account_devices(&self, store: &Store, kept: &[&str]) {
+        let gone: Vec<String> = lock(&self.sessions)
+            .values()
+            .filter(|entry| entry.account_device.as_deref().is_some_and(|device| !kept.contains(&device)))
+            .map(|entry| entry.session.id.clone())
+            .collect();
+        if !gone.is_empty() && self.revoke(store, |id| gone.iter().any(|gone| gone == id)).is_err() {
+            eprintln!("[account] could not end the sessions of removed computers");
+        }
+    }
+
+    fn pair(&self, label: Option<String>, lifetime: Option<Duration>, account_device: Option<String>) -> (String, String) {
         let (code, id, now) = (random_text(12, CODE_ALPHABET), uuid::Uuid::new_v4().to_string(), Utc::now());
-        let pairing = Pairing { id: id.clone(), expires_at: lifetime.map(|lifetime| now + lifetime), created_at: now, label };
+        let pairing = Pairing { id: id.clone(), expires_at: lifetime.map(|lifetime| now + lifetime), created_at: now, label, account_device };
         lock(&self.pairings).insert(code.clone(), pairing);
         (code, id)
     }
@@ -362,7 +384,8 @@ impl Auth {
     async fn enter(&self, store: &Store, headers: &HeaderMap, code: &str, check: Option<String>, method: &str, describe: impl Fn(Option<&str>) -> Value) -> Result<(String, DateTime<Utc>), Refusal> {
         let pairing = self.claim(&code.trim().to_ascii_uppercase(), headers)?;
         let client = describe(pairing.label.as_deref());
-        if self.came_by(Route::OwnServer, headers) {
+        let open_to_all = [Route::OwnServer, Route::Account].iter().any(|route| self.came_by(*route, headers));
+        if open_to_all && pairing.account_device.is_none() {
             self.approved(&pairing, check, client.clone()).await?;
         }
         self.admit(store, &pairing, method, client)
@@ -377,6 +400,7 @@ impl Auth {
             paired: pairing.expires_at.is_some(),
             method: method.to_owned(),
             client: if pairing.expires_at.is_some() { client } else { json!({ "label": "Zerux", "deviceType": "desktop" }) },
+            account_device: pairing.account_device.clone(),
             issued_at: now,
             last_connected_at: None,
             sockets: 0,
@@ -386,8 +410,8 @@ impl Auth {
             store
                 .with(|conn| {
                     conn.execute(
-                        "INSERT INTO device_sessions (secret_hash, session_id, client_json, issued_at, expires_at, method) VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
-                        params![key, entry.session.id, entry.client.to_string(), iso(now), iso(expires_at), entry.method],
+                        "INSERT INTO device_sessions (secret_hash, session_id, client_json, issued_at, expires_at, method, account_device) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
+                        params![key, entry.session.id, entry.client.to_string(), iso(now), iso(expires_at), entry.method, entry.account_device],
                     )
                 })
                 .map_err(|_| Refusal::Store)?;
@@ -511,7 +535,7 @@ impl Auth {
     fn snapshot(&self, current: &str) -> Value {
         let now = Utc::now();
         let mut links = Vec::new();
-        for pairing in lock(&self.pairings).values() {
+        for pairing in lock(&self.pairings).values().filter(|pairing| pairing.account_device.is_none()) {
             let Some(expires_at) = pairing.expires_at.filter(|end| *end > now) else { continue };
             let mut link = json!({
                 "id": pairing.id, "subject": "one-time-token", "scopes": SCOPES, "permissions": PERMISSIONS,
@@ -750,7 +774,7 @@ pub async fn create_pairing(Extract(state): Extract<Arc<State>>, headers: Header
     }
     let label = input["label"].as_str().map(|label| label.trim().chars().take(80).collect::<String>()).filter(|label| !label.is_empty());
     let lifetime = Duration::minutes(PAIRING_MINUTES);
-    let (code, id) = state.auth.pair(label.clone(), Some(lifetime));
+    let (code, id) = state.auth.pair(label.clone(), Some(lifetime), None);
     state.auth.changed();
     let mut body = json!({ "id": id, "credential": code, "expiresAt": iso(Utc::now() + lifetime) });
     if let Some(label) = label {

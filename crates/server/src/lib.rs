@@ -2,6 +2,7 @@
 //! against: HTTP auth and environment endpoints, and Effect RPC as JSON over the `/ws`
 //! WebSocket. Only loopback connections are accepted.
 
+mod account;
 mod auth;
 mod background_settings;
 mod agent;
@@ -94,6 +95,7 @@ use axum::{Json, Router};
 use serde_json::json;
 use tower_http::services::{ServeDir, ServeFile};
 
+pub use account::Account;
 pub use agent::login_path;
 pub use app_tools::Shell;
 pub use app_tools::browser::{Answer, Browser, Ran};
@@ -128,6 +130,8 @@ pub struct Server {
     /// Lets the user's other devices in.
     pub remote: Arc<Remote>,
     pub own_server: Arc<OwnServer>,
+    /// The user's account, whose computers use each other.
+    pub account: Arc<Account>,
     /// The other computers whose Zerux the window uses.
     pub connections: Connections,
     /// Takes the desktop shell's browser, which gives the agents its tools.
@@ -144,6 +148,7 @@ impl Server {
 pub(crate) struct State {
     pub options: Options,
     pub auth: Arc<Auth>,
+    pub account: Arc<Account>,
     pub environment: Environment,
     pub projects: projects::Projects,
     pub settings: settings::Settings,
@@ -184,6 +189,7 @@ pub async fn start(options: Options) -> io::Result<Server> {
     let auth = Arc::new(Auth::load(port, &store).map_err(io::Error::other)?);
     let remote = Arc::new(Remote::new(Arc::clone(&auth), &options.data_dir, options.tailscale.clone()));
     let own_server = Arc::new(OwnServer::new(Arc::clone(&auth), &options.data_dir, options.ssh.clone()));
+    let account = Arc::new(Account::new(Arc::clone(&auth), &options.data_dir, &environment.id, &environment.label));
     let projects = projects::Projects::new(store);
     let settings = settings::Settings::load(options.data_dir.join("settings.json"), options.echo);
     let keybindings = keybindings::Keybindings::new(options.data_dir.join("keybindings.json"));
@@ -193,7 +199,7 @@ pub async fn start(options: Options) -> io::Result<Server> {
     secret_requests.sweep();
     let app_tools = app_tools::AppTools::new(port)?;
     let browser = Arc::clone(&app_tools.shell);
-    let state = Arc::new(State { app_tools, options, auth: Arc::clone(&auth), environment, projects, settings, keybindings, threads, codex: codex::Codex::new(), claude: claude::Claude::new(), acp: acp::Acp::default(), providers: providers::Providers::new(), generators: text::generators::Cache::default(), terminals, vcs: vcs::Vcs::default(), suggestions: suggestions::Suggestions::new(),
+    let state = Arc::new(State { app_tools, options, auth: Arc::clone(&auth), account: Arc::clone(&account), environment, projects, settings, keybindings, threads, codex: codex::Codex::new(), claude: claude::Claude::new(), acp: acp::Acp::default(), providers: providers::Providers::new(), generators: text::generators::Cache::default(), terminals, vcs: vcs::Vcs::default(), suggestions: suggestions::Suggestions::new(),
         previews: preview::Previews::new(), local_servers: local_servers::LocalServers::default(), assets: assets::Assets::new(), preview_themes: preview_themes::PreviewThemes::default(), clones: clones::Clones::default(), setups: worktree_setup::Setups::default(), moves: tokio::sync::Mutex::default(), scheduled: scheduled::Scheduled::new(), secret_requests, diagnostics: diagnostics::Diagnostics::new().map_err(io::Error::other)?, storage: storage::Storage::new(), usage: usage::Usage::default() });
     tokio::spawn(vcs::checkpoints::serve(Arc::clone(&state), pending.snapshots));
     tokio::spawn(queue::serve(Arc::clone(&state), pending.ended));
@@ -217,6 +223,7 @@ pub async fn start(options: Options) -> io::Result<Server> {
         restart::go_on(Arc::clone(&going_on), cut_short).await;
         app_tools::delegate::serve(going_on, changes).await;
     });
+    account.start(&state);
     let app = router(state);
     tokio::spawn(async move {
         if let Err(error) = axum::serve(listener, app).await {
@@ -225,7 +232,7 @@ pub async fn start(options: Options) -> io::Result<Server> {
     });
     tokio::spawn(Arc::clone(&remote).resume());
     own_server.start();
-    Ok(Server { port, auth, remote, own_server, connections, browser })
+    Ok(Server { port, auth, remote, own_server, account, connections, browser })
 }
 
 /// Reuses the port of the last run when it is free, else takes a new one and remembers it.
@@ -267,6 +274,7 @@ fn router(state: Arc<State>) -> Router {
         .route("/api/auth/connect-devices/approve", post(auth::approve))
         .route("/api/auth/clients/revoke", post(auth::revoke_client))
         .route("/api/auth/clients/revoke-others", post(auth::revoke_others))
+        .route("/api/account/callback", get(account::callback))
         .route("/.well-known/zerux/environment", get(environment::descriptor))
         .route("/api/orchestration/shell", get(shell))
         .route("/api/hooks/{task}/{token}", any(scheduled::receive))

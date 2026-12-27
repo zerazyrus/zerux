@@ -121,10 +121,11 @@
   void invoke("activation_ready", { ready: false });
 
   // The UI shows the message of an Error; a command fails with bare text.
-  const cliAction = (command) => () =>
-    invoke(command).catch((error) => {
+  const call = (command, args) =>
+    invoke(command, args).catch((error) => {
       throw new Error(String(error));
     });
+  const cliAction = (command) => () => call(command);
 
   const noSubscription = () => () => {};
   const resolved = (value) => () => Promise.resolve(value);
@@ -149,21 +150,23 @@
     getLocalEnvironmentBearerToken: resolved(null),
     getServerExposureState: () => invoke("remote_state"),
     setTailscaleServeEnabled: ({ enabled }) =>
-      invoke("remote_set", { enabled }).catch((error) => {
-        throw new Error(String(error));
-      }),
+      call("remote_set", { enabled }),
     ownServer: {
       getState: () => invoke("own_server_state"),
-      set: (input) =>
-        invoke("own_server_set", input).catch((error) => {
-          throw new Error(String(error));
-        }),
+      set: (input) => call("own_server_set", input),
+    },
+    account: {
+      getState: () => invoke("account_state"),
+      signIn: (address) => call("account_sign_in", { address }),
+      cancelSignIn: () => call("account_cancel_sign_in"),
+      signOut: () => call("account_sign_out"),
+      setReachable: (reachable) => call("account_set_reachable", { reachable }),
+      connect: (id) => call("account_connect", { id }),
+      approve: (id) => call("account_approve", { id }),
+      remove: (id) => call("account_remove", { id }),
     },
     getConnectionCatalog: () => invoke("connections_get"),
-    setConnectionCatalog: (document) =>
-      invoke("connections_set", { document }).catch((error) => {
-        throw new Error(String(error));
-      }),
+    setConnectionCatalog: (document) => call("connections_set", { document }),
     getAdvertisedEndpoints: resolved([]),
     getWslState: resolved({
       enabled: false,

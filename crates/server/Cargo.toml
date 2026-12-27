@@ -35,7 +35,9 @@ url = "2"
 toml = { version = "1", default-features = false, features = ["parse", "serde"] }
 tower-http = { version = "0.6", features = ["fs"] }
 uuid = { version = "1", features = ["v4", "v5"] }
+tokio-tungstenite = { version = "0.27", features = ["native-tls"] }
 zerux-protocol.workspace = true
+zerux-tunnel.workspace = true
 
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"
@@ -59,6 +61,6 @@ windows-sys = { version = "0.61", features = [
 ] }
 
 [dev-dependencies]
+zerux-connect = { path = "../connect" }
 zerux-protocol = { workspace = true, features = ["validate"] }
 tempfile = "3"
-tokio-tungstenite = "0.27"

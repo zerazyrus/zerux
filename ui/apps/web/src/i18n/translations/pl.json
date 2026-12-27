@@ -22487,6 +22487,16 @@
   "9c6f5ea8d239c0b5": "Fork został utworzony, ale jego dane wątku nie dotarły do tego klienta. Połącz się ponownie i spróbuj otworzyć go z paska bocznego.",
   "073385b60f0e5c2c": "Limity użycia są niedostępne dla tego dostawcy",
   "2972f2817ea47c52": "Łączenie…",
+  "fba8ee17bacc773e": "Na komputerze, który jest już zalogowany, otwórz Ustawienia > Urządzenia i zatwierdź ten. Pokazuje ten sam numer.",
+  "7d8abf76f5a00790": "Pozwól moim innym komputerom używać tego",
+  "28751f67ed97b20b": "Mogą robić wszystko, co ty tutaj, łącznie z terminalami. Zerux musi być otwarty, a ten komputer wybudzony.",
+  "afe42db76cb1da4e": "Uzyskiwanie adresu dla tego komputera…",
+  "557ddbedd27aeac7": [
+    "Nie udało się połączyć z ",
+    [
+      "computer"
+    ]
+  ],
   "80097b4e46216233": "Wersja Zerux na nim nie pasuje do tej",
   "1e3957ef9a583c90": "Inne komputery",
   "3e86187c53cdb039": "Pracuj w tym oknie z wątkami innego komputera. Na tamtym komputerze włącz jeden z poniższych sposobów, a potem wybierz Sparuj urządzenie.",
@@ -25185,6 +25195,7 @@
   "a6e25aea263fd7b0": "Zerux pobiera Codex i zarządza nim za Ciebie.",
   "66f98835467ce801": "Kończenie logowania...",
   "ba40572040ee5f0f": "Dokończ logowanie w przeglądarce.",
+  "4bc7eab0ea452833": "Wylogować się na tym komputerze?\nTwoje inne komputery nie będą już mogły używać tego przez konto.",
   "ed66a38561f3551f": "Przełącz widoczność e-maila konta",
   "b7dfcbdfda54b4e4": "Kliknij, aby pokazać e-mail",
   "7d0ec1fcdf687fe3": "Kliknij, aby ukryć e-mail",
@@ -25358,6 +25369,13 @@
   "1bacb202d38b0b04": "Najpierw włącz jeden z powyższych sposobów w aplikacji Zerux na tym komputerze.",
   "c3659d07e98a81eb": "Pokazuje kod do zeskanowania. Sparowane urządzenie może robić wszystko to, co ty tutaj, także używać terminali.",
   "970430941d52d1ea": "Nie udało się odpowiedzieć urządzeniu",
+  "163ef6bd33975ed2": [
+    "Usunąć ",
+    [
+      "computer"
+    ],
+    " z twojego konta?\nZostanie wylogowany i nie będzie już mógł używać twoich innych komputerów przez konto."
+  ],
   "ff46e58f3a78f21e": "Nie udało się utworzyć kodu parowania",
   "e904402d645fb1c7": "Urządzenie sparowane",
   "ba030a9dc9c91072": [
@@ -25387,6 +25405,9 @@
     ],
     "."
   ],
+  "3a6c5be23886a124": "W tym oknie",
+  "b700919b0b439148": "Online",
+  "d4e6de01ff055362": "Online, ale nie pozwala innym komputerom go używać",
   "f6f2558f458a9e1f": "Brak urządzeń",
   "3d0b25ad0eae4c5e": "Tutaj pojawią się sparowane urządzenia. Urządzenie nieużywane przez 30 dni trzeba sparować ponownie.",
   "3285a72e3c54dfb1": "Nieznane urządzenie",
@@ -25409,6 +25430,8 @@
       "device"
     ]
   ],
+  "5beeeeaf6cb27bb8": "Zaloguj się przez Google",
+  "ffc018889feb793d": "Serwer kont",
   "34a4d531a6169028": "Odrzuć",
   "772fd689e339f971": "Sparuj urządzenie",
   "be8c3a940b3fee13": "Na innym komputerze użyj linku albo wpisz ten adres i kod:",
@@ -26431,6 +26454,7 @@
   "2ff57f87e8109ebd": "Logowanie u dostawcy nie powiodło się. Spróbuj ponownie.",
   "445d87468187ff0e": "Ten link logowania nie jest adresem internetowym, więc nie został otwarty.",
   "fc4d22d805be5987": "Konto",
+  "c64dc02866ef7442": "Zaloguj się na to samo konto Google na każdym ze swoich komputerów, a odnajdą się nawzajem. Nowy uzyska dostęp dopiero, gdy zatwierdzisz go na komputerze, który już go ma.",
   "50528e41401a698f": "Metoda logowania",
   "1327f20ad8a52cb1": "Domyślne dostawcy",
   "21ed11c81a6d836a": "Skopiuj link logowania",
@@ -30458,6 +30482,8 @@
   "415cc4ee0699084f": "nadpisz generowane commit change request pr tytuły opisy gałąź zakładka",
   "7d9e001cc8f3d404": "komendy skrypty konfiguracja uruchom serwer dev checkout worktree zerux.json import",
   "fa837fdbe5649031": "śledzone foldery multi repo obszar roboczy code-workspace przeskanuj ponownie dodaj folder",
+  "1f398fa1e728a9eb": "Twoje konto",
+  "86b51bd713d523ff": "google zaloguj logowanie wyloguj komputery połącz synchronizacja konto serwer",
   "7c68389f24f9cb06": "Komputery w tym oknie",
   "89b73ef43429f139": "dodaj inny komputer mac windows linux zdalny maszyna wątki sparuj link",
   "15ea68cbc4274a38": "telefon komórka iphone android dostęp zdalny sieć https inny komputer",

@@ -403,6 +403,32 @@ export interface DesktopOwnServerState {
   publicKey: string;
 }
 
+/** A computer signed in to the user's account. */
+export interface DesktopAccountDevice {
+  id: string;
+  environmentId: string;
+  name: string;
+  os: string;
+  online: boolean;
+  /** The number both screens show, while an approved computer has still to let this one in. */
+  waiting: string | null;
+  /** Where the others open it; null while it does not let them. */
+  url: string | null;
+}
+
+/** The account whose computers use each other, kept by an account server of the user's own. */
+export interface DesktopAccountState {
+  server: string;
+  status: "signed-out" | "signing-in" | "connecting" | "connected";
+  problem: string | null;
+  email: string | null;
+  /** Whether the other computers may use this one. */
+  reachable: boolean;
+  /** This computer's id among `devices`. */
+  own: string;
+  devices: readonly DesktopAccountDevice[];
+}
+
 export interface PickFolderOptions {
   initialPath?: string | null;
   targetEnvironmentId?: string;
@@ -1051,6 +1077,19 @@ export interface DesktopBridge {
       readonly domain: string;
       readonly address: string;
     }) => Promise<DesktopOwnServerState>;
+  };
+  account?: {
+    getState: () => Promise<DesktopAccountState>;
+    /** Opens the browser; the state tells when the user is back. */
+    signIn: (server: string) => Promise<DesktopAccountState>;
+    cancelSignIn: () => Promise<DesktopAccountState>;
+    signOut: () => Promise<DesktopAccountState>;
+    setReachable: (reachable: boolean) => Promise<DesktopAccountState>;
+    /** The address of another computer, and a pairing code that lets this one in. */
+    connect: (id: string) => Promise<{ readonly url: string; readonly code: string }>;
+    approve: (id: string) => Promise<void>;
+    /** Takes a computer out of the account, or turns a waiting one away. */
+    remove: (id: string) => Promise<void>;
   };
   getAdvertisedEndpoints: () => Promise<readonly AdvertisedEndpoint[]>;
   getWslState: () => Promise<DesktopWslState>;

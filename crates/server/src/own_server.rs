@@ -19,7 +19,7 @@ use crate::auth::{Auth, Route};
 use crate::process::{Group, Signal, background, spawn_group};
 
 /// How long to wait before each new try; the last one repeats.
-const WAITS: [u64; 6] = [1, 2, 5, 10, 30, 60];
+pub(crate) const WAITS: [u64; 6] = [1, 2, 5, 10, 30, 60];
 const TICK: Duration = Duration::from_secs(5);
 
 #[derive(Clone, Default, Deserialize, Serialize)]
@@ -278,7 +278,7 @@ fn tied_to_us(ssh: &Path) -> tokio::process::Command {
 }
 
 /// Returns once the computer has slept.
-async fn slept() {
+pub(crate) async fn slept() {
     loop {
         let before = SystemTime::now();
         tokio::time::sleep(TICK).await;
@@ -289,7 +289,7 @@ async fn slept() {
 }
 
 /// Waits, but no longer than until the computer wakes.
-async fn sleep_awake(time: Duration) {
+pub(crate) async fn sleep_awake(time: Duration) {
     tokio::select! {
         () = tokio::time::sleep(time) => {}
         () = slept() => {}

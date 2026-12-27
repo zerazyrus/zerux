@@ -17676,6 +17676,17 @@
   "9c6f5ea8d239c0b5": "Der Fork wurde erstellt, aber seine Thread-Daten haben diesen Client nicht erreicht. Verbinde dich neu und versuche, ihn über die Seitenleiste zu öffnen.",
   "073385b60f0e5c2c": "Nutzungslimits sind für diesen Anbieter nicht verfügbar",
   "2972f2817ea47c52": "Verbinde…",
+  "fba8ee17bacc773e": "Öffne auf einem bereits angemeldeten Computer Einstellungen > Geräte und bestätige diesen hier. Dort steht dieselbe Nummer.",
+  "7d8abf76f5a00790": "Meine anderen Computer dürfen diesen verwenden",
+  "28751f67ed97b20b": "Sie können alles, was du hier kannst, auch Terminals benutzen. Zerux muss geöffnet und dieser Computer wach bleiben.",
+  "afe42db76cb1da4e": "Adresse für diesen Computer wird eingerichtet…",
+  "557ddbedd27aeac7": [
+    "Verbindung zu ",
+    [
+      "computer"
+    ],
+    " fehlgeschlagen"
+  ],
   "80097b4e46216233": "Die Zerux-Version dort passt nicht zu dieser",
   "1e3957ef9a583c90": "Andere Computer",
   "3e86187c53cdb039": "Arbeite in diesem Fenster mit den Threads eines anderen Computers. Schalte auf jenem Computer einen der Wege unten ein und wähle dann „Gerät koppeln“.",
@@ -20009,6 +20020,7 @@
   "a6e25aea263fd7b0": "Zerux lädt Codex für dich herunter und verwaltet es.",
   "66f98835467ce801": "Anmeldung wird abgeschlossen...",
   "ba40572040ee5f0f": "Schließe die Anmeldung in deinem Browser ab.",
+  "4bc7eab0ea452833": "Auf diesem Computer abmelden?\nDeine anderen Computer können diesen dann nicht mehr über das Konto verwenden.",
   "ed66a38561f3551f": "Sichtbarkeit der Konto-E-Mail umschalten",
   "b7dfcbdfda54b4e4": "Klicken, um die E-Mail anzuzeigen",
   "7d0ec1fcdf687fe3": "Klicken, um die E-Mail auszublenden",
@@ -20184,6 +20196,12 @@
   "1bacb202d38b0b04": "Aktiviere zuerst einen der Wege oben in der Zerux-App auf diesem Computer.",
   "c3659d07e98a81eb": "Zeigt einen Code zum Scannen. Ein gekoppeltes Gerät kann alles, was du hier kannst, auch Terminals nutzen.",
   "970430941d52d1ea": "Dem Gerät konnte nicht geantwortet werden",
+  "163ef6bd33975ed2": [
+    [
+      "computer"
+    ],
+    " aus deinem Konto entfernen?\nEr wird abgemeldet und kann deine anderen Computer nicht mehr über das Konto verwenden."
+  ],
   "ff46e58f3a78f21e": "Kopplungscode konnte nicht erstellt werden",
   "e904402d645fb1c7": "Gerät gekoppelt",
   "ba030a9dc9c91072": [
@@ -20212,6 +20230,9 @@
     ],
     " zeigt."
   ],
+  "3a6c5be23886a124": "In diesem Fenster",
+  "b700919b0b439148": "Online",
+  "d4e6de01ff055362": "Online, lässt aber keine anderen Computer zu",
   "f6f2558f458a9e1f": "Noch keine Geräte",
   "3d0b25ad0eae4c5e": "Gekoppelte Geräte erscheinen hier. Wird eines 30 Tage nicht genutzt, muss es neu gekoppelt werden.",
   "3285a72e3c54dfb1": "Unbekanntes Gerät",
@@ -20234,6 +20255,8 @@
     ],
     " entfernen"
   ],
+  "5beeeeaf6cb27bb8": "Mit Google anmelden",
+  "ffc018889feb793d": "Kontoserver",
   "34a4d531a6169028": "Ablehnen",
   "772fd689e339f971": "Gerät koppeln",
   "be8c3a940b3fee13": "Verwende auf einem anderen Computer den Link oder gib diese Adresse und diesen Code ein:",
@@ -21253,6 +21276,7 @@
   "2ff57f87e8109ebd": "Anmeldung beim Anbieter fehlgeschlagen. Versuch es erneut.",
   "445d87468187ff0e": "Dieser Anmeldelink ist keine Webadresse und wurde daher nicht geöffnet.",
   "fc4d22d805be5987": "Konto",
+  "c64dc02866ef7442": "Melde dich auf jedem deiner Computer mit demselben Google-Konto an, dann finden sie einander. Ein neuer kommt erst hinein, wenn du ihn auf einem bereits angemeldeten Computer bestätigst.",
   "50528e41401a698f": "Anmeldemethode",
   "1327f20ad8a52cb1": "Anbieterstandard",
   "21ed11c81a6d836a": "Anmeldelink kopieren",
@@ -25010,6 +25034,8 @@
   "415cc4ee0699084f": "überschreiben generiert commit änderungsanfrage pr titel beschreibungen branch bookmark",
   "7d9e001cc8f3d404": "befehle skripte setup ausführen dev-server checkout worktree zerux.json import",
   "fa837fdbe5649031": "verfolgte ordner multi repo arbeitsbereich code-workspace neu scannen ordner hinzufügen",
+  "1f398fa1e728a9eb": "Dein Konto",
+  "86b51bd713d523ff": "google anmelden login abmelden computer verbinden synchronisieren konto server",
   "7c68389f24f9cb06": "Computer in diesem Fenster",
   "89b73ef43429f139": "weiteren anderen computer hinzufügen mac windows linux entfernt rechner threads koppeln link",
   "15ea68cbc4274a38": "Handy Smartphone iPhone Android Fernzugriff Netzwerk HTTPS anderer Computer",

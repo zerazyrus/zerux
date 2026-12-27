@@ -1212,6 +1212,13 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("tracked folders multi repo workspace code-workspace rescan add folder")],
   },
   {
+    id: "devices-account",
+    title: msg("Your account"),
+    to: "/settings/devices",
+    searchTerms: [msg("google sign in login log out computers link sync account server")],
+    desktop: "account",
+  },
+  {
     id: "devices-other-computers",
     title: msg("Computers in this window"),
     to: "/settings/devices",

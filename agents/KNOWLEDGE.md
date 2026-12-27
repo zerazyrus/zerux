@@ -9,7 +9,7 @@
 - Giao diện gửi lại lệnh cùng `commandId` khi mất phản hồi: server phải nhớ biên nhận và trả đúng kết quả cũ.
 - `defaults.json` là mặc định của cài đặt và phím tắt; `settings.json`, `keybindings.json` chỉ lưu phần khác mặc định.
 
-## Thiết bị khác (`auth.rs`, `remote.rs`, `own_server.rs`)
+## Thiết bị khác (`auth.rs`, `remote.rs`, `own_server.rs`, `account.rs`)
 - Server luôn chỉ nghe loopback; `tailscale serve` nhận HTTPS rồi chuyển vào. Không dùng cổng đang bật Funnel, không lấy cổng người dùng đang phục vụ thứ khác; cổng đã lấy ghi ở `remote-port` để lần mở sau bật lại và tắt đúng cổng.
 - Bật/tắt chỉ từ vỏ app (lệnh Tauri `remote_set`), điện thoại không tự mở được. Mọi phiên có đủ quyền.
 - Thiết bị ghép lưu trong bảng `device_sessions` dạng băm, gia hạn 30 ngày khi còn dùng. Phiên của cửa sổ trên máy chỉ ở bộ nhớ và không gỡ được, vì mỗi lần mở app có mã mới.
@@ -20,6 +20,11 @@
 - Server riêng (`own_server.rs`): `ssh -R /run/zerux/<tên miền>.sock:127.0.0.1:<cổng>`, socket nằm trong thư mục chỉ nginx vào được. "Connected" đọc từ dòng `remote forward success` của `ssh -v`. Chết theo Zerux: Unix qua ống stdin của `sh` bọc ngoài, Windows qua job `KILL_ON_JOB_CLOSE`.
 - sshd từ chối cả socket nếu `AllowTcpForwarding no` hay có `PermitListen`: phải để `AllowTcpForwarding remote` (triệu chứng: `port forwarding refused`).
 - Ghép qua server riêng: `browser-session` giữ yêu cầu tối đa 50 giây chờ duyệt (iOS bỏ sau 60 giây). Số 4 chữ do thiết bị tự nghĩ, hiện ở hai màn hình, để người dùng trộm mã trước không được duyệt nhầm.
+- Tài khoản Google (`account.rs`, `crates/connect` là dịch vụ, `crates/tunnel` là đường nối chung): máy giữ một WebSocket ra dịch vụ, tin nhắn JSON là chữ, mỗi yêu cầu là một luồng yamux ở dạng nhị phân. Mỗi máy có tên riêng `<16 số hex>.<tên miền>`, suy từ tài khoản và environment id nên đăng nhập lại vẫn thế.
+- Connect dùng lại đường ghép máy: dịch vụ xin máy kia một mã sống một phút, gắn với thiết bị của tài khoản (`account_device`) nên khỏi duyệt lần nữa. Gỡ máy khỏi tài khoản thì phiên gắn với nó mất ngay.
+- Chứng chỉ từng tên máy lấy bằng HTTP-01, không dùng wildcard, vì wildcard cần API của nhà cung cấp DNS.
+- Hàng đợi sự kiện của đường hầm không giới hạn: có giới hạn thì khi 20 yêu cầu cùng lúc nó giữ lại câu trả lời bên kia đang chờ, và đường nối rớt.
+- Thử giao diện desktop bằng trình duyệt: có `desktopBridge` thì địa chỉ là dạng hash (`/#/settings/devices`), và dữ liệu trống phải đặt `onboardingCompletedAt` trong `localStorage` trước.
 - Tải thiếu một tệp giao diện thì trang tải lại; `chunkReloadGuard.ts` đợi server trả lời đã, nếu không điện thoại kẹt ở trang lỗi của nginx.
 - `guard` chặn Host lạ và Origin khác Host. Ngoại lệ `/api/hooks/`, `/api/assets/` có mã bí mật trong đường dẫn; `/mcp` chỉ cho loopback.
 - App iPhone (`ios/`) là `WKWebView` quanh giao diện web, ký bằng Apple ID miễn phí nên 7 ngày phải chạy lại `scripts/iphone.sh`, và không nhận được thông báo đẩy.

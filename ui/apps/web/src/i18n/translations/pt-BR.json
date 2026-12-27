@@ -17750,6 +17750,16 @@
   "9c6f5ea8d239c0b5": "O fork foi criado, mas os dados da thread não chegaram a este cliente. Reconecte e tente abri-la pela barra lateral.",
   "073385b60f0e5c2c": "Os limites de uso não estão disponíveis para este provedor",
   "2972f2817ea47c52": "Conectando…",
+  "fba8ee17bacc773e": "Em um computador que já esteja conectado à conta, abra Configurações > Dispositivos e aprove este. Ele mostra o mesmo número.",
+  "7d8abf76f5a00790": "Permitir que meus outros computadores usem este",
+  "28751f67ed97b20b": "Eles podem fazer tudo o que você pode fazer aqui, incluindo terminais. O Zerux precisa ficar aberto, e este computador, ativo.",
+  "afe42db76cb1da4e": "Obtendo um endereço para este computador…",
+  "557ddbedd27aeac7": [
+    "Não foi possível conectar a ",
+    [
+      "computer"
+    ]
+  ],
   "80097b4e46216233": "A versão do Zerux dele não combina com esta",
   "1e3957ef9a583c90": "Outros computadores",
   "3e86187c53cdb039": "Trabalhe com as threads de outro computador nesta janela. Naquele computador, ative uma das opções abaixo e escolha Parear um dispositivo.",
@@ -20081,6 +20091,7 @@
   "a6e25aea263fd7b0": "O Zerux baixa e gerencia o Codex para você.",
   "66f98835467ce801": "Concluindo o login...",
   "ba40572040ee5f0f": "Conclua o login no seu navegador.",
+  "4bc7eab0ea452833": "Sair da conta neste computador?\nSeus outros computadores não poderão mais usar este pela conta.",
   "ed66a38561f3551f": "Alternar a visibilidade do e-mail da conta",
   "b7dfcbdfda54b4e4": "Clique para revelar o e-mail",
   "7d0ec1fcdf687fe3": "Clique para ocultar o e-mail",
@@ -20255,6 +20266,13 @@
   "1bacb202d38b0b04": "Ative primeiro uma das opções acima no app Zerux deste computador.",
   "c3659d07e98a81eb": "Mostra um código para escanear. Um dispositivo pareado pode fazer tudo o que você faz aqui, inclusive usar terminais.",
   "970430941d52d1ea": "Não foi possível responder ao dispositivo",
+  "163ef6bd33975ed2": [
+    "Remover ",
+    [
+      "computer"
+    ],
+    " da sua conta?\nEle será desconectado e não poderá mais usar seus outros computadores pela conta."
+  ],
   "ff46e58f3a78f21e": "Não foi possível criar um código de pareamento",
   "e904402d645fb1c7": "Dispositivo pareado",
   "ba030a9dc9c91072": [
@@ -20284,6 +20302,9 @@
     ],
     "."
   ],
+  "3a6c5be23886a124": "Nesta janela",
+  "b700919b0b439148": "Online",
+  "d4e6de01ff055362": "Online, mas não permite que outros computadores o usem",
   "f6f2558f458a9e1f": "Nenhum dispositivo ainda",
   "3d0b25ad0eae4c5e": "Os dispositivos pareados aparecem aqui. Um que fique 30 dias sem uso precisa ser pareado de novo.",
   "3285a72e3c54dfb1": "Dispositivo desconhecido",
@@ -20306,6 +20327,8 @@
       "device"
     ]
   ],
+  "5beeeeaf6cb27bb8": "Entrar com o Google",
+  "ffc018889feb793d": "Servidor de contas",
   "34a4d531a6169028": "Recusar",
   "772fd689e339f971": "Parear um dispositivo",
   "be8c3a940b3fee13": "Em outro computador, use o link ou digite este endereço e este código:",
@@ -21315,6 +21338,7 @@
   "2ff57f87e8109ebd": "O login no provedor falhou. Tente novamente.",
   "445d87468187ff0e": "Este link de login não é um endereço web, então não foi aberto.",
   "fc4d22d805be5987": "Conta",
+  "c64dc02866ef7442": "Entre com a mesma conta do Google em cada um dos seus computadores, e eles se encontrarão. Um novo só entra depois que você o aprovar em um computador que já esteja na conta.",
   "50528e41401a698f": "Método de login",
   "1327f20ad8a52cb1": "Padrão do provedor",
   "21ed11c81a6d836a": "Copiar link de login",
@@ -25068,6 +25092,8 @@
   "415cc4ee0699084f": "substituir commit gerado solicitação de alteração pr títulos descrições branch bookmark",
   "7d9e001cc8f3d404": "comandos scripts setup executar servidor dev checkout worktree zerux.json importar",
   "fa837fdbe5649031": "pastas rastreadas multi repo workspace code-workspace reescanear adicionar pasta",
+  "1f398fa1e728a9eb": "Sua conta",
+  "86b51bd713d523ff": "google entrar login sair computadores vincular sincronizar conta servidor",
   "7c68389f24f9cb06": "Computadores nesta janela",
   "89b73ef43429f139": "adicionar outro computador mac windows linux remoto máquina threads parear link",
   "15ea68cbc4274a38": "celular telefone iphone android acesso remoto rede https outro computador",

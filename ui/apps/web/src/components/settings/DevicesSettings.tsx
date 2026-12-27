@@ -39,6 +39,7 @@ import {
 import { QRCodeSvg } from "../ui/qr-code";
 import { Switch } from "../ui/switch";
 import { toastManager } from "../ui/toast";
+import { AccountSettings } from "./AccountSettings";
 import { OtherComputersSettings } from "./OtherComputersSettings";
 import { OwnServerSettings } from "./OwnServerSettings";
 import { SettingsPageContainer, SettingsRow, SettingsSection } from "./settingsLayout";
@@ -92,6 +93,7 @@ function DevicesSettings({ environmentId }: { readonly environmentId: Environmen
 
   return (
     <SettingsPageContainer>
+      {hasDesktop("account") ? <AccountSettings /> : null}
       {hasDesktop("setConnectionCatalog") ? <OtherComputersSettings /> : null}
       <SettingsSection id="remote-access" title={gt`Access from other devices`}>
         {canSwitch ? (

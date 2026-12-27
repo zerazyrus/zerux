@@ -11,6 +11,7 @@ Mỗi giai đoạn phát hành được riêng. Hết mỗi giai đoạn dừng 
 - Đường chính: server riêng của người dùng, qua đường hầm SSH ngược. Tailscale là đường thứ hai. Máy chạy Zerux không mở cổng nào.
 - Server riêng chỉ chuyển tiếp: không lưu thread, không có phần mềm Zerux trên đó.
 - HTTPS giải mã ở server riêng: ai có root ở đó thì điều khiển được Zerux. Chấp nhận, có ghi rõ trong Settings. Approve không chặn được trường hợp này.
+- Đăng nhập Google để các máy tự thấy nhau (anh đổi ý ngày 27/12/2026, thay cho "không làm tài khoản"): máy chủ tài khoản `zerux-connect` chạy trên server của người dùng, không phải dịch vụ chung. SSH và Tailscale vẫn giữ.
 - Địa chỉ server do người dùng nhập, không ghi vào repo.
 - Điện thoại dùng app iPhone ký lại mỗi 7 ngày (anh chốt), không thay bằng web app. Máy tính thứ hai là Windows.
 - Chưa chốt đường thông báo: app ký miễn phí không nhận được thông báo đẩy của Apple. Web Push cần thêm web app ở màn hình chính, dùng riêng để nhận thông báo; cách khác là tài khoản Apple Developer trả phí. Hỏi anh trước giai đoạn 3.
@@ -44,6 +45,11 @@ Thiết kế ở `agents/KNOWLEDGE.md`. Đã thử bằng hai server trên một
 - [ ] Hai máy khác phiên bản: xem câu báo khi có hai bản khác nhau thật.
 Anh thử: từ PC Windows thêm Mac, chat, terminal, gập Mac lại rồi mở ra.
 
+## Đăng nhập Google (code xong, chờ anh thử hai máy thật)
+Cách dựng ở `docs/account-server.md`, thiết kế ở `agents/KNOWLEDGE.md`. Đã thử bằng hai server, dịch vụ thật và Google giả: đăng nhập, số chờ, duyệt, Connect, chat, gỡ, đăng nhập lại, đăng xuất, dịch vụ tắt rồi chạy lại.
+- [ ] Đăng nhập bằng Google thật trên Mac và PC Windows.
+- [ ] iPhone: quét mã ghép qua địa chỉ của tài khoản (Google chặn đăng nhập trong web view, nên app iPhone không đăng nhập trực tiếp).
+
 ## Giai đoạn 5: chạy ổn lâu dài
 - [ ] Tuỳ chọn mở cùng máy và chạy khi đóng cửa sổ; tuỳ chọn giữ máy thức khi bật truy cập từ xa (hiện chỉ giữ thức khi agent đang chạy).
 - [ ] Nhật ký ghép, duyệt, gỡ thiết bị trong Settings > Devices.
@@ -52,7 +58,7 @@ Anh thử: từ PC Windows thêm Mac, chat, terminal, gập Mac lại rồi mở
 - [ ] README, CHANGELOG, phát hành.
 
 ## Không làm
-- Tài khoản và máy chủ trung gian chung cho mọi người, cân bằng tải, bản đồ máy, app native đầy đủ.
+- Máy chủ tài khoản chung cho mọi người, cân bằng tải, bản đồ máy, app native đầy đủ.
 
 ## Để sau, chỉ khi cần
 - Wi-Fi chung không qua server, cài Zerux lên máy khác bằng SSH, chuyển thread giữa hai máy, agent máy này giao việc cho máy kia, app App Store (cần tài khoản Apple Developer trả phí).

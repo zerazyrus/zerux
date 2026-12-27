@@ -17775,6 +17775,16 @@
   "9c6f5ea8d239c0b5": "Forken skapades, men dess tråddata nådde inte den här klienten. Återanslut och försök öppna den från sidofältet.",
   "073385b60f0e5c2c": "Användningsgränser är inte tillgängliga för den här leverantören",
   "2972f2817ea47c52": "Ansluter…",
+  "fba8ee17bacc773e": "Öppna Inställningar > Enheter på en dator som redan är inloggad och godkänn den här. Den visar samma nummer.",
+  "7d8abf76f5a00790": "Låt mina andra datorer använda den här",
+  "28751f67ed97b20b": "De kan göra allt du kan göra här, även i terminaler. Zerux måste vara öppet och datorn vaken.",
+  "afe42db76cb1da4e": "Hämtar en adress till den här datorn…",
+  "557ddbedd27aeac7": [
+    "Det gick inte att ansluta till ",
+    [
+      "computer"
+    ]
+  ],
   "80097b4e46216233": "Dess version av Zerux passar inte den här",
   "1e3957ef9a583c90": "Andra datorer",
   "3e86187c53cdb039": "Arbeta med en annan dators trådar i det här fönstret. Slå på ett av sätten nedan på den datorn och välj sedan Parkoppla en enhet.",
@@ -20101,6 +20111,7 @@
   "a6e25aea263fd7b0": "Zerux laddar ned och hanterar Codex åt dig.",
   "66f98835467ce801": "Slutför inloggningen...",
   "ba40572040ee5f0f": "Slutför inloggningen i webbläsaren.",
+  "4bc7eab0ea452833": "Logga ut på den här datorn?\nDina andra datorer kan inte längre använda den här via kontot.",
   "ed66a38561f3551f": "Växla synlighet för kontots e-postadress",
   "b7dfcbdfda54b4e4": "Klicka för att visa e-postadressen",
   "7d0ec1fcdf687fe3": "Klicka för att dölja e-postadressen",
@@ -20275,6 +20286,13 @@
   "1bacb202d38b0b04": "Slå först på ett av sätten ovan i Zerux-appen på den här datorn.",
   "c3659d07e98a81eb": "Visar en kod att skanna. En parkopplad enhet kan göra allt du kan göra här, även använda terminaler.",
   "970430941d52d1ea": "Det gick inte att svara enheten",
+  "163ef6bd33975ed2": [
+    "Ta bort ",
+    [
+      "computer"
+    ],
+    " från ditt konto?\nDen loggas ut och kan inte längre använda dina andra datorer via kontot."
+  ],
   "ff46e58f3a78f21e": "Kunde inte skapa en parkopplingskod",
   "e904402d645fb1c7": "Enheten är parkopplad",
   "ba030a9dc9c91072": [
@@ -20304,6 +20322,9 @@
     ],
     "."
   ],
+  "3a6c5be23886a124": "I det här fönstret",
+  "b700919b0b439148": "Online",
+  "d4e6de01ff055362": "Online, men låter inte andra datorer använda den",
   "f6f2558f458a9e1f": "Inga enheter än",
   "3d0b25ad0eae4c5e": "Enheter du parkopplar visas här. En som inte används på 30 dagar måste parkopplas igen.",
   "3285a72e3c54dfb1": "Okänd enhet",
@@ -20326,6 +20347,8 @@
       "device"
     ]
   ],
+  "5beeeeaf6cb27bb8": "Logga in med Google",
+  "ffc018889feb793d": "Kontoserver",
   "34a4d531a6169028": "Neka",
   "772fd689e339f971": "Parkoppla en enhet",
   "be8c3a940b3fee13": "På en annan dator: använd länken, eller skriv den här adressen och koden:",
@@ -21339,6 +21362,7 @@
   "2ff57f87e8109ebd": "Inloggningen hos leverantören misslyckades. Försök igen.",
   "445d87468187ff0e": "Inloggningslänken är inte en webbadress, så den öppnades inte.",
   "fc4d22d805be5987": "Konto",
+  "c64dc02866ef7442": "Logga in med samma Google-konto på var och en av dina datorer så hittar de varandra. En ny släpps in först när du har godkänt den på en dator som redan är med.",
   "50528e41401a698f": "Inloggningsmetod",
   "1327f20ad8a52cb1": "Leverantörens standard",
   "21ed11c81a6d836a": "Kopiera inloggningslänk",
@@ -25098,6 +25122,8 @@
   "415cc4ee0699084f": "åsidosätt genererade commit ändringsbegäran pr titlar beskrivningar gren bokmärke",
   "7d9e001cc8f3d404": "kommandon skript konfiguration kör dev-server utcheckning worktree zerux.json importera",
   "fa837fdbe5649031": "spårade mappar multi repo arbetsyta code-workspace skanna om lägg till mapp",
+  "1f398fa1e728a9eb": "Ditt konto",
+  "86b51bd713d523ff": "google logga in inloggning logga ut datorer länka synka konto server",
   "7c68389f24f9cb06": "Datorer i det här fönstret",
   "89b73ef43429f139": "lägg till annan dator mac windows linux fjärr maskin trådar parkoppla länk",
   "15ea68cbc4274a38": "telefon mobil iphone android fjärråtkomst nätverk https annan dator",

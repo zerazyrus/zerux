@@ -126,13 +126,8 @@ impl Secrets {
 
     fn write(&self, values: &Values) -> Result<(), String> {
         let failed = |error: std::io::Error| format!("Could not save secrets: {error}");
-        let staged = self.path.with_extension("tmp");
-        let mut file = os::private(std::fs::OpenOptions::new().write(true).create(true).truncate(true)).open(&staged).map_err(failed)?;
-        // A file left by a crash keeps its old mode.
-        os::make_private(&staged).map_err(failed)?;
-        serde_json::to_writer(&mut file, values).map_err(|error| failed(error.into()))?;
-        file.sync_all().map_err(failed)?;
-        std::fs::rename(&staged, &self.path).map_err(failed)
+        let text = serde_json::to_vec(values).map_err(|error| failed(error.into()))?;
+        os::write_private(&self.path, &text).map_err(failed)
     }
 }
 

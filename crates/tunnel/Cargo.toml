@@ -1,0 +1,15 @@
+[package]
+name = "zerux-tunnel"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+bytes = "1"
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tokio-stream = { version = "0.1", default-features = false }
+tokio-util = { version = "0.7", features = ["compat", "io"] }
+yamux = "0.13"

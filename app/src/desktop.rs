@@ -50,6 +50,53 @@ pub async fn own_server_set(server: tauri::State<'_, zerux_server::Server>, enab
     server.own_server.set(enabled, &domain, &address).await
 }
 
+/// The user's account, whose computers use each other.
+#[tauri::command]
+pub async fn account_state(server: tauri::State<'_, zerux_server::Server>) -> Result<serde_json::Value, String> {
+    Ok(server.account.state())
+}
+
+#[tauri::command]
+pub async fn account_sign_in(server: tauri::State<'_, zerux_server::Server>, address: String) -> Result<serde_json::Value, String> {
+    let page = server.account.sign_in(&address)?;
+    if !open_external(&page) {
+        server.account.cancel_sign_in();
+        return Err("The browser could not be opened.".into());
+    }
+    Ok(server.account.state())
+}
+
+#[tauri::command]
+pub async fn account_cancel_sign_in(server: tauri::State<'_, zerux_server::Server>) -> Result<serde_json::Value, String> {
+    server.account.cancel_sign_in();
+    Ok(server.account.state())
+}
+
+#[tauri::command]
+pub async fn account_sign_out(server: tauri::State<'_, zerux_server::Server>) -> Result<serde_json::Value, String> {
+    Ok(server.account.sign_out().await)
+}
+
+#[tauri::command]
+pub async fn account_set_reachable(server: tauri::State<'_, zerux_server::Server>, reachable: bool) -> Result<serde_json::Value, String> {
+    server.account.set_reachable(reachable)
+}
+
+#[tauri::command]
+pub async fn account_connect(server: tauri::State<'_, zerux_server::Server>, id: String) -> Result<serde_json::Value, String> {
+    server.account.connect(&id).await
+}
+
+#[tauri::command]
+pub async fn account_approve(server: tauri::State<'_, zerux_server::Server>, id: String) -> Result<(), String> {
+    server.account.approve(&id).await
+}
+
+#[tauri::command]
+pub async fn account_remove(server: tauri::State<'_, zerux_server::Server>, id: String) -> Result<(), String> {
+    server.account.remove(&id).await
+}
+
 /// What the page keeps about the other computers it uses.
 #[tauri::command]
 pub async fn connections_get(server: tauri::State<'_, zerux_server::Server>) -> Result<Option<String>, String> {
