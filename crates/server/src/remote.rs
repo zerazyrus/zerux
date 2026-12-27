@@ -14,7 +14,7 @@ use serde_json::{Value, json};
 use tokio::sync::Mutex;
 
 use crate::agent::{find_program, login_path};
-use crate::auth::Auth;
+use crate::auth::{Auth, Route};
 use crate::process::background;
 
 /// The HTTPS ports to serve on, the first that is free.
@@ -140,7 +140,7 @@ impl Remote {
             *on = Some(self.turn_on().await?);
         } else {
             // Refused from here on, whatever Tailscale answers.
-            self.auth.set_remote_host(None);
+            self.auth.set_remote_host(Route::Tailscale, None);
             *on = None;
             if let Some(port) = self.remembered() {
                 self.run(&["serve", &format!("--https={port}"), "--set-path=/", "off"]).await?;
@@ -158,7 +158,7 @@ impl Remote {
         std::fs::write(&self.file, port.to_string()).map_err(|error: io::Error| error.to_string())?;
         let target = format!("http://127.0.0.1:{}", self.auth.port());
         self.run(&["serve", "--bg", &format!("--https={port}"), &target]).await?;
-        self.auth.set_remote_host(Some(node.host.clone()));
+        self.auth.set_remote_host(Route::Tailscale, Some(node.host.clone()));
         Ok(On { host: node.host, port })
     }
 

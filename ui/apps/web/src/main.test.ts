@@ -18,11 +18,14 @@ async function bootThenFailLazyChunk(sessionStorage: Map<string, string>) {
     location: { reload },
   });
   vi.stubGlobal("window", page);
+  vi.stubGlobal("fetch", async () => new Response());
   vi.stubGlobal("document", { getElementById: () => ({}) });
   try {
     const { boot } = await import("./bootstrap");
     await boot;
     page.dispatchEvent(new Event("vite:preloadError", { cancelable: true }));
+    // The reload waits for the server to answer.
+    await new Promise((resolve) => setTimeout(resolve));
     return reload;
   } finally {
     vi.unstubAllGlobals();

@@ -25,4 +25,6 @@
     "update_install",
     "remote_state",
     "remote_set",
+    "own_server_state",
+    "own_server_set",
 ]

@@ -390,6 +390,19 @@ export const DesktopServerExposureStateSchema = Schema.Struct({
   tailscaleServePort: Schema.Number,
 });
 
+/** Access through a server of the user's own, over an ssh tunnel. */
+export interface DesktopOwnServerState {
+  enabled: boolean;
+  /** The name other devices open. */
+  domain: string;
+  /** `user@host` or `user@host:port`. */
+  address: string;
+  status: "off" | "connecting" | "connected";
+  /** Why the last try to connect failed. */
+  problem: string | null;
+  publicKey: string;
+}
+
 export interface PickFolderOptions {
   initialPath?: string | null;
   targetEnvironmentId?: string;
@@ -1031,6 +1044,14 @@ export interface DesktopBridge {
     readonly enabled: boolean;
     readonly port?: number;
   }) => Promise<DesktopServerExposureState>;
+  ownServer?: {
+    getState: () => Promise<DesktopOwnServerState>;
+    set: (input: {
+      readonly enabled: boolean;
+      readonly domain: string;
+      readonly address: string;
+    }) => Promise<DesktopOwnServerState>;
+  };
   getAdvertisedEndpoints: () => Promise<readonly AdvertisedEndpoint[]>;
   getWslState: () => Promise<DesktopWslState>;
   setWslBackendEnabled: (enabled: boolean) => Promise<DesktopWslState>;

@@ -1,10 +1,25 @@
 // Deploys and desktop server swaps can invalidate lazy chunks; one reload fetches the fresh index.
 // Keyed by build and kept across boots: a chunk loaded after boot can fail on every visit.
 const CHUNK_RELOAD_GUARD_KEY = "zerux:chunk-load-reloaded";
+const REACHABLE_RETRY_MS = 1_000;
+
+/** Reloads once the server answers: a chunk also fails when the way to it drops for a moment. */
+async function reloadWhenReachable(): Promise<void> {
+  while (true) {
+    try {
+      const answer = await fetch("/", { method: "HEAD", cache: "no-store" });
+      if (answer.ok) break;
+    } catch {
+      // Still away.
+    }
+    await new Promise((resolve) => setTimeout(resolve, REACHABLE_RETRY_MS));
+  }
+  window.location.reload();
+}
 
 export function reloadOnceForChunkLoadError(
   getStorage: () => Storage = () => window.sessionStorage,
-  reload: () => void = () => window.location.reload(),
+  reload: () => void = () => void reloadWhenReachable(),
   build = import.meta.env.APP_VERSION,
 ): boolean {
   let alreadyReloaded: boolean;

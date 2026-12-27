@@ -59,9 +59,11 @@ describe("preloadChunk and trackRequiredChunkLoad", () => {
       location: { reload },
     });
     vi.stubGlobal("window", page);
+    const fetchPage = vi.fn(async () => new Response());
+    vi.stubGlobal("fetch", fetchPage);
     chunkLoadState.reloadScheduled = false;
     handleChunkLoadErrors();
-    return { page, reload };
+    return { page, reload, fetchPage };
   }
 
   function dispatchPreloadError(page: EventTarget, payload: Error) {
@@ -109,6 +111,7 @@ describe("preloadChunk and trackRequiredChunkLoad", () => {
         page,
         new TypeError("Failed to fetch dynamically imported module: real.js"),
       );
+      await vi.runAllTimersAsync();
       expect(reload).toHaveBeenCalledTimes(1);
       expect(realEvent.defaultPrevented).toBe(true);
     } finally {
@@ -153,6 +156,27 @@ describe("preloadChunk and trackRequiredChunkLoad", () => {
       await requiredPromise;
       await vi.runAllTimersAsync();
 
+      expect(reload).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+      chunkLoadState.reloadScheduled = false;
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("waits with the reload until the server answers", async () => {
+    vi.useFakeTimers();
+    const { page, reload, fetchPage } = stubWindowWithGuard();
+    try {
+      fetchPage.mockRejectedValueOnce(new TypeError("Failed to fetch"));
+      fetchPage.mockResolvedValueOnce(new Response(null, { status: 502 }));
+      dispatchPreloadError(
+        page,
+        new TypeError("Failed to fetch dynamically imported module: a.js"),
+      );
+      await vi.advanceTimersByTimeAsync(1_500);
+      expect(reload).not.toHaveBeenCalled();
+      await vi.runAllTimersAsync();
       expect(reload).toHaveBeenCalledTimes(1);
     } finally {
       vi.useRealTimers();

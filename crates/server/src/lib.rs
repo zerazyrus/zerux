@@ -44,6 +44,7 @@ mod orchestration;
 mod os;
 mod paths;
 mod preparation;
+mod own_server;
 mod preview;
 mod preview_themes;
 mod process;
@@ -97,6 +98,7 @@ pub use app_tools::Shell;
 pub use app_tools::browser::{Answer, Browser, Ran};
 pub use auth::Auth;
 pub use environment::Environment;
+pub use own_server::OwnServer;
 pub use remote::Remote;
 
 pub struct Options {
@@ -114,6 +116,8 @@ pub struct Options {
     pub echo: bool,
     /// Stands in for the `tailscale` program, in tests.
     pub tailscale: Option<PathBuf>,
+    /// The same for `ssh`.
+    pub ssh: Option<PathBuf>,
 }
 
 pub struct Server {
@@ -121,6 +125,7 @@ pub struct Server {
     pub auth: Arc<Auth>,
     /// Lets the user's other devices in.
     pub remote: Arc<Remote>,
+    pub own_server: Arc<OwnServer>,
     /// Takes the desktop shell's browser, which gives the agents its tools.
     pub browser: Shell,
 }
@@ -173,6 +178,7 @@ pub async fn start(options: Options) -> io::Result<Server> {
     let store = store::Store::open(&options.data_dir.join("zerux.sqlite")).map_err(io::Error::other)?;
     let auth = Arc::new(Auth::load(port, &store).map_err(io::Error::other)?);
     let remote = Arc::new(Remote::new(Arc::clone(&auth), &options.data_dir, options.tailscale.clone()));
+    let own_server = Arc::new(OwnServer::new(Arc::clone(&auth), &options.data_dir, options.ssh.clone()));
     let projects = projects::Projects::new(store);
     let settings = settings::Settings::load(options.data_dir.join("settings.json"), options.echo);
     let keybindings = keybindings::Keybindings::new(options.data_dir.join("keybindings.json"));
@@ -213,7 +219,8 @@ pub async fn start(options: Options) -> io::Result<Server> {
         }
     });
     tokio::spawn(Arc::clone(&remote).resume());
-    Ok(Server { port, auth, remote, browser })
+    own_server.start();
+    Ok(Server { port, auth, remote, own_server, browser })
 }
 
 /// Reuses the port of the last run when it is free, else takes a new one and remembers it.
@@ -250,6 +257,7 @@ fn router(state: Arc<State>) -> Router {
         .route("/api/auth/browser-session", post(auth::browser_session))
         .route("/api/auth/pairing-token", post(auth::create_pairing))
         .route("/api/auth/pairing-links/revoke", post(auth::revoke_pairing))
+        .route("/api/auth/connect-devices/approve", post(auth::approve))
         .route("/api/auth/clients/revoke", post(auth::revoke_client))
         .route("/api/auth/clients/revoke-others", post(auth::revoke_others))
         .route("/.well-known/zerux/environment", get(environment::descriptor))

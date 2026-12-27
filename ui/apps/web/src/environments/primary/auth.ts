@@ -4,6 +4,7 @@ import {
   thrownErrorMessage,
 } from "@zerux/client-runtime/errors";
 import type {
+  AuthBrowserSessionRequest,
   AuthBrowserSessionResult,
   AuthClientMetadata,
   AuthConnectDeviceRequest,
@@ -92,6 +93,21 @@ export class PrimaryEnvironmentPairingCredentialRejectedError extends Schema.Tag
 
   get i18nMessage(): MarkedText {
     return [msg("Invalid pairing token. Check the token and try again.")];
+  }
+}
+
+export class PrimaryEnvironmentDeviceNotApprovedError extends Schema.TaggedError<PrimaryEnvironmentDeviceNotApprovedError>()(
+  "PrimaryEnvironmentDeviceNotApprovedError",
+  { cause: Schema.Defect() },
+) {
+  override get message(): string {
+    return markedTextEnglish(this.i18nMessage);
+  }
+
+  get i18nMessage(): MarkedText {
+    return [
+      msg("This device was not approved on the computer. Make a new code there and try again."),
+    ];
   }
 }
 
@@ -216,12 +232,14 @@ function readEnvironmentHttpErrorStatus(error: EnvironmentHttpCommonErrorType): 
   }
 }
 
-async function exchangeBootstrapCredential(credential: string): Promise<AuthBrowserSessionResult> {
+async function exchangeBootstrapCredential(
+  payload: AuthBrowserSessionRequest,
+): Promise<AuthBrowserSessionResult> {
   return retryTransientBootstrap(async () => {
     try {
       return await runPrimaryHttp(
         PrimaryEnvironmentHttpClient.pipe(
-          Effect.flatMap((client) => client.auth.browserSession({ payload: { credential } })),
+          Effect.flatMap((client) => client.auth.browserSession({ payload })),
         ),
       );
     } catch (error) {
@@ -231,9 +249,16 @@ async function exchangeBootstrapCredential(credential: string): Promise<AuthBrow
         error.reason === "invalid_credential"
       ) {
         throw new PrimaryEnvironmentPairingCredentialRejectedError({
-          providedLength: credential.length,
+          providedLength: payload.credential.length,
           cause: error,
         });
+      }
+      if (
+        isEnvironmentHttpCommonError(error) &&
+        error._tag === "EnvironmentInternalError" &&
+        error.reason === "connect_device_approve_failed"
+      ) {
+        throw new PrimaryEnvironmentDeviceNotApprovedError({ cause: error });
       }
       throw PrimaryEnvironmentRequestError.fromCause({
         operation: "exchange-bootstrap-credential",
@@ -324,7 +349,7 @@ async function bootstrapServerAuth(urlCredential: string | null): Promise<Server
   }
 
   try {
-    await exchangeBootstrapCredential(bootstrapCredential);
+    await exchangeBootstrapCredential({ credential: bootstrapCredential });
     await waitForAuthenticatedSessionAfterBootstrap();
     return { status: "authenticated" };
   } catch (error) {
@@ -337,7 +362,10 @@ async function bootstrapServerAuth(urlCredential: string | null): Promise<Server
   }
 }
 
-export async function submitServerAuthCredential(credential: string): Promise<void> {
+export async function submitServerAuthCredential(
+  credential: string,
+  verificationCode: string,
+): Promise<void> {
   const trimmedCredential = credential.trim();
   if (!trimmedCredential) {
     throw new PrimaryEnvironmentPairingCredentialRequiredError({
@@ -346,7 +374,7 @@ export async function submitServerAuthCredential(credential: string): Promise<vo
   }
 
   resolvedAuthenticatedGateState = null;
-  await exchangeBootstrapCredential(trimmedCredential);
+  await exchangeBootstrapCredential({ credential: trimmedCredential, verificationCode });
   await waitForAuthenticatedSessionAfterBootstrap();
   resolvedAuthenticatedGateState = { status: "authenticated" };
   bootstrapPromise = null;

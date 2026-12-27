@@ -14359,6 +14359,7 @@
   "fc03a0237e29235f": "Pair with this environment",
   "4135d4b702fde4fb": "Paste a one-time token or pairing secret",
   "e9e3ed9c04e0efe7": "Pairing...",
+  "70a0dc824a19f815": "Approve this device in Zerux on the computer. It shows the same number:",
   "8049e9ba2e8b4867": "Pairing token",
   "b2df1f5aabfaddb7": "Add to message",
   "27418c5d14b935cf": "Use letters, digits and underscores, starting with a letter or underscore.",
@@ -17777,6 +17778,13 @@
   "9c6f5ea8d239c0b5": "The fork was created, but its thread data did not reach this client. Reconnect and try opening it from the sidebar.",
   "073385b60f0e5c2c": "Usage limits are unavailable for this provider",
   "2972f2817ea47c52": "Connecting…",
+  "2b1b1c6741d8fcfd": "Reach Zerux at your own domain, with nothing to install on the other device. Zerux keeps an SSH tunnel to your server open. Whoever controls that server could control this computer through it, so use only one you trust.",
+  "60d8d304f79c4652": "Access through your own server",
+  "63b50ce63b8e560b": "Copy key command",
+  "727ec3d32bc9129f": "Domain",
+  "d148f052994ed085": "SSH address",
+  "a4adf78b7f1aa5c3": "Setup guide",
+  "fd76caf45ce070d4": "Run the command on the server once, so it accepts this computer.",
   "fb4516dffeebe159": "Done",
   "98d972592024c01a": "Could not open the link",
   "bfe26ebd9eb97d4f": "Default",
@@ -20250,10 +20258,18 @@
   "bb82ce2668333249": "Access from other devices",
   "47b631704243b2b0": "Use Zerux on this computer from your phone or another computer, over your private Tailscale network. Both devices need Tailscale, signed in to the same account. Zerux has to stay open, and this computer awake.",
   "ed458542a4e951bb": "Access through Tailscale",
-  "d9290b5c6d2f6a81": "Turn on access through Tailscale in the Zerux app on this computer first.",
+  "1bacb202d38b0b04": "Turn on one of the ways above in the Zerux app on this computer first.",
   "c3659d07e98a81eb": "Shows a code to scan. A paired device can do everything you can do here, terminals included.",
+  "970430941d52d1ea": "Could not answer the device",
   "ff46e58f3a78f21e": "Could not make a pairing code",
   "e904402d645fb1c7": "Device paired",
+  "ba030a9dc9c91072": [
+    "Approve ",
+    [
+      "device"
+    ],
+    "?"
+  ],
   "25b93acb997e0268": "Pair a device",
   "95762b161070e4c9": [
     [
@@ -20262,10 +20278,18 @@
     " can use Zerux on this computer now."
   ],
   "d0e693c7212a19b7": "The device",
+  "bdb452d04ab86084": "Approve only if your device shows this number. An approved device can do everything you can do here, terminals included.",
   "9eba9f4ca668fb91": "Scan this with the Zerux app or the camera of your phone. The code works once, for 10 minutes.",
   "1beaf4a85c14844b": "Pairing code",
   "b31eb702de819923": "Could not remove the devices",
   "30bbb898c5cfde05": "Paired devices",
+  "0610d047f5e2f7c6": [
+    "Waits for your approval. Approve only if it shows the number ",
+    [
+      "code"
+    ],
+    "."
+  ],
   "f6f2558f458a9e1f": "No devices yet",
   "3d0b25ad0eae4c5e": "A device you pair is listed here. One that is not used for 30 days has to pair again.",
   "3285a72e3c54dfb1": "Unknown device",
@@ -20288,6 +20312,7 @@
       "device"
     ]
   ],
+  "34a4d531a6169028": "Refuse",
   "772fd689e339f971": "Pair a device",
   "faea8cca4b85355b": "Remove all others",
   "415be9664d98e332": "This device",
@@ -20972,6 +20997,12 @@
   "c25215fb0fe7b236": "Open-source notices are unavailable",
   "dfabc4c20ab78d41": "No licenses match that search.",
   "a6f0345697704afa": "Loading open-source notices…",
+  "36af9d493e8a13bd": [
+    "Connected: https://",
+    [
+      "domain"
+    ]
+  ],
   "b52370a0dcac31a2": "Replay panel animation preview",
   "1ecf552066a9867c": [
     "Send ",
@@ -25056,6 +25087,7 @@
   "7d9e001cc8f3d404": "commands scripts setup run dev server checkout worktree zerux.json import",
   "fa837fdbe5649031": "tracked folders multi repo workspace code-workspace rescan add folder",
   "15ea68cbc4274a38": "phone mobile iphone android remote access network https other computer",
+  "3e52ebcbf0ef9511": "phone remote access ssh tunnel vps domain nginx reverse proxy",
   "a94d740d36b9d718": "phone mobile qr code link connect remove revoke sign out sessions",
   "f820aa6f07a35735": "Secret providers",
   "59dec694d3e79544": "1password vault credentials api key",
@@ -26883,6 +26915,7 @@
     ")."
   ],
   "080ef65b235039f8": "Invalid pairing token. Check the token and try again.",
+  "020e2369390af78b": "This device was not approved on the computer. Make a new code there and try again.",
   "eeb1387135b7fac1": "Timed out waiting for authenticated session after bootstrap.",
   "aee0d3fc14ca731a": "Enter a pairing token to continue.",
   "819c3ca502415a0b": "The local environment is disabled.",

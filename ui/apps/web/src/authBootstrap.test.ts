@@ -261,9 +261,11 @@ describe("resolveInitialServerAuthGateState", () => {
 
       const token = takePairingTokenFromUrl();
       expect(token).toBe("replacement-token");
-      await submitServerAuthCredential(token!);
+      await submitServerAuthCredential(token!, "4821");
 
-      expect(testApi.calls.browserSession).toEqual([{ credential: "replacement-token" }]);
+      expect(testApi.calls.browserSession).toEqual([
+        { credential: "replacement-token", verificationCode: "4821" },
+      ]);
       await expect(fetchSessionState()).resolves.toMatchObject({
         authenticated: true,
         scopes: ["orchestration:read", "orchestration:operate"],
@@ -329,7 +331,7 @@ describe("resolveInitialServerAuthGateState", () => {
       expect(history.location.state).toEqual(pairingHistoryState);
       expect(gateLoads).toHaveLength(1);
       await expect(gateLoads[0]).resolves.toEqual(requiresAuth);
-      const rejected = expect(submitServerAuthCredential(token!)).rejects.toMatchObject({
+      const rejected = expect(submitServerAuthCredential(token!, "4821")).rejects.toMatchObject({
         _tag: "PrimaryEnvironmentPairingCredentialRejectedError",
         message: "Invalid pairing token. Check the token and try again.",
       });
@@ -338,7 +340,9 @@ describe("resolveInitialServerAuthGateState", () => {
       finishExchange.resolve();
       await rejected;
       await expect(resolveInitialServerAuthGateState()).resolves.toEqual(requiresAuth);
-      expect(testApi.calls.browserSession).toEqual([{ credential: "invalid-replacement" }]);
+      expect(testApi.calls.browserSession).toEqual([
+        { credential: "invalid-replacement", verificationCode: "4821" },
+      ]);
       await expect(fetchSessionState()).resolves.toEqual(existingSession);
 
       testWindow.history.replaceState({}, "", "/");

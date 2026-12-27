@@ -22,7 +22,7 @@ final class PairController: UIViewController, DataScannerViewControllerDelegate 
         title.text = "Pair with your computer"
         title.font = .preferredFont(forTextStyle: .title1)
         let steps = UILabel()
-        steps.text = "1. Turn on Tailscale on this iPhone and on the computer, signed in to the same account.\n\n2. On the computer, open Zerux > Settings > Devices and turn on access through Tailscale.\n\n3. Choose Pair a device there and scan the code."
+        steps.text = "1. On the computer, open Zerux > Settings > Devices and turn on access, through your own server or through Tailscale. Tailscale also has to be on here, signed in to the same account.\n\n2. Choose Pair a device there and scan the code."
         steps.textColor = .secondaryLabel
         steps.font = .preferredFont(forTextStyle: .body)
         message.textColor = .systemRed

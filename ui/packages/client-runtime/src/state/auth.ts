@@ -2,6 +2,7 @@ import type {
   AuthAccessSnapshot,
   AuthAccessStreamEvent,
   AuthAccessStreamSnapshotEvent,
+  AuthApproveConnectDeviceInput,
   AuthCreatePairingCredentialInput,
   AuthRevokeClientSessionInput,
   AuthRevokePairingLinkInput,
@@ -109,6 +110,18 @@ export function createAuthEnvironmentAtoms<R, E>(
           timeoutMs: ACCESS_REQUEST_TIMEOUT_MS,
           request: ({ client, headers }) => client.revokePairingLink({ headers, payload: input }),
         }),
+    }),
+    approveDevice: createEnvironmentCommand(runtime, {
+      label: "environment-data:server:auth-approve-device",
+      execute: (input: AuthApproveConnectDeviceInput) =>
+        executeConnectedEnvironmentHttpRequest({
+          group: "auth",
+          method: "POST",
+          url: (urls) => urls.approveConnectDevice(),
+          timeoutMs: ACCESS_REQUEST_TIMEOUT_MS,
+          request: ({ client, headers }) =>
+            client.approveConnectDevice({ headers, payload: input }),
+        }).pipe(Effect.map((result) => result.approved)),
     }),
     revokeClient: createEnvironmentCommand(runtime, {
       label: "environment-data:server:auth-revoke-client",

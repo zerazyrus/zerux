@@ -18700,6 +18700,7 @@
   "fc03a0237e29235f": "Sparuj z tym środowiskiem",
   "4135d4b702fde4fb": "Wklej jednorazowy token lub sekret parowania",
   "e9e3ed9c04e0efe7": "Parowanie...",
+  "70a0dc824a19f815": "Zatwierdź to urządzenie w Zerux na komputerze. Widać tam ten sam numer:",
   "8049e9ba2e8b4867": "Token parowania",
   "b2df1f5aabfaddb7": "Dodaj do wiadomości",
   "27418c5d14b935cf": "Użyj liter, cyfr i podkreśleń, zaczynając od litery lub podkreślenia.",
@@ -22476,6 +22477,13 @@
   "9c6f5ea8d239c0b5": "Fork został utworzony, ale jego dane wątku nie dotarły do tego klienta. Połącz się ponownie i spróbuj otworzyć go z paska bocznego.",
   "073385b60f0e5c2c": "Limity użycia są niedostępne dla tego dostawcy",
   "2972f2817ea47c52": "Łączenie…",
+  "2b1b1c6741d8fcfd": "Korzystaj z Zerux pod własną domeną, bez instalowania czegokolwiek na drugim urządzeniu. Zerux utrzymuje otwarty tunel SSH do Twojego serwera. Kto kontroluje ten serwer, mógłby przez niego sterować tym komputerem, więc używaj tylko zaufanego.",
+  "60d8d304f79c4652": "Dostęp przez własny serwer",
+  "63b50ce63b8e560b": "Kopiuj polecenie z kluczem",
+  "727ec3d32bc9129f": "Domena",
+  "d148f052994ed085": "Adres SSH",
+  "a4adf78b7f1aa5c3": "Instrukcja konfiguracji",
+  "fd76caf45ce070d4": "Uruchom polecenie raz na serwerze, aby akceptował ten komputer.",
   "fb4516dffeebe159": "Gotowe",
   "98d972592024c01a": "Nie udało się otworzyć linku",
   "bfe26ebd9eb97d4f": "Domyślny",
@@ -25308,10 +25316,18 @@
   "bb82ce2668333249": "Dostęp z innych urządzeń",
   "47b631704243b2b0": "Używaj Zerux na tym komputerze z telefonu lub innego komputera przez prywatną sieć Tailscale. Oba urządzenia potrzebują Tailscale z tym samym kontem. Zerux musi być otwarty, a ten komputer nie może być uśpiony.",
   "ed458542a4e951bb": "Dostęp przez Tailscale",
-  "d9290b5c6d2f6a81": "Najpierw włącz dostęp przez Tailscale w aplikacji Zerux na tym komputerze.",
+  "1bacb202d38b0b04": "Najpierw włącz jeden z powyższych sposobów w aplikacji Zerux na tym komputerze.",
   "c3659d07e98a81eb": "Pokazuje kod do zeskanowania. Sparowane urządzenie może robić wszystko to, co ty tutaj, także używać terminali.",
+  "970430941d52d1ea": "Nie udało się odpowiedzieć urządzeniu",
   "ff46e58f3a78f21e": "Nie udało się utworzyć kodu parowania",
   "e904402d645fb1c7": "Urządzenie sparowane",
+  "ba030a9dc9c91072": [
+    "Zatwierdzić ",
+    [
+      "device"
+    ],
+    "?"
+  ],
   "25b93acb997e0268": "Sparuj urządzenie",
   "95762b161070e4c9": [
     [
@@ -25320,10 +25336,18 @@
     " może teraz używać Zerux na tym komputerze."
   ],
   "d0e693c7212a19b7": "Urządzenie",
+  "bdb452d04ab86084": "Zatwierdź tylko wtedy, gdy urządzenie pokazuje ten numer. Zatwierdzone urządzenie może robić wszystko, co Ty tutaj, łącznie z używaniem terminali.",
   "9eba9f4ca668fb91": "Zeskanuj to aplikacją Zerux lub aparatem telefonu. Kod działa raz, przez 10 minut.",
   "1beaf4a85c14844b": "Kod parowania",
   "b31eb702de819923": "Nie udało się usunąć urządzeń",
   "30bbb898c5cfde05": "Sparowane urządzenia",
+  "0610d047f5e2f7c6": [
+    "Czeka na zatwierdzenie. Zatwierdź tylko wtedy, gdy pokazuje numer ",
+    [
+      "code"
+    ],
+    "."
+  ],
   "f6f2558f458a9e1f": "Brak urządzeń",
   "3d0b25ad0eae4c5e": "Tutaj pojawią się sparowane urządzenia. Urządzenie nieużywane przez 30 dni trzeba sparować ponownie.",
   "3285a72e3c54dfb1": "Nieznane urządzenie",
@@ -25346,6 +25370,7 @@
       "device"
     ]
   ],
+  "34a4d531a6169028": "Odrzuć",
   "772fd689e339f971": "Sparuj urządzenie",
   "faea8cca4b85355b": "Usuń wszystkie pozostałe",
   "415be9664d98e332": "To urządzenie",
@@ -26042,6 +26067,12 @@
   "c25215fb0fe7b236": "Uwagi open source są niedostępne",
   "dfabc4c20ab78d41": "Żadna licencja nie pasuje do tego wyszukiwania.",
   "a6f0345697704afa": "Wczytywanie uwag open source…",
+  "36af9d493e8a13bd": [
+    "Połączono: https://",
+    [
+      "domain"
+    ]
+  ],
   "b52370a0dcac31a2": "Podgląd animacji panelu powtórek",
   "1ecf552066a9867c": [
     "Wyślij ",
@@ -30388,6 +30419,7 @@
   "7d9e001cc8f3d404": "komendy skrypty konfiguracja uruchom serwer dev checkout worktree zerux.json import",
   "fa837fdbe5649031": "śledzone foldery multi repo obszar roboczy code-workspace przeskanuj ponownie dodaj folder",
   "15ea68cbc4274a38": "telefon komórka iphone android dostęp zdalny sieć https inny komputer",
+  "3e52ebcbf0ef9511": "telefon komórka dostęp zdalny ssh tunel vps domena nginx odwrotne proxy własny serwer",
   "a94d740d36b9d718": "telefon komórka kod qr link połącz usuń cofnij wyloguj sesje",
   "f820aa6f07a35735": "Dostawcy sekretów",
   "59dec694d3e79544": "1password sejf poświadczenia klucz api",
@@ -32778,6 +32810,7 @@
     ")."
   ],
   "080ef65b235039f8": "Nieprawidłowy token parowania. Sprawdź token i spróbuj ponownie.",
+  "020e2369390af78b": "To urządzenie nie zostało zatwierdzone na komputerze. Utwórz tam nowy kod i spróbuj ponownie.",
   "eeb1387135b7fac1": "Przekroczono limit czasu oczekiwania na uwierzytelnioną sesję po bootstrapie.",
   "aee0d3fc14ca731a": "Podaj token parowania, aby kontynuować.",
   "819c3ca502415a0b": "Lokalne środowisko jest wyłączone.",

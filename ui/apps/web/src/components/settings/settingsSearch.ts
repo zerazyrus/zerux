@@ -299,9 +299,7 @@ const SETTINGS_SEARCH_ITEMS = [
     to: "/settings/maintenance",
     scope: "environment-defaults",
     searchTerms: [
-      msg(
-        "disk storage delete old browser artifacts screenshots captures cleanup retention",
-      ),
+      msg("disk storage delete old browser artifacts screenshots captures cleanup retention"),
     ],
   },
   {
@@ -1219,6 +1217,13 @@ const SETTINGS_SEARCH_ITEMS = [
     to: "/settings/devices",
     searchTerms: [msg("phone mobile iphone android remote access network https other computer")],
     desktop: "setTailscaleServeEnabled",
+  },
+  {
+    id: "devices-own-server",
+    title: msg("Access through your own server"),
+    to: "/settings/devices",
+    searchTerms: [msg("phone remote access ssh tunnel vps domain nginx reverse proxy")],
+    desktop: "ownServer",
   },
   {
     id: "devices-pair",

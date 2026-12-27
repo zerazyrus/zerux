@@ -14341,6 +14341,7 @@
   "fc03a0237e29235f": "Parear com este ambiente",
   "4135d4b702fde4fb": "Cole um token de uso único ou um segredo de pareamento",
   "e9e3ed9c04e0efe7": "Pareando...",
+  "70a0dc824a19f815": "Aprove este dispositivo no Zerux do computador. Ele mostra o mesmo número:",
   "8049e9ba2e8b4867": "Token de pareamento",
   "b2df1f5aabfaddb7": "Adicionar à mensagem",
   "27418c5d14b935cf": "Use letras, dígitos e sublinhados, começando com uma letra ou sublinhado.",
@@ -17739,6 +17740,13 @@
   "9c6f5ea8d239c0b5": "O fork foi criado, mas os dados da thread não chegaram a este cliente. Reconecte e tente abri-la pela barra lateral.",
   "073385b60f0e5c2c": "Os limites de uso não estão disponíveis para este provedor",
   "2972f2817ea47c52": "Conectando…",
+  "2b1b1c6741d8fcfd": "Acesse o Zerux no seu próprio domínio, sem instalar nada no outro dispositivo. O Zerux mantém um túnel SSH aberto até o seu servidor. Quem controla esse servidor poderia controlar este computador por ele, então use apenas um em que você confia.",
+  "60d8d304f79c4652": "Acesso pelo seu próprio servidor",
+  "63b50ce63b8e560b": "Copiar comando da chave",
+  "727ec3d32bc9129f": "Domínio",
+  "d148f052994ed085": "Endereço SSH",
+  "a4adf78b7f1aa5c3": "Guia de configuração",
+  "fd76caf45ce070d4": "Execute o comando uma vez no servidor para que ele aceite este computador.",
   "fb4516dffeebe159": "Concluído",
   "98d972592024c01a": "Não foi possível abrir o link",
   "bfe26ebd9eb97d4f": "Padrão",
@@ -20205,10 +20213,18 @@
   "bb82ce2668333249": "Acesso de outros dispositivos",
   "47b631704243b2b0": "Use o Zerux deste computador no celular ou em outro computador, pela sua rede privada do Tailscale. Os dois dispositivos precisam do Tailscale com a mesma conta. O Zerux deve ficar aberto e este computador, ativo.",
   "ed458542a4e951bb": "Acesso pelo Tailscale",
-  "d9290b5c6d2f6a81": "Primeiro ative o acesso pelo Tailscale no app Zerux deste computador.",
+  "1bacb202d38b0b04": "Ative primeiro uma das opções acima no app Zerux deste computador.",
   "c3659d07e98a81eb": "Mostra um código para escanear. Um dispositivo pareado pode fazer tudo o que você faz aqui, inclusive usar terminais.",
+  "970430941d52d1ea": "Não foi possível responder ao dispositivo",
   "ff46e58f3a78f21e": "Não foi possível criar um código de pareamento",
   "e904402d645fb1c7": "Dispositivo pareado",
+  "ba030a9dc9c91072": [
+    "Aprovar ",
+    [
+      "device"
+    ],
+    "?"
+  ],
   "25b93acb997e0268": "Parear um dispositivo",
   "95762b161070e4c9": [
     [
@@ -20217,10 +20233,18 @@
     " já pode usar o Zerux neste computador."
   ],
   "d0e693c7212a19b7": "O dispositivo",
+  "bdb452d04ab86084": "Aprove somente se o seu dispositivo mostrar este número. Um dispositivo aprovado pode fazer tudo o que você pode fazer aqui, inclusive usar terminais.",
   "9eba9f4ca668fb91": "Escaneie com o app Zerux ou a câmera do celular. O código funciona uma vez, por 10 minutos.",
   "1beaf4a85c14844b": "Código de pareamento",
   "b31eb702de819923": "Não foi possível remover os dispositivos",
   "30bbb898c5cfde05": "Dispositivos pareados",
+  "0610d047f5e2f7c6": [
+    "Aguarda sua aprovação. Aprove somente se ele mostrar o número ",
+    [
+      "code"
+    ],
+    "."
+  ],
   "f6f2558f458a9e1f": "Nenhum dispositivo ainda",
   "3d0b25ad0eae4c5e": "Os dispositivos pareados aparecem aqui. Um que fique 30 dias sem uso precisa ser pareado de novo.",
   "3285a72e3c54dfb1": "Dispositivo desconhecido",
@@ -20243,6 +20267,7 @@
       "device"
     ]
   ],
+  "34a4d531a6169028": "Recusar",
   "772fd689e339f971": "Parear um dispositivo",
   "faea8cca4b85355b": "Remover todos os outros",
   "415be9664d98e332": "Este dispositivo",
@@ -20924,6 +20949,12 @@
   "c25215fb0fe7b236": "Os avisos de código aberto não estão disponíveis",
   "dfabc4c20ab78d41": "Nenhuma licença corresponde a essa pesquisa.",
   "a6f0345697704afa": "Carregando avisos de código aberto…",
+  "36af9d493e8a13bd": [
+    "Conectado: https://",
+    [
+      "domain"
+    ]
+  ],
   "b52370a0dcac31a2": "Repetir a pré-visualização da animação do painel",
   "1ecf552066a9867c": [
     "Enviar ",
@@ -24998,6 +25029,7 @@
   "7d9e001cc8f3d404": "comandos scripts setup executar servidor dev checkout worktree zerux.json importar",
   "fa837fdbe5649031": "pastas rastreadas multi repo workspace code-workspace reescanear adicionar pasta",
   "15ea68cbc4274a38": "celular telefone iphone android acesso remoto rede https outro computador",
+  "3e52ebcbf0ef9511": "telefone celular acesso remoto ssh túnel vps domínio nginx proxy reverso servidor próprio",
   "a94d740d36b9d718": "celular telefone código qr link conectar remover revogar sair sessões",
   "f820aa6f07a35735": "Provedores de segredos",
   "59dec694d3e79544": "1password cofre credenciais chave de api",
@@ -26826,6 +26858,7 @@
     ")."
   ],
   "080ef65b235039f8": "Token de pareamento inválido. Verifique o token e tente novamente.",
+  "020e2369390af78b": "Este dispositivo não foi aprovado no computador. Crie um novo código lá e tente novamente.",
   "eeb1387135b7fac1": "Tempo esgotado aguardando a sessão autenticada após a inicialização.",
   "aee0d3fc14ca731a": "Informe um token de pareamento para continuar.",
   "819c3ca502415a0b": "O ambiente local está desativado.",

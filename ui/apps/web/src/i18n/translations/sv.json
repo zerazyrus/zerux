@@ -14357,6 +14357,7 @@
   "fc03a0237e29235f": "Parkoppla med den här miljön",
   "4135d4b702fde4fb": "Klistra in en engångstoken eller en parkopplingshemlighet",
   "e9e3ed9c04e0efe7": "Parkopplar...",
+  "70a0dc824a19f815": "Godkänn den här enheten i Zerux på datorn. Där visas samma nummer:",
   "8049e9ba2e8b4867": "Parkopplingstoken",
   "b2df1f5aabfaddb7": "Lägg till i meddelandet",
   "27418c5d14b935cf": "Använd bokstäver, siffror och understreck, och börja med en bokstav eller ett understreck.",
@@ -17764,6 +17765,13 @@
   "9c6f5ea8d239c0b5": "Forken skapades, men dess tråddata nådde inte den här klienten. Återanslut och försök öppna den från sidofältet.",
   "073385b60f0e5c2c": "Användningsgränser är inte tillgängliga för den här leverantören",
   "2972f2817ea47c52": "Ansluter…",
+  "2b1b1c6741d8fcfd": "Nå Zerux på din egen domän utan att installera något på den andra enheten. Zerux håller en SSH-tunnel till din server öppen. Den som styr servern skulle kunna styra den här datorn genom den, så använd bara en du litar på.",
+  "60d8d304f79c4652": "Åtkomst via din egen server",
+  "63b50ce63b8e560b": "Kopiera nyckelkommando",
+  "727ec3d32bc9129f": "Domän",
+  "d148f052994ed085": "SSH-adress",
+  "a4adf78b7f1aa5c3": "Installationsguide",
+  "fd76caf45ce070d4": "Kör kommandot en gång på servern så att den godtar den här datorn.",
   "fb4516dffeebe159": "Klar",
   "98d972592024c01a": "Kunde inte öppna länken",
   "bfe26ebd9eb97d4f": "Standard",
@@ -20225,10 +20233,18 @@
   "bb82ce2668333249": "Åtkomst från andra enheter",
   "47b631704243b2b0": "Använd Zerux på den här datorn från din telefon eller en annan dator, via ditt privata Tailscale-nätverk. Båda enheterna behöver Tailscale, inloggat på samma konto. Zerux måste vara öppet och datorn vaken.",
   "ed458542a4e951bb": "Åtkomst via Tailscale",
-  "d9290b5c6d2f6a81": "Slå först på åtkomst via Tailscale i Zerux-appen på den här datorn.",
+  "1bacb202d38b0b04": "Slå först på ett av sätten ovan i Zerux-appen på den här datorn.",
   "c3659d07e98a81eb": "Visar en kod att skanna. En parkopplad enhet kan göra allt du kan göra här, även använda terminaler.",
+  "970430941d52d1ea": "Det gick inte att svara enheten",
   "ff46e58f3a78f21e": "Kunde inte skapa en parkopplingskod",
   "e904402d645fb1c7": "Enheten är parkopplad",
+  "ba030a9dc9c91072": [
+    "Godkänna ",
+    [
+      "device"
+    ],
+    "?"
+  ],
   "25b93acb997e0268": "Parkoppla en enhet",
   "95762b161070e4c9": [
     [
@@ -20237,10 +20253,18 @@
     " kan nu använda Zerux på den här datorn."
   ],
   "d0e693c7212a19b7": "Enheten",
+  "bdb452d04ab86084": "Godkänn bara om din enhet visar det här numret. En godkänd enhet kan göra allt du kan göra här, även använda terminaler.",
   "9eba9f4ca668fb91": "Skanna med Zerux-appen eller telefonens kamera. Koden fungerar en gång, i 10 minuter.",
   "1beaf4a85c14844b": "Parkopplingskod",
   "b31eb702de819923": "Kunde inte ta bort enheterna",
   "30bbb898c5cfde05": "Parkopplade enheter",
+  "0610d047f5e2f7c6": [
+    "Väntar på ditt godkännande. Godkänn bara om den visar numret ",
+    [
+      "code"
+    ],
+    "."
+  ],
   "f6f2558f458a9e1f": "Inga enheter än",
   "3d0b25ad0eae4c5e": "Enheter du parkopplar visas här. En som inte används på 30 dagar måste parkopplas igen.",
   "3285a72e3c54dfb1": "Okänd enhet",
@@ -20263,6 +20287,7 @@
       "device"
     ]
   ],
+  "34a4d531a6169028": "Neka",
   "772fd689e339f971": "Parkoppla en enhet",
   "faea8cca4b85355b": "Ta bort alla andra",
   "415be9664d98e332": "Den här enheten",
@@ -20943,6 +20968,12 @@
   "c25215fb0fe7b236": "Meddelanden om öppen källkod är inte tillgängliga",
   "dfabc4c20ab78d41": "Inga licenser matchar sökningen.",
   "a6f0345697704afa": "Läser in meddelanden om öppen källkod…",
+  "36af9d493e8a13bd": [
+    "Ansluten: https://",
+    [
+      "domain"
+    ]
+  ],
   "b52370a0dcac31a2": "Spela upp förhandsvisningen av panelanimeringen igen",
   "1ecf552066a9867c": [
     "Skicka ",
@@ -25028,6 +25059,7 @@
   "7d9e001cc8f3d404": "kommandon skript konfiguration kör dev-server utcheckning worktree zerux.json importera",
   "fa837fdbe5649031": "spårade mappar multi repo arbetsyta code-workspace skanna om lägg till mapp",
   "15ea68cbc4274a38": "telefon mobil iphone android fjärråtkomst nätverk https annan dator",
+  "3e52ebcbf0ef9511": "telefon mobil fjärråtkomst ssh tunnel vps domän nginx omvänd proxy egen server",
   "a94d740d36b9d718": "telefon mobil qr-kod länk anslut ta bort återkalla logga ut sessioner",
   "f820aa6f07a35735": "Hemlighetsleverantörer",
   "59dec694d3e79544": "1password valv autentiseringsuppgifter api-nyckel",
@@ -26835,6 +26867,7 @@
     ")."
   ],
   "080ef65b235039f8": "Ogiltig parkopplingstoken. Kontrollera token och försök igen.",
+  "020e2369390af78b": "Den här enheten godkändes inte på datorn. Skapa en ny kod där och försök igen.",
   "eeb1387135b7fac1": "Tidsgränsen överskreds i väntan på en autentiserad session efter uppstart.",
   "aee0d3fc14ca731a": "Ange en parkopplingstoken för att fortsätta.",
   "819c3ca502415a0b": "Den lokala miljön är inaktiverad.",

@@ -152,6 +152,13 @@
       invoke("remote_set", { enabled }).catch((error) => {
         throw new Error(String(error));
       }),
+    ownServer: {
+      getState: () => invoke("own_server_state"),
+      set: (input) =>
+        invoke("own_server_set", input).catch((error) => {
+          throw new Error(String(error));
+        }),
+    },
     getAdvertisedEndpoints: resolved([]),
     getWslState: resolved({
       enabled: false,

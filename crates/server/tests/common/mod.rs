@@ -30,6 +30,7 @@ pub async fn start() -> (zerux_server::Server, tempfile::TempDir) {
         downloads_url: Some("http://127.0.0.1:9".into()),
         echo: true,
         tailscale: Some(fake("fake_tailscale.py").into()),
+        ssh: Some(fake("fake_ssh.py").into()),
     })
     .await
     .unwrap();

@@ -14232,6 +14232,7 @@
   "fc03a0237e29235f": "Appairer avec cet environnement",
   "4135d4b702fde4fb": "Collez un jeton à usage unique ou un secret d’appairage",
   "e9e3ed9c04e0efe7": "Appairage...",
+  "70a0dc824a19f815": "Approuvez cet appareil dans Zerux sur l’ordinateur. Le même numéro y est affiché :",
   "8049e9ba2e8b4867": "Jeton d’appairage",
   "b2df1f5aabfaddb7": "Ajouter au message",
   "27418c5d14b935cf": "Utilisez des lettres, des chiffres et des tirets bas, en commençant par une lettre ou un tiret bas.",
@@ -17632,6 +17633,13 @@
   "9c6f5ea8d239c0b5": "Le fork a été créé, mais les données de son fil ne sont pas parvenues à ce client. Reconnectez-vous et essayez de l’ouvrir depuis la barre latérale.",
   "073385b60f0e5c2c": "Les limites d’utilisation ne sont pas disponibles pour ce fournisseur",
   "2972f2817ea47c52": "Connexion…",
+  "2b1b1c6741d8fcfd": "Accédez à Zerux sur votre propre domaine, sans rien installer sur l’autre appareil. Zerux garde un tunnel SSH ouvert vers votre serveur. Quiconque contrôle ce serveur pourrait contrôler cet ordinateur par son biais : n’utilisez qu’un serveur de confiance.",
+  "60d8d304f79c4652": "Accès via votre propre serveur",
+  "63b50ce63b8e560b": "Copier la commande de clé",
+  "727ec3d32bc9129f": "Domaine",
+  "d148f052994ed085": "Adresse SSH",
+  "a4adf78b7f1aa5c3": "Guide d’installation",
+  "fd76caf45ce070d4": "Exécutez la commande une fois sur le serveur pour qu’il accepte cet ordinateur.",
   "fb4516dffeebe159": "Terminé",
   "98d972592024c01a": "Impossible d’ouvrir le lien",
   "bfe26ebd9eb97d4f": "Par défaut",
@@ -20093,10 +20101,18 @@
   "bb82ce2668333249": "Accès depuis d’autres appareils",
   "47b631704243b2b0": "Utilisez Zerux sur cet ordinateur depuis votre téléphone ou un autre ordinateur, via votre réseau privé Tailscale. Les deux appareils doivent avoir Tailscale, connecté au même compte. Zerux doit rester ouvert et cet ordinateur en éveil.",
   "ed458542a4e951bb": "Accès via Tailscale",
-  "d9290b5c6d2f6a81": "Activez d’abord l’accès via Tailscale dans l’app Zerux sur cet ordinateur.",
+  "1bacb202d38b0b04": "Activez d’abord l’un des accès ci-dessus dans l’app Zerux de cet ordinateur.",
   "c3659d07e98a81eb": "Affiche un code à scanner. Un appareil associé peut faire tout ce que vous pouvez faire ici, terminaux compris.",
+  "970430941d52d1ea": "Impossible de répondre à l’appareil",
   "ff46e58f3a78f21e": "Impossible de créer un code d’association",
   "e904402d645fb1c7": "Appareil associé",
+  "ba030a9dc9c91072": [
+    "Approuver ",
+    [
+      "device"
+    ],
+    " ?"
+  ],
   "25b93acb997e0268": "Associer un appareil",
   "95762b161070e4c9": [
     [
@@ -20105,10 +20121,18 @@
     " peut maintenant utiliser Zerux sur cet ordinateur."
   ],
   "d0e693c7212a19b7": "L’appareil",
+  "bdb452d04ab86084": "N’approuvez que si votre appareil affiche ce numéro. Un appareil approuvé peut faire tout ce que vous pouvez faire ici, terminaux compris.",
   "9eba9f4ca668fb91": "Scannez ceci avec l’app Zerux ou l’appareil photo de votre téléphone. Le code fonctionne une seule fois, pendant 10 minutes.",
   "1beaf4a85c14844b": "Code d’association",
   "b31eb702de819923": "Impossible de retirer les appareils",
   "30bbb898c5cfde05": "Appareils associés",
+  "0610d047f5e2f7c6": [
+    "Attend votre approbation. N’approuvez que s’il affiche le numéro ",
+    [
+      "code"
+    ],
+    "."
+  ],
   "f6f2558f458a9e1f": "Aucun appareil pour l’instant",
   "3d0b25ad0eae4c5e": "Les appareils associés apparaissent ici. Un appareil inutilisé pendant 30 jours doit être associé à nouveau.",
   "3285a72e3c54dfb1": "Appareil inconnu",
@@ -20131,6 +20155,7 @@
       "device"
     ]
   ],
+  "34a4d531a6169028": "Refuser",
   "772fd689e339f971": "Associer un appareil",
   "faea8cca4b85355b": "Retirer tous les autres",
   "415be9664d98e332": "Cet appareil",
@@ -20810,6 +20835,12 @@
   "c25215fb0fe7b236": "Les mentions open source ne sont pas disponibles",
   "dfabc4c20ab78d41": "Aucune licence ne correspond à cette recherche.",
   "a6f0345697704afa": "Chargement des mentions open source…",
+  "36af9d493e8a13bd": [
+    "Connecté : https://",
+    [
+      "domain"
+    ]
+  ],
   "b52370a0dcac31a2": "Rejouer l’aperçu de l’animation du panneau",
   "1ecf552066a9867c": [
     "Envoyer ",
@@ -24886,6 +24917,7 @@
   "7d9e001cc8f3d404": "commandes scripts configuration exécuter serveur de dev extraction worktree zerux.json importer",
   "fa837fdbe5649031": "dossiers suivis multi dépôt espace de travail code-workspace réanalyser ajouter dossier",
   "15ea68cbc4274a38": "téléphone mobile iphone android accès à distance réseau https autre ordinateur",
+  "3e52ebcbf0ef9511": "téléphone mobile accès distant ssh tunnel vps domaine nginx proxy inverse serveur personnel",
   "a94d740d36b9d718": "téléphone mobile code qr lien connecter retirer révoquer déconnexion sessions",
   "f820aa6f07a35735": "Fournisseurs de secrets",
   "59dec694d3e79544": "1password coffre identifiants clé d’api",
@@ -26712,6 +26744,7 @@
     ")."
   ],
   "080ef65b235039f8": "Jeton d’appairage non valide. Vérifiez le jeton et réessayez.",
+  "020e2369390af78b": "Cet appareil n’a pas été approuvé sur l’ordinateur. Créez-y un nouveau code et réessayez.",
   "eeb1387135b7fac1": "Délai dépassé en attendant la session authentifiée après l’amorçage.",
   "aee0d3fc14ca731a": "Saisissez un jeton d’appairage pour continuer.",
   "819c3ca502415a0b": "L’environnement local est désactivé.",

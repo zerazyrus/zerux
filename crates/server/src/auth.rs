@@ -17,7 +17,7 @@ use rusqlite::params;
 use serde::Deserialize;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
-use tokio::sync::watch;
+use tokio::sync::{oneshot, watch};
 use tokio_util::sync::CancellationToken;
 use zerux_protocol::Exit;
 
@@ -29,6 +29,8 @@ const SESSION_DAYS: i64 = 30;
 const PAIRING_MINUTES: i64 = 10;
 /// Wrong codes other devices may send within a minute, all together.
 const MAX_WRONG_CODES: usize = 10;
+/// How long a device waits to be let in. Phones give a request up after a minute.
+const APPROVAL_SECONDS: i64 = 50;
 const CODE_ALPHABET: &[u8] = b"ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
 /// What a session may do. Zerux has one user, so every session gets all of it.
@@ -86,6 +88,22 @@ struct Pairing {
     label: Option<String>,
 }
 
+/// A way other devices reach this server.
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
+pub enum Route {
+    Tailscale,
+    OwnServer,
+}
+
+/// A device with a right code that the user has still to let in.
+struct Waiting {
+    /// Made up by the device and shown there too: whoever used the code first shows another.
+    check: String,
+    client: Value,
+    since: DateTime<Utc>,
+    approve: oneshot::Sender<()>,
+}
+
 pub struct Auth {
     port: u16,
     cookie_name: String,
@@ -93,8 +111,10 @@ pub struct Auth {
     /// By the hash of the secret in the cookie.
     sessions: Mutex<HashMap<String, Entry>>,
     wrong_codes: Mutex<Vec<DateTime<Utc>>>,
-    /// The name other devices reach this server by, while that is on.
-    remote_host: Mutex<Option<String>>,
+    /// By the id of the pairing.
+    waiting: Mutex<HashMap<String, Waiting>>,
+    /// The names other devices reach this server by, while those ways are on.
+    remote_hosts: Mutex<HashMap<Route, String>>,
     changes: watch::Sender<u64>,
 }
 
@@ -187,7 +207,8 @@ impl Auth {
             pairings: Mutex::default(),
             sessions: Mutex::new(sessions),
             wrong_codes: Mutex::default(),
-            remote_host: Mutex::default(),
+            waiting: Mutex::default(),
+            remote_hosts: Mutex::default(),
             changes: watch::Sender::new(1),
         })
     }
@@ -196,8 +217,16 @@ impl Auth {
         self.changes.send_modify(|revision| *revision += 1);
     }
 
-    pub fn set_remote_host(&self, host: Option<String>) {
-        *lock(&self.remote_host) = host.map(|host| host.to_ascii_lowercase());
+    pub fn set_remote_host(&self, route: Route, host: Option<String>) {
+        let mut hosts = lock(&self.remote_hosts);
+        match host {
+            Some(host) => hosts.insert(route, host.to_ascii_lowercase()),
+            None => hosts.remove(&route),
+        };
+    }
+
+    fn came_by(&self, route: Route, headers: &HeaderMap) -> bool {
+        lock(&self.remote_hosts).get(&route).is_some_and(|name| name.eq_ignore_ascii_case(host_name(host(headers))))
     }
 
     fn is_remote(&self, headers: &HeaderMap) -> bool {
@@ -215,7 +244,7 @@ impl Auth {
         }
         let host = host(headers).to_ascii_lowercase();
         let name = host_name(&host);
-        if !is_loopback(name) && lock(&self.remote_host).as_deref() != Some(name) {
+        if !is_loopback(name) && !lock(&self.remote_hosts).values().any(|host| host == name) {
             return false;
         }
         // Only the agents on this computer use the app's tools.
@@ -240,8 +269,8 @@ impl Auth {
         (code, id)
     }
 
-    /// Trades a code for a session: the secret for the cookie, and when it ends.
-    fn redeem(&self, store: &Store, code: &str, headers: &HeaderMap) -> Result<(String, DateTime<Utc>), Refusal> {
+    /// Takes the pairing a code stands for, which uses the code up.
+    fn claim(&self, code: &str, headers: &HeaderMap) -> Result<Pairing, Refusal> {
         let now = Utc::now();
         // Someone guessing from outside must not lock the window on this computer out.
         let counted = self.is_remote(headers);
@@ -259,6 +288,35 @@ impl Auth {
             }
             return Err(Refusal::Wrong);
         };
+        Ok(pairing)
+    }
+
+    /// Waits until the user lets the device in. The page is open to the internet on this way, so
+    /// a code someone saw over a shoulder must not be enough.
+    async fn approved(&self, pairing: &Pairing, check: Option<String>, headers: &HeaderMap) -> Result<(), Refusal> {
+        /// Also when the device hangs up.
+        struct Leave<'a>(&'a Auth, &'a str);
+        impl Drop for Leave<'_> {
+            fn drop(&mut self) {
+                lock(&self.0.waiting).remove(self.1);
+                self.0.changed();
+            }
+        }
+        let check = check.filter(|check| (4..=8).contains(&check.len()) && check.bytes().all(|b| b.is_ascii_alphanumeric())).ok_or(Refusal::NotApproved)?;
+        let (approve, answer) = oneshot::channel();
+        let waiting = Waiting { check, client: client(headers, pairing.label.as_deref()), since: Utc::now(), approve };
+        lock(&self.waiting).insert(pairing.id.clone(), waiting);
+        let _leave = Leave(self, &pairing.id);
+        self.changed();
+        match tokio::time::timeout(std::time::Duration::from_secs(APPROVAL_SECONDS as u64), answer).await {
+            Ok(Ok(())) => Ok(()),
+            _ => Err(Refusal::NotApproved),
+        }
+    }
+
+    /// Opens a session for the pairing: the secret for the cookie, and when it ends.
+    fn admit(&self, store: &Store, pairing: &Pairing, headers: &HeaderMap) -> Result<(String, DateTime<Utc>), Refusal> {
+        let now = Utc::now();
         let secret = random_text(43, b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_");
         let entry = Entry {
             session: Session { id: uuid::Uuid::new_v4().to_string(), expires_at: now + Duration::days(SESSION_DAYS), revoked: CancellationToken::new() },
@@ -363,7 +421,7 @@ impl Auth {
 
     pub fn descriptor(&self) -> Value {
         json!({
-            "policy": if lock(&self.remote_host).is_some() { "remote-reachable" } else { "loopback-browser" },
+            "policy": if !lock(&self.remote_hosts).is_empty() { "remote-reachable" } else { "loopback-browser" },
             "bootstrapMethods": ["one-time-token"],
             "sessionMethods": ["browser-session-cookie"],
             "sessionCookieName": self.cookie_name,
@@ -385,6 +443,13 @@ impl Auth {
                 link["label"] = json!(label);
             }
             links.push(link);
+        }
+        for (id, waiting) in lock(&self.waiting).iter() {
+            links.push(json!({
+                "id": id, "subject": "one-time-token", "scopes": SCOPES, "permissions": PERMISSIONS,
+                "createdAt": iso(waiting.since), "expiresAt": iso(waiting.since + Duration::seconds(APPROVAL_SECONDS)),
+                "connectDeviceRequest": { "verificationCode": waiting.check, "client": waiting.client },
+            }));
         }
         let mut sessions: Vec<(DateTime<Utc>, Value)> = lock(&self.sessions)
             .values()
@@ -445,6 +510,7 @@ impl Drop for Connected {
 enum Refusal {
     Wrong,
     TooMany,
+    NotApproved,
     Store,
     NoSession,
     Scopes,
@@ -458,6 +524,7 @@ impl IntoResponse for Refusal {
             Refusal::NoSession => (StatusCode::UNAUTHORIZED, json!({ "_tag": "EnvironmentAuthInvalidError", "code": "auth_invalid", "reason": "missing_credential" })),
             Refusal::TooMany => (StatusCode::TOO_MANY_REQUESTS, json!({ "error": "Too many wrong pairing codes. Try again in a minute." })),
             Refusal::Store => (StatusCode::INTERNAL_SERVER_ERROR, json!({ "_tag": "EnvironmentInternalError", "code": "internal_error", "reason": "internal_error" })),
+            Refusal::NotApproved => (StatusCode::INTERNAL_SERVER_ERROR, json!({ "_tag": "EnvironmentInternalError", "code": "internal_error", "reason": "connect_device_approve_failed" })),
             Refusal::Scopes => (StatusCode::BAD_REQUEST, json!({ "_tag": "EnvironmentRequestInvalidError", "code": "invalid_request", "reason": "invalid_scope" })),
             Refusal::OwnSession => {
                 (StatusCode::FORBIDDEN, json!({ "_tag": "EnvironmentOperationForbiddenError", "code": "operation_forbidden", "reason": "current_session_revoke_not_allowed" }))
@@ -498,12 +565,22 @@ pub async fn session(Extract(state): Extract<Arc<State>>, headers: HeaderMap) ->
 }
 
 #[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct Credential {
     credential: String,
+    verification_code: Option<String>,
 }
 
 pub async fn browser_session(Extract(state): Extract<Arc<State>>, headers: HeaderMap, Json(body): Json<Credential>) -> Response {
-    let (secret, expires_at) = match state.auth.redeem(&state.projects.store, &body.credential.trim().to_ascii_uppercase(), &headers) {
+    let auth = &state.auth;
+    let enter = async {
+        let pairing = auth.claim(&body.credential.trim().to_ascii_uppercase(), &headers)?;
+        if auth.came_by(Route::OwnServer, &headers) {
+            auth.approved(&pairing, body.verification_code, &headers).await?;
+        }
+        auth.admit(&state.projects.store, &pairing, &headers)
+    };
+    let (secret, expires_at) = match enter.await {
         Ok(session) => session,
         Err(refusal) => return refusal.into_response(),
     };
@@ -551,8 +628,25 @@ pub async fn revoke_pairing(Extract(state): Extract<Arc<State>>, headers: Header
         pairings.retain(|_, pairing| pairing.expires_at.is_none() || pairing.id != input.id);
         pairings.len() < before
     };
+    // Dropping the other end of its wait turns the device away.
+    let revoked = lock(&state.auth.waiting).remove(&input.id).is_some() || revoked;
     state.auth.changed();
     Json(json!({ "revoked": revoked })).into_response()
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct WaitingId {
+    pairing_link_id: String,
+}
+
+pub async fn approve(Extract(state): Extract<Arc<State>>, headers: HeaderMap, Json(input): Json<WaitingId>) -> Response {
+    if state.auth.session(&headers).is_none() {
+        return Refusal::NoSession.into_response();
+    }
+    let waiting = lock(&state.auth.waiting).remove(&input.pairing_link_id);
+    let approved = waiting.is_some_and(|waiting| waiting.approve.send(()).is_ok());
+    Json(json!({ "approved": approved })).into_response()
 }
 
 #[derive(Deserialize)]

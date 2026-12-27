@@ -15,6 +15,7 @@ async fn main() -> std::io::Result<()> {
         downloads_url: None,
         echo: true,
         tailscale: std::env::var_os("ZERUX_TAILSCALE").map(PathBuf::from),
+        ssh: std::env::var_os("ZERUX_SSH").map(PathBuf::from),
     })
     .await?;
     println!("{}", server.pairing_url());

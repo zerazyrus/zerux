@@ -40,9 +40,12 @@ async function bootWithFailingMainChunk(storage: Storage) {
     "window",
     Object.assign(new EventTarget(), { sessionStorage: storage, location: { reload } }),
   );
+  vi.stubGlobal("fetch", async () => new Response());
   try {
     const { boot } = await import("./bootstrap");
     await boot;
+    // The reload waits for the server to answer.
+    await new Promise((resolve) => setTimeout(resolve));
     return { reload, showBootError: mocks.showBootError };
   } finally {
     vi.unstubAllGlobals();

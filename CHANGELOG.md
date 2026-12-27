@@ -5,6 +5,7 @@ The `- ` lines under a version are the notes the app shows with its update.
 ## Unreleased
 
 - Use Zerux from your phone or another computer: turn on access through Tailscale in Settings > Devices, choose Pair a device and scan the code. Only devices in your own Tailscale network can reach it, and each one has to be paired.
+- Or reach it at your own domain, with nothing to install on the other device: Zerux keeps an SSH tunnel to a server of yours open. A device that comes this way has to be approved on the computer, by a number both screens show. Settings > Devices links to the setup guide.
 - Settings > Devices lists the paired devices. Removing one cuts it off at once.
 - Pages of other sites can no longer send requests to Zerux on this computer.
 

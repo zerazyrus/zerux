@@ -115,7 +115,7 @@ final class PageController: UIViewController, WKNavigationDelegate, WKUIDelegate
         let error = error as NSError
         // Cancelled, or handed over to a download.
         if error.code == NSURLErrorCancelled || (error.domain == "WebKitErrorDomain" && error.code == 102) { return }
-        reason.text = "Check that Tailscale is on here and on the computer, that the computer is awake and that Zerux is open there.\n\n\(error.localizedDescription)"
+        reason.text = "Check that the computer is awake and online and that Zerux is open there. If you connect through Tailscale, it has to be on here and on the computer.\n\n\(error.localizedDescription)"
         problem.isHidden = false
     }
 

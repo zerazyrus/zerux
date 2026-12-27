@@ -1,6 +1,8 @@
 import type {
   AuthClientSession,
+  AuthPairingLink,
   AuthPairingCredentialResult,
+  DesktopOwnServerState,
   DesktopServerExposureState,
   EnvironmentId,
 } from "@zerux/contracts";
@@ -37,6 +39,7 @@ import {
 import { QRCodeSvg } from "../ui/qr-code";
 import { Switch } from "../ui/switch";
 import { toastManager } from "../ui/toast";
+import { OwnServerSettings } from "./OwnServerSettings";
 import { SettingsPageContainer, SettingsRow, SettingsSection } from "./settingsLayout";
 import { useSearchableSetting } from "./settingsSearch";
 
@@ -55,6 +58,7 @@ function DevicesSettings({ environmentId }: { readonly environmentId: Environmen
   const searchableSetting = useSearchableSetting();
   const canSwitch = hasDesktop("setTailscaleServeEnabled");
   const [exposure, setExposure] = useState<DesktopServerExposureState | null>(null);
+  const [ownServer, setOwnServer] = useState<DesktopOwnServerState | null>(null);
   const [switching, setSwitching] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
 
@@ -78,7 +82,9 @@ function DevicesSettings({ environmentId }: { readonly environmentId: Environmen
 
   // A phone hands on the address it uses itself.
   const address = canSwitch
-    ? (exposure?.endpointUrl ?? null)
+    ? ownServer?.status === "connected"
+      ? `https://${ownServer.domain}`
+      : (exposure?.endpointUrl ?? null)
     : isLoopbackHostname(window.location.hostname)
       ? null
       : window.location.origin;
@@ -109,11 +115,14 @@ function DevicesSettings({ environmentId }: { readonly environmentId: Environmen
             }
           />
         ) : null}
+        {hasDesktop("ownServer") ? (
+          <OwnServerSettings state={ownServer} onChange={setOwnServer} />
+        ) : null}
         <SettingsRow
           {...searchableSetting("devices-pair")}
           description={
             address === null
-              ? gt`Turn on access through Tailscale in the Zerux app on this computer first.`
+              ? gt`Turn on one of the ways above in the Zerux app on this computer first.`
               : gt`Shows a code to scan. A paired device can do everything you can do here, terminals included.`
           }
           control={<PairButton environmentId={environmentId} address={address} />}
@@ -124,9 +133,48 @@ function DevicesSettings({ environmentId }: { readonly environmentId: Environmen
   );
 }
 
-function useDevices(environmentId: EnvironmentId) {
+function useAccess(environmentId: EnvironmentId) {
   const access = useEnvironmentQuery(authEnvironment.accessChanges({ environmentId, input: null }));
-  return (access.data?.payload ?? EMPTY_AUTH_ACCESS_SNAPSHOT).clientSessions;
+  return access.data?.payload ?? EMPTY_AUTH_ACCESS_SNAPSHOT;
+}
+
+/** Lets a waiting device in, or turns it away. */
+function ApprovalButtons({
+  environmentId,
+  link,
+}: {
+  readonly environmentId: EnvironmentId;
+  readonly link: AuthPairingLink;
+}) {
+  const gt = useGT();
+  const approve = useAtomCommand(authEnvironment.approveDevice, { reportFailure: false });
+  const refuse = useAtomCommand(authEnvironment.revokePairingLink, { reportFailure: false });
+  const [answered, setAnswered] = useState(false);
+
+  const answer = async (allow: boolean) => {
+    setAnswered(true);
+    const result = allow
+      ? await approve({ environmentId, input: { pairingLinkId: link.id } })
+      : await refuse({ environmentId, input: { id: link.id } });
+    if (result._tag === "Success" || isAtomCommandInterrupted(result)) return;
+    setAnswered(false);
+    toastManager.add({
+      type: "error",
+      title: gt`Could not answer the device`,
+      description: atomCommandFailureMessage(result, await getMessages()),
+    });
+  };
+
+  return (
+    <>
+      <Button size="sm" variant="outline" disabled={answered} onClick={() => void answer(false)}>
+        <T>Refuse</T>
+      </Button>
+      <Button size="sm" disabled={answered} onClick={() => void answer(true)}>
+        <T>Approve</T>
+      </Button>
+    </>
+  );
 }
 
 interface OpenPairing {
@@ -143,7 +191,7 @@ function PairButton({
   readonly address: string | null;
 }) {
   const gt = useGT();
-  const sessions = useDevices(environmentId);
+  const { clientSessions: sessions, pairingLinks } = useAccess(environmentId);
   const create = useAtomCommand(authEnvironment.createPairingCredential, { reportFailure: false });
   const revoke = useAtomCommand(authEnvironment.revokePairingLink, { reportFailure: false });
   const { copyToClipboard, isCopied } = useCopyToClipboard();
@@ -171,11 +219,14 @@ function PairButton({
   const device = pairing
     ? sessions.find((session) => isPaired(session) && !pairing.known.has(session.sessionId))
     : undefined;
+  const waiting = pairing
+    ? pairingLinks.find((link) => link.id === pairing.credential.id && link.connectDeviceRequest)
+    : undefined;
+  const waitingName = waiting?.connectDeviceRequest?.client?.label ?? gt`Unknown device`;
   const close = () => {
     setOpen(false);
     // An unused code would let someone in for ten more minutes.
-    if (pairing && !device)
-      void revoke({ environmentId, input: { id: pairing.credential.id } });
+    if (pairing && !device) void revoke({ environmentId, input: { id: pairing.credential.id } });
   };
   const link = pairing && address ? `${address}/pair#token=${pairing.credential.credential}` : "";
 
@@ -192,27 +243,51 @@ function PairButton({
       <Dialog open={open} onOpenChange={(next) => (next ? undefined : close())}>
         <DialogPopup className="max-w-sm">
           <DialogHeader>
-            <DialogTitle>{device ? gt`Device paired` : gt`Pair a device`}</DialogTitle>
+            <DialogTitle>
+              {device
+                ? gt`Device paired`
+                : waiting
+                  ? gt`Approve ${{ device: waitingName }}?`
+                  : gt`Pair a device`}
+            </DialogTitle>
             <DialogDescription>
               {device
                 ? gt`${{ device: device.client.label ?? gt`The device` }} can use Zerux on this computer now.`
-                : gt`Scan this with the Zerux app or the camera of your phone. The code works once, for 10 minutes.`}
+                : waiting
+                  ? gt`Approve only if your device shows this number. An approved device can do everything you can do here, terminals included.`
+                  : gt`Scan this with the Zerux app or the camera of your phone. The code works once, for 10 minutes.`}
             </DialogDescription>
           </DialogHeader>
           <DialogPanel className="flex justify-center">
             {device ? (
               <CheckIcon aria-hidden className="size-12 text-success-foreground" />
+            ) : waiting ? (
+              <span className="font-mono text-4xl font-semibold tracking-widest">
+                {waiting.connectDeviceRequest?.verificationCode}
+              </span>
             ) : (
-              <QRCodeSvg value={link} size={232} level="M" marginSize={3} title={gt`Pairing code`} />
+              <QRCodeSvg
+                value={link}
+                size={232}
+                level="M"
+                marginSize={3}
+                title={gt`Pairing code`}
+              />
             )}
           </DialogPanel>
           <DialogFooter>
-            {device ? null : (
-              <Button variant="outline" onClick={() => copyToClipboard(link)}>
-                {isCopied ? gt`Copied` : gt`Copy link`}
-              </Button>
+            {waiting && !device ? (
+              <ApprovalButtons key={waiting.id} environmentId={environmentId} link={waiting} />
+            ) : (
+              <>
+                {device ? null : (
+                  <Button variant="outline" onClick={() => copyToClipboard(link)}>
+                    {isCopied ? gt`Copied` : gt`Copy link`}
+                  </Button>
+                )}
+                <Button onClick={close}>{device ? gt`Done` : gt`Cancel`}</Button>
+              </>
             )}
-            <Button onClick={close}>{device ? gt`Done` : gt`Cancel`}</Button>
           </DialogFooter>
         </DialogPopup>
       </Dialog>
@@ -222,7 +297,9 @@ function PairButton({
 
 function DeviceList({ environmentId }: { readonly environmentId: EnvironmentId }) {
   const gt = useGT();
-  const sessions = useDevices(environmentId).filter(isPaired);
+  const { clientSessions, pairingLinks } = useAccess(environmentId);
+  const sessions = clientSessions.filter(isPaired);
+  const waiting = pairingLinks.filter((link) => link.connectDeviceRequest);
   const others = sessions.filter((session) => !session.current);
   const revokeOthers = useAtomCommand(authEnvironment.revokeOtherClients, { reportFailure: false });
 
@@ -248,7 +325,15 @@ function DeviceList({ environmentId }: { readonly environmentId: EnvironmentId }
         ) : null
       }
     >
-      {sessions.length === 0 ? (
+      {waiting.map((link) => (
+        <SettingsRow
+          key={link.id}
+          title={link.connectDeviceRequest?.client?.label ?? gt`Unknown device`}
+          description={gt`Waits for your approval. Approve only if it shows the number ${{ code: link.connectDeviceRequest?.verificationCode ?? "" }}.`}
+          control={<ApprovalButtons environmentId={environmentId} link={link} />}
+        />
+      ))}
+      {sessions.length === 0 && waiting.length === 0 ? (
         <SettingsRow
           title={gt`No devices yet`}
           description={gt`A device you pair is listed here. One that is not used for 30 days has to pair again.`}

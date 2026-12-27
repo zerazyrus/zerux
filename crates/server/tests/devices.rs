@@ -24,6 +24,7 @@ fn options(dir: &std::path::Path) -> zerux_server::Options {
         downloads_url: Some("http://127.0.0.1:9".into()),
         echo: true,
         tailscale: Some(fake("fake_tailscale.py").into()),
+        ssh: Some(fake("fake_ssh.py").into()),
     }
 }
 
@@ -170,4 +171,108 @@ async fn a_code_works_once_and_guessing_is_stopped() {
     assert_eq!(trade(&server, &good).await.status(), 429);
     // The window on this computer still signs in.
     sign_in(&server).await;
+}
+
+const OWN: &str = "zerux.example.com";
+
+async fn tunnel(server: &zerux_server::Server, status: &str) -> Value {
+    for _ in 0..200 {
+        let state = server.own_server.state().await.unwrap();
+        if state["status"] == status {
+            return state;
+        }
+        tokio::time::sleep(std::time::Duration::from_millis(50)).await;
+    }
+    panic!("the tunnel is not {status}: {}", server.own_server.state().await.unwrap());
+}
+
+#[tokio::test]
+async fn a_device_that_comes_through_the_own_server_waits_to_be_let_in() {
+    let dir = tempfile::tempdir().unwrap();
+    let server = zerux_server::start(options(dir.path())).await.unwrap();
+    let window = sign_in(&server).await;
+    server.own_server.set(true, OWN, "zerux@example.com").await.unwrap();
+    tunnel(&server, "connected").await;
+    let local = format!("http://127.0.0.1:{}", server.port);
+
+    let ask = |code: String| {
+        let call = Client::new().post(format!("{local}/api/auth/browser-session")).header("host", OWN).header("origin", format!("https://{OWN}")).header("user-agent", PHONE);
+        tokio::spawn(call.json(&json!({ "credential": code, "verificationCode": "4821" })).send())
+    };
+    let post = |path: &str, body: Value| Client::new().post(format!("{local}/api/auth/{path}")).header("cookie", &window).json(&body).send();
+    for let_in in [true, false] {
+        let answer = ask(code(&server, &window).await);
+        let request = loop {
+            let mut ws = socket(&server, &window, &local[7..], &local).await.unwrap();
+            let chunk = call(&mut ws, 91, "subscribeAuthAccess", json!({})).await;
+            let event = &chunk["values"][0];
+            assert_eq!(zerux_protocol::schema::check("subscribeAuthAccess", zerux_protocol::schema::Part::Success, event), Vec::<String>::new());
+            if let Some(link) = event["payload"]["pairingLinks"].as_array().unwrap().iter().find(|link| !link["connectDeviceRequest"].is_null()) {
+                break link.clone();
+            }
+            tokio::time::sleep(std::time::Duration::from_millis(20)).await;
+        };
+        assert_eq!(request["connectDeviceRequest"]["client"]["label"], "iPhone");
+        assert_eq!(request["connectDeviceRequest"]["verificationCode"], "4821");
+        assert!(!answer.is_finished());
+        if let_in {
+            let stranger = Client::new().post(format!("{local}/api/auth/connect-devices/approve")).json(&json!({ "pairingLinkId": request["id"] })).send().await.unwrap();
+            assert_eq!(stranger.status(), 401);
+            let said: Value = post("connect-devices/approve", json!({ "pairingLinkId": request["id"] })).await.unwrap().json().await.unwrap();
+            assert_eq!(said["approved"], true);
+            assert_eq!(answer.await.unwrap().unwrap().status(), 200);
+        } else {
+            post("pairing-links/revoke", json!({ "id": request["id"] })).await.unwrap();
+            let refused = answer.await.unwrap().unwrap();
+            assert!(refused.status() == 500 && refused.headers().get("set-cookie").is_none());
+        }
+    }
+    let state = server.own_server.set(false, OWN, "zerux@example.com").await.unwrap();
+    assert_eq!(state["status"], "off");
+    let away = Client::new().get(format!("{local}/api/auth/session")).header("host", OWN).send().await.unwrap();
+    assert_eq!(away.status(), 403);
+}
+
+#[tokio::test]
+async fn the_tunnel_comes_back_and_says_what_is_wrong() {
+    let dir = tempfile::tempdir().unwrap();
+    let data = dir.path().join("data");
+    let server = zerux_server::start(options(dir.path())).await.unwrap();
+    assert!(server.own_server.set(true, "nowhere", "zerux@example.com").await.is_err());
+    assert!(server.own_server.set(true, OWN, "example.com").await.is_err());
+
+    std::fs::write(data.join("fake-ssh"), "refuse").unwrap();
+    server.own_server.set(true, OWN, "zerux@example.com:2222").await.unwrap();
+    let mut state = server.own_server.state().await.unwrap();
+    while state["problem"].is_null() {
+        tokio::time::sleep(std::time::Duration::from_millis(50)).await;
+        state = server.own_server.state().await.unwrap();
+    }
+    assert!(state["problem"].as_str().unwrap().contains("does not accept this computer's key"), "{state}");
+    assert!(state["publicKey"].as_str().unwrap().starts_with("ssh-ed25519 "));
+
+    // The connection drops once, then holds.
+    std::fs::write(data.join("fake-ssh"), "lost").unwrap();
+    while !data.join("fake-ssh-pid").exists() {
+        tokio::time::sleep(std::time::Duration::from_millis(50)).await;
+    }
+    tunnel(&server, "connected").await;
+    let calls = std::fs::read_to_string(data.join("fake-ssh-calls")).unwrap();
+    let last = calls.lines().last().unwrap();
+    assert!(last.contains("-p 2222") && last.contains(&format!("-R /run/zerux/{OWN}.sock:127.0.0.1:{} zerux@example.com", server.port)), "{last}");
+
+    #[cfg(unix)]
+    {
+        let pid = std::fs::read_to_string(data.join("fake-ssh-pid")).unwrap();
+        let runs = || std::process::Command::new("kill").args(["-0", &pid]).stderr(std::process::Stdio::null()).status().unwrap().success();
+        assert!(runs());
+        server.own_server.set(false, OWN, "").await.unwrap();
+        for _ in 0..100 {
+            if !runs() {
+                return;
+            }
+            tokio::time::sleep(std::time::Duration::from_millis(50)).await;
+        }
+        panic!("ssh outlives the tunnel");
+    }
 }

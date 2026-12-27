@@ -14,7 +14,7 @@ async fn restarted(goes_on: bool) -> Value {
     let fake = common::fake("fake_codex.py");
     let settings = json!({ "providerInstances": { "codex": { "driver": "codex", "config": { "binaryPath": fake } } }, "continueThreadsAfterServerUpdate": goes_on });
     std::fs::write(data.join("settings.json"), settings.to_string()).unwrap();
-    let options = || zerux_server::Options { ui_dir: ui.clone(), data_dir: data.clone(), cwd: dir.path().to_path_buf(), tools_dir: None, downloads_url: Some("http://127.0.0.1:9".into()), echo: true, tailscale: None };
+    let options = || zerux_server::Options { ui_dir: ui.clone(), data_dir: data.clone(), cwd: dir.path().to_path_buf(), tools_dir: None, downloads_url: Some("http://127.0.0.1:9".into()), echo: true, tailscale: None, ssh: None };
 
     let server = zerux_server::start(options()).await.unwrap();
     let mut ws = connect(&server, "").await;

@@ -26,6 +26,33 @@ export function PairingPendingSurface() {
   );
 }
 
+/** Four digits to compare on both screens, so nobody else is approved in this device's place. */
+const makeVerificationCode = () =>
+  String(1000 + (crypto.getRandomValues(new Uint32Array(1))[0]! % 9000));
+
+const APPROVAL_HINT_DELAY_MS = 800;
+
+/** Shown once the answer takes longer than it does where no approval is needed. */
+function ApprovalHint({ code }: { readonly code: string }) {
+  const [shown, setShown] = useState(false);
+  // oxlint-disable-next-line zerux/no-unreasoned-state-sync -- a timer decides when the hint appears
+  useEffect(() => {
+    const timer = setTimeout(() => setShown(true), APPROVAL_HINT_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, []);
+  if (!shown) return null;
+  return (
+    <Alert>
+      <AlertDescription>
+        <T>Approve this device in Zerux on the computer. It shows the same number:</T>
+        <span className="font-mono text-2xl font-semibold tracking-widest text-foreground">
+          {code}
+        </span>
+      </AlertDescription>
+    </Alert>
+  );
+}
+
 export function PairingRouteSurface({
   auth,
   initialErrorMessage,
@@ -41,13 +68,14 @@ export function PairingRouteSurface({
   const [credential, setCredential] = useState(autoPairToken ?? "");
   const [errorMessage, setErrorMessage] = useState(initialErrorMessage ?? "");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [verificationCode] = useState(makeVerificationCode);
   const autoSubmitAttemptedRef = useRef(false);
 
   const submitCredential = async (nextCredential: string) => {
     setIsSubmitting(true);
     setErrorMessage("");
 
-    const submitError = await submitServerAuthCredential(nextCredential).then(
+    const submitError = await submitServerAuthCredential(nextCredential, verificationCode).then(
       () => null,
       (error) => errorMessageFromUnknown(error, messages),
     );
@@ -110,6 +138,8 @@ export function PairingRouteSurface({
             value={credential}
           />
         </div>
+
+        {isSubmitting ? <ApprovalHint code={verificationCode} /> : null}
 
         {errorMessage ? (
           <Alert variant="error">

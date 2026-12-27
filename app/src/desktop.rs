@@ -39,6 +39,17 @@ pub async fn remote_set(server: tauri::State<'_, zerux_server::Server>, enabled:
     server.remote.set(enabled).await
 }
 
+/// The way through a server of the user's own.
+#[tauri::command]
+pub async fn own_server_state(server: tauri::State<'_, zerux_server::Server>) -> Result<serde_json::Value, String> {
+    server.own_server.state().await
+}
+
+#[tauri::command]
+pub async fn own_server_set(server: tauri::State<'_, zerux_server::Server>, enabled: bool, domain: String, address: String) -> Result<serde_json::Value, String> {
+    server.own_server.set(enabled, &domain, &address).await
+}
+
 /// Called from whichever thread the system reports the click on.
 pub fn notification_clicked(app: &AppHandle, tag: String) {
     let handle = app.clone();
