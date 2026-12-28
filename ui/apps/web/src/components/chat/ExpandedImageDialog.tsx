@@ -11,7 +11,11 @@ import {
 import { cn } from "~/lib/utils";
 import { Button } from "../ui/button";
 import { Dialog, DialogPopup, DialogTitle } from "../ui/dialog";
-import type { ExpandedImageItem, ExpandedImagePreview } from "./ExpandedImagePreview";
+import {
+  type ExpandedImageItem,
+  type ExpandedImagePreview,
+  expandedImageKey,
+} from "./ExpandedImagePreview";
 import { resolveExternalWebLinkHost } from "./externalLinkContextMenu";
 import { useAssetUrlRefresh, useAssetUrlState } from "../../assets/assetUrls";
 import { OpenMediaLink } from "../media/OpenMediaLink";
@@ -27,13 +31,13 @@ import {
 } from "./ImageAnnotationOverlay";
 import { composerFloatingLayerProps } from "./composerEventScope";
 import { useAtomValue } from "@effect/atom-react";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
-import { expandedImageKey } from "./ExpandedImagePreview";
 import { registerChatOverlay } from "./threadOverlayRetention";
 import { mediaReferenceFileName } from "@zerux/client-runtime/media-reference";
 import { mediaMimeType, mediaMimeTypeFromExtension } from "@zerux/shared/mediaPreview";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
+import { useOwnerWindow } from "../../lib/ownerWindow";
 
 interface ExpandedImageDialogProps {
   preview: ExpandedImagePreview;
@@ -138,8 +142,9 @@ export const ExpandedImageDialog = memo(function ExpandedImageDialog({
   // A saved edit replaces the draft's bytes; show them here without reopening the preview.
   const [editedImages, setEditedImages] = useState<Readonly<Record<number, EditedImage>>>({});
   const editButtonRef = useRef<HTMLButtonElement>(null);
+  const ownerWindow = useOwnerWindow();
   const [returnFocus] = useState(() => {
-    const target = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const target = ownerWindow.document.activeElement as HTMLElement | null;
     return { target, focusVisible: target?.matches(":focus-visible") ?? false };
   });
   // The host unmounts the dialog outright, so Base UI never runs finalFocus. Without
@@ -323,7 +328,8 @@ export const ExpandedImageDialog = memo(function ExpandedImageDialog({
               )}
             >
               <span
-                className="me-auto truncate text-sm font-medium text-white/90"
+                dir="auto"
+                className="mr-auto truncate text-sm font-medium text-white/90"
                 aria-live="polite"
                 aria-atomic="true"
               >

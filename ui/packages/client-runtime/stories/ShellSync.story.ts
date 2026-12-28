@@ -1,10 +1,10 @@
+import { ThreadId } from "@zerux/contracts/baseSchemas";
 import {
   ORCHESTRATION_V2_WS_METHODS,
   OrchestrationV2ShellStreamItem,
-  ThreadId,
   type OrchestrationV2ThreadShell,
-  type ThreadPullRequestLink,
-} from "@zerux/contracts";
+} from "@zerux/contracts/orchestrationV2";
+import type { ThreadPullRequestLink } from "@zerux/contracts/threadPullRequest";
 import { describe, expect, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
@@ -13,7 +13,6 @@ import * as Fiber from "effect/Fiber";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
-
 import * as EnvironmentShells from "../src/state/environmentShells.ts";
 import {
   v2Project,

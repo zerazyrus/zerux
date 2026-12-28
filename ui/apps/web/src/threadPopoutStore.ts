@@ -1,11 +1,11 @@
 import { scopedThreadKey } from "@zerux/client-runtime/environment";
-import type { AssistantCitation, ScopedThreadRef } from "@zerux/contracts";
+import type { AssistantCitation } from "@zerux/contracts/assistantCitations";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
 import { isMacPlatform } from "@zerux/shared/keybindings";
 import { create } from "zustand";
-
-import { hasDesktop } from "./env";
 import { readAppliedThemeCss, subscribeThemeCss } from "./themeCss";
 import { trackPenPresses } from "./lib/pressPointer";
+import { hasDesktop } from "./env";
 
 export interface ThreadPopout {
   readonly key: string;

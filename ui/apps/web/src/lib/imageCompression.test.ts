@@ -1,6 +1,5 @@
 import * as NodeZlib from "node:zlib";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
-
 import {
   compressImageForStash,
   compressImageToByteLimit,
@@ -8,7 +7,6 @@ import {
   MAX_STASH_IMAGE_DATA_URL_CHARS,
   prepareImageForAttachment,
 } from "./imageCompression";
-
 import { readImageColorSpace } from "./imageCanvas";
 
 const mocks = vi.hoisted(() => ({

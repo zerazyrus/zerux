@@ -2,7 +2,8 @@ import { thrownErrorMessage } from "@zerux/client-runtime/errors";
 import { splitFilePathPosition } from "@zerux/shared/fileLinks";
 import { isMacPlatform, isWindowsPlatform } from "./lib/utils";
 import { useAtomValue } from "@effect/atom-react";
-import { AuthOrchestrationOperateScope, type EnvironmentId } from "@zerux/contracts";
+import { AuthOrchestrationOperateScope } from "@zerux/contracts/auth";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import { useMessages, msg } from "gt-react";
 import type { DragEvent } from "react";
 

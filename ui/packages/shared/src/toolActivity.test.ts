@@ -1,4 +1,5 @@
-import { ThreadId, TurnItemId, type OrchestrationV2TurnItem } from "@zerux/contracts";
+import { ThreadId, TurnItemId } from "@zerux/contracts/baseSchemas";
+import type { OrchestrationV2TurnItem } from "@zerux/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 
@@ -53,6 +54,14 @@ describe("toolActivity", () => {
     expect(
       truncatedCommandNotificationPrefix(command('Command "pnpm test --filter…" failed (exit -1)')),
     ).toBe("pnpm test --filter");
+
+    const counted = (commandCount: number) => ({
+      source: { kind: "command" as const, commandCount },
+      summary: 'Command "alpha" and command "beta…" finished',
+    });
+    expect(commandNotificationLabel(counted(1))?.suffix).toBe('" finished');
+    expect(truncatedCommandNotificationPrefix(counted(1))).toBe('alpha" and command "beta');
+    expect(commandNotificationLabel(counted(2))).toBeUndefined();
   });
 
   it("maps OpenCode 2 single-file patch statuses and leaves multi-file changes undefined", () => {

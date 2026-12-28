@@ -1,7 +1,7 @@
 import { scopeThreadRef, scopedThreadKey } from "@zerux/client-runtime/environment";
 import type { EnvironmentThreadShell } from "@zerux/client-runtime/state/shell";
 import { runAtomCommand } from "@zerux/client-runtime/state/runtime";
-import type { AtomRegistry } from "effect/reactivity";
+import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
 import { environmentThreadShells, threadEnvironment } from "../state/threads";
 import { useUiStateStore } from "../uiStateStore";

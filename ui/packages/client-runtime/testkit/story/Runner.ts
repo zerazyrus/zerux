@@ -1,4 +1,5 @@
-import { EnvironmentId, type ServerConfig } from "@zerux/contracts";
+import { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { ServerConfig } from "@zerux/contracts/server";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -6,7 +7,8 @@ import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
-import { FetchHttpClient, type HttpClient } from "effect/http";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import type * as HttpClient from "effect/http/HttpClient";
 import * as Layer from "effect/Layer";
 import * as Logger from "effect/Logger";
 import * as Option from "effect/Option";
@@ -18,17 +20,10 @@ import * as Socket from "effect/socket/Socket";
 import * as Stream from "effect/Stream";
 import * as SubscriptionRef from "effect/SubscriptionRef";
 import * as TestClock from "effect/testing/TestClock";
-import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
+import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { vi } from "vite-plus/test";
-
-export class ClientStoryStepError extends Schema.TaggedError<ClientStoryStepError>()(
-  "ClientStoryStepError",
-  {
-    message: Schema.String,
-    cause: Schema.optionalKey(Schema.Defect()),
-  },
-) {}
-
 import * as RemoteEnvironmentAuthorization from "../../src/authorization/service.ts";
 import * as ConnectionLayer from "../../src/connection/layer.ts";
 import type {
@@ -73,6 +68,14 @@ import {
   type FakeDpopSigner,
   type FakeRelay,
 } from "../FakeRelay.ts";
+
+export class ClientStoryStepError extends Schema.TaggedError<ClientStoryStepError>()(
+  "ClientStoryStepError",
+  {
+    message: Schema.String,
+    cause: Schema.optionalKey(Schema.Defect()),
+  },
+) {}
 
 export interface HostRef {
   readonly _tag: "HostRef";
@@ -769,8 +772,13 @@ export const recordRpcStream = <Item = unknown>(
     };
   });
 
-export const useFakePollingTimers = (): Effect.Effect<void, never, Scope.Scope> =>
+/** `withDate` also moves `Date.now`, which decides when a cached query answer is stale. */
+export const useFakePollingTimers = (withDate = false): Effect.Effect<void, never, Scope.Scope> =>
   Effect.acquireRelease(
-    Effect.sync(() => vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] })),
+    Effect.sync(() =>
+      vi.useFakeTimers({
+        toFake: withDate ? ["setTimeout", "clearTimeout", "Date"] : ["setTimeout", "clearTimeout"],
+      }),
+    ),
     () => Effect.sync(() => vi.useRealTimers()),
   ).pipe(Effect.asVoid);

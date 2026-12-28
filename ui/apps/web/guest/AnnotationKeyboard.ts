@@ -1,4 +1,4 @@
-import type { PreviewAnnotationSubmission } from "@zerux/contracts";
+import type { PreviewAnnotationSubmission } from "@zerux/contracts/ipc";
 
 interface AnnotationKeyboardEvent {
   readonly isTrusted: boolean;

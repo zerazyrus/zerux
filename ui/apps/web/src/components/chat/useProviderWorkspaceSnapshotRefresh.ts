@@ -1,11 +1,12 @@
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
-import { type EnvironmentId, type ProviderInstanceId } from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@zerux/contracts/providerInstance";
 import {
   createProviderWorkspaceSnapshotRefreshAtomFamily,
   isProviderWorkspaceSnapshotScanning,
   type ProviderWorkspaceSnapshotRefreshState,
 } from "@zerux/client-runtime/providerSkills";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 
 import { serverEnvironment } from "../../state/server";
 

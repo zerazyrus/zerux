@@ -1,13 +1,9 @@
 import { scopedThreadKey } from "@zerux/client-runtime/environment";
 import type { EnvironmentThreadShell } from "@zerux/client-runtime/state/models";
-import type {
-  EnvironmentId,
-  ProjectId,
-  ScopedThreadRef,
-  ThreadWorkspaceDestination,
-} from "@zerux/contracts";
-import { Atom } from "effect/reactivity";
-
+import type { EnvironmentId, ProjectId } from "@zerux/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
+import type { ThreadWorkspaceDestination } from "@zerux/contracts/rpc";
+import * as Atom from "effect/reactivity/Atom";
 import {
   dispatchCommandPalette,
   isCommandPaletteMounted,

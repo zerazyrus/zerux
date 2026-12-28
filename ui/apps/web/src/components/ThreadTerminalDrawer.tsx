@@ -29,17 +29,16 @@ import {
   AuthFilesystemReadScope,
   AuthOrchestrationOperateScope,
   AuthTerminalOperateScope,
-  TerminalProcessChangedError,
-  type TerminalWriteInput,
-  type ContextMenuItem,
-  type ProviderInstanceId,
-  type ResolvedKeybindingsConfig,
-  type ScopedThreadRef,
-  type ThreadId,
-} from "@zerux/contracts";
+} from "@zerux/contracts/auth";
+import type { ThreadId } from "@zerux/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
+import type { ContextMenuItem } from "@zerux/contracts/ipc";
+import type { ResolvedKeybindingsConfig } from "@zerux/contracts/keybindings";
+import type { ProviderInstanceId } from "@zerux/contracts/providerInstance";
+import { TerminalProcessChangedError, type TerminalWriteInput } from "@zerux/contracts/terminal";
 import { getTerminalLabel } from "@zerux/shared/terminalLabelsCopy";
 import * as Schema from "effect/Schema";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
@@ -813,7 +812,6 @@ function TerminalSessionViewport({
         onLinkActivate: (text, event) => handleLinkActivate(text, event),
         canActivateLink: (text) => canActivateTerminalLink(text),
         validateLink: (text) => validateTerminalLink(text),
-        linkFolder: cwd,
         onLinkHover: (text, ...fallbacks) =>
           setHoveredLink(text !== null && !isTerminalUrl(text) ? [text, ...fallbacks] : null),
         // Surface listeners start before WASM loading finishes and the terminal handler exists.

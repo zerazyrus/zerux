@@ -1,6 +1,6 @@
 import "../../composer-markdown-math";
 import { isProviderSkillUserInvocable } from "@zerux/client-runtime/providerSkills";
-import type { ServerProviderSkill } from "@zerux/contracts";
+import type { ServerProviderSkill } from "@zerux/contracts/server";
 import { assistantCitationLabel } from "@zerux/shared/assistantCitations";
 import { formatProviderSkillDisplayName } from "@zerux/shared/inlineSkills";
 import { fileDisplayName } from "@zerux/shared/path";
@@ -15,7 +15,6 @@ import {
   TerminalIcon,
 } from "lucide-react";
 import type { ReactElement, ReactNode } from "react";
-
 import { splitPromptIntoComposerSegments } from "@zerux/client-runtime/composer-editor/mentions";
 import { composerFileNeedsReattach } from "~/composerDraftStore";
 import type {

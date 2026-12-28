@@ -13,8 +13,10 @@ import {
 } from "@zerux/client-runtime/state/assets";
 import type { EnvironmentConnectionPhase } from "@zerux/client-runtime/connection";
 import { squashAtomCommandFailure } from "@zerux/client-runtime/state/runtime";
-import { AssetResource, EnvironmentId } from "@zerux/contracts";
-import { AsyncResult, Atom } from "effect/reactivity";
+import { AssetResource } from "@zerux/contracts/assets";
+import { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { useState } from "react";
 
 import { assetEnvironment } from "~/state/assets";
@@ -72,7 +74,7 @@ export function useShownImageAssetUrlState(
   state: AssetUrlState,
 ): AssetUrlState {
   const connectionPhase = useAtomValue(
-    environmentId === null
+    environmentId === null || state._tag !== "Failure"
       ? NO_CONNECTION_PHASE_ATOM
       : environmentPresentations.connectionPhaseAtom(environmentId),
   );

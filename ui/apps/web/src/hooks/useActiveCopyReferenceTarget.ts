@@ -1,11 +1,10 @@
 import { RegistryContext } from "@effect/atom-react";
 import { scopeThreadRef } from "@zerux/client-runtime/environment";
-import type { EnvironmentId, ScopedThreadRef } from "@zerux/contracts";
-import type { AtomRegistry } from "effect/reactivity";
+import { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
+import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { type M, mSource, useMessages } from "gt-react";
 import { useContext } from "react";
-
-import { configuredHostedAppUrl } from "../hostedAppUrl";
 import { selectThreadDiffPanelSelection, useDiffPanelStore } from "../diffPanelStore";
 import type { MessageResolver } from "../i18n/messages";
 import {
@@ -21,6 +20,7 @@ import { selectActiveRightPanelSurface, useRightPanelStore } from "../rightPanel
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { useQuietThreadShell } from "../state/entities";
 import { environmentThreadShells } from "../state/threads";
+import { configuredHostedAppUrl } from "../hostedAppUrl";
 
 export interface UseActiveCopyReferenceTargetInput {
   /** Thread ref owning the right panel, or null when no right panel is rendered. */

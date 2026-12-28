@@ -5,12 +5,12 @@ import {
   mergeWithDefaultKeybindings,
 } from "@zerux/shared/keybindings";
 
-import {
-  type KeybindingCommand,
-  type KeybindingShortcut,
-  type KeybindingWhenNode,
-  type ResolvedKeybindingsConfig,
-} from "@zerux/contracts";
+import type {
+  KeybindingCommand,
+  KeybindingShortcut,
+  KeybindingWhenNode,
+  ResolvedKeybindingsConfig,
+} from "@zerux/contracts/keybindings";
 import {
   findStepFromShortcut,
   formatShortcutLabel,

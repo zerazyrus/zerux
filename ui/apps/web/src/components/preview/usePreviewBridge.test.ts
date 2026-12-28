@@ -1,4 +1,5 @@
-import { ThreadId, type DesktopPreviewTabState } from "@zerux/contracts";
+import { ThreadId } from "@zerux/contracts/baseSchemas";
+import type { DesktopPreviewTabState } from "@zerux/contracts/ipc";
 import { describe, expect, it } from "vite-plus/test";
 
 import { buildReportInput } from "./usePreviewBridge";

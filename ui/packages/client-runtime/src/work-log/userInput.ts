@@ -1,7 +1,5 @@
-import {
-  type OrchestrationV2TurnItem,
-  type UserInputAttachmentAnswerPayload,
-} from "@zerux/contracts";
+import type { OrchestrationV2TurnItem } from "@zerux/contracts/orchestrationV2";
+import type { UserInputAttachmentAnswerPayload } from "@zerux/contracts/providerPolicy";
 import { questionAnswerEntries } from "@zerux/shared/questionAnswers";
 import { mSource, msg, type M } from "gt-i18n";
 

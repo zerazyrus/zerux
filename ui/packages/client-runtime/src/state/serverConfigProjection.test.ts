@@ -1,11 +1,13 @@
 import {
-  DEFAULT_SERVER_SETTINGS,
   compactProviderModelCapabilities,
-  diffServerSettingsWire,
-  encodeSparseServerSettings,
   type ServerConfig,
   type ServerConfigStreamEvent,
-} from "@zerux/contracts";
+} from "@zerux/contracts/server";
+import {
+  DEFAULT_SERVER_SETTINGS,
+  diffServerSettingsWire,
+  encodeSparseServerSettings,
+} from "@zerux/contracts/settings";
 import {
   DEFAULT_RESOLVED_KEYBINDINGS,
   compileResolvedKeybindingsConfig,

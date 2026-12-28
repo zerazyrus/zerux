@@ -1,4 +1,5 @@
-import type { RunId, ScopedThreadRef } from "@zerux/contracts";
+import type { RunId } from "@zerux/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
 import { scopedThreadKey, scopeThreadRef } from "@zerux/client-runtime/environment";
 import { sideThreadComposer, sideThreadKindOf } from "@zerux/client-runtime/side-thread";
 import { useEffect, useRef } from "react";
@@ -11,10 +12,13 @@ import {
   observeProactivePanelUserChoice,
   resolveProactiveSubagentsOfferRevision,
   resolveProactiveTurnDiffAction,
+  resolveProactiveTurnDiffRevision,
   shouldOpenProactiveSubagents,
   shouldOpenProactiveTurnDiff,
 } from "../components/ChatView.logic";
 
+// Diffs waiting for their checkpoint, by thread; see resolveProactiveTurnDiffRevision.
+const deferredTurnDiffRevisions = new Map<string, { turnId: RunId; revision: number }>();
 /**
  * Opens the right panel on its own when there is something new to look at:
  * subagents, or the diff of a turn that just completed. A panel the user opened or closed since wins; see
@@ -154,12 +158,21 @@ export function useProactivePanels(input: {
           ? previousRunningTurnId
           : activeRunningTurnId,
     };
-    if (diffAction !== "open" || newlyCompletedTurnId === null) return;
+    if (newlyCompletedTurnId === null) return;
+    const diff = resolveProactiveTurnDiffRevision({
+      deferral: deferredTurnDiffRevisions.get(threadKey),
+      completedTurnId: newlyCompletedTurnId,
+      diffAction,
+      userActionRevision,
+    });
+    if (diff.deferral === undefined) deferredTurnDiffRevisions.delete(threadKey);
+    else deferredTurnDiffRevisions.set(threadKey, diff.deferral);
+    if (diffAction !== "open") return;
     if (
       !panels.openProactive(
         threadRef,
         { kind: "diff", turnId: newlyCompletedTurnId },
-        userActionRevision,
+        diff.revision,
       )
     ) {
       return;

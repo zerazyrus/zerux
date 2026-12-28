@@ -1,7 +1,7 @@
-import type { PreviewForwardedShortcut } from "@zerux/contracts";
+import type { PreviewForwardedShortcut } from "@zerux/contracts/keybindings";
 import { matchesKeybindingShortcut } from "@zerux/shared/keybindingMatching";
-
 import { ipcRenderer } from "./ipc.ts";
+
 import "./PickPreload.ts";
 
 // --- app shortcuts pressed in the page ------------------------------------------------------
@@ -47,7 +47,10 @@ window.addEventListener("load", () => {
   if (!/^https?:$/u.test(location.protocol)) return;
   const icons = [...document.querySelectorAll<HTMLLinkElement>('link[rel~="icon" i]')];
   const urls = icons.map((icon) => icon.href).filter((href) => /^(https?|data):/u.test(href));
-  ipcRenderer.send("zerux:icons", [...urls.slice(0, 8), new URL("/favicon.ico", location.href).href]);
+  ipcRenderer.send("zerux:icons", [
+    ...urls.slice(0, 8),
+    new URL("/favicon.ico", location.href).href,
+  ]);
 });
 
 ipcRenderer.send("zerux:ready");

@@ -1,12 +1,11 @@
-import {
-  ProjectId,
-  ProviderInstanceId,
-  ThreadId,
-  type OrchestrationProjectShell,
-  type OrchestrationV2ShellSnapshot,
-  type OrchestrationV2ThreadProjection,
-  type OrchestrationV2ThreadShell,
-} from "@zerux/contracts";
+import { ProjectId, ThreadId } from "@zerux/contracts/baseSchemas";
+import type { OrchestrationProjectShell } from "@zerux/contracts/orchestrationProject";
+import type {
+  OrchestrationV2ShellSnapshot,
+  OrchestrationV2ThreadProjection,
+  OrchestrationV2ThreadShell,
+} from "@zerux/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@zerux/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 
 export const v2Now = DateTime.makeUnsafe("2026-06-20T00:00:00.000Z");

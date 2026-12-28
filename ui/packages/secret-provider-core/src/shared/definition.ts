@@ -1,4 +1,4 @@
-import type { SecretProviderKind } from "@zerux/contracts";
+import type { SecretProviderKind } from "@zerux/contracts/settings";
 import type * as Schema from "effect/Schema";
 
 /** What clients and the server both need to know about one kind of secret provider. */

@@ -1,12 +1,12 @@
 import { mSource, useMessages, msg, useGT } from "gt-react";
 import { thrownErrorMessage } from "@zerux/client-runtime/errors";
 import type { MessageResolver } from "~/i18n/messages";
-import {
-  type OrchestrationV2LimitRecovery,
-  type OrchestrationV2LimitRecoveryUpdate,
-  type RunId,
-} from "@zerux/contracts";
-import { type TimestampFormat } from "@zerux/contracts/settings";
+import type { RunId } from "@zerux/contracts/baseSchemas";
+import type {
+  OrchestrationV2LimitRecovery,
+  OrchestrationV2LimitRecoveryUpdate,
+} from "@zerux/contracts/orchestrationV2";
+import type { TimestampFormat } from "@zerux/contracts/settings";
 import { deadlineStore } from "@zerux/client-runtime/clock";
 import { limitRecoveryOwnsSnooze } from "@zerux/client-runtime/state/thread-execution";
 import { GaugeIcon } from "lucide-react";

@@ -1,4 +1,4 @@
-import { RunId } from "@zerux/contracts";
+import { RunId } from "@zerux/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

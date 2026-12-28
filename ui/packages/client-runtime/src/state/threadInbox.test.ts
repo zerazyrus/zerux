@@ -1,4 +1,5 @@
-import { EnvironmentId, ProviderInstanceId, RunId, ThreadId } from "@zerux/contracts";
+import { EnvironmentId, RunId, ThreadId } from "@zerux/contracts/baseSchemas";
+import { ProviderInstanceId } from "@zerux/contracts/providerInstance";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 import {

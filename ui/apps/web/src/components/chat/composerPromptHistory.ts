@@ -2,9 +2,9 @@ import "../../composer-markdown-math";
 import { resolveUserMessagePresentation } from "@zerux/client-runtime/user-message";
 import {
   EnvironmentContextRecord,
-  type OrchestrationMessageContext,
   ThreadContextRecord,
-} from "@zerux/contracts";
+  type OrchestrationMessageContext,
+} from "@zerux/contracts/composerContext";
 import {
   ATTACHMENT_ONLY_BOOTSTRAP_PROMPT,
   collectComposerContextReferences,
@@ -16,7 +16,7 @@ import {
 } from "@zerux/shared/composerContextLegacy";
 import { restoreTrailingTokenSpace } from "@zerux/shared/composerInlineTokens";
 import { trimMessageText } from "@zerux/shared/model";
-import { Schema } from "effect";
+import * as Schema from "effect/Schema";
 import { collectComposerPromptInlineTokens } from "@zerux/client-runtime/composer-editor/mentions";
 import { PLAN_IMPLEMENTATION_PROMPT_PREFIX } from "../../proposedPlan";
 

@@ -1,12 +1,11 @@
 import { ConnectionTransientError } from "@zerux/client-runtime/connection";
-import { EnvironmentId, ThreadId } from "@zerux/contracts";
+import { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
 import { ConnectionCatalogDocument, Persistence } from "@zerux/client-runtime/platform";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { afterEach, vi } from "vite-plus/test";
-
 import * as ConnectionStorage from "./storage";
 
 const emptyCatalog = {

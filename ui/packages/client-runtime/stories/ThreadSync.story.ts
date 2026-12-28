@@ -1,4 +1,4 @@
-import { RunId, ThreadId } from "@zerux/contracts";
+import { RunId, ThreadId } from "@zerux/contracts/baseSchemas";
 import { describe, it } from "@effect/vitest";
 
 import * as Story from "../testkit/story/Story.ts";

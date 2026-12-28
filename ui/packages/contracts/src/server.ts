@@ -86,6 +86,8 @@ export const ServerProviderAuth = Schema.Struct({
   workspaceId: Schema.optional(TrimmedNonEmptyString),
   /** Origin of the custom endpoint the instance sends its requests to. */
   endpoint: Schema.optional(TrimmedNonEmptyString),
+  /** The instance's routing could not be read, so it may send its requests to a custom endpoint. */
+  endpointUnknown: Schema.optional(Schema.Boolean),
 });
 export type ServerProviderAuth = typeof ServerProviderAuth.Type;
 
@@ -114,6 +116,8 @@ export const ServerProviderModel = Schema.Struct({
   isCustom: Schema.Boolean,
   isDefault: Schema.optional(Schema.Boolean),
   isLegacy: Schema.optional(Schema.Boolean),
+  /** What the provider wants users to know before they pick this model, in plain text. */
+  notice: Schema.optional(TrimmedNonEmptyString),
   // False when the provider can run this model in sessions but not for
   // application text generation. Absent means supported.
   supportsTextGeneration: Schema.optional(Schema.Boolean),
@@ -776,6 +780,31 @@ export const isProviderCheckoutInvestigationCapable = (snapshot: ServerProvider)
 
 export const OtlpEndpointSource = Schema.Literals(["environment", "bootstrap", "settings"]);
 export type OtlpEndpointSource = typeof OtlpEndpointSource.Type;
+
+export const ClientErrorSource = Schema.Literals([
+  "window.error",
+  "window.unhandledrejection",
+  "router.error",
+  "react.error_boundary",
+]);
+export type ClientErrorSource = typeof ClientErrorSource.Type;
+
+/** An automatic client error report: closed categories and app frames, never free text. */
+export const ServerReportClientErrorInput = Schema.Struct({
+  runtime: Schema.Literals(["web", "desktop"]),
+  source: ClientErrorSource,
+  /** An error class name such as `TypeError`, never its message. */
+  errorTag: Schema.String.check(Schema.isPattern(/^[A-Za-z_$][\w$.]{0,63}$/)),
+  /** App source files or bundle chunks with a line, such as `assets/index-abc.js:1`. */
+  appFrames: Schema.optionalKey(
+    Schema.Array(
+      Schema.String.check(
+        Schema.isPattern(/^(?:apps|packages|dist|assets)\/[A-Za-z0-9_./-]{1,200}(?::\d{1,7})?$/),
+      ),
+    ).check(Schema.isMaxLength(8)),
+  ),
+});
+export type ServerReportClientErrorInput = typeof ServerReportClientErrorInput.Type;
 
 export const ServerObservability = Schema.Struct({
   logsDirectoryPath: TrimmedNonEmptyString,
@@ -1718,6 +1747,15 @@ export const ServerSelfUpdateProgressEvent = Schema.Union([
   }),
 ]);
 export type ServerSelfUpdateProgressEvent = typeof ServerSelfUpdateProgressEvent.Type;
+
+/** Sections of docs/user/updating.md (GitHub heading anchors). */
+const UPDATING_TROUBLESHOOTING_SECTIONS = ["update-refused-old-service-launcher"] as const;
+export type UpdatingTroubleshootingSection = (typeof UPDATING_TROUBLESHOOTING_SECTIONS)[number];
+
+/** Server update refusals link here as "More info". */
+export function updatingTroubleshootingUrl(section: UpdatingTroubleshootingSection): string {
+  return `https://github.com/zerazyrus/zerux/blob/main/docs/user/updating.md#${section}`;
+}
 
 export class ServerSelfUpdateError extends Schema.TaggedError<ServerSelfUpdateError>()(
   "ServerSelfUpdateError",

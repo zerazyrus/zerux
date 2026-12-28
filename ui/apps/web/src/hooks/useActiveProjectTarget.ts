@@ -1,5 +1,6 @@
 import { scopeThreadRef } from "@zerux/client-runtime/environment";
-import type { EnvironmentId, ScopedThreadRef } from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
 
 import { useProjects } from "~/state/entities";
 

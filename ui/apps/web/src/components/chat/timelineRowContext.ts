@@ -2,36 +2,36 @@ import type { ProviderMentionSkill } from "@zerux/client-runtime/providerSkills"
 import type { ToolCallDiffTarget } from "../../diffPanelStore";
 import type { SideThreadOpenIntent } from "@zerux/client-runtime/side-thread";
 import type { ThreadRunSummary } from "@zerux/client-runtime/state/models";
-import type {
-  ProviderApprovalDecision,
-  ResponseContextRecord,
-  RuntimeRequestId,
-  WorktreeSetupSnapshot,
-} from "@zerux/contracts";
 import {
+  type RuntimeRequestId,
   type EnvironmentId,
   type MessageId,
-  type OrchestrationV2TurnItem,
   type RunAttemptId,
-  type ScopedThreadRef,
   type RunId,
-  ThreadId,
   type TurnItemId,
-} from "@zerux/contracts";
-import type { AsyncResult, Atom } from "effect/reactivity";
+  ThreadId,
+} from "@zerux/contracts/baseSchemas";
+import type { AssistantCitation } from "@zerux/contracts/assistantCitations";
+import type { ResponseContextRecord } from "@zerux/contracts/composerContext";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
+import type { OrchestrationV2TurnItem } from "@zerux/contracts/orchestrationV2";
+import type { ProviderApprovalDecision } from "@zerux/contracts/providerPolicy";
+import type { WorktreeSetupSnapshot } from "@zerux/contracts/worktreeSetup";
+import type * as AsyncResult from "effect/reactivity/AsyncResult";
+import type * as Atom from "effect/reactivity/Atom";
 import type { CommandOutputView } from "@zerux/client-runtime/state/command-output";
 import type { WorkflowOpening } from "@zerux/client-runtime/state/subagentRuntime";
 import { createContext, type ReactNode } from "react";
-import { type LegendListRef } from "@legendapp/list/react";
+import type { LegendListRef } from "@legendapp/list/react";
 import type { CodexArtifactTemplate } from "@zerux/shared/codexArtifactTemplates";
 import type { PendingApproval } from "../../session-logic";
-import { type ChatFileAttachment } from "../../types";
+import type { ChatFileAttachment } from "../../types";
 import { type ExpandedImageItem, ExpandedImagePreview } from "./ExpandedImagePreview";
-import { type AssistantCitationTarget } from "./AssistantCitationSource";
-import { type MessagesTimelineRow, type WorkGroupScrollAnchor } from "./MessagesTimeline.logic";
-import { type TimestampFormat } from "@zerux/contracts/settings";
+import type { AssistantCitationTarget } from "./AssistantCitationSource";
+import type { MessagesTimelineRow, WorkGroupScrollAnchor } from "./MessagesTimeline.logic";
+import type { TimestampFormat } from "@zerux/contracts/settings";
 import type { TurnItemDetailSource } from "../../state/queries";
-import { type HandoffTimelineRun } from "./V2LifecycleRow";
+import type { HandoffTimelineRun } from "./V2LifecycleRow";
 
 /**
  * Where an expanded row reads an item's detail and a command's output. The owner's rows read them
@@ -53,6 +53,8 @@ export interface TimelineRowSharedState {
   onRespondToApproval:
     | ((requestId: RuntimeRequestId, decision: ProviderApprovalDecision) => Promise<unknown>)
     | undefined;
+  onCiteAssistantText: ((citation: AssistantCitation) => boolean) | undefined;
+  onAskAssistantTextInSideChat: ((citation: AssistantCitation) => boolean) | undefined;
   citationRequest: AssistantCitationTarget | null;
   /** Absent hides "Reply", as in a linked thread. */
   onReplyToResponse: ((response: ResponseContextRecord) => boolean) | undefined;

@@ -1,4 +1,4 @@
-import type { DesktopAccountDevice, DesktopAccountState } from "@zerux/contracts";
+import type { DesktopAccountDevice, DesktopAccountState } from "@zerux/contracts/ipc";
 import { thrownErrorMessage } from "@zerux/client-runtime/errors";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import {
@@ -9,7 +9,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { type ReactNode, useState } from "react";
-
 import { Button } from "~/components/ui/button";
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "~/components/ui/collapsible";
 import { Dialog, DialogPopup, DialogTitle } from "~/components/ui/dialog";

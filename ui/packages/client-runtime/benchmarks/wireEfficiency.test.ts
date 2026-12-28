@@ -10,27 +10,30 @@ import {
   CommandId,
   EnvironmentId,
   NodeId,
-  ORCHESTRATION_V2_WS_METHODS,
-  OrchestrationV2Command,
-  OrchestrationV2ThreadProjection,
-  ProviderDriverKind,
-  ProviderInstanceId,
   ProviderSessionId,
-  PullRequestRefreshSignal,
-  ReviewDiffPreviewInput,
-  ReviewDiffPreviewResult,
-  ServerLifecycleStreamEvent,
   ThreadId,
   TurnItemId,
-  WS_METHODS,
+} from "@zerux/contracts/baseSchemas";
+import {
+  ORCHESTRATION_V2_WS_METHODS,
+  OrchestrationV2Command,
+  OrchestrationV2GetThreadTitlesInput,
+  OrchestrationV2ThreadProjection,
   type OrchestrationV2Checkpoint,
   type OrchestrationV2CheckpointScope,
   type OrchestrationV2ProjectedTurnItem,
   type OrchestrationV2ProviderCapabilities,
   type OrchestrationV2ProviderSession,
   type OrchestrationV2TurnItem,
+} from "@zerux/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@zerux/contracts/providerInstance";
+import { PullRequestRefreshSignal } from "@zerux/contracts/pullRequest";
+import { ReviewDiffPreviewInput, ReviewDiffPreviewResult } from "@zerux/contracts/review";
+import { WS_METHODS } from "@zerux/contracts/rpc";
+import {
+  ServerLifecycleStreamEvent,
   type ServerConfig as ServerConfigType,
-} from "@zerux/contracts";
+} from "@zerux/contracts/server";
 import { MAX_SOCKET_ACK_WINDOW } from "@zerux/shared/socketFrameParts";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
@@ -41,8 +44,9 @@ import * as Queue from "effect/Queue";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as SubscriptionRef from "effect/SubscriptionRef";
-import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
-
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
+import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import type { FakeWebSocket } from "../testkit/FakeHost.ts";
 import * as Story from "../testkit/story/Story.ts";
 import * as EnvironmentSupervisor from "../src/connection/supervisor.ts";
@@ -52,6 +56,7 @@ import {
   type VisitThreadInput,
 } from "../src/operations/commands.ts";
 import { v2Now, v2Projection, v2ThreadId } from "../src/state/orchestrationV2TestFixtures.ts";
+import { createOrchestrationEnvironmentAtoms } from "../src/state/orchestration.ts";
 import { createReviewEnvironmentAtoms } from "../src/state/review.ts";
 import { createServerEnvironmentAtoms } from "../src/state/server.ts";
 import { makeThreadOpenLedger } from "../src/state/threadSearch.ts";

@@ -1,9 +1,7 @@
 import { useGT } from "gt-react";
-import {
-  AuthPreviewOperateScope,
-  type PreviewAnnotationPayload,
-  type ScopedThreadRef,
-} from "@zerux/contracts";
+import { AuthPreviewOperateScope } from "@zerux/contracts/auth";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
+import type { PreviewAnnotationPayload } from "@zerux/contracts/ipc";
 
 import type { ComposerImageAttachment } from "~/composerDraftStore";
 import { usePreviewAvailable } from "~/browser/previewRuntime";

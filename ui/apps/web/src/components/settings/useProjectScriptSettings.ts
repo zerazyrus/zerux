@@ -1,5 +1,9 @@
 import { thrownErrorMessage } from "@zerux/client-runtime/errors";
-import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@zerux/contracts";
+import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@zerux/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@zerux/contracts/baseSchemas";
+import type { ResolvedKeybindingsConfig } from "@zerux/contracts/keybindings";
+import type { ProjectScript } from "@zerux/contracts/project";
+import type { ServerSettings } from "@zerux/contracts/settings";
 import { readEnvironmentScope } from "../../state/session";
 import {
   isAtomCommandInterrupted,
@@ -7,17 +11,10 @@ import {
   squashAtomCommandFailure,
   type AtomCommandResult,
 } from "@zerux/client-runtime/state/runtime";
-import {
-  type EnvironmentId,
-  type ProjectId,
-  type ProjectScript,
-  type ResolvedKeybindingsConfig,
-  type ServerSettings,
-} from "@zerux/contracts";
 import { resolveProjectScripts } from "@zerux/shared/projectScripts";
 import { clearProjectSettingsOverrides } from "@zerux/shared/projectSettings";
 import * as Cause from "effect/Cause";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { type M, useMessages, msg } from "gt-react";
 import { useRef, useState } from "react";
 

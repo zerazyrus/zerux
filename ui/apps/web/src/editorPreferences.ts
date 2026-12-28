@@ -1,10 +1,9 @@
 import {
   AuthOrchestrationOperateScope,
-  EDITORS,
-  EditorId,
   EnvironmentAuthorizationError,
-  EnvironmentId,
-} from "@zerux/contracts";
+} from "@zerux/contracts/auth";
+import { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import { EDITORS, EditorId } from "@zerux/contracts/editor";
 import {
   mapAtomCommandResult,
   type AtomCommandFailure,
@@ -14,7 +13,7 @@ import { parseFileUrlHref, splitFilePathPosition } from "@zerux/shared/fileLinks
 import { safeDecodeURIComponent } from "@zerux/shared/markdownLinks";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useMessages, msg } from "gt-react";
 import { getLocalStorageItem, setLocalStorageItem, useLocalStorage } from "./hooks/useLocalStorage";
 import { markedTextEnglish, type MarkedText } from "@zerux/client-runtime/errors";

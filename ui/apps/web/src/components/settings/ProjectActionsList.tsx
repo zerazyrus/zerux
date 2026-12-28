@@ -1,4 +1,5 @@
-import type { ProjectScript, ResolvedKeybindingsConfig } from "@zerux/contracts";
+import type { ResolvedKeybindingsConfig } from "@zerux/contracts/keybindings";
+import type { ProjectScript } from "@zerux/contracts/project";
 import { T, useGT } from "gt-react";
 import { SettingsIcon } from "lucide-react";
 import { shortcutLabelForCommand } from "../../keybindings";

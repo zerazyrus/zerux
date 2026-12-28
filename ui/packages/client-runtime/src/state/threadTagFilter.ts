@@ -1,9 +1,8 @@
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import {
-  type EnvironmentId,
   isListedThreadLineage,
   type OrchestrationV2ThreadShell,
-} from "@zerux/contracts";
-
+} from "@zerux/contracts/orchestrationV2";
 import { threadKey } from "./entities.ts";
 
 type FilterableThread = Pick<

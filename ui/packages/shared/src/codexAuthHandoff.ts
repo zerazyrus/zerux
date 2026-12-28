@@ -1,4 +1,5 @@
-import { EnvironmentId, ProviderInstanceId } from "@zerux/contracts";
+import { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import { ProviderInstanceId } from "@zerux/contracts/providerInstance";
 import * as Schema from "effect/Schema";
 import { oauthCallbackUrl } from "./oauthCallback.ts";
 import { providerAuthReturnUrl } from "./providerAuthReturnUrl.ts";

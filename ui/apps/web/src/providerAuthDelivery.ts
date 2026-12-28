@@ -1,6 +1,6 @@
 import { runAtomCommand } from "@zerux/client-runtime/state/runtime";
 import { readCodexAuthDelivery } from "@zerux/shared/codexAuthHandoff";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { getMessages, msg } from "gt-react";
 
 import { toastManager } from "./components/ui/toast";

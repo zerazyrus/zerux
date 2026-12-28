@@ -4,16 +4,17 @@ import {
   MessageId,
   ProviderThreadId,
   ProviderSessionId,
-  ProviderDriverKind,
-  ProviderInstanceId,
   ProviderTurnId,
   RunAttemptId,
   RunId,
   RuntimeRequestId,
+} from "@zerux/contracts/baseSchemas";
+import {
   WORKSPACE_MISSING_ERROR_CODE,
   type OrchestrationV2RunStatus,
   type OrchestrationV2RuntimeRequest,
-} from "@zerux/contracts";
+} from "@zerux/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@zerux/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import {
   usageLimitBlockedRun,

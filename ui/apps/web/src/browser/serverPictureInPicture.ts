@@ -3,7 +3,7 @@ import {
   createPreviewStreamClient,
   type PreviewStreamClient,
 } from "@zerux/client-runtime/preview/server-browser-stream";
-import type { EnvironmentId, ThreadId } from "@zerux/contracts";
+import type { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
 import { scopedThreadKey } from "@zerux/client-runtime/environment";
 import { previewPdfAssetUrl } from "@zerux/shared/preview";
 import { useSyncExternalStore } from "react";

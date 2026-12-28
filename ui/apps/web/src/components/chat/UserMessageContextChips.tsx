@@ -6,7 +6,11 @@ import { resolvePathLinkTarget } from "@zerux/shared/fileLinks";
 import { documentChipKindForFileName } from "~/pierre-icons";
 import { ReadOnlySourcePreview } from "../files/AttachmentFilePreview";
 import { useRightPanelStore } from "~/rightPanelStore";
-import { COMPOSER_CONTEXT_KINDS } from "@zerux/contracts";
+import {
+  COMPOSER_CONTEXT_KINDS,
+  type ComposerContextId,
+  type KnownComposerContextRecord,
+} from "@zerux/contracts/composerContext";
 import { formatAttachmentSize } from "@zerux/client-runtime/state/attachments";
 import { fileQuotePreview } from "@zerux/client-runtime/user-message";
 import { useRenderedAppearance } from "~/hooks/useTheme";
@@ -33,7 +37,6 @@ import { cn } from "~/lib/utils";
 import { textDirection } from "~/textDirection";
 import { isFileQuoteReviewComment } from "@zerux/shared/reviewCommentFormat";
 import { MessageCircleIcon, MousePointerClickIcon, PaintbrushIcon } from "lucide-react";
-import type { ComposerContextId, KnownComposerContextRecord } from "@zerux/contracts";
 import { buildExpandedImagePreview } from "./ExpandedImagePreview";
 import { WorkspaceEntryIcon, WorkspaceEntryTooltip } from "./WorkspaceEntryIcon";
 import { TerminalContextInlineChip } from "./TerminalContextInlineChip";
@@ -237,7 +240,11 @@ function UserMessagePreviewAnnotationDetails(props: {
           </div>
         ) : null}
         <div className="mt-1 flex items-center gap-2 text-secondary-label text-3xs">
-          {targetText ? <span className="truncate">{targetText}</span> : null}
+          {targetText ? (
+            <span dir="auto" className="truncate">
+              {targetText}
+            </span>
+          ) : null}
           {(props.record.styleChanges?.length ?? 0) > 0 ? (
             <span className="inline-flex shrink-0 items-center gap-1">
               <PaintbrushIcon className="size-3" />

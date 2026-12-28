@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import { splitFilePathPosition } from "@zerux/shared/fileLinks";
 import { type M, msg } from "gt-react";
 

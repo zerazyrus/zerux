@@ -1,4 +1,6 @@
-import type { EnvironmentId, SecretProviderConfig, SecretProviderId } from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { SecretProviderId } from "@zerux/contracts/secretReference";
+import type { SecretProviderConfig } from "@zerux/contracts/settings";
 import * as Result from "effect/Result";
 import { useState } from "react";
 import { T, useGT, useMessages, Var } from "gt-react";

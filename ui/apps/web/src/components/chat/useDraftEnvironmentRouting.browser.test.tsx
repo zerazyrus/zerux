@@ -1,8 +1,11 @@
 import { useAtomValue } from "@effect/atom-react";
 import type { EnvironmentProject } from "@zerux/client-runtime/state/shell";
-import type { VcsListRefsInput, VcsRef } from "@zerux/contracts";
-import { AsyncResult, Atom } from "effect/reactivity";
-import type { ProjectReadFileResult } from "@zerux/contracts";
+import { EnvironmentId, ProjectId } from "@zerux/contracts/baseSchemas";
+import type { VcsListRefsInput, VcsRef } from "@zerux/contracts/git";
+import type { ProjectReadFileResult } from "@zerux/contracts/project";
+import { ProviderDriverKind, ProviderInstanceId } from "@zerux/contracts/providerInstance";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import {
   scopedThreadKey,
   scopeProjectRef,
@@ -10,14 +13,7 @@ import {
 } from "@zerux/client-runtime/environment";
 import { createModelSelection } from "@zerux/shared/model";
 import { DEFAULT_UNIFIED_SETTINGS } from "@zerux/contracts/settings";
-import {
-  EnvironmentId,
-  ProjectId,
-  ProviderDriverKind,
-  ProviderInstanceId,
-} from "@zerux/contracts";
 import { expect, it, vi } from "vite-plus/test";
-
 import { act, render } from "../../../test/render";
 import { DraftId, useComposerDraftStore } from "../../composerDraftStore";
 import { useDraftEnvironmentRouting } from "./useDraftEnvironmentRouting";
@@ -290,9 +286,7 @@ function fanoutSetup() {
 it("keeps the selected models when the draft switches machine by hand", async () => {
   const { a, b, draftId, input, store, selectionsOn, models } = fanoutSetup();
   await using screen = await render(
-    <Harness
-      input={{ ...input, draftThread: store.getDraftSession(draftId) }}
-    />,
+    <Harness input={{ ...input, draftThread: store.getDraftSession(draftId) }} />,
   );
   await expect.element(screen.getByText("gpt-6.1-sol, gpt-6.1-luna")).toBeInTheDocument();
   await screen.getByRole("button", { name: `Switch to ${b}` }).click();
@@ -321,9 +315,7 @@ it.each([
   store.setStickyModelSelection(createModelSelection(codex, "sol"));
   store.setModelSelection(draftId, createModelSelection(codex, "sol"), { explicit });
   await using screen = await render(
-    <Harness
-      input={{ ...input, draftThread: store.getDraftSession(draftId) }}
-    />,
+    <Harness input={{ ...input, draftThread: store.getDraftSession(draftId) }} />,
   );
   await screen.getByRole("button", { name: `Switch to ${b}` }).click();
   await expect.element(screen.getByText(b)).toBeInTheDocument();
@@ -343,9 +335,7 @@ it("takes the destination's default workspace when the draft switches machine by
   // The source's own default, never picked by the user.
   store.setDraftThreadContext(draftId, { envMode: "local", startFromOrigin: false });
   await using screen = await render(
-    <Harness
-      input={{ ...input, draftThread: store.getDraftSession(draftId) }}
-    />,
+    <Harness input={{ ...input, draftThread: store.getDraftSession(draftId) }} />,
   );
   await screen.getByRole("button", { name: `Switch to ${b}` }).click();
   await expect.element(screen.getByText(b)).toBeInTheDocument();
@@ -366,9 +356,7 @@ it("keeps a workspace the user picked when the draft switches machine by hand", 
     workspaceExplicit: true,
   });
   await using screen = await render(
-    <Harness
-      input={{ ...input, draftThread: store.getDraftSession(draftId) }}
-    />,
+    <Harness input={{ ...input, draftThread: store.getDraftSession(draftId) }} />,
   );
   await screen.getByRole("button", { name: `Switch to ${b}` }).click();
   await expect.element(screen.getByText(b)).toBeInTheDocument();
@@ -394,9 +382,7 @@ it("keeps a remote base the user picked when the draft switches machine by hand"
     branch: "origin/release/next",
   });
   await using screen = await render(
-    <Harness
-      input={{ ...input, draftThread: store.getDraftSession(draftId) }}
-    />,
+    <Harness input={{ ...input, draftThread: store.getDraftSession(draftId) }} />,
   );
   await screen.getByRole("button", { name: `Switch to ${b}` }).click();
   await expect.element(screen.getByText(b)).toBeInTheDocument();
@@ -412,9 +398,7 @@ it("takes the destination's default base when the picked one is missing there", 
     branch: "origin/release/next",
   });
   await using screen = await render(
-    <Harness
-      input={{ ...input, draftThread: store.getDraftSession(draftId) }}
-    />,
+    <Harness input={{ ...input, draftThread: store.getDraftSession(draftId) }} />,
   );
   await screen.getByRole("button", { name: `Switch to ${b}` }).click();
   await expect.element(screen.getByText(b)).toBeInTheDocument();

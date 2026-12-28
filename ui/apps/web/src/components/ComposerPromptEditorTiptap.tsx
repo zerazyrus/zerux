@@ -17,7 +17,13 @@ import {
   type JSONContent,
   type TiptapEditorHTMLElement,
 } from "@tiptap/core";
-import { ReactNodeViewRenderer, NodeViewWrapper, type NodeViewProps } from "@tiptap/react";
+import {
+  ReactNodeViewRenderer,
+  NodeViewWrapper,
+  type NodeViewProps,
+  EditorContent,
+  useEditor,
+} from "@tiptap/react";
 import { Paragraph } from "@tiptap/extension-paragraph";
 import StarterKit from "@tiptap/starter-kit";
 import { useGT } from "gt-react";
@@ -44,9 +50,9 @@ import {
 import {
   ASSISTANT_CITATION_MAX_COMMENT_LENGTH,
   type AssistantCitation,
-  type ComposerContextClipboardFragment,
-  type ServerProviderSkill,
-} from "@zerux/contracts";
+} from "@zerux/contracts/assistantCitations";
+import type { ComposerContextClipboardFragment } from "@zerux/contracts/composerContextClipboard";
+import type { ServerProviderSkill } from "@zerux/contracts/server";
 import {
   serializeAssistantCitation,
   withAssistantCitationComment,
@@ -68,8 +74,6 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
-import { EditorContent, useEditor } from "@tiptap/react";
-
 import {
   clampCollapsedComposerCursor,
   collapseExpandedComposerCursor,
@@ -140,9 +144,8 @@ import {
 import { collectInlineContextIds } from "@zerux/client-runtime/composer-editor/inline-context-references";
 import { resolveDiffThemeName } from "~/lib/diffRendering";
 import { isElementOfAnyWindow } from "~/lib/ownerWindow";
-import { isRichTextFormattingShortcut } from "~/keybindings";
+import { isRichTextFormattingShortcut, isThreadNavigationShortcut } from "~/keybindings";
 import { cn, isMacPlatform } from "~/lib/utils";
-import { isThreadNavigationShortcut } from "~/keybindings";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { primaryServerKeybindingsAtom } from "~/state/server";
 import { hasCommandForKeyDown } from "~/shortcuts/dispatcher";
@@ -169,6 +172,7 @@ import {
   ComposerContextActionsContext,
   ComposerContextReferenceChip,
   ComposerContextRecordsContext,
+  type ComposerDraftContextRecords,
 } from "./composerContextPresentation";
 import type { AssistantCitationSourceAnchor } from "~/lib/assistantTextSelection";
 import { ComposerCodeBlockNodeView } from "./chat/ComposerCodeBlockNodeView";
@@ -185,7 +189,6 @@ import {
   captureComposerAttachmentInsertion,
   type ComposerAttachmentInsertion,
 } from "@zerux/client-runtime/composer-editor/attachment-insertion";
-import type { ComposerDraftContextRecords } from "./composerContextPresentation";
 import { SharedTooltipTrigger } from "./ui/shared-tooltip";
 
 export interface ComposerPromptEditorHandle {
@@ -2623,7 +2626,7 @@ function ComposerPromptEditorTiptapInner(
               <div
                 dir="auto"
                 className={cn(
-                  "pointer-events-none relative col-start-1 row-start-1 text-start leading-relaxed wrap-break-word text-placeholder",
+                  "pointer-events-none relative col-start-1 row-start-1 select-none text-start leading-relaxed wrap-break-word text-placeholder",
                   placeholderClassName,
                 )}
               >

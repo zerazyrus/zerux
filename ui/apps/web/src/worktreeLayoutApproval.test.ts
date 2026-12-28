@@ -1,12 +1,11 @@
 import {
   AuthFilesystemReadScope,
   AuthTerminalOperateScope,
-  EnvironmentId,
-  ProjectId,
   type AuthEnvironmentScope,
-  type ManagedPolicySummary,
-  type WorktreeLayoutCommand,
-} from "@zerux/contracts";
+} from "@zerux/contracts/auth";
+import { EnvironmentId, ProjectId } from "@zerux/contracts/baseSchemas";
+import type { ManagedPolicySummary } from "@zerux/contracts/managedPolicy";
+import type { WorktreeLayoutCommand } from "@zerux/contracts/workspaceFolders";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 const environmentId = EnvironmentId.make("environment:layout");

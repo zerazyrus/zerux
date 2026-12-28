@@ -1,4 +1,7 @@
-import type { OrchestrationV2FileChangeDetail, OrchestrationV2TurnItem } from "@zerux/contracts";
+import type {
+  OrchestrationV2FileChangeDetail,
+  OrchestrationV2TurnItem,
+} from "@zerux/contracts/orchestrationV2";
 import { turnItemHasDetail } from "@zerux/client-runtime/work-log/item-detail";
 import { isHostPath, resolveWorkspaceFilePath } from "@zerux/shared/path";
 import { collectToolFilePaths } from "@zerux/shared/toolActivity";

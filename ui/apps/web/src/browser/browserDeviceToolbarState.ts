@@ -1,4 +1,4 @@
-import type { PreviewViewportSetting } from "@zerux/contracts";
+import type { PreviewViewportSetting } from "@zerux/contracts/preview";
 
 export async function commitViewportAndAspectRatio(
   setting: PreviewViewportSetting,

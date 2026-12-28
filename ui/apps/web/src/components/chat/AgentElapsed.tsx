@@ -2,7 +2,7 @@ import {
   workflowMemberCachedLabel,
   type RuntimeSubagent,
 } from "@zerux/client-runtime/state/subagentRuntime";
-import { isOrchestrationV2WorkActive } from "@zerux/contracts";
+import { isOrchestrationV2WorkActive } from "@zerux/contracts/orchestrationV2";
 import { deriveSubagentElapsedMs } from "@zerux/shared/orchestrationTiming";
 import { msg, useMessages } from "gt-react";
 import type { MessageResolver } from "~/i18n/messages";

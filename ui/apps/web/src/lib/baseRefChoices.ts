@@ -1,4 +1,4 @@
-import type { VcsRef } from "@zerux/contracts";
+import type { VcsRef } from "@zerux/contracts/git";
 import { refSearchMatches } from "@zerux/shared/git";
 
 export interface BaseRefChoice {

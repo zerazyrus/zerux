@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@zerux/contracts";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,

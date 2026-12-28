@@ -5,13 +5,13 @@ import {
   scopedThreadKey,
   scopeThreadRef,
 } from "@zerux/client-runtime/environment";
-import { type OrchestrationV2ThreadFamily, type ScopedThreadRef } from "@zerux/contracts";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
+import type { OrchestrationV2ThreadFamily } from "@zerux/contracts/orchestrationV2";
 import { linkOptions, useNavigate, useParams, useRouter } from "@tanstack/react-router";
 import * as Effect from "effect/Effect";
-import { AtomRegistry } from "effect/reactivity";
+import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { useMessages, useGT } from "gt-react";
 import { useEffect, useEffectEvent, useRef } from "react";
-
 import { isCommandPaletteOpen } from "../commandPaletteBus";
 import { useClosedViewStore } from "../closedViewStore";
 import { useComposerDraftStore } from "../composerDraftStore";
@@ -29,11 +29,10 @@ import {
   useRightPanelStore,
 } from "../rightPanelStore";
 import { blockConfirmationShortcut } from "../shortcuts/dispatcher";
-import { serverEnvironment } from "../state/server";
+import { serverEnvironment, primaryServerKeybindingsAtom } from "../state/server";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { readProject, readThreadShell } from "../state/entities";
 import { previewEnvironment } from "../state/preview";
-import { primaryServerKeybindingsAtom } from "../state/server";
 import { environmentShell } from "../state/shell";
 import { threadFamilies } from "../state/threads";
 import { useAtomCommand } from "../state/use-atom-command";
@@ -118,10 +117,7 @@ export function ReopenClosedViewShortcut() {
   const reopenNavigation = useRef<ReopenNavigation | null>(null);
 
   /** Plans from live state, limited to the history this press started with. */
-  const planReopen = (
-    requested: ReadonlySet<string>,
-    ownerFamilies: OwnerFamilies,
-  ) => {
+  const planReopen = (requested: ReadonlySet<string>, ownerFamilies: OwnerFamilies) => {
     const catalog = appAtomRegistry.get(environmentCatalog.catalogValueAtom);
     const drafts = useComposerDraftStore.getState();
     const panelsByThread = useRightPanelStore.getState().byThreadKey;

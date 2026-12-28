@@ -1,4 +1,5 @@
-import { AuthFilesystemReadScope, EnvironmentId, type AuthSessionState } from "@zerux/contracts";
+import { AuthFilesystemReadScope, type AuthSessionState } from "@zerux/contracts/auth";
+import { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import { beforeEach, expect, it, vi } from "vite-plus/test";
 
 const state = vi.hoisted(() => ({

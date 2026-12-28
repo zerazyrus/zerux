@@ -1,4 +1,4 @@
-import { EnvironmentId, ThreadId } from "@zerux/contracts";
+import { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 import {
   createChatCanvasStore,

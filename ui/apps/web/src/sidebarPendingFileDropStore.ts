@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-import type { ScopedThreadRef } from "@zerux/contracts";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
 
 import type { ComposerThreadTarget } from "./composerDraftStore";
 

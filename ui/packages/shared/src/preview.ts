@@ -1,4 +1,4 @@
-import type { BrowserSearchEngine } from "@zerux/contracts";
+import type { BrowserSearchEngine } from "@zerux/contracts/settings";
 import * as Schema from "effect/Schema";
 
 import { isLocalLoopbackHost, isWildcardHost, normalizeHostname } from "./hostClassification.ts";

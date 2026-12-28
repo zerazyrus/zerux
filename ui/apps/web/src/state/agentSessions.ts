@@ -1,4 +1,4 @@
-import { WS_METHODS } from "@zerux/contracts";
+import { WS_METHODS } from "@zerux/contracts/rpc";
 import {
   createEnvironmentRpcCommand,
   createEnvironmentRpcQueryAtomFamily,

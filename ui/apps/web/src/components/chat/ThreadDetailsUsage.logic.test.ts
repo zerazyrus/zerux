@@ -1,11 +1,10 @@
-import {
-  ProviderDriverKind,
-  ProviderInstanceId,
-  type ServerProvider,
-  type ServerProviderUsageLimits,
-  type UsageLimitSourceSnapshot,
-  UsageLimitSourceId,
-} from "@zerux/contracts";
+import { ProviderDriverKind, ProviderInstanceId } from "@zerux/contracts/providerInstance";
+import type {
+  ServerProviderUsageLimits,
+  UsageLimitSourceSnapshot,
+} from "@zerux/contracts/providerUsageLimits";
+import type { ServerProvider } from "@zerux/contracts/server";
+import { UsageLimitSourceId } from "@zerux/contracts/usageLimitSourceId";
 import { describe, expect, it } from "vite-plus/test";
 
 import { poolSources, resolveThreadDetailsLimits } from "./ThreadDetailsUsage.logic";

@@ -3,6 +3,7 @@ import type { EnvironmentThreadShell } from "@zerux/client-runtime/state/models"
 import {
   threadGroupPinnable,
   threadGroups,
+  type ThreadGroupDestination,
 } from "@zerux/client-runtime/state/thread-groups";
 import {
   canSnooze,
@@ -25,7 +26,9 @@ import { observeResize } from "~/lib/observeResize";
 import { useUiStateStore } from "../../uiStateStore";
 import { pickSnoozePreset, resolveSnoozePresets, type SnoozePreset } from "../Sidebar.snooze";
 import { requestCustomSnooze } from "../customSnoozeDialogStore";
-import type { ProjectIconColor, ScopedProjectRef, ThreadGroup } from "@zerux/contracts";
+import type { ScopedProjectRef } from "@zerux/contracts/environment";
+import type { ThreadGroup } from "@zerux/contracts/orchestrationV2";
+import type { ProjectIconColor } from "@zerux/contracts/project";
 import { T, useGT, useMessages } from "gt-react";
 import {
   AlarmClockOffIcon,
@@ -48,7 +51,6 @@ import {
   animateSidebarLayoutChanges,
   resolveThreadLastVisitedAt,
   type SidebarSection,
-  type ThreadGroupDestination,
 } from "../Sidebar.logic";
 import {
   SIDEBAR_GROUP_DRAG_OFFSET,

@@ -1,5 +1,6 @@
 import { scopeThreadRef } from "@zerux/client-runtime/environment";
-import type { AssistantCitation, ResponseContextRecord } from "@zerux/contracts";
+import type { AssistantCitation } from "@zerux/contracts/assistantCitations";
+import type { ResponseContextRecord } from "@zerux/contracts/composerContext";
 import {
   assistantCitationLabel,
   serializeAssistantCitation,

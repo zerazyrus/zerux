@@ -1,4 +1,4 @@
-import type { ScheduledTaskWebhookEndpoint } from "@zerux/contracts";
+import type { ScheduledTaskWebhookEndpoint } from "@zerux/contracts/scheduledTask";
 import { isLocalLoopbackHost } from "@zerux/shared/hostClassification";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
@@ -29,7 +29,9 @@ export function webhookAddress(
     address: url.href,
     copyable: true,
     note: isLocalLoopbackHost(url.hostname)
-      ? resolve(msg("Only this computer can call this address. Link Zerux Connect for a public URL."))
+      ? resolve(
+          msg("Only this computer can call this address. Link Zerux Connect for a public URL."),
+        )
       : resolve(
           msg(
             "Works wherever this environment's address is reachable, for example over Tailscale or your own proxy. Link Zerux Connect for a public URL.",

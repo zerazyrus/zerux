@@ -1,7 +1,6 @@
 import { hasFeatureFlag } from "@zerux/client-runtime/state/server";
-
 import { useEnvironments, usePrimaryEnvironmentId } from "~/state/environments";
-import { isProviderSettingsEnvironmentAvailable } from "./ProviderSettingsPanel.logic";
+import { isProviderSettingsEnvironmentAvailable } from "@zerux/client-runtime/provider-instance-settings";
 import {
   filterAvailableSettingsSearchItems,
   getThreadAutoSettlementSearchAvailability,
@@ -40,6 +39,12 @@ export function useAvailableSettingsSearchItems() {
         environment.connection.phase === "connected" &&
         environment.serverConfig?.environment.capabilities.fastWorktreeCheckout === true,
     ) === true;
+  const hasDeleteOldToolCallsEnvironment =
+    environments.some(
+      (environment) =>
+        environment.connection.phase === "connected" &&
+        environment.serverConfig?.environment.capabilities.deleteOldToolCalls === true,
+    ) === true;
   const hasAgentFeedbackEnvironment =
     environments.some(
       (environment) =>
@@ -53,7 +58,6 @@ export function useAvailableSettingsSearchItems() {
         environment.serverConfig.managedPolicy?.limits?.providers?.allowedDrivers === undefined,
     ) === true;
   const hasSecretProvidersEnvironment = useHasSecretProvidersEnvironment();
-  const hasMcpGatewayEnvironment = useHasMcpGatewayEnvironment();
   const hasThreadAutoSettlement =
     getThreadAutoSettlementSearchAvailability(environments).eligibleEnvironmentIds.length > 0;
   const primaryEnvironmentId = usePrimaryEnvironmentId();
@@ -63,10 +67,10 @@ export function useAvailableSettingsSearchItems() {
     hasProviderSettingsEnvironment,
     hasThreadAutoSettlement,
     hasFastWorktreeCheckoutEnvironment,
+    hasDeleteOldToolCallsEnvironment,
     hasAgentFeedbackEnvironment,
     hasTextGeneratorsEnvironment,
     hasPrimaryEnvironment: primaryEnvironmentId !== null,
     hasSecretProvidersEnvironment,
-    hasMcpGatewayEnvironment,
   });
 }

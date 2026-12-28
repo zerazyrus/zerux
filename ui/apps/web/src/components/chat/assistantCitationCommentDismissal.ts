@@ -1,4 +1,4 @@
-import { ASSISTANT_CITATION_MAX_COMMENT_LENGTH } from "@zerux/contracts";
+import { ASSISTANT_CITATION_MAX_COMMENT_LENGTH } from "@zerux/contracts/assistantCitations";
 
 type AssistantCitationCommentDismissal =
   | { kind: "commit"; comment: string }

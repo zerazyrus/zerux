@@ -1,7 +1,7 @@
 import type { EnvironmentThreadShell } from "@zerux/client-runtime/state/models";
 import { scopedThreadKey, scopeThreadRef } from "@zerux/client-runtime/environment";
 import { groupIconFallbacks } from "@zerux/client-runtime/state/project-grouping";
-import type { ContextMenuSource } from "@zerux/contracts";
+import type { ContextMenuSource } from "@zerux/contracts/ipc";
 import { ChevronDownIcon, PinIcon, PlusIcon } from "lucide-react";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { memo, useState } from "react";

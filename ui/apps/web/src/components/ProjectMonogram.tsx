@@ -1,4 +1,4 @@
-import type { ProjectIconColor } from "@zerux/contracts";
+import type { ProjectIconColor } from "@zerux/contracts/project";
 import { projectIconColorClassName } from "../projectIconColors";
 import { cn } from "~/lib/utils";
 

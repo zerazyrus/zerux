@@ -1,12 +1,10 @@
-import type { DpopFailureReason } from "@zerux/contracts";
+import type { DpopFailureReason } from "@zerux/contracts/baseSchemas";
 import {
-  ZERUX_CHAT_PLAN_TUNNEL_LIMITS,
   type RelayEnvironmentStatusResponse,
   type RelayProtectedError,
+  ZERUX_CHAT_PLAN_TUNNEL_LIMITS,
 } from "@zerux/contracts/relay";
-import { mSource, msg } from "gt-i18n";
-import type { M } from "gt-i18n";
-
+import { mSource, msg, type M } from "gt-i18n";
 import { type MarkedText, resolveMarkedText } from "../errors/translatable.ts";
 
 const DPOP_CLOCK_HINT = msg(

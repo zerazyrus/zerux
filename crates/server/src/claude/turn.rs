@@ -955,8 +955,9 @@ impl Turn {
             }
             _ => {
                 item["toolName"] = json!(name);
-                if known {
-                    item["input"] = input.clone();
+                // A tool without arguments never says more: the row needs an input all the same.
+                if known || item["input"].is_null() {
+                    item["input"] = if known { input.clone() } else { json!({}) };
                 }
             }
         }

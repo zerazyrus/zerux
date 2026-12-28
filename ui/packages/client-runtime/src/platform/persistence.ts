@@ -1,16 +1,14 @@
-import {
-  type EnvironmentId,
-  type OrchestrationV2ShellSnapshot,
-  type OrchestrationV2ThreadDetailSnapshot,
-  type ServerConfig,
-  type ThreadId,
-  type VcsListRefsResult,
-} from "@zerux/contracts";
+import type { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
+import type { VcsListRefsResult } from "@zerux/contracts/git";
+import type {
+  OrchestrationV2ShellSnapshot,
+  OrchestrationV2ThreadDetailSnapshot,
+} from "@zerux/contracts/orchestrationV2";
+import type { ServerConfig } from "@zerux/contracts/server";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-
 import { MarkedText } from "../errors/translatable.ts";
 import type { ConnectionRegistration } from "../connection/catalog.ts";
 import type { ConnectionTarget, PersistedConnectionTarget } from "../connection/model.ts";
@@ -130,8 +128,8 @@ export class EnvironmentCacheStore extends Context.Service<
     ) => Effect.Effect<void, ConnectionPersistenceError>;
     /**
      * Saves a copy fetched for a thread this client holds no state for. It writes only while
-     * `wanted()` holds and the stored copy is absent or has a lower sequence, both checked at
-     * the write, and never removes a copy. Returns whether it wrote.
+     * `wanted()` holds and the stored copy is absent, has a lower sequence, or has another
+     * `eventLogId`, all checked at the write, and never removes a copy. Returns whether it wrote.
      */
     readonly saveThreadIfNewer: (
       environmentId: EnvironmentId,

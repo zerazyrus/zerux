@@ -1,13 +1,11 @@
+import type { EnvironmentId, ProjectId, ThreadId } from "@zerux/contracts/baseSchemas";
+import type { ModelSelection } from "@zerux/contracts/modelSelection";
 import {
   DEFAULT_PROVIDER_INTERACTION_MODE,
   DEFAULT_RUNTIME_MODE,
-  type EnvironmentId,
-  type ModelSelection,
-  type ProjectId,
   type ProviderInteractionMode,
   type RuntimeMode,
-  type ThreadId,
-} from "@zerux/contracts";
+} from "@zerux/contracts/providerPolicy";
 import * as DateTime from "effect/DateTime";
 
 import { isTransportConnectionErrorMessage } from "../errors/transport.ts";

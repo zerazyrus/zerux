@@ -1,4 +1,4 @@
-import type { EnvironmentId, ThreadId, TurnItemId } from "@zerux/contracts";
+import type { EnvironmentId, ThreadId, TurnItemId } from "@zerux/contracts/baseSchemas";
 import {
   makeMcpAppHost,
   McpAppHostRefusal,

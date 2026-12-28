@@ -1,4 +1,5 @@
-import { ORCHESTRATION_PROTOCOL_VERSION, type ServerConfigStreamEvent } from "@zerux/contracts";
+import { ORCHESTRATION_PROTOCOL_VERSION } from "@zerux/contracts/environment";
+import type { ServerConfigStreamEvent } from "@zerux/contracts/server";
 import { expect } from "@effect/vitest";
 import type * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -9,7 +10,6 @@ import * as Queue from "effect/Queue";
 import * as Stream from "effect/Stream";
 import * as SubscriptionRef from "effect/SubscriptionRef";
 import * as TestClock from "effect/testing/TestClock";
-
 import {
   BearerConnectionCredential,
   BearerConnectionProfile,

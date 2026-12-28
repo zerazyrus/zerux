@@ -1,11 +1,7 @@
-import {
-  type ProviderAuthState,
-  ProviderDriverKind,
-  type ProviderInstallState,
-  ProviderInstanceId,
-  type ServerProvider,
-  type ServerSettings,
-} from "@zerux/contracts";
+import { ProviderDriverKind, ProviderInstanceId } from "@zerux/contracts/providerInstance";
+import type { ProviderAuthState, ProviderInstallState } from "@zerux/contracts/providerSetup";
+import type { ServerProvider } from "@zerux/contracts/server";
+import type { ServerSettings } from "@zerux/contracts/settings";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

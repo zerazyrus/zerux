@@ -1,8 +1,5 @@
-import type {
-  EnvironmentId,
-  ServerSettingsPatch,
-  UsageModelPriceOverride,
-} from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { ServerSettingsPatch, UsageModelPriceOverride } from "@zerux/contracts/settings";
 import { getMessages, msg } from "gt-react";
 
 export interface UsagePriceTarget {

@@ -6,12 +6,11 @@ import {
   type ThreadSyncError,
   visibilityParentKey,
 } from "@zerux/client-runtime/state/threads";
-import type { ScopedThreadRef } from "@zerux/contracts";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
 import * as Option from "effect/Option";
 import { Navigate, useNavigate, useRouterState } from "@tanstack/react-router";
 import { T, useMessages } from "gt-react";
 import { useEffect, useState } from "react";
-
 import ChatView from "./ChatView";
 import { PoppedOutThreadState } from "./ThreadPopoutHost";
 import { WorkspacePageHeader } from "./WorkspacePageHeader";
@@ -248,7 +247,7 @@ export function ThreadRouteView({
     } else {
       redirect = <Navigate to="/" replace />;
     }
-  } else if (renderState === "unreachable") {
+  } else if (renderState === "unreachable" || (offShellBlocked && environmentUnreachable)) {
     view = <UnreachableEnvironmentState />;
   } else if (hiddenByTagFilter) {
     redirect = <Navigate to="/" replace />;

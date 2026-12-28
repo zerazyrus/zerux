@@ -1,15 +1,11 @@
 import { useMessages, msg } from "gt-react";
 import { thrownErrorMessage } from "@zerux/client-runtime/errors";
 
-import type {
-  KeybindingCommand,
-  ProjectId,
-  ProjectScript,
-  EnvironmentId,
-  ServerSettings,
-} from "@zerux/contracts";
-import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@zerux/contracts";
-import type { UnifiedSettings } from "@zerux/contracts/settings";
+import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@zerux/contracts/auth";
+import type { ProjectId, EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { KeybindingCommand } from "@zerux/contracts/keybindings";
+import type { ProjectScript } from "@zerux/contracts/project";
+import type { ServerSettings, UnifiedSettings } from "@zerux/contracts/settings";
 import {
   isAtomCommandInterrupted,
   mapAtomCommandResult,
@@ -19,7 +15,7 @@ import {
 import type { EnvironmentProject } from "@zerux/client-runtime/state/shell";
 import { resolveProjectScripts } from "@zerux/shared/projectScripts";
 import * as Cause from "effect/Cause";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useRef } from "react";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import {

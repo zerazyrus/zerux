@@ -16,6 +16,7 @@
    },
    "worktreesDirectory": "",
    "fastWorktreeCheckout": false,
+   "deleteOldToolCalls": false,
    "previousWorktreesDirectories": [],
    "responseStreamingMode": "paragraph",
    "agentFeedback": {
@@ -46,7 +47,6 @@
    "deviceHosts": [],
    "easDeviceHosts": [],
    "simlockDeviceHosts": [],
-   "simlockDeviceHostsEnabled": false,
    "sidebarAutoSettleAfterDays": 7,
    "compactIdleThreads": false,
    "snoozeLimitedThreads": false,
@@ -81,7 +81,7 @@
    "threadGroupsEnabled": false,
    "promptSuggestionsEnabled": true,
    "backgroundCompactionEnabled": false,
-   "mcpGatewayEnabled": false,
+   "eagerMcpServers": [],
    "dismissedMcpSignIns": [],
    "disabledAgentMcpServers": [],
    "sidebarAutoSettleKeepPullRequests": false,
@@ -191,7 +191,7 @@
    "mcpServers",
    "disabledSkills"
   ],
-  "digest": "6178482ad2c361d5"
+  "digest": "8fc2825ab8b3c31c"
  },
  "keybindings": {
   "maxCount": 256,

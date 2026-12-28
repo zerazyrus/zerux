@@ -1,5 +1,6 @@
 import { thrownErrorMessage } from "../errors/translatable.ts";
-import { MessageId, type ProviderUploadFeedbackResult } from "@zerux/contracts";
+import { MessageId } from "@zerux/contracts/baseSchemas";
+import type { ProviderUploadFeedbackResult } from "@zerux/contracts/provider";
 
 import {
   isAtomCommandInterrupted,

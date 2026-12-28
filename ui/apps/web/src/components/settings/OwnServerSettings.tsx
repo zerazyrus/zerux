@@ -1,8 +1,7 @@
-import type { DesktopOwnServerState } from "@zerux/contracts";
+import type { DesktopOwnServerState } from "@zerux/contracts/ipc";
 import { thrownErrorMessage } from "@zerux/client-runtime/errors";
 import { T, useGT, useMessages } from "gt-react";
 import { useEffect, useEffectEvent, useState } from "react";
-
 import { useCopyToClipboard } from "~/hooks/useCopyToClipboard";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";

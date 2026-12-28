@@ -2,7 +2,7 @@ import {
   isDeliveredProviderTurn,
   type OrchestrationV2Run,
   type OrchestrationV2ThreadProjection,
-} from "@zerux/contracts";
+} from "@zerux/contracts/orchestrationV2";
 
 export function unsentManualContinuationSource(
   run: Pick<OrchestrationV2Run, "manualContinuationOfRunId"> | undefined,

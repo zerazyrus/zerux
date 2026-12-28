@@ -1,5 +1,6 @@
 import { scopeThreadRef } from "@zerux/client-runtime/environment";
-import { EnvironmentId, ProviderDriverKind, ThreadId } from "@zerux/contracts";
+import { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
+import { ProviderDriverKind } from "@zerux/contracts/providerInstance";
 import { expect, it } from "vite-plus/test";
 
 import { composerTargetKey, useComposerDraftStore } from "../../composerDraftStore";

@@ -1,4 +1,5 @@
-import type { ProviderDriverKind, ServerProvider } from "@zerux/contracts";
+import type { ProviderDriverKind } from "@zerux/contracts/providerInstance";
+import type { ServerProvider } from "@zerux/contracts/server";
 import { mSource, msg } from "gt-react";
 import { BotIcon, type LucideIcon } from "lucide-react";
 import type { MessageResolver } from "../../i18n/messages";

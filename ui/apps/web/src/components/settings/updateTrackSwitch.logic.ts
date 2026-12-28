@@ -1,5 +1,5 @@
 import { thrownErrorMessage } from "@zerux/client-runtime/errors";
-import type { DesktopBridge, DesktopUpdateChannel, DesktopUpdateState } from "@zerux/contracts";
+import type { DesktopBridge, DesktopUpdateChannel, DesktopUpdateState } from "@zerux/contracts/ipc";
 import { acceptsTrackSwitchRelease } from "@zerux/shared/cliRelease";
 import { mSource, getMessages, msg } from "gt-react";
 

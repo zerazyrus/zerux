@@ -3,10 +3,9 @@ import type {
   DesktopBridge,
   DesktopUpdateActionResult,
   DesktopUpdateState,
-} from "@zerux/contracts";
+} from "@zerux/contracts/ipc";
 import { desktopUpdateChannelOf } from "@zerux/shared/cliRelease";
 import { mSource, msg } from "gt-react";
-
 import type { MessageResolver } from "../i18n/messages";
 import { channelSwitchLabel } from "./sidebar/updateEverything.logic";
 

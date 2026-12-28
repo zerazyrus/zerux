@@ -1,13 +1,12 @@
+import { isProviderDriverKind, ProviderDriverKind } from "@zerux/contracts/providerInstance";
 import {
   AntigravitySettings,
   ClaudeSettings,
   CodexSettings,
-  isProviderDriverKind,
   OmpSettings,
-  ProviderDriverKind,
-} from "@zerux/contracts";
+} from "@zerux/contracts/settings";
 import { acpRegistryClient } from "@zerux/provider-acp-registry/client";
-import { makeProviderClientRegistry, type ProviderIcon } from "@zerux/provider-core/client";
+import { makeProviderClientRegistry } from "@zerux/provider-core/client";
 import { modelShortName } from "@zerux/provider-core/modelShortName";
 
 /** The agents the Zerux server runs. Any other one is found through the ACP Registry. */

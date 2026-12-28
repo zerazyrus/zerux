@@ -1,26 +1,27 @@
 import * as NodeHttpServer from "@effect/platform-node/NodeHttpServer";
+import type {
+  AuthBrowserSessionRequest,
+  AuthBrowserSessionResult,
+  AuthCreatePairingCredentialInput,
+  AuthEnvironmentScope,
+  AuthPairingCredentialResult,
+  AuthSessionState,
+} from "@zerux/contracts/auth";
+import { AuthSessionId } from "@zerux/contracts/baseSchemas";
+import type { ExecutionEnvironmentDescriptor } from "@zerux/contracts/environment";
 import {
-  AuthSessionId,
   EnvironmentAuthenticatedAuth,
   EnvironmentAuthenticatedPrincipal,
   EnvironmentHttpApi,
-  type AuthBrowserSessionRequest,
-  type AuthBrowserSessionResult,
-  type AuthCreatePairingCredentialInput,
-  type AuthEnvironmentScope,
-  type AuthPairingCredentialResult,
-  type AuthSessionState,
-  type ExecutionEnvironmentDescriptor,
   type EnvironmentAuthInvalidError,
-} from "@zerux/contracts";
+} from "@zerux/contracts/environmentHttp";
 import * as DateTime from "effect/DateTime";
 import type * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as ManagedRuntime from "effect/ManagedRuntime";
-import { HttpApiTest } from "effect/http-api";
+import * as HttpApiTest from "effect/http-api/HttpApiTest";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
-
 import { PrimaryEnvironmentHttpClient } from "../src/environments/primary/httpClient";
 import { __setPrimaryHttpRunnerForTests, type PrimaryHttpEffectRunner } from "../src/lib/runtime";
 

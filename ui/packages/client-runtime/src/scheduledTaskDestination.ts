@@ -1,4 +1,4 @@
-import type { EnvironmentId, ThreadId } from "@zerux/contracts";
+import type { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
 
 import type { EnvironmentThreadShell } from "./state/models.ts";
 import { filterSearchableThreads, threadTitleMatchesQuery } from "./state/threadSearch.ts";

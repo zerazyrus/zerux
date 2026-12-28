@@ -9,7 +9,7 @@ import {
   type SidebarRowLine,
   type StoredSidebarRowLayout,
 } from "@zerux/shared/sidebarRowLayout";
-import type { ServerSettings } from "@zerux/contracts";
+import type { ServerSettings } from "@zerux/contracts/settings";
 import { msg } from "gt-i18n";
 
 export type {

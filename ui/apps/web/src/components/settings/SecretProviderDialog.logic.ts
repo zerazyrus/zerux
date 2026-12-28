@@ -1,9 +1,9 @@
+import { SecretProviderId } from "@zerux/contracts/secretReference";
 import {
-  SecretProviderId,
   SecretProviderKind,
   SecretProviderLabel,
   type SecretProviderConfig,
-} from "@zerux/contracts";
+} from "@zerux/contracts/settings";
 import {
   OnePasswordSecretProviderConfig,
   type OnePasswordAccount,

@@ -1,5 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId, ProjectId, SourceControlProviderAuth } from "@zerux/contracts";
+import type { EnvironmentId, ProjectId } from "@zerux/contracts/baseSchemas";
+import type { SourceControlProviderAuth } from "@zerux/contracts/sourceControl";
 import { scopeProjectRef } from "@zerux/client-runtime/environment";
 import { BookMarkedIcon, EyeIcon, EyeOffIcon, PlusIcon, UsersIcon, XIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";

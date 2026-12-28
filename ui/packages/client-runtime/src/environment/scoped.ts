@@ -4,9 +4,8 @@ import {
   ThreadId,
   type EnvironmentId as EnvironmentIdType,
   type ProjectId as ProjectIdType,
-  type ScopedProjectRef,
-  type ScopedThreadRef,
-} from "@zerux/contracts";
+} from "@zerux/contracts/baseSchemas";
+import type { ScopedProjectRef, ScopedThreadRef } from "@zerux/contracts/environment";
 
 export function scopeProjectRef(
   environmentId: EnvironmentIdType,

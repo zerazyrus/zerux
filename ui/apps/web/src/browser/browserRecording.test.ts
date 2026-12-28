@@ -1,9 +1,8 @@
+import { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
 import {
   DESKTOP_PREVIEW_RECORDING_CAPTURE_TRIGGER,
-  EnvironmentId,
-  ThreadId,
   type DesktopPreviewBridge,
-} from "@zerux/contracts";
+} from "@zerux/contracts/ipc";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 const {

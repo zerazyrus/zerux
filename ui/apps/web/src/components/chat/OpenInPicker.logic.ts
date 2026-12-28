@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
 
 import type { RemoteOpenMode } from "../../remoteOpen";
 

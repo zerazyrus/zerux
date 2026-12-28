@@ -1,14 +1,11 @@
-import {
-  EnvironmentId,
-  type ExecutionEnvironmentDescriptor,
-  type ServerConfigStreamEvent,
-} from "@zerux/contracts";
+import { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { ExecutionEnvironmentDescriptor } from "@zerux/contracts/environment";
+import type { ServerConfigStreamEvent } from "@zerux/contracts/server";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import type * as Scope from "effect/Scope";
 import { expect } from "@effect/vitest";
-
 import {
   BearerConnectionCredential,
   BearerConnectionProfile,

@@ -1,4 +1,4 @@
-import type { EnvironmentId, ThreadId } from "@zerux/contracts";
+import type { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
 import type { ClientSettings } from "@zerux/contracts/settings";
 import { msg, type Msg } from "gt-react";
 

@@ -1,8 +1,8 @@
+import { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import {
-  EnvironmentId,
   ORCHESTRATION_PROTOCOL_VERSION,
   type ExecutionEnvironmentDescriptor,
-} from "@zerux/contracts";
+} from "@zerux/contracts/environment";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

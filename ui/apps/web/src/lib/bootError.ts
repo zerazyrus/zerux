@@ -1,4 +1,4 @@
-import type { DesktopBridge, DesktopUpdateState } from "@zerux/contracts";
+import type { DesktopBridge, DesktopUpdateState } from "@zerux/contracts/ipc";
 
 const DOWNLOAD_URL = "https://github.com/zerazyrus/zerux/releases/latest";
 const ISSUE_URL = "https://github.com/zerazyrus/zerux/issues/new";

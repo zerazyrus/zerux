@@ -4,10 +4,10 @@ import { scopedThreadKey } from "@zerux/client-runtime/environment";
 import {
   trimAsciiWhitespace,
   type RunId,
-  type ScopedThreadRef,
   type ThreadId,
   type TurnItemId,
-} from "@zerux/contracts";
+} from "@zerux/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 

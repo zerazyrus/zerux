@@ -1,5 +1,5 @@
 import { thrownErrorMessage } from "@zerux/client-runtime/errors";
-import type { ThreadTitleRegenerationOutcome } from "@zerux/contracts";
+import type { ThreadTitleRegenerationOutcome } from "@zerux/contracts/threadTitle";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,

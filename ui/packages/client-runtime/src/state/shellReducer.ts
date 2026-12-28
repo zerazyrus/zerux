@@ -1,10 +1,10 @@
+import type { OrchestrationProjectShell } from "@zerux/contracts/orchestrationProject";
 import type {
-  OrchestrationProjectShell,
   OrchestrationV2ShellSnapshot,
   OrchestrationV2ShellStreamItem,
   OrchestrationV2ThreadShell,
   OrchestrationV2ThreadShellPatch,
-} from "@zerux/contracts";
+} from "@zerux/contracts/orchestrationV2";
 import { sameData } from "./sameData.ts";
 
 /**

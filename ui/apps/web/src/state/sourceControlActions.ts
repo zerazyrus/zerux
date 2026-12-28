@@ -10,19 +10,16 @@ import {
   type VcsActionOperation,
   type RunVcsStackedActionInput,
 } from "@zerux/client-runtime/state/vcs";
-import {
-  AuthSourceControlWriteScope,
-  EnvironmentAuthorizationError,
-  type EnvironmentId,
-  type SourceControlCloneProtocol,
-  type SourceControlProviderKind,
-  type SourceControlRepositoryVisibility,
-} from "@zerux/contracts";
+import { AuthSourceControlWriteScope, EnvironmentAuthorizationError } from "@zerux/contracts/auth";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type {
+  SourceControlCloneProtocol,
+  SourceControlProviderKind,
+  SourceControlRepositoryVisibility,
+} from "@zerux/contracts/sourceControl";
 import * as Cause from "effect/Cause";
-import { AsyncResult } from "effect/reactivity";
-
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { appAtomRegistry } from "../rpc/atomRegistry";
-
 import { readEnvironmentScope, useEnvironmentScope } from "./session";
 import { sourceControlEnvironment } from "./sourceControl";
 import { useAtomCommand } from "./use-atom-command";

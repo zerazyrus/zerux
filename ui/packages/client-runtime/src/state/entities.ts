@@ -1,10 +1,5 @@
-import {
-  EnvironmentId,
-  ProjectId,
-  ThreadId,
-  type ScopedProjectRef,
-  type ScopedThreadRef,
-} from "@zerux/contracts";
+import { EnvironmentId, ProjectId, ThreadId } from "@zerux/contracts/baseSchemas";
+import type { ScopedProjectRef, ScopedThreadRef } from "@zerux/contracts/environment";
 import * as Schema from "effect/Schema";
 
 export class InvalidScopedProjectKeyError extends Schema.TaggedError<InvalidScopedProjectKeyError>()(

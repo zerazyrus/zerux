@@ -1,24 +1,25 @@
 import { scopedThreadKey, scopeThreadRef } from "@zerux/client-runtime/environment";
 import { findForMessageMatch, openThreadFindOnQuery } from "./chat/threadFindStore";
 import {
+  leadFor,
   nextShownOrder,
   type EnvironmentThreadSearchMatch,
   type ShownOrder,
 } from "@zerux/client-runtime/state/thread-search";
 import {
   foldSearchQuery,
+  isMessageWordMatch,
   PALETTE_MESSAGE_LIMIT,
   pickedQuery,
   rankMessageMatches,
 } from "@zerux/shared/paletteSearch";
-import type { EnvironmentId, ThreadId } from "@zerux/contracts";
+import type { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigate } from "@tanstack/react-router";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { MessageSquareIcon } from "lucide-react";
 import { useState } from "react";
 import { useGT, useMessages } from "gt-react";
-
 import {
   applyProviderInstanceSettings,
   deriveProviderInstanceEntries,
@@ -39,10 +40,7 @@ import type { SidebarThreadSummary } from "../types";
 import { buildThreadActionItems, ITEM_ICON_CLASS } from "./CommandPalette.logic";
 import { useEnvironmentLookups, useProjectLookups } from "./CommandPaletteLookups";
 import { ThreadCommandSubtitle } from "./ThreadCommandSubtitle";
-import {
-  ThreadRowLeadingStatus,
-  ThreadRowTrailingStatus,
-} from "./ThreadStatusIndicators";
+import { ThreadRowLeadingStatus, ThreadRowTrailingStatus } from "./ThreadStatusIndicators";
 import { threadOpens } from "~/state/threadOpens";
 
 type PaletteProviderEntry = Pick<
@@ -288,15 +286,21 @@ export function useCommandPaletteThreadItems(input: {
     ];
   });
 
+  const messageItemByValue = new Map(rankedMessageItems.map((item) => [item.value, item]));
   const order = nextShownOrder(
     shownOrder,
     messageSearch.query,
     rankedMessageItems.map((item) => item.value),
     PALETTE_MESSAGE_LIMIT,
-    { locked: hasInteractedWithResults || messageSearch.isSettled },
+    {
+      locked: hasInteractedWithResults || messageSearch.isSettled,
+      canLead: (value) => {
+        const item = messageItemByValue.get(value);
+        return !item?.secondary && isMessageWordMatch(item?.threadContentMatch.quality);
+      },
+    },
   );
   if (order !== shownOrder) setShownOrder(order);
-  const messageItemByValue = new Map(rankedMessageItems.map((item) => [item.value, item]));
   const threadMessageItems = order.keys
     .slice(0, order.shown)
     .flatMap((value) => messageItemByValue.get(value) ?? []);
@@ -304,6 +308,7 @@ export function useCommandPaletteThreadItems(input: {
   return {
     threadItems,
     threadMessageItems,
+    leadingMessageValue: leadFor(order, threadSearchQuery),
     now,
     isSearchPending: messageSearch.isPending,
     isSearchFailed: messageSearch.failed,

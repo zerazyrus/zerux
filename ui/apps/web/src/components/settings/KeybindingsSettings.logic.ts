@@ -1,12 +1,12 @@
 import {
   STATIC_KEYBINDING_COMMANDS,
-  type ClientSettings,
   type KeybindingCommand,
   type KeybindingShortcut,
   type KeybindingWhenNode,
   type ResolvedKeybindingRule,
   type ResolvedKeybindingsConfig,
-} from "@zerux/contracts";
+} from "@zerux/contracts/keybindings";
+import type { ClientSettings } from "@zerux/contracts/settings";
 import {
   DEFAULT_RESOLVED_KEYBINDINGS,
   createKeybindingShortcutMatcher,
@@ -18,7 +18,6 @@ import {
 } from "@zerux/shared/keybindings";
 import { foldSearchText } from "@zerux/shared/path";
 import { mSource, msg, type Msg } from "gt-react";
-
 import type { MessageResolver } from "../../i18n/messages";
 import {
   formatShortcutKeyParts,

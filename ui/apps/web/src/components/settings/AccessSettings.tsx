@@ -1,14 +1,10 @@
-import {
-  type DesktopOwnServerState,
-  type DesktopServerExposureState,
-  resolveEnvironmentMachineKind,
-} from "@zerux/contracts";
+import type { DesktopOwnServerState, DesktopServerExposureState } from "@zerux/contracts/ipc";
+import { resolveEnvironmentMachineKind } from "@zerux/contracts/server";
 import { thrownErrorMessage } from "@zerux/client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
 import { AsyncResult } from "effect/reactivity";
 import { T, useGT, useMessages } from "gt-react";
 import { type ReactNode, useEffect, useState } from "react";
-
 import { isSignedIn, ownDevice, publishAccount, useAccount } from "~/connect/account";
 import { useConnectRecord } from "~/connect/computers";
 import { openSignIn } from "~/connect/connectDialogs";
@@ -27,7 +23,7 @@ import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";
 import { Button } from "../ui/button";
 import { getDesktopUpdateButtonTooltip } from "../desktopUpdate.logic";
 import { Switch } from "../ui/switch";
-import { type AccessComputer } from "./accessClients";
+import type { AccessComputer } from "./accessClients";
 import { AccessClientsSettings } from "./AccessClientsSettings";
 import { OwnServerSettings } from "./OwnServerSettings";
 import { SettingsPageContainer, SettingsRow, SettingsSection } from "./settingsLayout";

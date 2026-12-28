@@ -5,23 +5,22 @@ import {
 import type {
   EnvironmentId,
   MessageId,
-  OrchestrationProjectShell,
+  PlanId,
+  ProjectId,
+  RunId,
+  ThreadId,
+} from "@zerux/contracts/baseSchemas";
+import type { OrchestrationProjectShell } from "@zerux/contracts/orchestrationProject";
+import type {
   OrchestrationV2ProviderGoal,
   OrchestrationV2RunStatus,
   OrchestrationV2ProviderFailureClass,
   OrchestrationV2ThreadProjection,
   OrchestrationV2ThreadShell,
-  PlanId,
-  ProjectId,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  RunId,
-  ThreadId,
-} from "@zerux/contracts";
+} from "@zerux/contracts/orchestrationV2";
+import type { ProviderDriverKind, ProviderInstanceId } from "@zerux/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
-import { mSource, msg, type Msg } from "gt-i18n";
-import type { M } from "gt-i18n";
-
+import { mSource, msg, type Msg, type M } from "gt-i18n";
 import { formatSubagentDisplayTitle } from "./subagentDisplay.ts";
 import type { EnvironmentConnectionPhase } from "../connection/presentation.ts";
 
@@ -80,6 +79,18 @@ export type ThreadStructure = Omit<
 export interface EnvironmentThreadStructure {
   readonly environmentId: EnvironmentId;
   readonly projection: ThreadStructure;
+}
+
+/**
+ * The structure without its rows and execution nodes, the only parts a tool call's start and
+ * finish replace. Screen-level readers take this so a tool status change renders the timeline alone.
+ * A streaming message keeps the text it had when the outline last changed; read the live thread for it.
+ */
+export type ThreadOutline = Omit<ThreadStructure, "nodes" | "turnItems" | "visibleTurnItems">;
+
+export interface EnvironmentThreadOutline {
+  readonly environmentId: EnvironmentId;
+  readonly projection: ThreadOutline;
 }
 
 export interface ThreadRunSummary {
@@ -241,7 +252,9 @@ export interface EnvironmentThreadShell {
   readonly unsettledAt: string | null;
   readonly snoozedUntil: string | null;
   readonly snoozedAt: string | null;
-  readonly limitRecovery?: import("@zerux/contracts").OrchestrationV2LimitRecovery | null;
+  readonly limitRecovery?:
+    | import("@zerux/contracts/orchestrationV2").OrchestrationV2LimitRecovery
+    | null;
   readonly pinnedAt: string | null;
   readonly autoSettleDisabledAt?: string | null;
   readonly pinOrderKey: string | null;
@@ -255,7 +268,7 @@ export interface EnvironmentThreadShell {
    */
   readonly lastVisitedAt?: string | null;
   /** Server-tracked open history for search ranking. */
-  readonly opens?: import("@zerux/contracts").OrchestrationV2ThreadOpens | null;
+  readonly opens?: import("@zerux/contracts/orchestrationV2").OrchestrationV2ThreadOpens | null;
   readonly titleRegeneration?: { readonly requestId: string; readonly startedAt: string } | null;
   readonly deletedAt: string | null;
   readonly source: OrchestrationV2ThreadShell;

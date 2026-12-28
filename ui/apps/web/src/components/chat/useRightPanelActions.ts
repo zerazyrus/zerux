@@ -1,24 +1,22 @@
 import { useMessages, msg } from "gt-react";
 import { errorDisplayMessage, thrownErrorMessage } from "@zerux/client-runtime/errors";
-
-import type { ToolCallDiffTarget } from "../../diffPanelStore";
+import { type ToolCallDiffTarget, useDiffPanelStore } from "../../diffPanelStore";
 import type { EnvironmentProject } from "@zerux/client-runtime/state/shell";
 import { formatFilePathForClipboard } from "@zerux/client-runtime/media-actions";
 import { resolveWorkspaceFilePath } from "@zerux/shared/path";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { writeTextToClipboard } from "../../hooks/useCopyToClipboard";
-import { type ScopedThreadRef, type PreviewSessionSnapshot } from "@zerux/contracts";
-import { scopeThreadRef } from "@zerux/client-runtime/environment";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
+import type { PreviewSessionSnapshot } from "@zerux/contracts/preview";
+import { scopeThreadRef, scopedThreadKey } from "@zerux/client-runtime/environment";
 import { sideThreadComposer, sideThreadKindOf } from "@zerux/client-runtime/side-thread";
 import { readThreadShell } from "../../state/entities";
-import { scopedThreadKey } from "@zerux/client-runtime/environment";
 import { useEffect } from "react";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@zerux/client-runtime/state/runtime";
-import { useDiffPanelStore } from "../../diffPanelStore";
-import { type ThreadPanelPresentation } from "../../rightPanelLayout";
+import type { ThreadPanelPresentation } from "../../rightPanelLayout";
 import {
   selectSelectedRightPanelSurface,
   selectThreadPanelOpen,
@@ -40,6 +38,7 @@ import { stackedThreadToast, toastManager } from "../ui/toast";
 import { previewEnvironment } from "../../state/preview";
 import { useAtomCommand } from "../../state/use-atom-command";
 import type { ChatShortcutCommands } from "./useChatShortcuts";
+
 interface RightPanelActionsInput {
   readonly activeThreadRef: ScopedThreadRef | null;
   readonly activeProject: EnvironmentProject | null;
@@ -168,7 +167,16 @@ export function useRightPanelActions(input: RightPanelActionsInput) {
   };
   const keepFileSurfaceStable = useStableCallback(keepFileSurface);
   const closePreviewPanel = () => {
-    if (activeThreadRef) closeRightPanel(activeThreadRef, activeRightPanelSurface);
+    if (!activeThreadRef) return;
+    // A desktop page stays mounted and focused after the panel closes, so no focus loss is seen.
+    const focusedTabId = view.document.activeElement?.getAttribute("data-preview-server-tab");
+    if (
+      focusedTabId &&
+      activeRightPanelSurface?.kind === "preview" &&
+      activeRightPanelSurface.resourceId === focusedTabId
+    )
+      requestWorkspaceContentFocus(view.document);
+    closeRightPanel(activeThreadRef, activeRightPanelSurface);
   };
   const closePreviewPanelStable = useStableCallback(closePreviewPanel);
   const togglePreviewPanel = () => {

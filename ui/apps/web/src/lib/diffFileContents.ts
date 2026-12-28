@@ -4,13 +4,12 @@ import {
   squashAtomCommandFailure,
   type AtomCommandResult,
 } from "@zerux/client-runtime/state/runtime";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   ReviewDiffFileContentsInput,
   ReviewDiffFileContentsResult,
   ReviewDiffPreviewSourceKind,
-} from "@zerux/contracts";
-
+} from "@zerux/contracts/review";
 import { GIT_IGNORED_WHITESPACE, resolveFileDiffPath } from "./diffRendering";
 
 interface GitDiffFileContentsSource {

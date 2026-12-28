@@ -1,11 +1,7 @@
 import { describe, expect, it } from "@effect/vitest";
-import {
-  ProjectId,
-  ProviderInstanceId,
-  ThreadId,
-} from "@zerux/contracts";
+import { ProjectId, ThreadId } from "@zerux/contracts/baseSchemas";
+import { ProviderInstanceId } from "@zerux/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
-
 import { v2Now, v2Project, v2ShellSnapshot, v2ThreadShell } from "./orchestrationV2TestFixtures.ts";
 import {
   applyShellStreamEvent,

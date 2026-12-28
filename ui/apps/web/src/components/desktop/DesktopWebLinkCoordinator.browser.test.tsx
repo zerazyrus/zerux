@@ -1,9 +1,12 @@
-import type { EnvironmentId } from "@zerux/contracts";
+import { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import type { EnvironmentProject } from "@zerux/client-runtime/state/shell";
-import type { Atom } from "effect/reactivity";
+import type * as Atom from "effect/reactivity/Atom";
 import { expect, it, vi } from "vite-plus/test";
-
 import { render, stubGlobal } from "../../../test/render";
+import { AppAtomRegistryProvider, appAtomRegistry } from "../../rpc/atomRegistry";
+import { allReachableShellsLiveAtom } from "../../state/shell";
+import { useRightPanelStore } from "../../rightPanelStore";
+import { DesktopWebLinkCoordinator } from "./DesktopWebLinkCoordinator";
 
 const state = vi.hoisted(() => ({
   projects: [] as EnvironmentProject[],
@@ -77,11 +80,6 @@ vi.mock("../../state/use-atom-query-runner", () => ({
   useAtomQueryRunner: () => state.preview,
 }));
 vi.mock("../../browser/useOpenLink", () => ({ useOpenLink: () => state.openLink }));
-
-import { AppAtomRegistryProvider, appAtomRegistry } from "../../rpc/atomRegistry";
-import { allReachableShellsLiveAtom } from "../../state/shell";
-import { useRightPanelStore } from "../../rightPanelStore";
-import { DesktopWebLinkCoordinator } from "./DesktopWebLinkCoordinator";
 
 const discoverySettled = allReachableShellsLiveAtom as Atom.Writable<boolean>;
 

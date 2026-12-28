@@ -1,5 +1,5 @@
 import { useBroadcastMode } from "~/hooks/useBroadcastMode";
-import { type ServerLifecycleWelcomePayload } from "@zerux/contracts";
+import type { ServerLifecycleWelcomePayload } from "@zerux/contracts/server";
 import { scopedProjectKey, scopeProjectRef } from "@zerux/client-runtime/environment";
 import {
   Outlet,
@@ -14,7 +14,6 @@ import { errorDisplayMessage } from "@zerux/client-runtime/errors";
 import { type M, msg, T, useGT, useMessages, Var } from "gt-react";
 import { CheckIcon, CopyIcon } from "lucide-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-
 import { APP_DISPLAY_NAME, APP_VERSION } from "../branding";
 import { AppSidebarLayout } from "../components/AppSidebarLayout";
 import { CommandPalette } from "../components/CommandPalette";
@@ -33,7 +32,6 @@ import { ReopenClosedViewShortcut } from "../components/ReopenClosedViewShortcut
 import { isShellLessPage } from "../components/sidebar/mainAppLocation";
 import { ProjectCloneToastCoordinator } from "../components/ProjectCloneToastCoordinator";
 import { ThemeEditorHost } from "../components/settings/ThemeEditorHost";
-import { ConnectHost } from "../connect/ConnectHost";
 import { useCopyToClipboard } from "../hooks/useCopyToClipboard";
 import { Button } from "../components/ui/button";
 import { StandalonePage, StandalonePageHeader } from "../components/ui/standalone-page";
@@ -53,8 +51,8 @@ import { useAtomValue } from "@effect/atom-react";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { primaryServerConfigAtom, primaryServerWelcomeAtom } from "../state/server";
 import { readProject } from "../state/entities";
-
 import { isChunkLoadError } from "../lib/chunkReloadGuard";
+import { ConnectHost } from "../connect/ConnectHost";
 
 export const Route = createRootRoute({
   beforeLoad: async ({ location }) => {
@@ -73,6 +71,7 @@ export const Route = createRootRoute({
   },
   component: RootRouteView,
   errorComponent: RootRouteErrorView,
+  onCatch: (error) => console.error(error),
   notFoundComponent: RootRouteNotFoundView,
   head: () => ({
     meta: [{ name: "title", content: APP_DISPLAY_NAME }],

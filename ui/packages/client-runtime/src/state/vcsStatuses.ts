@@ -1,9 +1,6 @@
-import {
-  type EnvironmentId,
-  type VcsStatusResult,
-  type VcsStatusSubscriptionInput,
-  WS_METHODS,
-} from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { VcsStatusResult, VcsStatusSubscriptionInput } from "@zerux/contracts/git";
+import { WS_METHODS } from "@zerux/contracts/rpc";
 import { applyGitStatusStreamEvent } from "@zerux/shared/git";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

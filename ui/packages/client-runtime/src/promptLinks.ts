@@ -1,9 +1,6 @@
-import {
-  repositoryGroupingKeyOf,
-  type ModelSelection,
-  type RepositoryIdentity,
-  type ServerProvider,
-} from "@zerux/contracts";
+import { repositoryGroupingKeyOf, type RepositoryIdentity } from "@zerux/contracts/environment";
+import type { ModelSelection } from "@zerux/contracts/modelSelection";
+import type { ServerProvider } from "@zerux/contracts/server";
 import { canonicalRepositoryPath } from "@zerux/shared/git";
 import { resolveSelectableModel, type SelectableModelOption } from "@zerux/shared/model";
 import type {
@@ -130,7 +127,10 @@ export function findPromptLinkProjects<
   );
 }
 
-const PROVIDER_ALIASES: Record<string, string> = { claude: "claudeagent" };
+const PROVIDER_ALIASES: Record<string, string> = {
+  claude: "claudeagent",
+  copilot: "githubcopilot",
+};
 
 /**
  * Ready instances are searched before warning ones for the requested model. `exact` is

@@ -1,5 +1,4 @@
 import { scopeThreadRef } from "@zerux/client-runtime/environment";
-import type { EnvironmentThreadShell } from "@zerux/client-runtime/state/models";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
@@ -12,21 +11,17 @@ import {
   assistantCitationsToPlainText,
   collectAssistantCitations,
 } from "@zerux/shared/assistantCitations";
+import { collectComposerModelMentions } from "@zerux/client-runtime/composer-model-mentions";
 import { isSlashCommand } from "@zerux/shared/composerTrigger";
 import {
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
 } from "@zerux/shared/composerContextReferences";
 import { composerFileLinksToPlainText } from "@zerux/shared/composerInlineTokens";
-import {
-  parseGoalCommand,
-  type ChatAttachment as ContractChatAttachment,
-  type EnvironmentId,
-  type KeybindingShortcut,
-  type MessageId,
-  type RunId,
-  type ThreadId,
-} from "@zerux/contracts";
+import type { EnvironmentId, MessageId, RunId, ThreadId } from "@zerux/contracts/baseSchemas";
+import type { ChatAttachment as ContractChatAttachment } from "@zerux/contracts/chatAttachment";
+import type { KeybindingShortcut } from "@zerux/contracts/keybindings";
+import { parseGoalCommand } from "@zerux/contracts/orchestrationV2";
 import { resolveUserMessagePresentation } from "@zerux/client-runtime/user-message";
 import { Link } from "@tanstack/react-router";
 import {
@@ -43,10 +38,11 @@ import * as DateTime from "effect/DateTime";
 import { msg, T, useGT, useMessages, plural, part } from "gt-react";
 import { errorDisplayMessage, thrownErrorMessage } from "@zerux/client-runtime/errors";
 import { useId, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from "react";
-
 import { useAssetUrls } from "../../assets/assetUrls";
 import { threadEnvironment } from "../../state/threads";
-import { useQuietThreadProjection, useQuietThreadShellSelector } from "../../state/entities";
+import { useQuietThreadProjection } from "../../state/entities";
+import { useThreadTitle } from "../../state/threadTitles";
+import { messageSenderReference, threadReferenceRef } from "@zerux/client-runtime/thread-origin";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { isImageAttachment, type ChatImageAttachment, type ChatMessage } from "../../types";
 import { cn } from "~/lib/utils";
@@ -56,11 +52,11 @@ import { formatShortcutKeyParts, formatShortcutLabel } from "../../keybindings";
 import { Button, InlineButton } from "../ui/button";
 import { Kbd, KbdGroup } from "../ui/kbd";
 import { toastManager } from "../ui/toast";
-
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import type { TimestampFormat } from "@zerux/contracts/settings";
 import { AssistantCitationChip } from "./AssistantCitationChip";
 import { GuestMessageName } from "./guestMessageStyle";
+import { ModelMentionChip } from "./ModelMentionChip";
 import { TimelineRowTimestamp } from "./TimelineRowParts";
 import { FoldedMessageHeader, useScheduledTaskTitle } from "./TimelineUserMessageRow";
 import { buildExpandedImagePreview, type ExpandedImagePreview } from "./ExpandedImagePreview";
@@ -74,9 +70,6 @@ export interface EditQueuedRunRequest {
 
 // A longer queue shows its first messages and a button that shows the rest.
 const QUEUE_VISIBLE_ROWS = 3;
-const selectShellTitle = (shell: EnvironmentThreadShell | null) =>
-  shell === null ? null : shell.title.trim();
-
 export interface QueuedRunsControlHandle {
   steerNext: (repeat: boolean) => boolean;
   editLatest: (repeat: boolean) => boolean;
@@ -565,15 +558,36 @@ export function QueuedRunsControl({
 
 type QueuedRunMessage = NonNullable<ThreadQueueProjection["messages"][number]>;
 
-function QueuedMessageText({ text }: { readonly text: string }) {
+function QueuedMessageText(props: {
+  readonly text: string;
+  readonly environmentId: EnvironmentId;
+}) {
+  const { text } = props;
+  const chips: Array<{ start: number; end: number; node: ReactNode }> = [];
+  for (const { citation, start, end } of collectAssistantCitations(text)) {
+    chips.push({ start, end, node: <AssistantCitationChip key={start} citation={citation} /> });
+  }
+  for (const mention of collectComposerModelMentions(text)) {
+    chips.push({
+      start: mention.start,
+      end: mention.end,
+      node: (
+        <ModelMentionChip
+          key={mention.start}
+          environmentId={props.environmentId}
+          instanceId={mention.instanceId}
+          model={mention.model}
+          source={mention.source}
+        />
+      ),
+    });
+  }
   const parts: ReactNode[] = [];
   let cursor = 0;
-  for (const { citation, start, end } of collectAssistantCitations(text)) {
-    parts.push(
-      text.slice(cursor, start),
-      <AssistantCitationChip key={start} citation={citation} />,
-    );
-    cursor = end;
+  for (const chip of chips.toSorted((left, right) => left.start - right.start)) {
+    if (chip.start < cursor) continue;
+    parts.push(text.slice(cursor, chip.start), chip.node);
+    cursor = chip.end;
   }
   parts.push(text.slice(cursor));
   const prose = parts.filter((part) => typeof part === "string").join(" ");
@@ -600,15 +614,12 @@ function QueuedMessage(props: {
   const presentation = props.message ? resolveUserMessagePresentation(props.message) : null;
   const attribution = presentation?.attribution ?? null;
   const scheduledTaskId = presentation?.scheduledTaskId;
-  const senderThreadId = props.message?.senderThreadId;
-  const senderRef =
-    senderThreadId === undefined ? null : scopeThreadRef(props.environmentId, senderThreadId);
+  const sender =
+    attribution === "agent" && props.message ? messageSenderReference(props.message) : null;
+  const senderRef = sender === null ? null : threadReferenceRef(sender, props.environmentId);
   const [expanded, setExpanded] = useState(false);
   const taskTitle = useScheduledTaskTitle(props.environmentId, scheduledTaskId);
-  const senderTitle = useQuietThreadShellSelector(
-    attribution === "agent" ? senderRef : null,
-    selectShellTitle,
-  );
+  const senderTitle = useThreadTitle(senderRef, props.environmentId) || sender?.title?.trim();
   const summaryText =
     attribution === "automation" || attribution === "agent"
       ? assistantCitationsToPlainText(props.previewText).trim()
@@ -664,6 +675,11 @@ function QueuedMessage(props: {
             summary={fold.summary}
             expanded={expanded}
             onToggle={() => setExpanded((value) => !value)}
+            onOpenLabel={
+              senderRef === null
+                ? undefined
+                : () => props.onOpenThread(senderRef.threadId, senderRef.environmentId)
+            }
           />
         ) : null}
         {bodyVisible ? (
@@ -702,21 +718,15 @@ function QueuedMessage(props: {
               </span>
             ) : null}
             {/* In full, like a sent turn: a queued message is read before it is sent. */}
-            {props.previewText ? <QueuedMessageText text={props.previewText} /> : null}
+            {props.previewText ? (
+              <QueuedMessageText text={props.previewText} environmentId={props.environmentId} />
+            ) : null}
           </div>
         ) : null}
       </div>
       <div className="flex items-center gap-0.5 pe-1 text-xs text-muted-foreground">
         {props.message ? (
           <span className="me-1 flex items-center gap-2 px-1 opacity-0 transition-opacity duration-200 pointer-coarse:opacity-100 focus-within:opacity-100 group-hover/queued:opacity-100">
-            {attribution === "agent" && senderRef ? (
-              <InlineButton
-                tone="muted"
-                onClick={() => props.onOpenThread(senderRef.threadId, senderRef.environmentId)}
-              >
-                <T>Open thread</T>
-              </InlineButton>
-            ) : null}
             {scheduledTaskId ? (
               <InlineButton
                 tone="muted"

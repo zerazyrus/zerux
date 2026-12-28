@@ -1,4 +1,5 @@
-import { AuthFilesystemWriteScope, EnvironmentId, ProjectId } from "@zerux/contracts";
+import { AuthFilesystemWriteScope } from "@zerux/contracts/auth";
+import { EnvironmentId, ProjectId } from "@zerux/contracts/baseSchemas";
 import { describe, it } from "@effect/vitest";
 
 import type { EnvironmentProject } from "../src/state/models.ts";

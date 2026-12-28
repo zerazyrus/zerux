@@ -1,19 +1,18 @@
 import { Alert, AlertDescription } from "../ui/alert";
-import type { AuthSessionState } from "@zerux/contracts";
+import type { AuthSessionState } from "@zerux/contracts/auth";
 import { errorDisplayMessage } from "@zerux/client-runtime/errors";
 import { type M, msg, T, useGT, useMessages } from "gt-react";
 import React, { startTransition, useEffect, useEffectEvent, useRef, useState } from "react";
-
 import {
   peekPairingTokenFromUrl,
   stripPairingTokenFromUrl,
   submitServerAuthCredential,
 } from "../../environments/primary";
-import { makeVerificationCode } from "../../lib/verificationCode";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { StandalonePage, StandalonePageHeader } from "../ui/standalone-page";
 import type { MessageResolver } from "../../i18n/messages";
+import { makeVerificationCode } from "../../lib/verificationCode";
 
 export function PairingPendingSurface() {
   const gt = useGT();

@@ -1,11 +1,10 @@
+import type { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   OrchestrationV2PendingBackgroundTask,
   OrchestrationV2ProviderGoal,
   OrchestrationV2ProviderSession,
-  ProviderDriverKind,
-  ThreadId,
-} from "@zerux/contracts";
+} from "@zerux/contracts/orchestrationV2";
+import type { ProviderDriverKind } from "@zerux/contracts/providerInstance";
 import type { EnvironmentThreadShell, ThreadStructure } from "@zerux/client-runtime/state/shell";
 import {
   sideThreadOpenIntentOf,

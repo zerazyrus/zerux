@@ -2,7 +2,7 @@ import type {
   OrchestrationV2ThreadHistoryPage,
   OrchestrationV2ThreadProjection,
   OrchestrationV2ThreadStreamItem,
-} from "@zerux/contracts";
+} from "@zerux/contracts/orchestrationV2";
 import { boundedSnapshotProjection } from "@zerux/shared/orchestrationV2BoundedSnapshot";
 
 import {

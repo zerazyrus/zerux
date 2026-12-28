@@ -58,6 +58,12 @@
 - Git đọc lại 3 giây một lần, chỉ khi có người xem. Checkpoint nằm ở ref ẩn `refs/zerux/checkpoints/<thread>/<lượt>/{start,end}`, dùng index riêng nên không đụng phần đang stage.
 - Hoàn tác: agent trước, file sau; chỉ khôi phục file khi worktree là của riêng thread. PR/MR đi qua `gh`/`glab` trên máy.
 
+## Cập nhật giao diện theo bản gốc
+- `ui/` đang theo bản gốc 0.1.18. Lên bản sau: trộn ba chiều từng file (gốc cũ, gốc mới, `ui/`), đổi tên sản phẩm trong gốc trước khi trộn; đừng chép tay từng tính năng.
+- Giữ nguyên bản của Zerux: `ConnectionsSettings.tsx`, `LabsSettingsPanel.tsx`, `AccessClientsSettings.tsx`, `AccessSettings.tsx`. Import theo `@zerux/contracts/<phần>`, không có file index chung.
+- Sau khi trộn: `tsc --noUnusedLocals` để tìm code của tính năng đã bỏ, xuất lại giao thức, chạy `cargo test` (lược đồ mới có thể chặt hơn), chép bản dịch theo khoá câu, rồi tìm tên và địa chỉ của sản phẩm gốc còn sót.
+- Trộn có thể làm mất một dòng cạnh phần đã bỏ mà không báo lỗi kiểu: test của gói là chỗ phát hiện.
+
 ## Windows và Linux
 - Dừng agent và mọi thứ nó mở: Unix dùng process group, Windows dùng Job Object (`process::Group`). Không dò theo PID trên Windows: PID được dùng lại rất nhanh, và tiến trình con giữ số của cha đã tắt, nên sẽ dừng nhầm chương trình khác.
 - Windows: file vừa ghi có thể bị trình diệt virus giữ, xoá phải thử lại (`terminal::forget`). ConPTY hỏi vị trí con trỏ trước khi chạy, server tự trả lời (`process::after_first_question`). Terminal và script dự án chạy bằng PowerShell.

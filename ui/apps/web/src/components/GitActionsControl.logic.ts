@@ -1,9 +1,6 @@
-import type {
-  GitRunStackedActionResult,
-  PullRequestChangeBreakdown,
-  ReviewDiffPreviewSource,
-  VcsStatusResult,
-} from "@zerux/contracts";
+import type { GitRunStackedActionResult, VcsStatusResult } from "@zerux/contracts/git";
+import type { PullRequestChangeBreakdown } from "@zerux/contracts/pullRequest";
+import type { ReviewDiffPreviewSource } from "@zerux/contracts/review";
 import { summarizeChangedFiles } from "@zerux/shared/changedFileKind";
 import { isTemporaryWorktreeBranch } from "@zerux/shared/git";
 import { mSource, msg } from "gt-react";

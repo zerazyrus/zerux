@@ -1,12 +1,8 @@
-import type {
-  ServerConfig,
-  ServerInstallation,
-  ServerSelfUpdateCapability,
-} from "@zerux/contracts";
+import type { ServerInstallation, ServerSelfUpdateCapability } from "@zerux/contracts/environment";
+import type { ServerConfig } from "@zerux/contracts/server";
 import type { ServerUpdateState } from "@zerux/client-runtime/state/server";
 import { compareSemverVersions, parseSemver } from "@zerux/shared/semver";
 import { mSource, msg } from "gt-react";
-
 import { APP_VERSION } from "./branding";
 import type { MessageResolver } from "./i18n/messages";
 

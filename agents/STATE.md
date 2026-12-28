@@ -19,9 +19,10 @@ Dùng Zerux giữa các thiết bị. Kế hoạch đầy đủ và danh sách v
 - Giao thức dịch vụ `zerux-connect` đổi theo: dịch vụ, app Mac, bộ cài Windows và app iPhone phải cùng bản này trở đi.
 - Chưa phát hành (vẫn mang số 0.4.0). Mac của anh chạy `313682f`; dữ liệu trước khi đổi app: `~/.zerux-backup-20261228-1147`.
 - Bộ cài Windows cùng bản: run 52226654872, artifact `build-windows`. Build Mac của run này hỏng vì GitHub không cấp được máy, không phải lỗi code.
-- Đã so các trang còn lại với bản giao diện gốc mới hơn. Chờ anh chọn làm phần nào: phần chi tiết của trang Providers (Zerux đã có danh sách và chi tiết, bản mới sắp xếp lại; khác nhiều nhất), mở file trong hộp thoại, nút bỏ lọc dự án ở sidebar, xoá dự án ngay trong danh sách, tham số MCP theo từng dòng, áp một cài đặt cho mọi máy, các sửa lỗi giao diện nhỏ.
+- Đã trộn cả bản giao diện gốc mới hơn vào `ui/` (cách làm: `agents/KNOWLEDGE.md`), gồm 7 mục anh chọn: trang Providers, mở file trong hộp thoại, bỏ lọc dự án, xoá dự án trong danh sách, tham số MCP theo dòng, áp cài đặt cho mọi máy, các sửa lỗi nhỏ. Đã commit tại chỗ, chưa đẩy, chưa thay app trên Mac, bộ cài Windows chưa build lại.
 
 ## Next
+0. Hỏi anh: đẩy `main`, thay app trên Mac, build lại bộ cài Windows với giao diện mới.
 1. Cài app iPhone khi máy mở khoá (`scripts/iphone.sh`), cài bộ Windows mới trên PC.
 2. Anh đăng nhập Google thật trên Mac, PC, iPhone; thử chat, terminal, 4G, gập Mac rồi mở lại.
 3. Sửa theo kết quả thử rồi sang giai đoạn 2.

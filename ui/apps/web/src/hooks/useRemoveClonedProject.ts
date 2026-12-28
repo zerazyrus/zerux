@@ -1,7 +1,7 @@
 import { thrownErrorMessage } from "@zerux/client-runtime/errors";
 import { useRouter } from "@tanstack/react-router";
 import { squashAtomCommandFailure } from "@zerux/client-runtime/state/runtime";
-import type { ScopedProjectRef } from "@zerux/contracts";
+import type { ScopedProjectRef } from "@zerux/contracts/environment";
 import { useMessages, msg } from "gt-react";
 
 import { useComposerDraftStore } from "../composerDraftStore";

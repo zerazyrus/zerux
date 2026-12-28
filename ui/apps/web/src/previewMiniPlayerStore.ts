@@ -1,5 +1,6 @@
 import { scopedThreadKey, scopeThreadRef } from "@zerux/client-runtime/environment";
-import type { ScopedThreadRef, ThreadId } from "@zerux/contracts";
+import type { ThreadId } from "@zerux/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
 import { create } from "zustand";
 
 export interface PreviewMiniPlayerPosition {

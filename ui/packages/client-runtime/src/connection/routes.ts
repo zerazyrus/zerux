@@ -5,7 +5,8 @@ import {
   isTailnetHost,
   normalizeHostname,
 } from "@zerux/shared/hostClassification";
-import type { DesktopSshEnvironmentTarget } from "@zerux/contracts";
+import { parseUrl } from "@zerux/shared/url";
+import type { DesktopSshEnvironmentTarget } from "@zerux/contracts/ipc";
 import * as Option from "effect/Option";
 
 import {
@@ -121,7 +122,7 @@ function routeHostname(route: ConnectionRoute): string | null {
   }
 }
 
-function directAddressKind(hostname: string, tailscale = false) {
+export function directAddressKind(hostname: string, tailscale = false) {
   if (isLocalLoopbackHost(hostname)) return "loopback";
   if (tailscale || isTailnetHost(hostname)) return "tailnet";
   if (isSharedAddressSpaceHost(hostname)) return "vpn";
@@ -179,6 +180,17 @@ export function isDirectUploadConnection(
   } catch {
     return false;
   }
+}
+
+/** The kind of route that holds uploads to the usual size cap; null when direct or not connected. */
+export type IndirectUploadRoute = "zerux-connect" | "other";
+
+export function indirectUploadRoute(
+  connection: Pick<PreparedConnection, "target" | "httpBaseUrl"> | null,
+  tailscalePeer = false,
+): IndirectUploadRoute | null {
+  if (connection === null || isDirectUploadConnection(connection, tailscalePeer)) return null;
+  return connection.target._tag === "RelayConnectionTarget" ? "zerux-connect" : "other";
 }
 
 /** A loopback or LAN host answers within a few seconds or is not there. */
@@ -249,13 +261,15 @@ function routeAddressKey(route: ConnectionRoute): string | null {
   }
 }
 
-const ZERUX_CONNECT_NAME = "Zerux Connect";
+export const ZERUX_CONNECT_NAME = "Zerux Connect";
 
-/** @public */
-export function connectionRouteLabelText(route: ConnectionRoute, resolve: M = mSource): string {
-  switch (connectionRouteKind(route)) {
-    case "relay":
-      return ZERUX_CONNECT_NAME;
+/** What a direct address is called; a public one by its hostname. */
+export function addressLabelText(
+  kind: ReturnType<typeof directAddressKind>,
+  httpBaseUrl: string | null,
+  resolve: M = mSource,
+): string {
+  switch (kind) {
     case "loopback":
       return resolve(msg("This device"));
     case "lan":
@@ -263,19 +277,30 @@ export function connectionRouteLabelText(route: ConnectionRoute, resolve: M = mS
     case "tailnet":
       // Tailscale Serve answers over HTTPS on the machine's name; the same machine's
       // plain address is another route, so the two are told apart.
-      return routeHttpBaseUrl(route)?.startsWith("https:") === true
+      return httpBaseUrl?.startsWith("https:") === true
         ? resolve(msg("Tailscale HTTPS"))
         : "Tailscale";
     case "vpn":
       return "VPN";
+    case "public":
+      return (httpBaseUrl && parseUrl(httpBaseUrl)?.hostname) || resolve(msg("Remote link"));
+  }
+}
+
+/** @public */
+export function connectionRouteLabelText(route: ConnectionRoute, resolve: M = mSource): string {
+  const kind = connectionRouteKind(route);
+  switch (kind) {
+    case "relay":
+      return ZERUX_CONNECT_NAME;
     case "ssh": {
       const profile = Option.getOrNull(route.profile);
       return profile?._tag === "SshConnectionProfile"
         ? `SSH ${profile.target.username ? `${profile.target.username}@` : ""}${profile.target.hostname}`
         : "SSH";
     }
-    case "public":
-      return routeHostname(route) ?? resolve(msg("Remote link"));
+    default:
+      return addressLabelText(kind, routeHttpBaseUrl(route), resolve);
   }
 }
 

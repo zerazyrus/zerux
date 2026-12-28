@@ -1,22 +1,24 @@
 import { RegistryContext } from "@effect/atom-react";
+import type { AgentSessionProjectCandidate } from "@zerux/contracts/agentSessions";
 import {
   AuthOrchestrationOperateScope,
   AuthOrchestrationReadScope,
   AuthTerminalOperateScope,
-  EnvironmentId,
-  ProjectId,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  type AgentSessionProjectCandidate,
   type AuthEnvironmentScope,
   type AuthSessionState,
-  type ServerProvider,
-} from "@zerux/contracts";
-import { AsyncResult, Atom } from "effect/reactivity";
+} from "@zerux/contracts/auth";
+import { EnvironmentId, ProjectId } from "@zerux/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@zerux/contracts/providerInstance";
+import type { ServerProvider } from "@zerux/contracts/server";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { expect, it, vi } from "vite-plus/test";
+import { act, render } from "../../../test/render";
+import { welcomeImportSelectionKey } from "../../onboarding/welcomeState";
+import { appAtomRegistry } from "../../rpc/atomRegistry";
+import { WelcomePage } from "./WelcomePage";
 
 import "~/index.css";
-import { act, render } from "../../../test/render";
 
 type SessionResult = AsyncResult.AsyncResult<AuthSessionState, Error>;
 type Project = { id: ProjectId; environmentId: EnvironmentId; workspaceRoot: string };
@@ -155,10 +157,6 @@ vi.mock(import("../../state/use-atom-command"), async (original) => ({
       | "closeTerminal",
   ) => state[command]) as never,
 }));
-
-import { welcomeImportSelectionKey } from "../../onboarding/welcomeState";
-import { appAtomRegistry } from "../../rpc/atomRegistry";
-import { WelcomePage } from "./WelcomePage";
 
 const primaryId = EnvironmentId.make("primary");
 const readyClaude: ServerProvider = {

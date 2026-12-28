@@ -1,5 +1,5 @@
 import { scopeThreadRef } from "@zerux/client-runtime/environment";
-import { EnvironmentId, ThreadId } from "@zerux/contracts";
+import { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
 import { useRef, useState } from "react";
 import { expect, it, vi } from "vite-plus/test";
 

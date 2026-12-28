@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@zerux/contracts";
+import { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import { expect, it } from "vite-plus/test";
 
 import {

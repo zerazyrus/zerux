@@ -1,4 +1,4 @@
-import { SecretProviderKind } from "@zerux/contracts";
+import { SecretProviderKind } from "@zerux/contracts/settings";
 import { defineSecretProvider } from "@zerux/secret-provider-core/shared/definition";
 import * as Schema from "effect/Schema";
 

@@ -1,8 +1,10 @@
-import { HtmlPreviewColor, WS_METHODS, type ScopedThreadRef } from "@zerux/contracts";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
+import { HtmlPreviewColor } from "@zerux/contracts/preview";
+import { WS_METHODS } from "@zerux/contracts/rpc";
 import type { HtmlRenderTheme } from "@zerux/shared/htmlRender";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 
 import type { EnvironmentRegistry } from "../connection/registry.ts";
 import {

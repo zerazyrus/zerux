@@ -1,6 +1,6 @@
 import { T, msg, useGT, useMessages } from "gt-react";
 import { type MessageResolver } from "~/i18n/messages";
-import { type WorktreeSetupSnapshot, type WorktreeSetupStage } from "@zerux/contracts";
+import type { WorktreeSetupSnapshot, WorktreeSetupStage } from "@zerux/contracts/worktreeSetup";
 import { worktreeSetupStageLabel } from "@zerux/client-runtime/contract-labels";
 import { formatDuration } from "@zerux/shared/orchestrationTimingCopy";
 import {
@@ -195,7 +195,10 @@ function StageRow({
       trailing={
         <>
           {trailing ? (
-            <span className="max-w-1/2 min-w-0 truncate text-xs text-muted-foreground tabular-nums">
+            <span
+              dir="ltr"
+              className="max-w-1/2 min-w-0 truncate text-xs text-muted-foreground tabular-nums"
+            >
               {trailing}
             </span>
           ) : null}

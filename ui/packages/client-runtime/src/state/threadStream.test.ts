@@ -1,17 +1,13 @@
+import { EnvironmentId, EventId, MessageId, RunId, TurnItemId } from "@zerux/contracts/baseSchemas";
 import {
-  EnvironmentId,
-  EventId,
-  MessageId,
   ORCHESTRATION_V2_WS_METHODS,
-  RunId,
-  TurnItemId,
   type OrchestrationV2ConversationMessage,
   type OrchestrationV2SubscribeThreadInput,
   type OrchestrationV2ThreadProjection,
   type OrchestrationV2ThreadStreamItem,
   type OrchestrationV2TurnItem,
-  type ServerConfig,
-} from "@zerux/contracts";
+} from "@zerux/contracts/orchestrationV2";
+import type { ServerConfig } from "@zerux/contracts/server";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -21,7 +17,6 @@ import * as Queue from "effect/Queue";
 import * as Stream from "effect/Stream";
 import * as SubscriptionRef from "effect/SubscriptionRef";
 import * as TestClock from "effect/testing/TestClock";
-
 import {
   AVAILABLE_CONNECTION_STATE,
   PrimaryConnectionTarget,

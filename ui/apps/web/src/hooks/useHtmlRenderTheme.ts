@@ -1,7 +1,8 @@
 import { HTML_RENDER_DEFAULT_FONTS, htmlRenderTheme } from "@zerux/shared/htmlRender";
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId, ScopedThreadRef } from "@zerux/contracts";
-import { Atom } from "effect/reactivity";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
+import * as Atom from "effect/reactivity/Atom";
 import { useSyncExternalStore } from "react";
 
 import { appearanceFontStack } from "../appearanceFonts";

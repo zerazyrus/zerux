@@ -1,8 +1,8 @@
-import { EnvironmentId } from "@zerux/contracts";
+import { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
-import { Atom, AsyncResult } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { appAtomRegistry } from "../rpc/atomRegistry";
-
 import {
   composerFileNeedsReattach,
   DraftId,
@@ -10,6 +10,17 @@ import {
   type ComposerFileAttachment,
   type ComposerImageAttachment,
 } from "../composerDraftStore";
+import {
+  awaitAttachmentUploads,
+  getUploadedAttachments,
+  readAttachmentUpload,
+  refreshExpiredAttachmentUploads,
+  releaseAttachmentUpload,
+  releaseDraftAttachments,
+  retryAttachmentUpload,
+  startAttachmentUpload,
+  useAttachmentUploadStore,
+} from "./attachmentUploadQueue";
 
 const mocks = vi.hoisted(() => ({
   checkHttpOrigin: Symbol("check-http-origin"),
@@ -88,18 +99,6 @@ vi.mock("./voiceRecordingStore", () => ({
   forgetVoiceRecording: vi.fn(),
   readVoiceRecording: mocks.readVoiceRecording,
 }));
-
-import {
-  awaitAttachmentUploads,
-  getUploadedAttachments,
-  readAttachmentUpload,
-  refreshExpiredAttachmentUploads,
-  releaseAttachmentUpload,
-  releaseDraftAttachments,
-  retryAttachmentUpload,
-  startAttachmentUpload,
-  useAttachmentUploadStore,
-} from "./attachmentUploadQueue";
 
 type ProgressListener = (event: {
   readonly lengthComputable: boolean;

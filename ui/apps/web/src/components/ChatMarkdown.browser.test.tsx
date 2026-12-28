@@ -1,19 +1,27 @@
-import { EnvironmentId, ThreadId } from "@zerux/contracts";
-import { splitMarkdown } from "@zerux/shared/markdownChunks";
-import { AsyncResult } from "effect/reactivity";
-import { type ReactElement } from "react";
+import { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import type { ReactElement } from "react";
 import { createPortal } from "react-dom";
 import { describe, expect, it, onTestFinished, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
-
 import { act, render } from "../../test/render";
-import "../index.css";
-
 import { filesystemEnvironment } from "../state/filesystem";
 import { hostRightPanel, useRightPanelStore } from "../rightPanelStore";
 import { setMarkdownTaskChecked } from "@zerux/shared/markdownTaskEdits";
 import { HostImageUrlContext } from "./chat/hostImageUrl";
 import { markdownTree } from "../markdown/wordsHast";
+import ChatMarkdown from "./ChatMarkdown";
+import { ChunkedMarkdown } from "./files/ChunkedMarkdown";
+import { markdownPieces } from "./files/markdownPieces";
+import {
+  chatMarkdownClipboardPayload,
+  serializeRenderedMarkdownFragment,
+  serializeTableElementForChat,
+  serializeTableElementToCsv,
+  serializeTableElementToHtml,
+} from "@zerux/shared/markdownClipboard";
+
+import "../index.css";
 
 const { workspaceSearch, filesystemMetadata } = vi.hoisted(() => ({
   workspaceSearch: vi.fn(),
@@ -114,7 +122,7 @@ vi.mock(import("../state/server"), async (original) => {
   };
 });
 vi.mock(import("../state/session"), async (original) => {
-  const { AuthStandardClientScopes } = await import("@zerux/contracts");
+  const { AuthStandardClientScopes } = await import("@zerux/contracts/auth");
   const granted = new Set<string>(AuthStandardClientScopes);
   const hasScope = (environmentId: unknown, scope: string) =>
     environmentId !== null && granted.has(scope);
@@ -204,13 +212,6 @@ vi.mock(import("../hooks/useSettings"), async (original) => {
   }
   return { ...actual, useClientSettings };
 });
-
-import ChatMarkdown from "./ChatMarkdown";
-import { ChunkedMarkdown } from "./files/ChunkedMarkdown";
-import {
-  chatMarkdownClipboardPayload,
-  serializeRenderedMarkdownFragment,
-} from "@zerux/shared/markdownClipboard";
 
 function setup() {
   appearance.value = "light";
@@ -585,7 +586,7 @@ describe("ChatMarkdown workspace file opens", () => {
     await using screen = await renderText("`./src/newFile.ts:12` and `././src/newFile.ts`", {
       cwd: "/repo",
       threadRef,
-      agentDirectories: () => [() => ["/child"]],
+      agentDirectories: () => ({ worked: [() => ["/child"]] }),
     });
     const opened = [];
     for (const link of screen.container.querySelectorAll("a")) {
@@ -599,6 +600,30 @@ describe("ChatMarkdown workspace file opens", () => {
       ["/child/src/newFile.ts", undefined],
     ]);
     expect(workspaceSearch).not.toHaveBeenCalled();
+  });
+  // regression: #63956 a Windows host finds a file under any case, in a folder `git -C` named too
+  it("opens the workspace's file under another case before one where git -C ran", async () => {
+    setup();
+    filesystemMetadata.mockImplementation(async ({ input }: { input: { paths: string[] } }) =>
+      AsyncResult.success({
+        entries: input.paths.map((path) =>
+          path.startsWith("C:\\other") ? { kind: "file" } : null,
+        ),
+      }),
+    );
+    workspaceSearch.mockResolvedValue(
+      AsyncResult.success({ entries: [{ path: "packages/app/SRC/utils.ts", kind: "file" }] }),
+    );
+    using openFile = vi.spyOn(useRightPanelStore.getState(), "openFile");
+    await using screen = await renderText("`src/utils.ts`", {
+      cwd: "C:\\chat",
+      threadRef,
+      agentDirectories: () => ({ worked: [], git: () => ["C:\\other"] }),
+    });
+    await act(async () => screen.container.querySelector("a")!.click());
+
+    await vi.waitFor(() => expect(openFile).toHaveBeenCalledOnce());
+    expect(openFile.mock.lastCall?.slice(1)).toEqual(["packages/app/SRC/utils.ts", undefined]);
   });
 });
 
@@ -614,7 +639,7 @@ describe("ChatMarkdown media previews", () => {
     await using screen = await renderText("[Shot](shot.png)", {
       cwd: "/repo",
       threadRef,
-      agentDirectories: () => [() => ["/agent"]],
+      agentDirectories: () => ({ worked: [() => ["/agent"]] }),
     });
     contextMenuChoice.value = "preview-media";
     await act(async () =>
@@ -1002,14 +1027,14 @@ describe("ChatMarkdown copy", () => {
 
   it("copies matching footnote labels from separate rendered file chunks", async () => {
     setup();
-    const markdown = splitMarkdown(
-      `Claim[^1].\n\n<!-- ${"x".repeat(4096)} -->\n\nAgain[^note].\n\n[^1]: First.\n[^note]: Second.`,
-    );
-    expect(markdown.chunks.length).toBeGreaterThan(1);
+    const text = `Claim[^1].\n\n${"Words. ".repeat(1300)}\n\nAgain[^note].\n\n[^1]: First.\n[^note]: Second.`;
+    const pieces = markdownPieces(text, false);
+    expect(pieces.length).toBeGreaterThan(1);
     await using screen = await render(
       <div className="flex h-[600px] flex-col">
         <ChunkedMarkdown
-          {...markdown}
+          text={text}
+          pieces={pieces}
           cwd="/tmp/project"
           relativePath="notes.md"
           threadRef={{ environmentId: EnvironmentId.make("test"), threadId: ThreadId.make("test") }}
@@ -1038,7 +1063,10 @@ describe("ChatMarkdown copy", () => {
     range.selectNode(note);
     selection.removeAllRanges();
     selection.addRange(range);
-    expect(chatMarkdownClipboardPayload(selection)?.text).toBe("[^2]: Second.");
+    const payload = chatMarkdownClipboardPayload(selection)!;
+    expect(payload.text).toBe("[^2]: Second.");
+    const pasted = new DOMParser().parseFromString(payload.html, "text/html").body;
+    expect(pasted.textContent?.trim()).toBe("Second.");
   });
 
   it("copies part of inline code without prose escapes", async () => {
@@ -1629,6 +1657,54 @@ describe("ChatMarkdown copy of a details block", () => {
 
     expect(chatMarkdownClipboardPayload(window.getSelection()!)?.text).toContain(
       "<summary>Build logs<br>12 files changed</summary>",
+    );
+  });
+
+  it("keeps its summary when a table holding it is copied as CSV, HTML or for chat", async () => {
+    setup();
+    await using screen = await renderText(
+      "<table><tr><th>Step</th><th>Output</th></tr><tr><td>Build</td><td><details><summary>Logs</summary>\n\nHidden body\n\n</details></td></tr></table>",
+    );
+    const table = screen.container.querySelector("table")!;
+
+    expect(serializeTableElementToCsv(table)).toBe("Step,Output\nBuild,Logs");
+    expect(serializeTableElementForChat(table).text).toContain("Build  Logs");
+    expect(serializeTableElementToHtml(table)).toContain(">Logs</td>");
+  });
+
+  it.each([false, true])("keeps its summary in the rich text copy (open: %s)", async (open) => {
+    setup();
+    await using screen = await renderText(
+      "Before\n\n<details><summary>Build logs</summary>\n\nHidden body\n\n</details>\n\nAfter",
+    );
+    if (open) {
+      await userEvent.click(screen.getByRole("button", { name: "Build logs" }));
+      await expect.element(screen.getByText("Hidden body")).toBeVisible();
+    }
+    const range = document.createRange();
+    range.selectNodeContents(screen.container);
+    window.getSelection()?.removeAllRanges();
+    window.getSelection()?.addRange(range);
+
+    const html = chatMarkdownClipboardPayload(window.getSelection()!)?.html ?? "";
+    const pasted = document.createElement("div");
+    pasted.innerHTML = html;
+    expect(pasted.textContent?.replace(/\s+/g, " ").trim()).toBe(
+      open ? "Before Build logs Hidden body After" : "Before Build logs After",
+    );
+  });
+
+  it("keeps the numbers of an ordered list when a table holding it is copied", async () => {
+    setup();
+    await using screen = await renderText(
+      '<table><tr><th>Steps</th></tr><tr><td><ol start="3"><li>Install</li><li><input type="checkbox">Verify</li><li><p>Run</p><ol><li>Check</li></ol></li></ol></td></tr></table>',
+    );
+    const table = screen.container.querySelector("table")!;
+
+    expect(serializeTableElementToCsv(table)).toBe("Steps\n3. Install [ ]Verify 5. Run Check");
+    expect(serializeTableElementForChat(table).text).toContain("3. Install [ ]Verify 5. Run Check");
+    expect(serializeTableElementToHtml(table)).toContain(
+      ">3. Install<br>[ ]Verify<br>5. Run<br>Check</td>",
     );
   });
 });

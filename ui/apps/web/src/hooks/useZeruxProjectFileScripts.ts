@@ -1,9 +1,9 @@
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import {
   ZERUX_PROJECT_FILE_NAME,
-  type EnvironmentId,
   type ZeruxProjectFile,
   type ZeruxProjectFileScript,
-} from "@zerux/contracts";
+} from "@zerux/contracts/zeruxProjectFile";
 import { parseZeruxProjectFile } from "@zerux/shared/zeruxProjectFile";
 
 import { useProjectFileQuery } from "~/components/files/projectFilesQueryState";
@@ -21,7 +21,12 @@ export function useZeruxProjectFileState(
   environmentId: EnvironmentId,
   cwd: string | null,
 ): ZeruxProjectFileState {
-  const query = useProjectFileQuery(environmentId, cwd ?? "", ZERUX_PROJECT_FILE_NAME, cwd !== null);
+  const query = useProjectFileQuery(
+    environmentId,
+    cwd ?? "",
+    ZERUX_PROJECT_FILE_NAME,
+    cwd !== null,
+  );
   const contents = query.data && !query.data.truncated ? query.data.contents : null;
   const isPending = query.isPending;
   const refresh = query.refresh;

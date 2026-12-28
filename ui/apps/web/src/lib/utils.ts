@@ -1,4 +1,4 @@
-import { MessageId, ProjectId, ThreadId } from "@zerux/contracts";
+import { MessageId, ProjectId, ThreadId } from "@zerux/contracts/baseSchemas";
 import { isMacPlatform } from "@zerux/shared/keybindings";
 import { normalizeSearchText } from "@zerux/shared/searchRanking";
 import { type CxOptions, cx } from "class-variance-authority";

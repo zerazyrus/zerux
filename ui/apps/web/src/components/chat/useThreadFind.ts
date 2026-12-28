@@ -1,9 +1,7 @@
 import type { InlineSkill } from "@zerux/shared/inlineSkills";
-import type {
-  OrchestrationV2SearchThreadResult,
-  ProviderInstanceId,
-  ScopedThreadRef,
-} from "@zerux/contracts";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
+import type { OrchestrationV2SearchThreadResult } from "@zerux/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@zerux/contracts/providerInstance";
 import { scopedThreadKey } from "@zerux/client-runtime/environment";
 import { noneSelectedLabel } from "@zerux/client-runtime/work-log/user-input";
 import { useMessages } from "gt-react";

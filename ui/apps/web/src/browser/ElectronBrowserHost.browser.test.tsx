@@ -1,12 +1,8 @@
 import { scopeThreadRef } from "@zerux/client-runtime/environment";
-import {
-  DEFAULT_CLIENT_SETTINGS,
-  EnvironmentId,
-  ThreadId,
-  type ClientSettings,
-  type DesktopPreviewBridge,
-  type PreviewSessionSnapshot,
-} from "@zerux/contracts";
+import { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
+import type { DesktopPreviewBridge } from "@zerux/contracts/ipc";
+import type { PreviewSessionSnapshot } from "@zerux/contracts/preview";
+import { DEFAULT_CLIENT_SETTINGS, type ClientSettings } from "@zerux/contracts/settings";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { act, fakeTimers, render } from "../../test/render";

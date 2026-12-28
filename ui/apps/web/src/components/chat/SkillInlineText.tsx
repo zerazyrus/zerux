@@ -3,7 +3,8 @@ import {
   providerSkillHasFile,
   type ProviderMentionSkill,
 } from "@zerux/client-runtime/providerSkills";
-import type { EnvironmentId, ScopedThreadRef } from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
 import { formatProviderSkillDisplayName } from "@zerux/shared/inlineSkills";
 import { T, useGT } from "gt-react";
 import { Children, cloneElement, isValidElement, type ReactNode } from "react";

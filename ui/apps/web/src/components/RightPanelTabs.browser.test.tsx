@@ -1,10 +1,9 @@
 import "~/index.css";
 
-import { EnvironmentId, ThreadId } from "@zerux/contracts";
+import { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
 import { DEFAULT_RESOLVED_KEYBINDINGS } from "@zerux/shared/keybindings";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
-
 import { InputGroup, InputGroupAddon, InputGroupInput } from "~/components/ui/input-group";
 import type { RightPanelSurface } from "~/rightPanelStore";
 import { act, render } from "../../test/render";

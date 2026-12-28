@@ -4,24 +4,20 @@ import {
   scopeThreadRef,
   scopedThreadKey,
 } from "@zerux/client-runtime/environment";
-import {
-  type EnvironmentId,
-  type PreviewEvent,
-  type PreviewListResult,
-  type ScopedThreadRef,
-  ThreadId,
-} from "@zerux/contracts";
+import { type EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
+import type { PreviewEvent, PreviewListResult } from "@zerux/contracts/preview";
 import * as Schema from "effect/Schema";
-import { AsyncResult, Atom } from "effect/reactivity";
-
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import {
   applyPreviewServerEvent,
   previewStateAtom,
   readThreadPreviewState,
   reconcilePreviewServerSessions,
 } from "~/previewStateStore";
-import { hasDesktop } from "~/env";
 import { previewEnvironment } from "~/state/preview";
+import { hasDesktop } from "~/env";
 
 class PreviewSessionThreadKeyParseError extends Schema.TaggedError<PreviewSessionThreadKeyParseError>()(
   "PreviewSessionThreadKeyParseError",

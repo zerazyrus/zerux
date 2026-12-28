@@ -1,4 +1,4 @@
-import type { ContextMenuItem } from "@zerux/contracts";
+import type { ContextMenuItem } from "@zerux/contracts/ipc";
 import { type M, getMessages, msg } from "gt-react";
 
 type ExternalLinkContextMenuAction = "open-in-preview" | "open-external" | "copy-link";
@@ -81,10 +81,7 @@ export async function showExternalLinkContextMenu({
   const m = await getMessages();
   let action: ExternalLinkContextMenuAction | null;
   try {
-    action = await showContextMenu(
-      externalLinkContextMenuItems(canOpenInPreview, m),
-      position,
-    );
+    action = await showContextMenu(externalLinkContextMenuItems(canOpenInPreview, m), position);
   } catch (cause) {
     reportFailure("show-link-context-menu", cause);
     return;

@@ -1,11 +1,8 @@
 import { availableScratchWorkspaceRoot } from "@zerux/client-runtime/operations/projects";
 import { isScratchProject } from "@zerux/client-runtime/state/projects";
 import type { EnvironmentProject } from "@zerux/client-runtime/state/shell";
-import {
-  type EnvironmentId,
-  type ProjectId,
-  resolveEnvironmentMachineKind,
-} from "@zerux/contracts";
+import type { EnvironmentId, ProjectId } from "@zerux/contracts/baseSchemas";
+import { resolveEnvironmentMachineKind } from "@zerux/contracts/server";
 
 import type { EnvironmentOption } from "../components/BranchToolbar.logic";
 import {

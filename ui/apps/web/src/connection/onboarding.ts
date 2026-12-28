@@ -4,7 +4,6 @@ import {
   createRuntimeCommand,
 } from "@zerux/client-runtime/state/runtime";
 import * as Effect from "effect/Effect";
-
 import { connectionAtomRuntime } from "./runtime";
 
 export const connectPairing = createRuntimeCommand(connectionAtomRuntime, {

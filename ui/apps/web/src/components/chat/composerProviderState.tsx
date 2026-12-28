@@ -1,13 +1,9 @@
 import { type M, mSource } from "gt-react";
-import {
-  type ModelCapabilities,
-  type ModelSelection,
-  type ProviderDriverKind,
-  type ProviderInstanceId,
-  type ProviderOptionSelection,
-  type ScopedThreadRef,
-  type ServerProviderModel,
-} from "@zerux/contracts";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
+import type { ModelCapabilities, ProviderOptionSelection } from "@zerux/contracts/model";
+import type { ModelSelection } from "@zerux/contracts/modelSelection";
+import type { ProviderDriverKind, ProviderInstanceId } from "@zerux/contracts/providerInstance";
+import type { ServerProviderModel } from "@zerux/contracts/server";
 import {
   buildExplicitProviderOptionSelectionsFromDescriptors,
   getProviderOptionCurrentValue,

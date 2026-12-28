@@ -1,6 +1,5 @@
 import { thrownErrorMessage } from "@zerux/client-runtime/errors";
-
-import type { ScopedThreadRef } from "@zerux/contracts";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
 import { previewPdfAssetUrl } from "@zerux/shared/preview";
 import { useEnvironmentHttpBaseUrl } from "~/state/environments";
 import { PanelRightIcon, PictureInPicture2, XIcon } from "lucide-react";
@@ -13,7 +12,6 @@ import {
   useState,
 } from "react";
 import { useMessages, T, useGT } from "gt-react";
-
 import { useChatCanvas } from "../chat/ChatCanvasContext";
 import { BrowserSurfaceSlot } from "~/browser/BrowserSurfaceSlot";
 import {
@@ -35,7 +33,6 @@ import { toastManager } from "~/components/ui/toast";
 import { cn } from "~/lib/utils";
 import { useOwnerWindow } from "~/lib/ownerWindow";
 import {
-  type PreviewMiniPlayerSize,
   type PreviewMiniPlayerState,
   browserMiniPlayerSource,
   previewMiniPlayerSourceKey,
@@ -44,7 +41,6 @@ import {
 } from "~/previewMiniPlayerStore";
 import { whenPreviewTabKnown } from "~/previewStateStore";
 import { useRightPanelStore } from "~/rightPanelStore";
-
 import { previewBridge } from "./previewBridge";
 import { PreviewUnreachable } from "./PreviewUnreachable";
 import { showPreviewPopup } from "./showPreviewPopup";
@@ -57,10 +53,12 @@ import {
   PREVIEW_MINI_PLAYER_CORNER_RADIUS,
   PREVIEW_MINI_PLAYER_WEBVIEW_Z_INDEX,
   type PreviewMiniPlayerFrame,
+  type PreviewMiniPlayerSourceSize,
 } from "./previewMiniPlayerLayout";
 import {
   streamedSourceKey,
   useBrowserMiniPlayerSource,
+  useControlBarHeight,
   useHeldSourceSize,
   useStreamedSourceSize,
 } from "./threadPreviewMiniPlayerState";
@@ -216,6 +214,7 @@ function BrowserMiniPlayer({
                   true,
                 )
               }
+              onControlBarHeight={(height) => useControlBarHeight.setState(height, true)}
               onPopup={(popupTabId) =>
                 foreign
                   ? whenPreviewTabKnown(threadRef, popupTabId, () =>
@@ -273,7 +272,7 @@ function MiniPlayerShell({
 }: {
   readonly threadRef: ScopedThreadRef;
   readonly miniPlayer: PreviewMiniPlayerState;
-  readonly sourceSize: PreviewMiniPlayerSize;
+  readonly sourceSize: PreviewMiniPlayerSourceSize;
   readonly label: string;
   /** Absent for another thread's browser, which the host's panel cannot hold. */
   readonly onOpenInPanel: (() => void) | undefined;

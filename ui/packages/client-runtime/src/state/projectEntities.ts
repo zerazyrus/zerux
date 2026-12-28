@@ -1,12 +1,9 @@
-import type {
-  EnvironmentId,
-  OrchestrationProjectShell,
-  OrchestrationV2ShellSnapshot,
-  ProjectId,
-  ScopedProjectRef,
-  ServerConfig,
-} from "@zerux/contracts";
-import { Atom } from "effect/reactivity";
+import type { EnvironmentId, ProjectId } from "@zerux/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@zerux/contracts/environment";
+import type { OrchestrationProjectShell } from "@zerux/contracts/orchestrationProject";
+import type { OrchestrationV2ShellSnapshot } from "@zerux/contracts/orchestrationV2";
+import type { ServerConfig } from "@zerux/contracts/server";
+import * as Atom from "effect/reactivity/Atom";
 
 import type { EnvironmentProject } from "./models.ts";
 import { scopeProject } from "./models.ts";

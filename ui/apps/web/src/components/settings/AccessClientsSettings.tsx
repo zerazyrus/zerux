@@ -1,4 +1,5 @@
-import type { AuthPairingCredentialResult, AuthPairingLink, EnvironmentId } from "@zerux/contracts";
+import type { AuthPairingCredentialResult, AuthPairingLink } from "@zerux/contracts/auth";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import * as DateTime from "effect/DateTime";
 import { T, useGT, useMessages } from "gt-react";
 import {
@@ -14,7 +15,6 @@ import {
   TabletIcon,
 } from "lucide-react";
 import { type CSSProperties, useId, useState } from "react";
-
 import { useCopyToClipboard } from "~/hooks/useCopyToClipboard";
 import { useNowMinute } from "~/hooks/useNowMinute";
 import { useNowSecond } from "~/hooks/useNowSecond";

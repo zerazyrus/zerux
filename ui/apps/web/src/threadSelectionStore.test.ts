@@ -1,4 +1,4 @@
-import { ThreadId } from "@zerux/contracts";
+import { ThreadId } from "@zerux/contracts/baseSchemas";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 
 import { useThreadSelectionStore } from "./threadSelectionStore";

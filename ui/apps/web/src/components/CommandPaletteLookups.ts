@@ -1,11 +1,9 @@
 import { useAtomValue } from "@effect/atom-react";
-import {
-  type ClientSettings,
-  type EnvironmentId,
-  type EnvironmentMachineKind,
-  resolveEnvironmentMachineKind,
-} from "@zerux/contracts";
-import { Atom } from "effect/reactivity";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@zerux/contracts/environment";
+import { resolveEnvironmentMachineKind } from "@zerux/contracts/server";
+import type { ClientSettings } from "@zerux/contracts/settings";
+import * as Atom from "effect/reactivity/Atom";
 import { useGT, useMessages } from "gt-react";
 
 import { isDesktopLocalConnectionTarget } from "../connection/desktopLocal";

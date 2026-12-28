@@ -5,7 +5,7 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@zerux/client-runtime/state/runtime";
-import type { EnvironmentId } from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import { useAtomValue } from "@effect/atom-react";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
@@ -13,9 +13,7 @@ import { AsyncResult, Atom } from "effect/reactivity";
 import * as Schema from "effect/Schema";
 import { useEffect, useRef, useState } from "react";
 import { useMessages, getMessages, msg, plural, part } from "gt-react";
-
 import { readLocalStorageValue, writeLocalStorageValue } from "../hooks/useLocalStorage";
-
 import { authEnvironment } from "../state/auth";
 import { environmentAtomList, environmentIdsKey } from "../state/environmentAtomList";
 import { environmentPresentations } from "../state/presentation";

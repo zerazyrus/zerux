@@ -1,6 +1,10 @@
 import { type M, msg, useGT, useMessages } from "gt-react";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
-import { errorDisplayMessage, thrownErrorMessage } from "@zerux/client-runtime/errors";
+import {
+  errorDisplayMessage,
+  gitCommandErrorDetail,
+  thrownErrorMessage,
+} from "@zerux/client-runtime/errors";
 import type { EnvironmentServerConfig } from "@zerux/client-runtime/connection";
 import type { EnvironmentThreadShell } from "@zerux/client-runtime/state/shell";
 import { threadRuntimeCanArchive } from "@zerux/client-runtime/state/models";
@@ -19,16 +23,11 @@ import {
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { useDeadlinePassed, useNowAfter } from "../../hooks/useDeadline";
 import type { usePendingThreadRequests } from "./usePendingThreadRequests";
-import {
-  AuthOrchestrationOperateScope,
-  AuthSourceControlWriteScope,
-  type EnvironmentId,
-  type ProviderDriverKind,
-  type ScopedThreadRef,
-  type ThreadId,
-  ProviderInteractionMode,
-  RuntimeMode,
-} from "@zerux/contracts";
+import { AuthOrchestrationOperateScope, AuthSourceControlWriteScope } from "@zerux/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
+import type { ProviderDriverKind } from "@zerux/contracts/providerInstance";
+import { ProviderInteractionMode, RuntimeMode } from "@zerux/contracts/providerPolicy";
 import { effectiveSnoozed, threadWokeAt } from "@zerux/client-runtime/state/thread-settled";
 import {
   BACKGROUND_WORK_STOP_RETRY_AFTER_MS,
@@ -88,7 +87,7 @@ import {
 import { useForceStopThread } from "./useForceStopThread";
 import { useAtomValue } from "@effect/atom-react";
 import type { RunStopPresentation } from "@zerux/client-runtime/state/thread-execution";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { environmentThreadDetails } from "../../state/threads";
 import { type SideThreadOpenIntent, sideThreadKindOf } from "@zerux/client-runtime/side-thread";
 import { openSideThread, resolveThreadOpenRoute } from "../../lib/sideChatPane";
@@ -96,7 +95,11 @@ import type { useLocalDispatchState } from "./useLocalDispatchState";
 const RELATED_THREAD_SHELL_WAIT_MS = 1_000;
 
 function actionErrorMessage(error: unknown, m: M): string {
-  return errorDisplayMessage(error, m) ?? chatActionErrorMessage(error, m);
+  return (
+    gitCommandErrorDetail(error) ??
+    errorDisplayMessage(error, m) ??
+    chatActionErrorMessage(error, m)
+  );
 }
 const NO_RUN_STOP_ATOM = Atom.make<RunStopPresentation | null>(null).pipe(
   Atom.withLabel("web-thread-run-stop:empty"),
@@ -492,7 +495,6 @@ export function useThreadLifecycle(input: ThreadLifecycleInput) {
   };
   const handleStopBackgroundWorkStable = useStableCallback(handleStopBackgroundWork);
   const openRelatedThreadGenerationRef = useRef(0);
-  // A task delegated to a linked environment opens there; the default is this thread's own.
   // `intent` comes from the rows that open a subagent, and says the thread is one.
   const onOpenRelatedThread = async (
     threadId: ThreadId,
@@ -501,6 +503,11 @@ export function useThreadLifecycle(input: ThreadLifecycleInput) {
   ) => {
     const generation = ++openRelatedThreadGenerationRef.current;
     const threadRef = scopeThreadRef(threadEnvironmentId, threadId);
+    const location = router.latestLocation;
+    const superseded = () =>
+      generation !== openRelatedThreadGenerationRef.current ||
+      currentRouteThreadKeyRef.current !== routeThreadKey ||
+      router.latestLocation !== location;
     const isEnvironmentLive = () =>
       appAtomRegistry.get(environmentShell.stateValueAtom(threadEnvironmentId)).status === "live";
     // The shell can leave idle subagent children out, so absence is not deletion there: the
@@ -510,18 +517,13 @@ export function useThreadLifecycle(input: ThreadLifecycleInput) {
         ?.shellThreadFamilies === true;
     // A just-launched child can reach this timeline before its shell syncs.
     if (!shellOmitsChildren && isEnvironmentLive() && readThreadShell(threadRef) === null) {
-      const location = router.latestLocation;
       await waitForThreadShell(threadRef, RELATED_THREAD_SHELL_WAIT_MS);
-      if (
-        generation !== openRelatedThreadGenerationRef.current ||
-        currentRouteThreadKeyRef.current !== routeThreadKey ||
-        router.latestLocation !== location
-      ) {
-        return;
-      }
+      if (superseded()) return;
     }
     const shell = readThreadShell(threadRef);
-    if (shell === null ? !shellOmitsChildren && isEnvironmentLive() : shell.deletedAt != null) {
+    const missing =
+      shell === null ? !shellOmitsChildren && isEnvironmentLive() : shell.deletedAt != null;
+    if (missing) {
       toastManager.add({
         type: "info",
         title: messages(msg("This thread is no longer available")),

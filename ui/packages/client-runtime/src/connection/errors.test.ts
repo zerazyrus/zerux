@@ -1,4 +1,4 @@
-import { EnvironmentAuthInvalidError } from "@zerux/contracts";
+import { EnvironmentAuthInvalidError } from "@zerux/contracts/environmentHttp";
 import { RelayEnvironmentConnectNotAuthorizedError } from "@zerux/contracts/relay";
 import { describe, expect, it } from "@effect/vitest";
 

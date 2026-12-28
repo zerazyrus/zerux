@@ -7,14 +7,14 @@ import {
   resolveReviewCommentSectionTitle,
 } from "@zerux/shared/reviewCommentFormat";
 import { ReadOnlySourcePreview } from "./files/AttachmentFilePreview";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { ChatAttachment } from "@zerux/contracts/chatAttachment";
 import type {
-  ChatAttachment,
   ComposerContextId,
   EnvironmentContextRecord,
-  EnvironmentId,
-  PreviewAnnotationPayload,
   ThreadContextRecord,
-} from "@zerux/contracts";
+} from "@zerux/contracts/composerContext";
+import type { PreviewAnnotationPayload } from "@zerux/contracts/ipc";
 import { formatAttachmentSize } from "@zerux/client-runtime/state/attachments";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
 import { videoMimeType } from "@zerux/shared/video";
@@ -23,9 +23,11 @@ import { createContext, type ReactElement, type ReactNode, use } from "react";
 import { msg, T, useGT, useMessages, plural, part } from "gt-react";
 import type { MessageResolver } from "../i18n/messages";
 import { ComposerContextActionsContext } from "./composerContextActions";
-
-import type { ComposerFileAttachment, ComposerImageAttachment } from "~/composerDraftStore";
-import { composerFileNeedsReattach } from "~/composerDraftStore";
+import {
+  type ComposerFileAttachment,
+  type ComposerImageAttachment,
+  composerFileNeedsReattach,
+} from "~/composerDraftStore";
 import {
   attachmentUploadFailureText,
   type AttachmentUploadState,
@@ -413,7 +415,9 @@ function ComposerReviewCommentDetails({ comment }: { comment: ReviewCommentConte
   return (
     <div className="space-y-2 overflow-hidden rounded-lg border border-border/70 bg-background/70 p-3">
       <div className="space-y-1">
-        <div className="truncate text-xs font-medium text-foreground">{comment.filePath}</div>
+        <div dir="ltr" className="truncate text-xs font-medium text-foreground">
+          {comment.filePath}
+        </div>
         <div className="text-secondary-label text-2xs">
           {reviewCommentSectionText(sectionTitle, messages)} ·{" "}
           {reviewCommentRangeText(comment.rangeLabel, messages)}

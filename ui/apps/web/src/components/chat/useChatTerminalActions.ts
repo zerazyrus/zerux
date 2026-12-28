@@ -1,24 +1,17 @@
 import { useMessages, msg } from "gt-react";
 import { thrownErrorMessage } from "@zerux/client-runtime/errors";
 
-import type {
-  EnvironmentProject,
-  EnvironmentThreadShell,
-} from "@zerux/client-runtime/state/shell";
+import type { EnvironmentProject, EnvironmentThreadShell } from "@zerux/client-runtime/state/shell";
 import type { Dispatch } from "react";
 import type { ComposerHandleRef } from "../../composerHandleContext";
 import type { selectThreadTerminalUiState } from "../../terminalUiStateStore";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { useThreadTerminalActions } from "../terminal/useThreadTerminalActions";
 import { getTerminalLabel } from "@zerux/shared/terminalLabelsCopy";
-import {
-  AuthTerminalReadScope,
-  AuthTerminalOperateScope,
-  type EnvironmentId,
-  type ProjectScript,
-  type ScopedThreadRef,
-  type ThreadId,
-} from "@zerux/contracts";
+import { AuthTerminalReadScope, AuthTerminalOperateScope } from "@zerux/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
+import type { ProjectScript } from "@zerux/contracts/project";
 import { projectScriptTerminalInput } from "@zerux/shared/projectScripts";
 import { type SetStateAction } from "react";
 import {
@@ -29,6 +22,7 @@ import { MAX_TERMINALS_PER_GROUP } from "../../types";
 import {
   selectThreadRightPanelState,
   type RightPanelSurface,
+  startPanelOpen,
   useRightPanelStore,
 } from "../../rightPanelStore";
 import { openUrlInPreview } from "../../browser/openFileInPreview";
@@ -255,6 +249,7 @@ export function useChatTerminalActions(input: ChatTerminalActionsInput) {
       return;
     }
 
+    const openPanel = startPanelOpen();
     const launched = terminalActions.launchTerminal({
       // The drawer opens with the target already placed: opening it empty would claim
       // DEFAULT_THREAD_TERMINAL_ID, which a right-panel terminal may already own.
@@ -306,6 +301,7 @@ export function useChatTerminalActions(input: ChatTerminalActionsInput) {
         threadRef: activeThreadRef,
         url: resolveDiscoveredServerUrl(activeThreadRef.environmentId, script.previewUrl),
         openPreview,
+        openPanel,
       });
       if (previewResult._tag === "Failure" && !isAtomCommandInterrupted(previewResult)) {
         const error = squashAtomCommandFailure(previewResult);

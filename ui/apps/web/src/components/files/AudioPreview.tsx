@@ -2,7 +2,6 @@ import { LoaderCircleIcon, PauseIcon, PlayIcon, TriangleAlertIcon } from "lucide
 import { useGT } from "gt-react";
 import { createContext, useContext, useRef, useState } from "react";
 import { audioMimeTypeFromExtension } from "@zerux/shared/mediaPreview";
-
 import { useStableCallback } from "~/hooks/useStableCallback";
 import { ContextChip, ContextChipAction, ContextChipLabel } from "../ContextChip";
 import { middleTruncateAttachmentName } from "../composerInlineChip";
@@ -76,7 +75,10 @@ function StandardAudioPreview(props: AudioPreviewProps) {
         onLoadedMetadata={() => {
           if (revision !== null && loadedSource === null) setLoadedSource({ src, revision });
         }}
-        onPlay={() => setPlaying(true)}
+        onPlay={(event) => {
+          pauseOtherAudio(event.currentTarget);
+          setPlaying(true);
+        }}
         onPause={() => setPlaying(false)}
         onEnded={() => setPlaying(false)}
         onError={() => {
@@ -89,11 +91,20 @@ function StandardAudioPreview(props: AudioPreviewProps) {
   );
 }
 
+let playingAudio: HTMLAudioElement | null = null;
+
+// A module variable, not a document listener: a popped-out thread plays in its own document.
+function pauseOtherAudio(audio: HTMLAudioElement) {
+  if (playingAudio !== audio) playingAudio?.pause();
+  playingAudio = audio;
+}
+
 // Removing an audio element pauses it but leaves its download open.
 // React can reattach the ref in the same commit, so check once the commit has finished.
 function cancelDetachedAudio(audio: HTMLAudioElement) {
   queueMicrotask(() => {
     if (audio.isConnected) return;
+    if (playingAudio === audio) playingAudio = null;
     audio.removeAttribute("src");
     audio.load();
   });
@@ -162,7 +173,10 @@ function AudioChip(props: AudioPreviewProps) {
           setDuration(Number.isFinite(value) ? value : 0);
         }}
         onTimeUpdate={(event) => setElapsed(event.currentTarget.currentTime)}
-        onPlay={() => setPlayingSrc(src)}
+        onPlay={(event) => {
+          pauseOtherAudio(event.currentTarget);
+          setPlayingSrc(src);
+        }}
         onPause={() => setPlayingSrc(null)}
         onEnded={() => setPlayingSrc(null)}
         onError={() => {
@@ -216,6 +230,7 @@ function AudioChip(props: AudioPreviewProps) {
         {open ? (
           <button
             type="button"
+            dir="ltr"
             className="block max-w-full cursor-pointer truncate rounded-sm text-left focus-visible:outline-2 focus-visible:outline-foreground"
             onClick={open}
             aria-label={

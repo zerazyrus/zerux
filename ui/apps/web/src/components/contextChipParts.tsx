@@ -1,7 +1,6 @@
 import { useGT } from "gt-react";
 import { CircleDashedIcon, FilmIcon, ImageIcon, PaperclipIcon, RefreshCwIcon } from "lucide-react";
-import { type ComponentProps, type CSSProperties, type ReactNode } from "react";
-
+import type { ComponentProps, CSSProperties, ReactNode } from "react";
 import { middleTruncateAttachmentName } from "./composerInlineChip";
 import { ContextChip, ContextChipLabel, type ContextChipKind } from "./ContextChip";
 import { Popover, PopoverPopup, PopoverTitle, PopoverTrigger } from "./ui/popover";

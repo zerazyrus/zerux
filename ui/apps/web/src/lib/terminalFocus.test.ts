@@ -1,5 +1,5 @@
 import { scopeThreadRef } from "@zerux/client-runtime/environment";
-import { EnvironmentId, ThreadId } from "@zerux/contracts";
+import { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { selectThreadRightPanelState, useRightPanelStore } from "../rightPanelStore";

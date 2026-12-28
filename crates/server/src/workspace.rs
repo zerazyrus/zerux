@@ -10,6 +10,7 @@ use std::process::Stdio;
 
 use serde::Deserialize;
 use serde_json::{Value, json};
+use sha2::{Digest, Sha256};
 
 use crate::paths::{self, expand_home, resolve};
 use crate::process::command;
@@ -46,6 +47,8 @@ pub struct WriteInput {
     pub cwd: String,
     pub relative_path: String,
     pub contents: String,
+    /// The `revision` of each text this write may replace; any when absent.
+    pub if_revisions: Option<Vec<String>>,
 }
 
 #[derive(Deserialize)]
@@ -512,6 +515,12 @@ pub fn real_roots(roots: impl IntoIterator<Item = String>) -> Vec<PathBuf> {
     roots.into_iter().map(|root| dunce::canonicalize(&root).unwrap_or_else(|_| PathBuf::from(root))).filter(|root| root.parent().is_some()).collect()
 }
 
+/// The name the UI gives a file's text (`fileContentRevision`): its UTF-16 length and SHA-256.
+fn revision(text: &str) -> String {
+    let hash: String = Sha256::digest(text.as_bytes()).iter().map(|byte| format!("{byte:02x}")).collect();
+    format!("{}:{hash}", text.encode_utf16().count())
+}
+
 /// `projects.writeFile`: writes inside a known project folder only, never through a link out
 /// of it nor into a git folder; keeps a UTF-8 BOM the file had.
 pub fn write_file(input: &WriteInput, server_cwd: &Path, known: &[PathBuf]) -> Result<Value, Value> {
@@ -542,6 +551,13 @@ pub fn write_file(input: &WriteInput, server_cwd: &Path, known: &[PathBuf]) -> R
     // The path as named is checked too: a `.git/config` link resolves away its `.git`.
     if !real.starts_with(&real_root) || in_git_folder(&real) || in_git_folder(&named) {
         return Err(fail(FileFailure { resolved_root: Some(real_root), ..FileFailure::at("resolved_path_outside_root", &real) }));
+    }
+    if let Some(allowed) = &input.if_revisions {
+        let replaces = |text: &str| text == input.contents || allowed.contains(&revision(text));
+        // A deleted file, or one that is no longer text, changed too.
+        if !fs::read_to_string(&real).is_ok_and(|text| replaces(text.strip_prefix(BOM).unwrap_or(&text))) {
+            return Err(fail(FileFailure::at("changed_on_disk", &real)));
+        }
     }
     let had_bom = !input.contents.starts_with(BOM)
         && File::open(&real).and_then(|file| {
@@ -650,11 +666,31 @@ mod tests {
     }
 
     #[test]
+    fn a_write_replaces_only_the_text_it_names() {
+        let (_dir, root) = project();
+        let known = real_roots([paths::text(&root)]);
+        fs::write(root.join("a.txt"), "\u{feff}é😀").unwrap();
+        let write = |contents: &str, allowed: &[&str]| {
+            let if_revisions = Some(allowed.iter().map(|text| revision(text)).collect());
+            write_file(&WriteInput { cwd: paths::text(&root), relative_path: "a.txt".into(), contents: contents.into(), if_revisions }, &root, &known)
+        };
+        assert_eq!(revision("é😀").split_once(':').unwrap().0, "3");
+        assert_eq!(write("mine", &["older"]).unwrap_err()["failure"], "changed_on_disk");
+        assert_eq!(fs::read_to_string(root.join("a.txt")).unwrap(), "\u{feff}é😀");
+        write("mine", &["é😀"]).unwrap();
+        write("mine", &[]).unwrap();
+        assert_eq!(fs::read_to_string(root.join("a.txt")).unwrap(), "\u{feff}mine");
+        fs::remove_file(root.join("a.txt")).unwrap();
+        assert_eq!(write("mine", &["mine"]).unwrap_err()["failure"], "changed_on_disk");
+        assert!(!root.join("a.txt").exists());
+    }
+
+    #[test]
     fn writes_inside_known_projects_only() {
         let (_dir, root) = project();
         let known = real_roots([paths::text(&root)]);
         let write = |path: &str, contents: &str| {
-            write_file(&WriteInput { cwd: paths::text(&root), relative_path: path.into(), contents: contents.into() }, &root, &known)
+            write_file(&WriteInput { cwd: paths::text(&root), relative_path: path.into(), contents: contents.into(), if_revisions: None }, &root, &known)
         };
         assert_eq!(write("new/dir/x.txt", "hi").unwrap(), json!({ "relativePath": "new/dir/x.txt" }));
         assert_eq!(fs::read_to_string(root.join("new/dir/x.txt")).unwrap(), "hi");
@@ -666,7 +702,7 @@ mod tests {
         crate::os::symlink(other.path(), &root.join("out")).unwrap();
         assert_eq!(write("out/x.txt", "x").unwrap_err()["failure"], "resolved_path_outside_root");
         assert_eq!(write("../x.txt", "x").unwrap_err()["failure"], "workspace_path_outside_root");
-        let unknown = write_file(&WriteInput { cwd: paths::text(other.path()), relative_path: "x".into(), contents: String::new() }, &root, &known);
+        let unknown = write_file(&WriteInput { cwd: paths::text(other.path()), relative_path: "x".into(), contents: String::new(), if_revisions: None }, &root, &known);
         assert_eq!(unknown.unwrap_err()["failure"], "workspace_path_outside_root");
     }
 }

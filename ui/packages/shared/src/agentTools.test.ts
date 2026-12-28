@@ -1,12 +1,11 @@
+import type { McpServerConfig } from "@zerux/contracts/agentTools";
+import { AuthProvidersManageScope, AuthSettingsWriteScope } from "@zerux/contracts/auth";
+import { ProjectId } from "@zerux/contracts/baseSchemas";
 import {
-  AuthProvidersManageScope,
-  AuthSettingsWriteScope,
   DEFAULT_SERVER_SETTINGS,
-  ProjectId,
   requiredScopesForServerSettingsPatch,
   ServerSettings,
-  type McpServerConfig,
-} from "@zerux/contracts";
+} from "@zerux/contracts/settings";
 import { describe, expect, it } from "vite-plus/test";
 
 import { applyThreadToolOverrides } from "./agentTools.ts";

@@ -1,11 +1,11 @@
 import {
   type ComposerContextId,
-  ComposerContextRecord,
   type ElementContextRecord,
   type PreviewAnnotationContextRecord,
-  ReviewCommentContextRecord,
   type TerminalContextRecord,
-} from "@zerux/contracts";
+  ComposerContextRecord,
+  ReviewCommentContextRecord,
+} from "@zerux/contracts/composerContext";
 import * as Schema from "effect/Schema";
 
 import {

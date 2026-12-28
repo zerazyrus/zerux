@@ -1,8 +1,5 @@
-import {
-  PROJECT_TRACKED_FOLDERS_MAX,
-  type ProjectTrackedFolder,
-  type WorkspaceScannedFolder,
-} from "@zerux/contracts";
+import { PROJECT_TRACKED_FOLDERS_MAX, type ProjectTrackedFolder } from "@zerux/contracts/project";
+import type { WorkspaceScannedFolder } from "@zerux/contracts/workspaceFolders";
 
 /**
  * Folders a project's `.code-workspace` file lists that the project does not cover yet. The

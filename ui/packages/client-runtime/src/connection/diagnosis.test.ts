@@ -1,4 +1,8 @@
-import { EnvironmentAuthInvalidError, EnvironmentScopeRequiredError } from "@zerux/contracts";
+import { EnvironmentScopeRequiredError } from "@zerux/contracts/environmentConnectHttp";
+import {
+  EnvironmentAuthInvalidError,
+  EnvironmentInternalError,
+} from "@zerux/contracts/environmentHttp";
 import {
   RelayEnvironmentEndpointUnavailableError,
   type RelayProtectedError,
@@ -65,6 +69,20 @@ describe("presentConnectionDiagnosis", () => {
       "tunnel:ok",
       "server:failed",
     ]);
+  });
+
+  it("says the host returned an error when it answered with an internal error", () => {
+    const failure = mapRemoteDpopEnvironmentError(
+      new EnvironmentInternalError({
+        code: "internal_error",
+        reason: "internal_error",
+        traceId: "trace-500",
+      }),
+      "direct",
+    );
+    const diagnosis = diagnose(backoff(failure), "direct");
+    expect(diagnosis?.headline).toBe("Zerux on Mac mini returned an error");
+    expect(diagnosis?.facts).toContainEqual(["HTTP status", "500"]);
   });
 
   it("stops at Zerux Connect when this device cannot reach the relay", () => {
@@ -184,7 +202,9 @@ describe("presentConnectionDiagnosis", () => {
     expect(missingViaRelay?.headline).toBe(
       "Zerux on Mac mini did not receive this device's sign-in",
     );
-    expect(missingViaRelay?.steps.join(" ")).toContain("sign out of Zerux Connect and sign in again");
+    expect(missingViaRelay?.steps.join(" ")).toContain(
+      "sign out of Zerux Connect and sign in again",
+    );
     expect(missingViaRelay?.steps.join(" ")).not.toContain("pair");
 
     const proofRejected = diagnose(
@@ -201,9 +221,7 @@ describe("presentConnectionDiagnosis", () => {
       ),
       "direct",
     );
-    expect(proofRejected?.headline).toBe(
-      "Zerux on Mac mini rejected this device's sign-in proof",
-    );
+    expect(proofRejected?.headline).toBe("Zerux on Mac mini rejected this device's sign-in proof");
     expect(proofRejected?.steps.join(" ")).not.toContain("expired or was revoked");
     expect(proofRejected?.steps.join(" ")).toContain("pair this device again");
 

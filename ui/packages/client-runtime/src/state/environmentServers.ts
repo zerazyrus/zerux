@@ -1,18 +1,17 @@
+import { type EnvironmentId, TrimmedNonEmptyString } from "@zerux/contracts/baseSchemas";
+import { ProviderInstanceId } from "@zerux/contracts/providerInstance";
+import { WS_METHODS } from "@zerux/contracts/rpc";
 import {
-  type EnvironmentId,
   isProviderWorkspaceSnapshotPending,
-  ProviderInstanceId,
   type ServerConfig,
-  SERVER_SETTINGS_DEFAULTS_DIGEST,
   type ServerConfigStreamEvent,
   type ServerLifecycleLegacyThreadMigrationPayload,
   type ServerLifecycleReadyPayload,
   type ServerLifecycleWelcomePayload,
   type ServerSelfUpdateOutcome,
   type ServerProviderWorkspaceSnapshot,
-  TrimmedNonEmptyString,
-  WS_METHODS,
-} from "@zerux/contracts";
+} from "@zerux/contracts/server";
+import { SERVER_SETTINGS_DEFAULTS_DIGEST } from "@zerux/contracts/settings";
 import { KEYBINDINGS_DEFAULTS_DIGEST } from "@zerux/shared/keybindings";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";

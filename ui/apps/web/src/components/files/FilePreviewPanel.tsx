@@ -8,23 +8,24 @@ import {
   EyeIcon,
   QuoteIcon,
   Table2Icon,
+  FolderTree,
+  Globe2,
+  WrapTextIcon,
 } from "lucide-react";
 import { msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
 import { shortcutLabelForCommand } from "~/keybindings";
-import { type MessageResolver } from "~/i18n/messages";
+import type { MessageResolver } from "~/i18n/messages";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
 import { namedClipboardTarget, useCopyToClipboard } from "~/hooks/useCopyToClipboard";
+import { Button } from "~/components/ui/button";
 import { Spinner } from "~/components/ui/spinner";
-import {
-  type AssetResource,
-  AuthPreviewOperateScope,
-  type EditorId,
-  type EnvironmentId,
-  type ResolvedKeybindingsConfig,
-  type ScopedThreadRef,
-} from "@zerux/contracts";
+import type { AssetResource } from "@zerux/contracts/assets";
+import { AuthPreviewOperateScope, AuthFilesystemWriteScope } from "@zerux/contracts/auth";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { EditorId } from "@zerux/contracts/editor";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
+import type { ResolvedKeybindingsConfig } from "@zerux/contracts/keybindings";
 import { filePreviewDelimiter } from "@zerux/shared/delimitedPreview";
-import { AuthFilesystemWriteScope } from "@zerux/contracts";
 import {
   isWorkspaceAudioPreviewPath,
   isWorkspaceImagePreviewPath,
@@ -33,7 +34,7 @@ import {
   binaryPreviewKind,
 } from "@zerux/shared/filePreview";
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import {
   uniformLineEndings,
   VirtualizedFile,
@@ -57,7 +58,6 @@ import {
   squashAtomCommandFailure,
 } from "@zerux/client-runtime/state/runtime";
 import { mediaFileReference } from "@zerux/client-runtime/media-reference";
-import { FolderTree, Globe2, WrapTextIcon } from "lucide-react";
 import * as Schema from "effect/Schema";
 import {
   lazy,
@@ -68,13 +68,13 @@ import {
   useRef,
   useState,
   type ComponentProps,
-  type ReactNode,
   type RefObject,
 } from "react";
-
 import { isBrowserPreviewFile, openFileInPreview } from "~/browser/openFileInPreview";
-import { useAssetUrlRefresh, useAssetUrlState } from "~/assets/assetUrls";
+import { useAssetUrlRefresh } from "~/assets/assetUrls";
+import { useOpenAssetUrlState } from "~/assets/openAssetUrl";
 import { clientHostEnvironmentAtom } from "~/state/clientHostEnvironment";
+import { dismissChatOverlaysIn } from "~/components/chat/dismissChatOverlaysIn";
 import { OpenInPicker } from "~/components/chat/OpenInPicker";
 import { fileManagerActionForPath } from "~/components/chat/OpenInPicker.logic";
 import { MediaVideoPlayer } from "~/components/media/MediaVideoPlayer";
@@ -86,6 +86,7 @@ import { useStableCallback } from "~/hooks/useStableCallback";
 import { getLocalStorageItem, setLocalStorageItem, useLocalStorage } from "~/hooks/useLocalStorage";
 import { useDiffThemeName } from "~/lib/diffRendering";
 import { observeResize } from "~/lib/observeResize";
+import { useOwnerWindow } from "~/lib/ownerWindow";
 import { PREFERRED_HIGHLIGHTER } from "~/lib/syntaxHighlighting";
 import { cn } from "~/lib/utils";
 import { requestWorkspaceFocus } from "~/lib/workspaceFocus";
@@ -95,7 +96,11 @@ import { resolvePathLinkTarget } from "@zerux/shared/fileLinks";
 import { ScrollArea } from "~/components/ui/scroll-area";
 import { stackedThreadToast, toastManager } from "~/components/ui/toast";
 import { type DraftId, useComposerDraftStore } from "~/composerDraftStore";
-import { buildFileReviewComment, type ReviewCommentContext } from "~/reviewCommentContext";
+import {
+  buildFileReviewComment,
+  fileLineRange,
+  type ReviewCommentContext,
+} from "~/reviewCommentContext";
 import { assetEnvironment } from "~/state/assets";
 import { useFileDownload } from "./useFileDownload";
 import { usePreviewAvailable } from "~/browser/previewRuntime";
@@ -106,7 +111,6 @@ import { serverEnvironment } from "~/state/server";
 import { useEnvironmentScope } from "~/state/session";
 import { useAtomCommand } from "~/state/use-atom-command";
 import { useAtomQueryRunner } from "~/state/use-atom-query-runner";
-
 import type { AttachPreviewFile } from "../media/mediaContent";
 import { AttachmentFilePreview } from "./AttachmentFilePreview";
 import { AudioPreview, browserCanPlayAudio } from "./AudioPreview";
@@ -118,8 +122,8 @@ import { FileExplorerPane } from "./FileExplorerPane";
 import { FileBreadcrumbs } from "./FileBreadcrumbs";
 import { breadcrumbPathOf, retainedBreadcrumbTrail, trailChildOf } from "./filePath";
 import { ChunkedMarkdown } from "./ChunkedMarkdown";
+import { markdownPieces } from "./markdownPieces";
 import { createPositionMemory, PreviewPositionKey, previewPositionKey } from "./previewPosition";
-import { splitMarkdown } from "@zerux/shared/markdownChunks";
 import {
   type FileCommentAnnotationEntry,
   type FileCommentAnnotationGroup,
@@ -129,6 +133,7 @@ import {
   normalizeFileCommentRange,
   remapFileCommentAnnotations,
   promptFileCommentEntries,
+  restoreFileCommentAnnotations,
 } from "./fileCommentAnnotations";
 import { clearFileEditorNativeSelection, installFileEditorDismissal } from "./fileEditorDismissal";
 import {
@@ -154,16 +159,24 @@ import { countLineBreaks } from "./fullFileText";
 import { FULL_TEXT_MAX_BYTES } from "./largeTextProtocol";
 import { resolveCenteredFileLineScrollTop } from "./fileLineReveal";
 import { DiffCommentAnnotation } from "../diffs/DiffCommentAnnotation";
+import { useLongLineNotes } from "../diffs/StyledDiffCodeView";
 import { projectFileCacheKey } from "./fileContentRevision";
 import {
   filePreviewReadErrorMessage,
   isMarkdownPreviewFile,
+  RENDER_MARKDOWN_IN_DIALOG_STORAGE_KEY,
+  RENDER_MARKDOWN_STORAGE_KEY,
   resolveFilePreviewPath,
   shouldShowFileExplorer,
   workspaceAssetResource,
 } from "./filePreviewMode";
 import { setMarkdownTaskChecked } from "@zerux/shared/markdownTaskEdits";
-import { changeFileSaveSession, useFileSaveSession } from "./fileSaveSessions";
+import {
+  changeFileSaveSession,
+  dropFileDraft,
+  saveOverChangedFile,
+  useFileSaveSession,
+} from "./fileSaveSessions";
 import { revisionedQuery } from "@zerux/client-runtime/state/revisionedQuery";
 import {
   getOptimisticProjectFileQueryData,
@@ -183,12 +196,15 @@ interface FilePreviewPanelProps {
   attachment?: ChatFileAttachment;
   onAttachFile?: AttachPreviewFile | undefined;
   threadRef: ScopedThreadRef;
+  /** Shown over the chat to read one file: Markdown opens rendered and the explorer closed. */
+  dialog?: boolean;
   composerDraftTarget: ScopedThreadRef | DraftId;
   keybindings: ResolvedKeybindingsConfig;
   availableEditors: ReadonlyArray<EditorId>;
   openInShortcutEnabled: boolean;
   revealLine: number | null;
   revealRequestId: number;
+  onSettleReveal?: ((relativePath: string, revealRequestId: number) => void) | undefined;
   onOpenFile: (relativePath: string, tabMode?: FileTabMode) => void;
   onNavigateFolder: (relativePath: string, folderTrail: string, keepSource: boolean) => void;
   /** Retained descendant breadcrumb path after navigating up; see navigateFolder. */
@@ -203,7 +219,6 @@ const MermaidFilePreview = lazy(() =>
 );
 
 const FILE_EXPLORER_STORAGE_KEY = "zerux.fileExplorerOpen";
-const RENDER_MARKDOWN_STORAGE_KEY = "zerux.renderMarkdown";
 const RENDER_BROWSER_FILE_STORAGE_KEY = "zerux.renderBrowserFile";
 const RENDER_TABLE_STORAGE_KEY = "zerux.renderTable";
 type FilePostRender = <LAnnotation>(
@@ -237,7 +252,7 @@ function WorkspaceImagePreview(props: {
       ? { ...media, hostOnly: true as const }
       : media;
   const assetRevision = withRefreshRevision(props.workspaceMutationId, props.refreshRevision);
-  const assetUrl = useAssetUrlState(props.environmentId, resource, assetRevision);
+  const { assetUrl } = useOpenAssetUrlState(props.environmentId, resource, assetRevision);
   const fileRevision = assetUrl._tag === "Success" ? assetUrl.fileRevision : undefined;
   // An explicit refresh must retry a failed image even when the file hasn't changed.
   const revision = withRefreshRevision(
@@ -283,6 +298,8 @@ function WorkspaceImagePreview(props: {
 interface HtmlPreviewFrame {
   readonly revision: string | null;
   readonly url: string;
+  /** The reconnect it was loaded after: a frame does not tell a cut or failed page from a whole one. */
+  readonly reconnects: number;
   /** When the loaded page's grant is about to expire and a fresh URL has to replace it. */
   readonly renewAt: number;
 }
@@ -293,11 +310,17 @@ const HTML_PREVIEW_MIN_GRANT_HOLD_MS = 3 * 60_000;
 const HTML_PREVIEW_MAX_GRANT_HOLD_MS = 60 * 60_000;
 
 const htmlPreviewFrame = (
-  minted: { readonly revision: string | null; readonly url: string; readonly expiresAt: number },
+  minted: {
+    readonly revision: string | null;
+    readonly url: string;
+    readonly reconnects: number;
+    readonly expiresAt: number;
+  },
   now: number,
 ): HtmlPreviewFrame => ({
   revision: minted.revision,
   url: minted.url,
+  reconnects: minted.reconnects,
   renewAt: Math.min(
     Math.max(
       minted.expiresAt - HTML_PREVIEW_RENEW_BEFORE_EXPIRY_MS,
@@ -326,6 +349,7 @@ export function WorkspaceBrowserPreview(props: {
   readonly title: string;
   readonly workspaceMutationId: string | null;
   readonly refreshRevision?: number;
+  readonly hideSave?: boolean;
 }) {
   const messages = useMessages();
   const isLocalFile = useAtomValue(clientHostEnvironmentAtom(props.environmentId));
@@ -340,7 +364,11 @@ export function WorkspaceBrowserPreview(props: {
   const assetRevision = withRefreshRevision(props.workspaceMutationId, props.refreshRevision ?? 0);
   // Each workspace mutation or manual refresh re-mints the URL: a file outside the workspace is
   // signed by its inode, which an atomic replace changes.
-  const assetUrl = useAssetUrlState(props.environmentId, resource, assetRevision);
+  const { assetUrl, reconnects } = useOpenAssetUrlState(
+    props.environmentId,
+    resource,
+    assetRevision,
+  );
   const refreshAssetUrl = useAssetUrlRefresh(props.environmentId, resource);
   // Servers that report the file's revision let an unchanged page stay loaded; older ones only
   // offer the workspace mutation, which changes after every command.
@@ -355,10 +383,14 @@ export function WorkspaceBrowserPreview(props: {
     assetUrl._tag === "Success" &&
     (frame === null ||
       (!assetUrl.waiting &&
-        (frame.revision !== latestRevision || (grantEnding && frame.url !== assetUrl.url))))
+        (frame.revision !== latestRevision ||
+          frame.reconnects !== reconnects ||
+          (grantEnding && frame.url !== assetUrl.url))))
   ) {
     const { url, expiresAt } = assetUrl;
-    setFrame(() => htmlPreviewFrame({ revision: latestRevision, url, expiresAt }, Date.now()));
+    setFrame(() =>
+      htmlPreviewFrame({ revision: latestRevision, url, reconnects, expiresAt }, Date.now()),
+    );
   }
   const renewGrant = useEffectEvent((url: string) => {
     setEndingGrant(url);
@@ -403,24 +435,27 @@ export function WorkspaceBrowserPreview(props: {
   return (
     <BrowserDocumentFrame
       src={`${url}${revisionSuffix}`}
-      documentKey={`${documentId}:${revision}${pdf ? "" : `:${frame?.renewAt}`}`}
+      documentKey={`${documentId}:${revision}${pdf ? "" : `:${frame?.renewAt}:${frame?.reconnects}`}`}
       documentId={documentId}
+      reconnects={reconnects}
       title={props.title}
       pdf={pdf}
       isLocalFile={isLocalFile}
       threadRef={props.threadRef}
       pdfActions={
-        <WorkspacePdfSaveAction
-          environmentId={props.environmentId}
-          resource={resource}
-          name={props.title}
-        />
+        props.hideSave ? null : (
+          <WorkspaceFileSaveAction
+            environmentId={props.environmentId}
+            resource={resource}
+            name={props.title}
+          />
+        )
       }
     />
   );
 }
 
-function WorkspacePdfSaveAction(props: {
+function WorkspaceFileSaveAction(props: {
   readonly environmentId: EnvironmentId;
   readonly resource: AssetResource;
   readonly name: string;
@@ -480,7 +515,7 @@ function WorkspaceVideoPreview(props: {
     absolutePath: props.absolutePath,
   });
   // Each workspace mutation re-mints the URL, so an edited file loads its new bytes.
-  const assetUrl = useAssetUrlState(
+  const { assetUrl } = useOpenAssetUrlState(
     props.environmentId,
     resource,
     props.workspaceMutationId ?? undefined,
@@ -537,7 +572,7 @@ function WorkspaceAudioPreview(props: {
     workspaceRoot: props.workspaceRoot,
     absolutePath: props.absolutePath,
   });
-  const assetUrl = useAssetUrlState(
+  const { assetUrl } = useOpenAssetUrlState(
     props.environmentId,
     resource,
     props.workspaceMutationId ?? undefined,
@@ -585,6 +620,7 @@ function WorkspaceDocumentPreview(props: {
   readonly workspaceMutationId: string | null;
   readonly refreshRevision: number;
   readonly actionsTarget: HTMLElement | null | undefined;
+  readonly hideSave: boolean;
 }) {
   const resource =
     props.draft && props.document
@@ -602,7 +638,7 @@ function WorkspaceDocumentPreview(props: {
   const gt = useGT();
   // Drafts keep reloading on every workspace mutation, as before.
   const revisioned = resource._tag === "media-file";
-  const assetUrl = useAssetUrlState(
+  const { assetUrl } = useOpenAssetUrlState(
     props.environmentId,
     revisioned ? resource : null,
     props.workspaceMutationId ?? undefined,
@@ -632,6 +668,7 @@ function WorkspaceDocumentPreview(props: {
       origin={gt({ context: "label for a file opened from the workspace" })`File`}
       sourceOnly={props.sourceOnly}
       actionsTarget={props.actionsTarget}
+      hideSave={props.hideSave}
     />
   );
 }
@@ -684,11 +721,14 @@ interface FileRevealState {
   scrollTop: number;
   scrollContainer: HTMLElement | null;
   restoreFrameId: number | null;
-  /** Where CodeView settled on the revealed line, while the view is still there. */
+  /** Where the view settled on the revealed line, while it is still there. */
   revealedScrollTop: number | null;
 }
 
-const codeScrollPositions = createPositionMemory<number>();
+const codeScrollPositions = createPositionMemory<{
+  scrollTop: number;
+  handledRequestId: number | null;
+}>();
 
 function useFileLineReveal(
   relativePath: string | null,
@@ -703,12 +743,13 @@ function useFileLineReveal(
 
     const stateKey = positionKey ?? relativePath;
     const existingState = revealStatesByPath.get(stateKey);
+    const saved = existingState ? undefined : codeScrollPositions.get(positionKey);
     const state: FileRevealState = existingState ?? {
       frameId: null,
       cancelGuard: null,
-      handledRequestId: null,
-      latestRequestId: null,
-      scrollTop: codeScrollPositions.get(positionKey) ?? 0,
+      handledRequestId: saved?.handledRequestId ?? null,
+      latestRequestId: saved?.handledRequestId ?? null,
+      scrollTop: saved?.scrollTop ?? 0,
       scrollContainer: null,
       restoreFrameId: null,
       revealedScrollTop: null,
@@ -734,12 +775,15 @@ function useFileLineReveal(
       const restorePending = state.restoreFrameId !== null;
       cancelPendingReveal();
       if (scrollContainer && !restorePending) state.scrollTop = scrollContainer.scrollTop;
-      codeScrollPositions.set(positionKey, state.scrollTop);
-      // A rebuilt CodeView estimates its line heights again, so a saved offset no longer points at
+      // A rebuilt view estimates its line heights again, so a saved offset no longer points at
       // the line. Starting the worker pool rebuilds the viewer right after its first render.
       if (state.revealedScrollTop !== null && state.revealedScrollTop === state.scrollTop) {
         state.handledRequestId = null;
       }
+      codeScrollPositions.set(positionKey, {
+        scrollTop: state.scrollTop,
+        handledRequestId: state.handledRequestId,
+      });
       state.revealedScrollTop = null;
       state.scrollContainer = null;
       return;
@@ -875,7 +919,7 @@ function useFileLineReveal(
         ) {
           scrollContainer.scrollTop = targetTop;
         }
-        if (scroller === "codeView") state.revealedScrollTop = scrollContainer.scrollTop;
+        state.revealedScrollTop = scrollContainer.scrollTop;
         guardFrameId = requestAnimationFrame(holdTarget);
       };
       guardFrameId = requestAnimationFrame(holdTarget);
@@ -913,6 +957,7 @@ function useFileLineReveal(
           return;
         }
         scrollContainer.scrollTop = targetTop;
+        state.revealedScrollTop = scrollContainer.scrollTop;
         guardScrollTarget(line);
       });
     };
@@ -986,17 +1031,18 @@ function EditableFileSurface({
   onEditorChange,
 }: EditableFileSurfaceProps) {
   const diffThemeName = useDiffThemeName(resolvedTheme);
+  const view = useOwnerWindow();
   const gt = useGT();
   const messages = useMessages();
   const addReviewComment = useComposerDraftStore((store) => store.addReviewComment);
   const removeReviewComment = useComposerDraftStore((store) => store.removeReviewComment);
-  const promptCommentIds = new Set(
-    useComposerDraftStore(
-      (store) =>
-        store.getComposerDraft(composerDraftTarget)?.reviewComments ?? EMPTY_REVIEW_COMMENTS,
-    ).map((comment) => comment.id),
+  const reviewComments = useComposerDraftStore(
+    (store) => store.getComposerDraft(composerDraftTarget)?.reviewComments ?? EMPTY_REVIEW_COMMENTS,
   );
-  const [lineAnnotations, setLineAnnotations] = useState<FileCommentLineAnnotation[]>([]);
+  const promptCommentIds = new Set(reviewComments.map((comment) => comment.id));
+  const [lineAnnotations, setLineAnnotations] = useState<FileCommentLineAnnotation[]>(() =>
+    restoreFileCommentAnnotations(reviewComments, relativePath, contents),
+  );
   const [selectionOverride, setSelectionOverride] = useState<FileSelectionOverride | null>(null);
   const selectedRange =
     selectionOverride?.revealRequestId === revealRequestId ? selectionOverride.range : null;
@@ -1024,13 +1070,23 @@ function EditableFileSurface({
     setEditedContents(null);
     // A reload from disk can remove the line a comment draft sits on; the draft would stay
     // hidden yet keep line selection and the comment button off for the whole file.
-    // Lone CR breaks lines too, as the editor and resolveRevealLine count them.
-    const lineCount = lineAnnotations.length ? countLineBreaks(contents) + 1 : 0;
-    if (lineAnnotations.some((annotation) => annotation.lineNumber > lineCount)) {
+    const lastLine = Math.max(0, ...lineAnnotations.map((annotation) => annotation.lineNumber));
+    const linesBefore = fileLineRange(editedContents ?? externalFile.contents, 1, lastLine);
+    const linesAfter = fileLineRange(contents, 1, lastLine);
+    // The next edit requotes a comment from its lines, so one whose lines the reload changed is
+    // dropped. The composer is no guide here: it lacks the comment while a send is in flight.
+    const isStale = (entry: FileCommentAnnotationEntry) => {
+      if (entry.endLine > linesAfter.length) return true;
+      if (entry.kind === "draft") return false;
+      const start = entry.startLine - 1;
+      return linesBefore
+        .slice(start, entry.endLine)
+        .some((line, index) => line !== linesAfter[start + index]);
+    };
+    if (lineAnnotations.some((annotation) => annotation.metadata.entries.some(isStale))) {
       setLineAnnotations(
         lineAnnotations.flatMap((annotation) => {
-          if (annotation.lineNumber <= lineCount) return [annotation];
-          const entries = annotation.metadata.entries.filter((entry) => entry.kind !== "draft");
+          const entries = annotation.metadata.entries.filter((entry) => !isStale(entry));
           return entries.length > 0 ? [{ ...annotation, metadata: { entries } }] : [];
         }),
       );
@@ -1067,7 +1123,7 @@ function EditableFileSurface({
     const nextContents = atBaseline ? externalFile.contents : file.contents;
     if (nextContents === getProjectFileContents(environmentId, cwd, relativePath)) return;
     setEditedContents(nextContents);
-    setProjectFileQueryData(environmentId, cwd, relativePath, nextContents);
+    setProjectFileQueryData(environmentId, cwd, relativePath, nextContents, contents);
     changeFileSaveSession(saveTarget, nextContents);
     if (!nextLineAnnotations) return;
     const remapped = remapFileCommentAnnotations(nextLineAnnotations);
@@ -1167,6 +1223,9 @@ function EditableFileSurface({
         return entries.length > 0 ? [{ ...annotation, metadata: { entries } }] : [];
       }),
     );
+    if (entry) {
+      dismissChatOverlaysIn(view);
+    }
   };
 
   const beginComment = (range: SelectedLineRange) => {
@@ -1280,7 +1339,9 @@ function EditableFileSurface({
     }
   };
 
+  const noteLongLines = useLongLineNotes();
   const handlePostRender: FilePostRender = (fileContainer, instance, phase) => {
+    noteLongLines(fileContainer);
     onPostRender(fileContainer, instance, phase);
     onEditablePostRender(instance.file, phase);
 
@@ -1414,13 +1475,14 @@ function RenderedMarkdownSurface({
           getOptimisticProjectFileQueryData(environmentId, cwd, relativePath)?.contents ?? contents;
         const nextContents = setMarkdownTaskChecked(currentContents, markerOffset, checked);
         if (nextContents === currentContents) return;
-        setProjectFileQueryData(environmentId, cwd, relativePath, nextContents);
+        setProjectFileQueryData(environmentId, cwd, relativePath, nextContents, currentContents);
         changeFileSaveSession(saveTarget, nextContents);
       };
 
   return (
     <ChunkedMarkdown
-      {...splitMarkdown(contents, undefined, { math, mathHtmlBlocks: true })}
+      text={contents}
+      pieces={markdownPieces(contents, math)}
       cwd={cwd}
       relativePath={relativePath}
       threadRef={threadRef}
@@ -1476,12 +1538,14 @@ function FilePreviewPanelContent({
   attachment,
   onAttachFile,
   threadRef,
+  dialog = false,
   composerDraftTarget,
   keybindings,
   availableEditors,
   openInShortcutEnabled,
   revealLine,
   revealRequestId,
+  onSettleReveal,
   onOpenFile,
   onNavigateFolder,
   folderTrail,
@@ -1581,7 +1645,9 @@ function FilePreviewPanelContent({
   });
   // Everything preview-related keys off previewPath; a folder has no preview.
   const previewPath = isFolder ? null : relativePath;
-  const [explorerOpen, setExplorerOpen] = useState(initialExplorerOpen);
+  const [explorerOpen, setExplorerOpen] = useState(() => !dialog && initialExplorerOpen());
+  const [selectedFiles, setSelectedFiles] = useState<readonly string[]>([]);
+  const [savingFiles, setSavingFiles] = useState<readonly string[] | null>(null);
   const [documentActionsSlot, setDocumentActionsSlot] = useState<HTMLElement | null>(null);
   const showExplorer = shouldShowFileExplorer({
     relativePath: previewPath,
@@ -1589,8 +1655,8 @@ function FilePreviewPanelContent({
     attachmentOpen: attachment !== undefined,
   });
   const [renderMarkdownPreferred, setRenderMarkdownPreferred] = useLocalStorage(
-    RENDER_MARKDOWN_STORAGE_KEY,
-    false,
+    dialog ? RENDER_MARKDOWN_IN_DIALOG_STORAGE_KEY : RENDER_MARKDOWN_STORAGE_KEY,
+    dialog,
     Schema.Boolean,
   );
   const [renderBrowserFilePreferred, setRenderBrowserFilePreferred] = useLocalStorage(
@@ -1776,8 +1842,11 @@ function FilePreviewPanelContent({
   const downloadFile = useFileDownload(environmentId);
   // PDFs, large text, and binary or document files render their own Save button.
   const rendersOwnSave = isPdf || showsLargeText || rendersDocumentPreview;
-  const handleSave =
-    downloadFile && previewPath !== null && absolutePath !== null && !rendersOwnSave
+  const count = selectedFiles.length;
+  const savesSelection = downloadFile !== null && count > (previewPath === null ? 0 : 1);
+  const handleSave = savesSelection
+    ? () => downloadFile(cwd, selectedFiles)
+    : downloadFile && previewPath !== null && absolutePath !== null && !rendersOwnSave
       ? () => downloadFile(cwd, absolutePath)
       : null;
   const positionKey = useContext(PreviewPositionKey);
@@ -1831,6 +1900,7 @@ function FilePreviewPanelContent({
   const toggleExplorer = () => {
     setExplorerOpen((current) => {
       const next = !current;
+      if (dialog) return next;
       try {
         setLocalStorageItem(FILE_EXPLORER_STORAGE_KEY, next, Schema.Boolean);
       } catch (error) {
@@ -1948,9 +2018,13 @@ function FilePreviewPanelContent({
                 );
                 // The local flag resets on remount; settle the stored reveal so the choice sticks.
                 if (pressed && requestedPath !== null && attachment === undefined) {
-                  useRightPanelStore
-                    .getState()
-                    .settleFileReveal(threadRef, requestedPath, revealRequestId);
+                  if (onSettleReveal) {
+                    onSettleReveal(requestedPath, revealRequestId);
+                  } else if (!dialog) {
+                    useRightPanelStore
+                      .getState()
+                      .settleFileReveal(threadRef, requestedPath, revealRequestId);
+                  }
                 }
               }}
             >
@@ -1979,6 +2053,7 @@ function FilePreviewPanelContent({
               draftCwd={draft ? cwd : null}
               name={relativePath}
               copyContents={copyLargeText}
+              hideSave={savesSelection}
             />
           ) : null}
           {canOpenInBrowser ? (
@@ -1990,7 +2065,21 @@ function FilePreviewPanelContent({
             </FileSurfaceAction>
           ) : null}
           {handleSave ? (
-            <FileSurfaceAction label={gt`Save file`} onPress={handleSave}>
+            <FileSurfaceAction
+              label={
+                savesSelection
+                  ? gt`${plural({ count }, { one: part`Save ${{ count }} file`, other: part`Save ${{ count }} files` })}`
+                  : gt`Save file`
+              }
+              disabled={savesSelection && savingFiles === selectedFiles}
+              focusableWhenDisabled
+              onPress={() => {
+                setSavingFiles(selectedFiles);
+                void handleSave().finally(() =>
+                  setSavingFiles((files) => (files === selectedFiles ? null : files)),
+                );
+              }}
+            >
               <DownloadIcon className="size-3.5" />
             </FileSurfaceAction>
           ) : null}
@@ -2012,6 +2101,38 @@ function FilePreviewPanelContent({
           <T>Read-only connection. Unsaved edits are kept until write access returns.</T>
         </div>
       ) : null}
+      {relativePath && file.changedOnDisk ? (
+        <div
+          role="status"
+          className="flex shrink-0 flex-wrap items-center gap-2 border-b px-3 py-1.5 text-xs"
+        >
+          <span className="min-w-48 flex-1 text-muted-foreground">
+            <T>The file changed on disk while you were editing. Saving replaces that change.</T>
+          </span>
+          <Button
+            size="xs"
+            variant="outline"
+            disabled={!canWriteFiles || file.isOverwriting}
+            onClick={() =>
+              saveOverChangedFile({ environmentId, cwd, relativePath }, handlePendingChange)
+            }
+          >
+            <T>Save</T>
+          </Button>
+          <Button
+            size="xs"
+            variant="outline"
+            disabled={file.isOverwriting}
+            onClick={() => {
+              dropFileDraft({ environmentId, cwd, relativePath });
+              handlePendingChange(relativePath, false);
+              file.refresh();
+            }}
+          >
+            <T>Load the file and drop my changes</T>
+          </Button>
+        </div>
+      ) : null}
       {previewPath &&
       attachment === undefined &&
       !isMedia &&
@@ -2030,10 +2151,7 @@ function FilePreviewPanelContent({
       ) : null}
       <div className="flex min-h-0 flex-1 overflow-hidden">
         <div
-          className={cn(
-            "min-w-0 flex-1 flex-col overflow-hidden",
-            previewPath ? "flex" : "hidden",
-          )}
+          className={cn("min-w-0 flex-1 flex-col overflow-hidden", previewPath ? "flex" : "hidden")}
         >
           {mayOpenEditor ? (
             // Panel focus lands here and passes to the editor once it attaches. sr-only keeps the
@@ -2105,6 +2223,7 @@ function FilePreviewPanelContent({
               title={relativePath}
               workspaceMutationId={workspaceMutationId}
               refreshRevision={fileRefreshRevision}
+              hideSave={savesSelection}
             />
           ) : relativePath && absolutePath && showsLargeText ? (
             <WorkspaceLargeTextPreview
@@ -2144,6 +2263,7 @@ function FilePreviewPanelContent({
               workspaceMutationId={workspaceMutationId}
               refreshRevision={fileRefreshRevision}
               actionsTarget={showsHeader ? documentActionsSlot : undefined}
+              hideSave={savesSelection}
             />
           ) : relativePath && file.error && file.data === null ? (
             <div
@@ -2268,6 +2388,7 @@ function FilePreviewPanelContent({
                   setRenderMarkdownPreferred(true);
                   onOpenFile(path);
                 }}
+                onSelectedFilesChange={setSelectedFiles}
                 answersPanelFind={!previewPath}
                 workspaceMutationId={workspaceMutationId}
                 {...(previewPath
@@ -2316,6 +2437,7 @@ function LargeFileActions(props: {
   draftCwd: string | null;
   name: string;
   copyContents: RefObject<(() => Promise<string>) | null>;
+  hideSave: boolean;
 }) {
   const m = useMessages();
   const gt = useGT();
@@ -2331,11 +2453,6 @@ function LargeFileActions(props: {
       }),
   });
   const isCopied = hasCopied && copiedPath === props.absolutePath;
-  const [saving, setSaving] = useState(false);
-  const refreshAssetUrl = useAssetUrlRefresh(
-    props.environmentId,
-    largeFileResource(props.threadRef, props.absolutePath, props.draftCwd),
-  );
   const showError = (cause: unknown) => {
     toastManager.add({
       type: "error",
@@ -2358,29 +2475,13 @@ function LargeFileActions(props: {
       >
         {isCopied ? <CheckIcon className="size-3.5" /> : <CopyIcon className="size-3.5" />}
       </FileSurfaceAction>
-      <FileSurfaceAction
-        label={saving ? gt`Preparing file…` : gt`Save file`}
-        disabled={saving}
-        onPress={() => {
-          setSaving(true);
-          void (async () => {
-            const url = await refreshAssetUrl();
-            if (!url) throw new Error(gt`Reconnect to the environment and try again.`);
-            const response = await fetch(url);
-            if (!response.ok) throw new Error(gt`The file could not be loaded. Try again.`);
-            const downloadUrl = URL.createObjectURL(await response.blob());
-            setTimeout(() => URL.revokeObjectURL(downloadUrl), 30_000);
-            const anchor = document.createElement("a");
-            anchor.href = downloadUrl;
-            anchor.download = props.name.split(/[\\/]/).at(-1) || props.name;
-            anchor.click();
-          })()
-            .catch(showError)
-            .finally(() => setSaving(false));
-        }}
-      >
-        <DownloadIcon className="size-3.5" />
-      </FileSurfaceAction>
+      {props.hideSave ? null : (
+        <WorkspaceFileSaveAction
+          environmentId={props.environmentId}
+          resource={largeFileResource(props.threadRef, props.absolutePath, props.draftCwd)}
+          name={props.name}
+        />
+      )}
     </>
   );
 }
@@ -2421,7 +2522,11 @@ export function WorkspaceLargeTextPreview(props: {
   };
   // Each workspace mutation or manual refresh re-mints the file's URL and its embedded images' URLs.
   const assetRevision = withRefreshRevision(props.workspaceMutationId, props.refreshRevision ?? 0);
-  const assetUrl = useAssetUrlState(props.environmentId, resource, assetRevision);
+  const { assetUrl, reconnects } = useOpenAssetUrlState(
+    props.environmentId,
+    resource,
+    assetRevision,
+  );
   const refreshAssetUrl = useAssetUrlRefresh(props.environmentId, resource);
   const contentRevision = JSON.stringify([
     props.environmentId,
@@ -2430,9 +2535,19 @@ export function WorkspaceLargeTextPreview(props: {
     revision,
     props.refreshRevision ?? 0,
   ]);
-  const [loaded, setLoaded] = useState<{ revision: string; url: string } | null>(null);
-  if (assetUrl._tag === "Success" && !assetUrl.waiting && loaded?.revision !== contentRevision) {
-    setLoaded({ revision: contentRevision, url: assetUrl.url });
+  const [loaded, setLoaded] = useState<{
+    revision: string;
+    url: string;
+    reconnects: number;
+  } | null>(null);
+  const [finishedUrl, setFinishedUrl] = useState<string | null>(null);
+  if (
+    assetUrl._tag === "Success" &&
+    !assetUrl.waiting &&
+    (loaded?.revision !== contentRevision ||
+      (loaded.reconnects !== reconnects && loaded.url !== finishedUrl))
+  ) {
+    setLoaded({ revision: contentRevision, url: assetUrl.url, reconnects });
   }
   if (assetUrl._tag === "Failure")
     return (
@@ -2445,7 +2560,8 @@ export function WorkspaceLargeTextPreview(props: {
       />
     );
   if (assetUrl._tag !== "Success" || loaded === null) return <FileSurfaceLoading />;
-  const src = `${loaded.url}${loaded.url.includes("?") ? "&" : "?"}revision=${encodeURIComponent(loaded.revision)}`;
+  // An unchanged file keeps its URL through a reconnect, so the count is what loads it again.
+  const src = `${loaded.url}${loaded.url.includes("?") ? "&" : "?"}revision=${encodeURIComponent(`${loaded.revision}:${loaded.reconnects}`)}`;
   const retry = () => {
     void refreshAssetUrl()
       .then(() => setRevision((value) => value + 1))
@@ -2455,6 +2571,7 @@ export function WorkspaceLargeTextPreview(props: {
     <LargeFilePreview
       key={`${src}:${revision}`}
       src={src}
+      onLoad={() => setFinishedUrl(loaded.url)}
       name={props.name}
       preview={props.preview}
       sizeBytes={props.sizeBytes}

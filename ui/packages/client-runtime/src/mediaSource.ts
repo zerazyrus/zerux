@@ -1,4 +1,5 @@
-import type { AssetResource, ThreadId } from "@zerux/contracts";
+import type { AssetResource } from "@zerux/contracts/assets";
+import type { ThreadId } from "@zerux/contracts/baseSchemas";
 import {
   audioMimeTypeFromExtension,
   mediaMimeType,

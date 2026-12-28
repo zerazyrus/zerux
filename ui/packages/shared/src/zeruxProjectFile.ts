@@ -1,7 +1,7 @@
 import * as Exit from "effect/Exit";
 import * as Schema from "effect/Schema";
 
-import { ZeruxProjectFile, ZERUX_PROJECT_FILE_SCHEMA_URL } from "@zerux/contracts";
+import { ZeruxProjectFile, ZERUX_PROJECT_FILE_SCHEMA_URL } from "@zerux/contracts/zeruxProjectFile";
 
 import { fromLenientJson } from "./schemaJson.ts";
 

@@ -1,10 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import {
-  type EnvironmentId,
-  type ThreadId,
-  hostPressureCulprit,
-  hostPressureRanking,
-} from "@zerux/contracts";
+import type { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
+import { hostPressureCulprit, hostPressureRanking } from "@zerux/contracts/resourceTelemetry";
 import { useGT } from "gt-react";
 import { TriangleAlertIcon } from "lucide-react";
 

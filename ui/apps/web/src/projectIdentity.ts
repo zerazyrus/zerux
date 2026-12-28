@@ -1,5 +1,5 @@
 import { PROJECT_ICON_COLORS } from "./projectIconColors";
-import type { ProjectIconColor } from "@zerux/contracts";
+import type { ProjectIconColor } from "@zerux/contracts/project";
 import { projectMonogram } from "@zerux/shared/projectMonogram";
 
 export interface ProjectIdentity {

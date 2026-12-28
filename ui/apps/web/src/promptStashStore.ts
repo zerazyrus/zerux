@@ -1,4 +1,5 @@
-import { ComposerContextRecord, EnvironmentId, ForwardCompatibleArray } from "@zerux/contracts";
+import { EnvironmentId, ForwardCompatibleArray } from "@zerux/contracts/baseSchemas";
+import { ComposerContextRecord } from "@zerux/contracts/composerContext";
 import {
   collectComposerContextReferences,
   toKindScopedComposerContextId,

@@ -4,17 +4,16 @@
 // The schemas describe the encoded (wire) form. Run again whenever the contracts change.
 import { writeFileSync } from "node:fs";
 
+import { MAX_KEYBINDINGS_COUNT, STATIC_KEYBINDING_COMMANDS } from "../src/keybindings.ts";
+import { OrchestrationV2ShellStreamItemBase } from "../src/orchestrationV2.ts";
+import { WsRpcGroup } from "../src/rpc.ts";
 import {
   ENCODED_DEFAULT_SERVER_SETTINGS,
   LEGACY_PROJECT_OVERRIDE_KEYS,
-  MAX_KEYBINDINGS_COUNT,
-  OrchestrationV2ShellStreamItemBase,
   ProjectSettingsOverrides,
   SERVER_SETTINGS_DEFAULTS_DIGEST,
   SPARSE_NESTED_SETTINGS_KEYS,
-  STATIC_KEYBINDING_COMMANDS,
-  WsRpcGroup,
-} from "../src/index.ts";
+} from "../src/settings.ts";
 import {
   DEFAULT_KEYBINDINGS,
   DEFAULT_RESOLVED_KEYBINDINGS,
@@ -36,7 +35,9 @@ const FULL_FORM: Record<string, Schema.Top> = {
 // Some results arrive as parsed JSON that is decoded in a second step (the optional ID table).
 // Their encoded side is opaque, so describe the codec they decode to, which is the JSON sent.
 const wire = (schema: Schema.Top): Schema.Top =>
-  "to" in schema && Schema.isSchema(schema.to) && SchemaAST.toEncoded(schema.ast)._tag === "Declaration"
+  "to" in schema &&
+  Schema.isSchema(schema.to) &&
+  SchemaAST.toEncoded(schema.ast)._tag === "Declaration"
     ? schema.to
     : schema;
 
@@ -81,16 +82,27 @@ const out = {
       method.tag,
       {
         stream: method.stream,
-        ...Object.fromEntries(Object.keys(method.roots).map((key) => [key, document.schemas[index++]])),
+        ...Object.fromEntries(
+          Object.keys(method.roots).map((key) => [key, document.schemas[index++]]),
+        ),
       },
     ]),
   ),
 };
 
+// The lists of turn items are an array of known rows, or one that may hold rows of a newer server.
+// The server is checked against the first.
+const knownRowsOnly = (_key: string, value: unknown) => {
+  const forms = (value as { anyOf?: Array<{ type?: string }> } | null)?.anyOf;
+  return forms?.length === 2 && forms.every((form) => form.type === "array") ? forms[0] : value;
+};
+
 const target = process.argv[2];
 if (!target) throw new Error("usage: export-protocol.ts <out.json>");
-writeFileSync(target, `${JSON.stringify(out, null, 1)}\n`);
-console.log(`${methods.length} methods, ${Object.keys(out.$defs).length} shared definitions -> ${target}`);
+writeFileSync(target, `${JSON.stringify(out, knownRowsOnly, 1)}\n`);
+console.log(
+  `${methods.length} methods, ${Object.keys(out.$defs).length} shared definitions -> ${target}`,
+);
 
 // The defaults the UI compiles in, which the server stores and sends settings and shortcuts
 // against. The digests gate the sparse and overrides-only wire forms: the UI sends its own, and

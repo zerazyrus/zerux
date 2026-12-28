@@ -1,5 +1,5 @@
 import { formatDiffCount } from "@zerux/client-runtime/diff-count";
-import type { PullRequestChangeBreakdown } from "@zerux/contracts";
+import type { PullRequestChangeBreakdown } from "@zerux/contracts/pullRequest";
 import { msg, useGT, useMessages, type Msg } from "gt-react";
 
 const KIND_LABELS = {

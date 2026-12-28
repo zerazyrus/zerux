@@ -1,4 +1,4 @@
-import type { ProjectScript } from "@zerux/contracts";
+import type { ProjectScript } from "@zerux/contracts/project";
 
 export function getConfiguredPreviewUrls(
   scripts: ReadonlyArray<ProjectScript> | undefined,

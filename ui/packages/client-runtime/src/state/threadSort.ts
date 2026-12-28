@@ -1,4 +1,4 @@
-import type { ProjectId } from "@zerux/contracts";
+import type { ProjectId } from "@zerux/contracts/baseSchemas";
 import type { SidebarProjectSortOrder, SidebarThreadSortOrder } from "@zerux/contracts/settings";
 import {
   generateSpreadPinOrderKeys,

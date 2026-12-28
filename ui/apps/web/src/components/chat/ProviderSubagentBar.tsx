@@ -2,7 +2,7 @@ import {
   formatProviderSubagentStatus,
   type ProviderSubagentStatus,
 } from "@zerux/client-runtime/state/thread-execution";
-import { isOrchestrationV2WorkActive } from "@zerux/contracts";
+import { isOrchestrationV2WorkActive } from "@zerux/contracts/orchestrationV2";
 import { T, useGT, useMessages } from "gt-react";
 import { ArrowUpLeftIcon } from "lucide-react";
 import type { ReactNode } from "react";

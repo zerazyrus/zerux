@@ -1,9 +1,8 @@
-import type { ComposerContextClipboardFragment, ScopedThreadRef } from "@zerux/contracts";
+import type { ComposerContextClipboardFragment } from "@zerux/contracts/composerContextClipboard";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
 import { threadContextRecord } from "@zerux/shared/composerContextReferences";
 import { hostedThreadLink } from "@zerux/shared/threadLinks";
-
-import { mSource, msg } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mSource, msg, type M } from "gt-i18n";
 
 export interface ThreadReferenceCopyTarget {
   readonly kind: "thread";

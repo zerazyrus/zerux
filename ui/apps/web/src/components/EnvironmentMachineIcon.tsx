@@ -1,4 +1,4 @@
-import type { EnvironmentMachineKind } from "@zerux/contracts";
+import type { EnvironmentMachineKind } from "@zerux/contracts/environment";
 import { CloudIcon, LaptopIcon, MonitorIcon, ServerIcon, type LucideProps } from "lucide-react";
 import type { FunctionComponent, SVGProps } from "react";
 import { LinuxIcon } from "./Icons";

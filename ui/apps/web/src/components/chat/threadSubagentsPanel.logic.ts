@@ -8,14 +8,14 @@ import {
   type SubagentShellTimingSource,
 } from "@zerux/client-runtime/state/thread-subagents";
 import { resolveActiveThreadRun } from "@zerux/client-runtime/state/thread-workflows";
+import type { ThreadId } from "@zerux/contracts/baseSchemas";
 import {
   isOrchestrationV2WorkActive,
   type OrchestrationV2Run,
   type OrchestrationV2Subagent,
   type OrchestrationV2ThreadShell,
   type OrchestrationV2TurnItemStatus,
-  type ThreadId,
-} from "@zerux/contracts";
+} from "@zerux/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 
 export type PanelSubagentStopTarget = OverviewSubagentStopTarget;

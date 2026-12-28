@@ -1,9 +1,6 @@
-import {
-  DEFAULT_SERVER_SETTINGS,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  type ServerProvider,
-} from "@zerux/contracts";
+import { ProviderDriverKind, ProviderInstanceId } from "@zerux/contracts/providerInstance";
+import type { ServerProvider } from "@zerux/contracts/server";
+import { DEFAULT_SERVER_SETTINGS } from "@zerux/contracts/settings";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

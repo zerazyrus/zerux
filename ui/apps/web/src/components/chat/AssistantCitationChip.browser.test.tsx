@@ -1,16 +1,13 @@
-import { type AssistantCitation, EnvironmentId, MessageId, ThreadId } from "@zerux/contracts";
+import type { AssistantCitation } from "@zerux/contracts/assistantCitations";
+import { EnvironmentId, MessageId, ThreadId } from "@zerux/contracts/baseSchemas";
 import { useState, type ReactNode } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
 import * as Option from "effect/Option";
-
 import type { AssistantCitationSourceAnchor } from "~/lib/assistantTextSelection";
-import "~/index.css";
 import { act, render } from "../../../test/render";
-import {
-  ComposerPromptEditorTiptap,
-  type ComposerPromptEditorHandle,
-} from "../ComposerPromptEditorTiptap";
-import { ComposerContextActionsContext } from "../composerContextActions";
+import { AssistantCitationChip } from "./AssistantCitationChip";
+
+import "~/index.css";
 
 const mocks = vi.hoisted(() => ({
   observeSource: vi.fn(),
@@ -67,8 +64,6 @@ vi.mock(import("@tanstack/react-router"), async (importOriginal) => ({
   useNavigate: () => vi.fn(),
   Link: (({ children }: { children: ReactNode }) => <a>{children}</a>) as never,
 }));
-
-import { AssistantCitationChip } from "./AssistantCitationChip";
 
 const citation = {
   version: 1 as const,

@@ -3,7 +3,8 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@zerux/client-runtime/state/runtime";
-import type { EnvironmentId, ResolvedKeybindingsConfig } from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { ResolvedKeybindingsConfig } from "@zerux/contracts/keybindings";
 import { useMessages, msg } from "gt-react";
 import type { KeyboardEvent } from "react";
 

@@ -1,7 +1,5 @@
-import {
-  OrchestrationDispatchCommandError,
-  OrchestrationV2ThreadLaunchError,
-} from "@zerux/contracts";
+import { OrchestrationDispatchCommandError } from "@zerux/contracts/orchestrationDispatch";
+import { OrchestrationV2ThreadLaunchError } from "@zerux/contracts/orchestrationV2";
 import * as Schema from "effect/Schema";
 
 const isOrchestrationDispatchCommandError = Schema.is(OrchestrationDispatchCommandError);

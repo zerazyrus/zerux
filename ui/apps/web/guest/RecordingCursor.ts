@@ -1,8 +1,7 @@
 import type {
   DesktopPreviewAnnotationTheme,
   DesktopPreviewRecordingInput,
-} from "@zerux/contracts";
-
+} from "@zerux/contracts/ipc";
 import {
   DEFAULT_RECORDING_INPUT_OPTIONS,
   recordingKeyLabel,

@@ -14,15 +14,12 @@ import {
   squashAtomCommandFailure,
 } from "@zerux/client-runtime/state/runtime";
 import { canSnooze, effectiveSnoozed } from "@zerux/client-runtime/state/thread-settled";
-import {
-  AuthOrchestrationOperateScope,
-  type ScopedThreadRef,
-  type ThreadId,
-  type ContextMenuSource,
-} from "@zerux/contracts";
+import { AuthOrchestrationOperateScope } from "@zerux/contracts/auth";
+import type { ThreadId } from "@zerux/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
+import type { ContextMenuSource } from "@zerux/contracts/ipc";
 import { useRouter } from "@tanstack/react-router";
 import { type M, useMessages, msg } from "gt-react";
-
 import { pickSnoozePreset, resolveSnoozePresets } from "../components/Sidebar.snooze";
 import {
   buildThreadActionMenuItems,
@@ -52,7 +49,6 @@ import {
 import { usePrimaryEnvironmentId } from "../state/environments";
 import { readLocalApi } from "../localApi";
 import { settleAndAdvance, snoozeAndAdvance } from "../settleAndAdvance";
-import { configuredHostedAppUrl } from "../hostedAppUrl";
 import {
   deriveLogicalProjectKeyFromSettings,
   derivePhysicalProjectKey,
@@ -64,6 +60,7 @@ import { useCopyToClipboard } from "./useCopyToClipboard";
 import { useNewThreadHandler } from "./useHandleNewThread";
 import { useClientSettings } from "./useSettings";
 import { canTurnThreadIntoProject, useThreadActions } from "./useThreadActions";
+import { configuredHostedAppUrl } from "../hostedAppUrl";
 
 function failureToast(title: string, error: unknown, m: M) {
   toastManager.add(
@@ -77,6 +74,7 @@ function failureToast(title: string, error: unknown, m: M) {
 
 export function useThreadActionMenu(input: {
   readonly threadRef: ScopedThreadRef | null;
+  /** Null where the caller has no project at hand; the thread's own is then looked up. */
   readonly projectCwd: string | null;
   /** Omitted where no inline title editor is rendered; the rename item is then disabled. */
   readonly onStartRename?: (() => void) | undefined;
@@ -347,7 +345,14 @@ export function useThreadActionMenu(input: {
           return;
         }
         case "copy-path": {
-          const workspacePath = thread.worktreePath ?? projectCwd;
+          const workspacePath =
+            thread.worktreePath ??
+            projectCwd ??
+            readProjects().find(
+              (candidate) =>
+                candidate.environmentId === thread.environmentId &&
+                candidate.id === thread.projectId,
+            )?.workspaceRoot;
           if (!workspacePath) {
             toastManager.add(
               stackedThreadToast({

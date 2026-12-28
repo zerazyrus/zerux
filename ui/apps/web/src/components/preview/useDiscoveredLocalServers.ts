@@ -1,7 +1,7 @@
-import type { DiscoveredLocalServer } from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { DiscoveredLocalServer } from "@zerux/contracts/preview";
 import { isLoopbackHost } from "@zerux/shared/preview";
 
-import type { EnvironmentId } from "@zerux/contracts";
 import { resolveDiscoveredServerUrl } from "~/browser/browserTargetResolver";
 import { useDiscoveredPortsState } from "~/portDiscoveryState";
 

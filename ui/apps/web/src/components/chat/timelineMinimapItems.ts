@@ -4,7 +4,7 @@ import {
   splitsSurrogatePair,
 } from "@zerux/shared/assistantCitations";
 import { GITHUB_ALERT_MARKER } from "@zerux/shared/markdownGithubAlerts";
-import { scriptNumber } from "@zerux/shared/markdownClipboard";
+import { scriptNumber } from "@zerux/shared/scriptNumber";
 import { parseThreadLinkHref } from "@zerux/shared/threadLinks";
 import {
   isAttachmentOnlyBootstrapPrompt,
@@ -13,7 +13,7 @@ import {
 import type { Nodes } from "hast";
 
 import { renderCodexDirectivesForCopy } from "~/markdown/markdownText";
-import { isMarkdownHardBreak, markdownTree } from "~/markdown/wordsHast";
+import { isEscapedAlertQuote, isMarkdownHardBreak, markdownTree } from "~/markdown/wordsHast";
 
 import type { MessagesTimelineRow } from "./MessagesTimeline.logic";
 
@@ -184,6 +184,7 @@ function markdownNodeText(node: Nodes): string {
     if (
       opening?.type === "text" &&
       alert &&
+      !isEscapedAlertQuote(node) &&
       (alert[0].endsWith("\n") ||
         first?.children.length === 1 ||
         isMarkdownHardBreak(first?.children[1]))

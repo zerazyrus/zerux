@@ -1,14 +1,10 @@
 import { useMessages, msg, plural, part } from "gt-react";
-
 import { pastedSecretReferenceFiles } from "@zerux/client-runtime/secret-request";
 import type { ChatComposerProps } from "./ChatComposer";
-import {
-  type ComposerContextRecord,
-  type EnvironmentId,
-  PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
-  type PreviewAnnotationPayload,
-  type ThreadContextRecord,
-} from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@zerux/contracts/chatAttachment";
+import type { ComposerContextRecord, ThreadContextRecord } from "@zerux/contracts/composerContext";
+import type { PreviewAnnotationPayload } from "@zerux/contracts/ipc";
 import {
   type ComposerFileAttachment,
   type ComposerThreadDraftState,
@@ -21,7 +17,7 @@ import {
   hydrateImagesFromPersisted,
   useComposerDraftStore,
 } from "../../composerDraftStore";
-import { type ComposerPromptEditorHandle } from "../ComposerPromptEditorTiptap";
+import type { ComposerPromptEditorHandle } from "../ComposerPromptEditorTiptap";
 import {
   MAX_STASH_ENTRIES,
   type PromptStashEntry,
@@ -29,8 +25,8 @@ import {
   usePromptStashStore,
 } from "../../promptStashStore";
 import type { PendingUserInputProgress } from "../../pendingUserInput";
-import { type PendingUserInput } from "../../session-logic";
-import { type ReviewCommentContext } from "../../reviewCommentContext";
+import type { PendingUserInput } from "../../session-logic";
+import type { ReviewCommentContext } from "../../reviewCommentContext";
 import { collapseExpandedComposerCursor } from "../../composer-logic";
 import { restoreTrailingTokenSpace } from "@zerux/shared/composerInlineTokens";
 import { collectComposerPromptInlineTokens } from "@zerux/client-runtime/composer-editor/mentions";
@@ -86,7 +82,7 @@ import { isSideChatCommandTarget, isSideChatShortcutTarget } from "./useChatShor
 import { useStableCallback } from "../../hooks/useStableCallback";
 
 const OPEN_MODAL_DIALOG_SELECTOR =
-  ':is([data-slot="dialog-popup"], [data-slot="alert-dialog-popup"], [data-slot="command-dialog-popup"], [data-slot="sidebar"][data-mobile="true"]):is([data-open],[data-ending-style])';
+  ':is([data-slot="dialog-popup"], [data-slot="media-dialog-popup"], [data-slot="alert-dialog-popup"], [data-slot="command-dialog-popup"], [data-slot="sidebar"][data-mobile="true"]):is([data-open],[data-ending-style])';
 const OPEN_SHEET_SELECTOR = '[data-slot="sheet-popup"]:is([data-open],[data-ending-style])';
 
 export interface QueuedMessageStashMove {

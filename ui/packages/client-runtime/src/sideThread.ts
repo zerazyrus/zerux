@@ -1,4 +1,5 @@
-import type { OrchestrationV2AppThread, SideThreadOpenTarget } from "@zerux/contracts";
+import type { OrchestrationV2AppThread } from "@zerux/contracts/orchestrationV2";
+import type { SideThreadOpenTarget } from "@zerux/contracts/settings";
 
 /**
  * A thread that opens beside the one you are in. `linked` lives on a linked environment this client

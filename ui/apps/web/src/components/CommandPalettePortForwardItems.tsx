@@ -1,9 +1,6 @@
-import {
-  AuthTerminalOperateScope,
-  type DesktopPortForward,
-  type EnvironmentId,
-  type ThreadId,
-} from "@zerux/contracts";
+import { AuthTerminalOperateScope } from "@zerux/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
+import type { DesktopPortForward } from "@zerux/contracts/ipc";
 import { useAtomValue } from "@effect/atom-react";
 import { useMessages, useGT } from "gt-react";
 import { CableIcon, ClipboardCopyIcon, ExternalLinkIcon, SquareIcon } from "lucide-react";

@@ -3,10 +3,9 @@ import type {
   OrchestrationV2ProjectedTurnItem,
   OrchestrationV2Subagent,
   OrchestrationV2ThreadProjection,
-} from "@zerux/contracts";
+} from "@zerux/contracts/orchestrationV2";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
-
 import { v2Projection, v2ThreadId } from "./orchestrationV2TestFixtures.ts";
 import {
   INITIAL_THREAD_HISTORY_AUTO_LOAD_STATE,

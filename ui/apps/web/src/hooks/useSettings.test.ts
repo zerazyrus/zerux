@@ -1,16 +1,10 @@
-import { DEFAULT_SERVER_SETTINGS, ProviderInstanceId } from "@zerux/contracts";
-import { DEFAULT_CLIENT_SETTINGS, type ClientSettings } from "@zerux/contracts/settings";
+import { ProviderInstanceId } from "@zerux/contracts/providerInstance";
+import {
+  DEFAULT_SERVER_SETTINGS,
+  DEFAULT_CLIENT_SETTINGS,
+  type ClientSettings,
+} from "@zerux/contracts/settings";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
-
-const persistenceMocks = vi.hoisted(() => ({
-  getClientSettings: vi.fn<() => Promise<ClientSettings | null>>(),
-  setClientSettings: vi.fn<(settings: ClientSettings) => Promise<void>>(),
-}));
-
-vi.mock("~/localApi", () => ({
-  ensureLocalApi: () => ({ persistence: persistenceMocks }),
-}));
-
 import {
   __resetClientSettingsPersistenceForTests,
   __setClientSettingsForTests,
@@ -22,6 +16,15 @@ import {
   prepareModelPreferencesPatch,
 } from "./useSettings";
 import { applyServerSettingsPatch } from "@zerux/shared/serverSettings";
+
+const persistenceMocks = vi.hoisted(() => ({
+  getClientSettings: vi.fn<() => Promise<ClientSettings | null>>(),
+  setClientSettings: vi.fn<(settings: ClientSettings) => Promise<void>>(),
+}));
+
+vi.mock("~/localApi", () => ({
+  ensureLocalApi: () => ({ persistence: persistenceMocks }),
+}));
 
 beforeEach(() => {
   persistenceMocks.getClientSettings.mockReset().mockResolvedValue(null);

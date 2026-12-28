@@ -1,4 +1,4 @@
-import type { ServerSettings } from "@zerux/contracts";
+import type { ServerSettings } from "@zerux/contracts/settings";
 import type { ComponentProps } from "react";
 
 import { Switch } from "../ui/switch";

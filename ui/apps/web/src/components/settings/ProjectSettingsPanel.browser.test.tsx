@@ -1,19 +1,14 @@
 import { RegistryContext } from "@effect/atom-react";
-import type {
-  DeleteProjectInput,
-  UpdateProjectInput,
-} from "@zerux/client-runtime/state/projects";
+import type { DeleteProjectInput, UpdateProjectInput } from "@zerux/client-runtime/state/projects";
 import {
   AuthOrchestrationOperateScope,
   AuthSettingsWriteScope,
-  DEFAULT_SERVER_SETTINGS,
-  EnvironmentId,
-  ProjectId,
-  ProviderInstanceId,
   type AuthEnvironmentScope,
   type AuthSessionState,
-} from "@zerux/contracts";
-import { DEFAULT_CLIENT_SETTINGS } from "@zerux/contracts/settings";
+} from "@zerux/contracts/auth";
+import { EnvironmentId, ProjectId } from "@zerux/contracts/baseSchemas";
+import { ProviderInstanceId } from "@zerux/contracts/providerInstance";
+import { DEFAULT_SERVER_SETTINGS, DEFAULT_CLIENT_SETTINGS } from "@zerux/contracts/settings";
 import { DEFAULT_RESOLVED_KEYBINDINGS } from "@zerux/shared/keybindings";
 import {
   createMemoryHistory,
@@ -23,12 +18,21 @@ import {
   RouterProvider,
 } from "@tanstack/react-router";
 import * as Cause from "effect/Cause";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
-
 import { act, render, type Screen } from "../../../test/render";
 import type { Project } from "../../types";
+import { scopeProjectRef } from "@zerux/client-runtime/environment";
+import { DraftId, useComposerDraftStore } from "../../composerDraftStore";
+import { appAtomRegistry } from "../../rpc/atomRegistry";
+import { buildSidebarProjectSnapshots } from "../../sidebarProjectGrouping";
+import { ProjectSettingsPanel } from "./ProjectSettingsPanel";
+import { ProjectsSettings } from "./ProjectsSettings";
+import { SettingsScopeProvider } from "./SettingsScopeContext";
+import { validateSettingsScopeSearch, type SettingsScopeSearch } from "./settingsScope";
+import { retainSettingsScope, validateSettingsRouteSearch } from "./settingsScopeNavigation";
 
 type SessionResult = AsyncResult.AsyncResult<AuthSessionState, Error>;
 const state = vi.hoisted(() => ({
@@ -145,16 +149,6 @@ vi.mock(import("../files/projectFilesQueryState"), async (original) => ({
   ...(await original()),
   getProjectFileQueryAtom: () => missingProjectFile,
 }));
-
-import { scopeProjectRef } from "@zerux/client-runtime/environment";
-import { DraftId, useComposerDraftStore } from "../../composerDraftStore";
-import { appAtomRegistry } from "../../rpc/atomRegistry";
-import { buildSidebarProjectSnapshots } from "../../sidebarProjectGrouping";
-import { ProjectSettingsPanel } from "./ProjectSettingsPanel";
-import { ProjectsSettings } from "./ProjectsSettings";
-import { SettingsScopeProvider } from "./SettingsScopeContext";
-import { validateSettingsScopeSearch, type SettingsScopeSearch } from "./settingsScope";
-import { retainSettingsScope, validateSettingsRouteSearch } from "./settingsScopeNavigation";
 
 const primaryId = EnvironmentId.make("primary");
 const remoteId = EnvironmentId.make("remote");
@@ -429,6 +423,24 @@ describe("project settings permissions", () => {
     await vi.waitFor(() => expect(state.releaseUploads).toHaveBeenCalledOnce());
     expect(state.clearDraft).toHaveBeenCalledOnce();
     expect(screen.router.state.location.href).toBe(initialHref);
+  });
+
+  it("does not navigate when removal finishes after leaving for another project", async () => {
+    setup();
+    state.projects = [state.projects[0]!];
+    const deletion = deferred<AsyncResult.Success<void>>();
+    state.delete.mockReturnValueOnce(deletion.promise);
+    await using screen = await mountPanel();
+
+    await userEvent.click(page.getByRole("button", { name: "Remove project" }));
+    await vi.waitFor(() => expect(state.delete).toHaveBeenCalledOnce());
+    await screen.router.navigate({ to: "/settings/projects", search: { project: "another" } });
+    await act(async () => deletion.resolve(AsyncResult.success(undefined)));
+
+    await vi.waitFor(() => expect(state.releaseUploads).toHaveBeenCalledOnce());
+    await vi.waitFor(() =>
+      expect(screen.router.state.location.search).toEqual({ project: "another" }),
+    );
   });
 
   it("moves a draft on the removed checkout to a remaining checkout of the group", async () => {

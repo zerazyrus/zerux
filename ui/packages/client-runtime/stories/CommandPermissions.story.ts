@@ -5,11 +5,9 @@ import {
   AuthProvidersManageScope,
   AuthSettingsWriteScope,
   AuthSourceControlWriteScope,
-  EnvironmentId,
-  ScheduledTaskId,
-  ThreadId,
-  WS_METHODS,
-} from "@zerux/contracts";
+} from "@zerux/contracts/auth";
+import { EnvironmentId, ScheduledTaskId, ThreadId } from "@zerux/contracts/baseSchemas";
+import { WS_METHODS } from "@zerux/contracts/rpc";
 import { describe, expect, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -21,7 +19,6 @@ import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";
 import * as SubscriptionRef from "effect/SubscriptionRef";
 import * as EnvironmentSupervisor from "../src/connection/supervisor.ts";
-
 import {
   BearerConnectionCredential,
   BearerConnectionProfile,

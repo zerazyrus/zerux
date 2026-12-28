@@ -1,17 +1,12 @@
-import {
-  AuthOrchestrationOperateScope,
-  EnvironmentId,
-  ProjectId,
-  ThreadId,
-  type AuthEnvironmentScope,
-  type EditorId,
-} from "@zerux/contracts";
-import { AsyncResult } from "effect/reactivity";
+import { AuthOrchestrationOperateScope, type AuthEnvironmentScope } from "@zerux/contracts/auth";
+import { EnvironmentId, ProjectId, ThreadId } from "@zerux/contracts/baseSchemas";
+import type { EditorId } from "@zerux/contracts/editor";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
-
 import { act, render } from "../../test/render";
 import { useRightPanelStore } from "../rightPanelStore";
+import ChatMarkdown from "./ChatMarkdown";
 
 const state = vi.hoisted(() => ({
   allowed: true,
@@ -123,7 +118,6 @@ vi.mock(import("../state/presentation"), async (original) => {
     },
   };
 });
-import ChatMarkdown from "./ChatMarkdown";
 
 const threadRef = {
   environmentId: EnvironmentId.make("selected"),
@@ -247,4 +241,21 @@ it("opens a remote environment's localhost link in the system browser through a 
     expect(state.openExternal).toHaveBeenCalledWith("http://localhost:45000/docs?x=1#top"),
   );
   expect(state.openExternal).not.toHaveBeenCalledWith("http://localhost:3000/docs?x=1#top");
+});
+
+it("opens an IPv6 loopback link in the system browser through a forward", async () => {
+  using _setup = setup();
+  await using screen = await renderMarkdown("[Preview](http://[::1]:5173/docs?x=1#top)");
+  expect(screen.anchor().getAttribute("href")).toBe("http://[::1]:5173/docs?x=1#top");
+  const stopNavigation = (event: Event) => event.preventDefault();
+  window.addEventListener("click", stopNavigation);
+  try {
+    await userEvent.click(screen.anchor(), { modifiers: ["ControlOrMeta"] });
+  } finally {
+    window.removeEventListener("click", stopNavigation);
+  }
+  await vi.waitFor(() =>
+    expect(state.openExternal).toHaveBeenCalledWith("http://localhost:45000/docs?x=1#top"),
+  );
+  expect(state.openExternal).not.toHaveBeenCalledWith("http://[::1]:5173/docs?x=1#top");
 });

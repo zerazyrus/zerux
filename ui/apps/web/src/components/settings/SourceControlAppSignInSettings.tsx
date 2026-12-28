@@ -1,5 +1,6 @@
 import { thrownErrorMessage } from "@zerux/client-runtime/errors";
-import type { EnvironmentId, SourceControlSignInPrompt } from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { SourceControlSignInPrompt } from "@zerux/contracts/sourceControl";
 import {
   readHostCredentialSettings,
   type SourceControlAppSignIn,

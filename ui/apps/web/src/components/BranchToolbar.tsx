@@ -6,13 +6,13 @@ import {
   writeTextToClipboard,
 } from "../hooks/useCopyToClipboard";
 import * as Schema from "effect/Schema";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { formatFilePathForClipboard } from "@zerux/client-runtime/media-actions";
 import { readLocalApi } from "../localApi";
 import { stackedThreadToast, toastManager } from "./ui/toast";
 import { ComposerContextLabel } from "./ComposerContextLabel";
 import { scopeProjectRef, scopeThreadRef } from "@zerux/client-runtime/environment";
-import type { EnvironmentId, ProjectId, ThreadId } from "@zerux/contracts";
+import type { EnvironmentId, ProjectId, ThreadId } from "@zerux/contracts/baseSchemas";
 import { type M, msg, T, useGT, useMessages } from "gt-react";
 import { FolderGit2Icon, FolderGitIcon, FolderIcon } from "lucide-react";
 import {
@@ -26,12 +26,8 @@ import {
   useState,
 } from "react";
 import { flushSync } from "react-dom";
-
 import { useAtomValue } from "@effect/atom-react";
-import {
-  useComposerDraftStore,
-  type DraftId,
-} from "../composerDraftStore";
+import { useComposerDraftStore, type DraftId } from "../composerDraftStore";
 import {
   handleHighlightedPinKeyDown,
   isPinnedSectionBoundary,
@@ -86,7 +82,6 @@ import { MiddleTruncate } from "./ui/middle-truncate";
 import { ComposerSurface } from "./chat/ComposerSurface";
 import { useComposerMenuProps } from "./chat/composerEventScope";
 import { cn } from "~/lib/utils";
-
 import { observeResize } from "~/lib/observeResize";
 import { SharedTooltipTrigger } from "./ui/shared-tooltip";
 import { textDirection } from "~/textDirection";
@@ -289,11 +284,17 @@ const RunContextSelector = memo(function RunContextSelector({
     <SharedTooltipTrigger
       render={<span className="inline-flex shrink-0" />}
       label={
-        isPanel
-          ? forceNewWorktree
-            ? gt`Each model starts in its own worktree.`
-            : (workspacePath ?? workspaceLabel)
-          : workspaceLabel
+        isPanel ? (
+          forceNewWorktree ? (
+            gt`Each model starts in its own worktree.`
+          ) : workspacePath ? (
+            <bdi dir="ltr">{workspacePath}</bdi>
+          ) : (
+            workspaceLabel
+          )
+        ) : (
+          workspaceLabel
+        )
       }
     >
       <WorkspaceIcon className={isPanel ? THREAD_DETAILS_PANEL_ICON_CLASS : "size-3 shrink-0"} />

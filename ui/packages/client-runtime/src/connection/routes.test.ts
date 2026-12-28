@@ -1,15 +1,12 @@
-import { EnvironmentId } from "@zerux/contracts";
+import { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import { describe, expect, it } from "@effect/vitest";
 import * as Option from "effect/Option";
-import { mSource } from "gt-i18n";
-import type { M } from "gt-i18n";
-
+import { mSource, type M } from "gt-i18n";
 import {
   BearerConnectionProfile,
   type ConnectionCatalogEntry,
   type ConnectionRoute,
 } from "./catalog.ts";
-import { connectionRoutesKey } from "./routesKey.ts";
 import { BearerConnectionTarget, RelayConnectionTarget } from "./model.ts";
 import {
   connectionRouteId,
@@ -26,6 +23,7 @@ import {
   upsertRoute,
   usableRoutes,
 } from "./routes.ts";
+import { connectionRoutesKey } from "./routesKey.ts";
 
 const ENVIRONMENT_ID = EnvironmentId.make("environment-1");
 

@@ -1,4 +1,5 @@
-import { ProviderInstanceId, type ServerProvider } from "@zerux/contracts";
+import { ProviderInstanceId } from "@zerux/contracts/providerInstance";
+import type { ServerProvider } from "@zerux/contracts/server";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { resolveUnstartedThreadModelSelection } from "./unstartedThreadModel.ts";

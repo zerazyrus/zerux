@@ -1,6 +1,7 @@
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
+import * as NodeDgram from "node:dgram";
 import * as NodeDns from "node:dns";
 import * as NodeOS from "node:os";
 import * as NodeSea from "node:sea";
@@ -16,12 +17,9 @@ export const Architecture = Context.Reference<NodeJS.Architecture>(
   },
 );
 
-export const KernelRelease = Context.Reference<string>(
-  "@zerux/shared/HostProcess/KernelRelease",
-  {
-    defaultValue: () => NodeOS.release(),
-  },
-);
+export const KernelRelease = Context.Reference<string>("@zerux/shared/HostProcess/KernelRelease", {
+  defaultValue: () => NodeOS.release(),
+});
 
 // Both defaults need the same process report. A failed read can be transient.
 let cachedGlibcVersionRuntime: string | undefined;
@@ -45,12 +43,9 @@ function readGlibcVersionRuntime(): string | undefined {
   }
 }
 
-export const LinuxLibc = Context.Reference<"gnu" | "musl">(
-  "@zerux/shared/HostProcess/LinuxLibc",
-  {
-    defaultValue: () => (readGlibcVersionRuntime() === undefined ? "musl" : "gnu"),
-  },
-);
+export const LinuxLibc = Context.Reference<"gnu" | "musl">("@zerux/shared/HostProcess/LinuxLibc", {
+  defaultValue: () => (readGlibcVersionRuntime() === undefined ? "musl" : "gnu"),
+});
 
 /** The running glibc, such as `2.39`; undefined off glibc. */
 export const GlibcVersion = Context.Reference<string | undefined>(
@@ -74,12 +69,9 @@ export const Username = Context.Reference<string | null>("@zerux/shared/HostProc
   },
 });
 
-export const HomeDirectory = Context.Reference<string>(
-  "@zerux/shared/HostProcess/HomeDirectory",
-  {
-    defaultValue: () => NodeOS.homedir(),
-  },
-);
+export const HomeDirectory = Context.Reference<string>("@zerux/shared/HostProcess/HomeDirectory", {
+  defaultValue: () => NodeOS.homedir(),
+});
 
 export const Environment = Context.Reference<NodeJS.ProcessEnv>(
   "@zerux/shared/HostProcess/Environment",
@@ -175,6 +167,32 @@ export const NetworkInterfaces = Context.Reference<
 >("@zerux/shared/HostProcess/NetworkInterfaces", {
   defaultValue: () => NodeOS.networkInterfaces,
 });
+
+// A UDP connect only asks the OS for its route and sends nothing. The target is a documentation
+// address, because a DNS server such as 1.1.1.1 can have its own route past a VPN.
+const readInternetAddress = Effect.promise(async () => {
+  const socket = NodeDgram.createSocket("udp4");
+  try {
+    await new Promise<void>((resolve, reject) => {
+      socket.once("error", reject);
+      // Without a route this callback gets the error and no "error" event follows.
+      socket.connect(443, "192.0.2.1", (error?: Error) => (error ? reject(error) : resolve()));
+    });
+    return socket.address().address;
+  } finally {
+    socket.close();
+  }
+}).pipe(Effect.catchCause(() => Effect.undefined));
+
+/** The local IPv4 address new internet connections use; undefined offline and on Windows. */
+export const InternetAddress = Context.Reference<Effect.Effect<string | undefined>>(
+  "@zerux/shared/HostProcess/InternetAddress",
+  {
+    // Not tried on Windows yet: the UDP bind may make its firewall ask the user.
+    defaultValue: () =>
+      Effect.flatMap(isWindows, (windows) => (windows ? Effect.undefined : readInternetAddress)),
+  },
+);
 
 export const AvailableMemoryBytes = Context.Reference<() => number>(
   "@zerux/shared/HostProcess/AvailableMemoryBytes",

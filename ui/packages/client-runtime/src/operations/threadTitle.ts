@@ -1,11 +1,9 @@
-import { mSource, msg } from "gt-i18n";
-import type { M } from "gt-i18n";
-import type { ChatAttachment } from "@zerux/contracts";
+import { mSource, msg, type M } from "gt-i18n";
+import type { ChatAttachment } from "@zerux/contracts/chatAttachment";
 import { assistantCitationsToPlainText } from "@zerux/shared/assistantCitations";
 import { replaceComposerContextReferences } from "@zerux/shared/composerContextReferences";
 import { composerFileLinksToPlainText } from "@zerux/shared/composerInlineTokens";
 import { truncate } from "@zerux/shared/String";
-
 import { collectComposerModelMentions } from "../composerModelMentions.ts";
 
 export interface ThreadTitleSeedInput {

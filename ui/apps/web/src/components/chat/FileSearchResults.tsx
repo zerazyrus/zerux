@@ -1,4 +1,4 @@
-import type { OrchestrationV2FileSearchResult } from "@zerux/contracts";
+import type { OrchestrationV2FileSearchResult } from "@zerux/contracts/orchestrationV2";
 import { groupFileSearchResults } from "@zerux/client-runtime/work-log/item-detail";
 import { splitSearchText, type SearchRange } from "@zerux/shared/paletteSearch";
 import { useGT, plural, part as gtPart } from "gt-react";
@@ -173,7 +173,10 @@ export function FileSearchResults(props: {
                     >
                       {result.line}
                     </span>
-                    <span className="line-clamp-3 break-words whitespace-pre-wrap text-muted-foreground">
+                    <span
+                      dir="ltr"
+                      className="line-clamp-3 break-words whitespace-pre-wrap text-muted-foreground"
+                    >
                       <MatchedLine text={result.preview ?? ""} matcher={matcher} />
                     </span>
                   </div>

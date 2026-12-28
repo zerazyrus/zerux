@@ -1,4 +1,5 @@
-import type { ScopedThreadRef, ThreadId } from "@zerux/contracts";
+import type { ThreadId } from "@zerux/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
 
 /** Base UI updates omit undefined; clear actions with defined actionProps and empty children, treated as
  * invisible. */

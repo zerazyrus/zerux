@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vite-plus/test";
-
 import {
   findSearchTokenRanges,
   foldSearchQuery,
@@ -503,7 +502,6 @@ describe("scoreThreadSearch with heavy use and loose input", () => {
       expect(scoreThreadSearch(foldSearchQuery(query), subject, NOW), query).not.toBeNull();
     }
   });
-
 });
 
 describe("rankMessageMatches", () => {
@@ -765,6 +763,7 @@ describe("scoreMessageMatch", () => {
       ["changed files", '"file"', null],
       ["Open किताबें", '"open किताब"', null],
       ["Open शक्\u200Dति", '"open शक्"', null],
+      ["フ\u309aロ テスト", '"プロ テスト"', { quality: 1.25, offset: 0 }],
     ] as const) {
       expect(scoreMessageMatch(text, query), `${query} in ${text}`).toEqual(expected);
     }

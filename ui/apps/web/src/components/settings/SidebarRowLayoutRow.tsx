@@ -33,10 +33,8 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { useAtomValue } from "@effect/atom-react";
-import { ProviderInstanceId } from "@zerux/contracts";
-
+import { ProviderInstanceId } from "@zerux/contracts/providerInstance";
 import * as Schema from "effect/Schema";
-
 import { getLocalStorageItem } from "../../hooks/useLocalStorage";
 import { useSidebarProjectGroups } from "../../hooks/useSidebarProjectGroups";
 import {
@@ -56,7 +54,6 @@ import {
   previewThreads,
   seededPreviewRandom,
 } from "@zerux/client-runtime/thread-row-preview-threads";
-
 import { cn } from "~/lib/utils";
 import { localSidebarRowLayoutSetAt } from "../../hooks/useDefaultTheme";
 import { updateClientSettings, useClientSettings } from "../../hooks/useSettings";
@@ -219,6 +216,7 @@ function SidebarRowLayoutEditor({
   const sensors = useSensors(
     useSensor(SidebarPointerSensor, {
       distance: 4,
+      touchNone: true,
       onAttach: (sensor) => {
         sensorRef.current = sensor;
       },

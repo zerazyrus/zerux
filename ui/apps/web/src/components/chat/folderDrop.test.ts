@@ -1,5 +1,5 @@
 import { BearerConnectionTarget, SshConnectionTarget } from "@zerux/client-runtime/connection";
-import { EnvironmentId } from "@zerux/contracts";
+import { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import { canFallbackLocalFileToPath, folderDropTarget } from "./folderDrop";

@@ -22,15 +22,15 @@ import {
 } from "@zerux/client-runtime/connection";
 import { bootstrapRemoteBearerSession } from "@zerux/client-runtime/authorization";
 import { fetchRemoteEnvironmentDescriptor } from "@zerux/client-runtime/environment";
+import { AuthStandardClientScopes } from "@zerux/contracts/auth";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import {
-  AuthStandardClientScopes,
   type DesktopBridge,
   type DesktopEnvironmentBootstrap,
   type DesktopSshEnvironmentBootstrap,
   type DesktopSshEnvironmentTarget,
-  type EnvironmentId,
   PRIMARY_LOCAL_ENVIRONMENT_ID,
-} from "@zerux/contracts";
+} from "@zerux/contracts/ipc";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -40,9 +40,7 @@ import * as Option from "effect/Option";
 import * as Queue from "effect/Queue";
 import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
-import { FetchHttpClient } from "effect/http";
-
-import { hasDesktop } from "../env";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import { APP_VERSION } from "../branding";
 import { readDesktopPrimaryBearerToken } from "../environments/primary/desktopAuth";
 import * as PrimaryEnvironmentHttpLayer from "../environments/primary/httpLayer";
@@ -52,7 +50,6 @@ import {
 } from "../environments/primary/target";
 import { clearComposerDraftsEnvironment } from "../composerDraftStore";
 import { isLocalEnvironmentDisabled } from "../localEnvironment";
-import { appAtomRegistry } from "../rpc/atomRegistry";
 import {
   desktopLocalConnectionId,
   readDesktopBootstrapsResult,
@@ -62,6 +59,7 @@ import * as ConnectionStorage from "./storage";
 import { browserThreadTriageOutboxStore } from "./threadTriageOutboxStore";
 import { clientPresentationMetadata } from "./clientMetadata";
 import { translatableDetail } from "@zerux/client-runtime/errors";
+import { hasDesktop } from "../env";
 
 function currentNetworkStatus(): "unknown" | "offline" | "online" {
   if (typeof navigator === "undefined") {
@@ -400,6 +398,22 @@ export const prepareDesktopSshEnvironment = Effect.fn("web.connectionPlatform.ss
   },
 );
 
+export const resolveDesktopPrimaryBearerToken = Effect.fn(
+  "web.connectionPlatform.primaryAuth.bearerToken",
+)(function* () {
+  const token = yield* Effect.tryPromise({
+    try: () => readDesktopPrimaryBearerToken(),
+    catch: (cause) =>
+      new ConnectionTransientError({
+        reason: "remote-unavailable",
+        ...translatableDetail(
+          msg`Could not load the desktop primary credential: ${{ cause: String(cause) }}`,
+        ),
+      }),
+  });
+  return Option.fromNullishOr(token);
+});
+
 const layerCapabilities = Layer.effectContext(
   Effect.sync(() => {
     const presentation = ClientCapabilities.ClientPresentation.of({
@@ -420,16 +434,7 @@ const layerCapabilities = Layer.effectContext(
       deviceId: Effect.succeedNone,
     });
     const primaryAuth = ClientCapabilities.PrimaryEnvironmentAuth.of({
-      bearerToken: Effect.tryPromise({
-        try: readDesktopPrimaryBearerToken,
-        catch: (cause) =>
-          new ConnectionTransientError({
-            reason: "remote-unavailable",
-            ...translatableDetail(
-              msg`Could not load the desktop primary credential: ${{ cause: String(cause) }}`,
-            ),
-          }),
-      }).pipe(Effect.map(Option.fromNullishOr)),
+      bearerToken: resolveDesktopPrimaryBearerToken(),
     });
     const ssh = ClientCapabilities.SshEnvironmentGateway.of({
       provision: Effect.fn("web.connectionPlatform.ssh.provision")(

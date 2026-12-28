@@ -1,6 +1,5 @@
-import { ORCHESTRATION_PROTOCOL_VERSION } from "@zerux/contracts";
+import { ORCHESTRATION_PROTOCOL_VERSION } from "@zerux/contracts/environment";
 import { describe, it } from "@effect/vitest";
-
 import * as Story from "../testkit/story/Story.ts";
 
 const { Auth, Connection, Onboarding } = Story;
@@ -208,41 +207,38 @@ describe("Spec: Onboarding, Pairing, SSH, and Direct Pairing", () => {
     },
   );
 
-  it.effect(
-    "refreshes the SSH profile on a hostname change and cleans up state on removal",
-    () => {
-      const sshHost = Story.Host.define("env-ssh-pr", {
-        label: "SSH Devbox",
-        httpBaseUrl: "http://127.0.0.1:4101",
-        acceptedBearerTokens: ["ssh-token-1", "ssh-token-2"],
-      });
+  it.effect("refreshes the SSH profile on a hostname change and cleans up state on removal", () => {
+    const sshHost = Story.Host.define("env-ssh-pr", {
+      label: "SSH Devbox",
+      httpBaseUrl: "http://127.0.0.1:4101",
+      acceptedBearerTokens: ["ssh-token-1", "ssh-token-2"],
+    });
 
-      return Story.make({ name: "ssh-route-refresh-and-teardown", hosts: [sshHost] })(
-        Onboarding.configureSsh(sshHost, {
-          provision: { label: "SSH Devbox", bearerToken: "ssh-token-1" },
-          prepare: {
-            firstAttemptBearerToken: "ssh-token-2",
-            renameHostnameAtAttempt: { attempt: 3, hostname: "renamed-devbox.internal" },
-          },
-        }),
-        Onboarding.registerSsh(),
-        Story.Client.awaitConnected(sshHost, { minGeneration: 1 }),
+    return Story.make({ name: "ssh-route-refresh-and-teardown", hosts: [sshHost] })(
+      Onboarding.configureSsh(sshHost, {
+        provision: { label: "SSH Devbox", bearerToken: "ssh-token-1" },
+        prepare: {
+          firstAttemptBearerToken: "ssh-token-2",
+          renameHostnameAtAttempt: { attempt: 3, hostname: "renamed-devbox.internal" },
+        },
+      }),
+      Onboarding.registerSsh(),
+      Story.Client.awaitConnected(sshHost, { minGeneration: 1 }),
 
-        // Attempt 2: unchanged hostname keeps the profile.
-        Onboarding.prepareRoute(sshHost),
-        Onboarding.expectSsh({ prepareOffer: [1, "ssh-token-2"] }),
+      // Attempt 2: unchanged hostname keeps the profile.
+      Onboarding.prepareRoute(sshHost),
+      Onboarding.expectSsh({ prepareOffer: [1, "ssh-token-2"] }),
 
-        // Attempt 3: a hostname change updates the profile.
-        Onboarding.prepareRoute(sshHost),
-        Onboarding.expectStorage(sshHost, { sshProfileHostname: "renamed-devbox.internal" }),
+      // Attempt 3: a hostname change updates the profile.
+      Onboarding.prepareRoute(sshHost),
+      Onboarding.expectStorage(sshHost, { sshProfileHostname: "renamed-devbox.internal" }),
 
-        // Explicit removal deletes profile, credential, DPoP cache, and calls ssh.disconnect.
-        Onboarding.seedStaleDpopToken(sshHost),
-        Story.Client.remove(sshHost),
-        Onboarding.expectStorage(sshHost, { removedCleanly: { expectedSshDisconnects: 1 } }),
-      );
-    },
-  );
+      // Explicit removal deletes profile, credential, DPoP cache, and calls ssh.disconnect.
+      Onboarding.seedStaleDpopToken(sshHost),
+      Story.Client.remove(sshHost),
+      Onboarding.expectStorage(sshHost, { removedCleanly: { expectedSshDisconnects: 1 } }),
+    );
+  });
 
   it.effect(
     "falls back to bearer on legacy hosts, clears flags on re-pair, protects platform primary, and rejects duplicate SSH",

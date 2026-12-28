@@ -1,15 +1,12 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId, ProviderDriverKind } from "@zerux/contracts";
+import { hasSignedInAccount } from "@zerux/client-runtime/new-provider";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { ProviderDriverKind } from "@zerux/contracts/providerInstance";
 import { T, Var } from "gt-react";
 import { InfoIcon } from "lucide-react";
-
 import { providersIgnoringCheckedAtAtom } from "../../state/server";
 import { Alert, AlertDescription } from "../ui/alert";
-
-const PROVIDER_NAMES = new Map<string, string>([
-  ["codex", "Codex"],
-  ["claudeAgent", "Claude"],
-]);
+import { providerClients } from "./providerDriverMeta";
 
 /** Shown while adding a Claude or Codex account when the environment already has one signed in. */
 export function MultipleAccountsNote({
@@ -19,23 +16,18 @@ export function MultipleAccountsNote({
   readonly environmentId: EnvironmentId;
   readonly driver: ProviderDriverKind;
 }) {
-  const providerName = PROVIDER_NAMES.get(driver);
-  const hasSignedInAccount = useAtomValue(
-    providersIgnoringCheckedAtAtom(environmentId),
-    (providers) =>
-      providerName !== undefined &&
-      providers.some(
-        (provider) => provider.driver === driver && provider.auth.status === "authenticated",
-      ),
+  const show = useAtomValue(providersIgnoringCheckedAtAtom(environmentId), (providers) =>
+    hasSignedInAccount([{ providers }], driver),
   );
-  if (!hasSignedInAccount) return null;
+  if (!show) return null;
   return (
     <Alert variant="info" role="note">
       <InfoIcon aria-hidden />
       <AlertDescription>
         <p>
           <T>
-            We do not recommend managing multiple <Var>{providerName}</Var> accounts in Zerux.
+            We do not recommend managing multiple{" "}
+            <Var>{providerClients.get(driver)?.label ?? driver}</Var> accounts in Zerux.
           </T>
         </p>
       </AlertDescription>

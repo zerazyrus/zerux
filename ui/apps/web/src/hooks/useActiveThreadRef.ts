@@ -1,5 +1,6 @@
 import { scopeThreadRef } from "@zerux/client-runtime/environment";
-import type { EnvironmentId, ScopedThreadRef, ThreadId } from "@zerux/contracts";
+import type { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
 import { useState } from "react";
 
 function toThreadRef(

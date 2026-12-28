@@ -5,13 +5,14 @@ import {
   NodeId,
   RunId,
   ThreadId,
-  type OrchestrationV2Checkpoint,
-  type OrchestrationV2CheckpointScope,
-  type VcsStatusResult,
-} from "@zerux/contracts";
+} from "@zerux/contracts/baseSchemas";
+import type { VcsStatusResult } from "@zerux/contracts/git";
+import type {
+  OrchestrationV2Checkpoint,
+  OrchestrationV2CheckpointScope,
+} from "@zerux/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
-
 import { deriveThreadCheckpointSummaries } from "./threadCheckpoints.ts";
 import {
   addableTaskFolderRepositories,

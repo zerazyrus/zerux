@@ -1,4 +1,5 @@
-import type { AuthPairingLink, EnvironmentId } from "@zerux/contracts";
+import type { AuthPairingLink } from "@zerux/contracts/auth";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import {
   type AtomCommandResult,
   atomCommandFailureMessage,
@@ -6,7 +7,6 @@ import {
 } from "@zerux/client-runtime/state/runtime";
 import { getMessages, T, useGT, useMessages, Var } from "gt-react";
 import { useState } from "react";
-
 import { describeDevice } from "~/connect/deviceText";
 import { authEnvironment } from "~/state/auth";
 import { useAtomCommand } from "~/state/use-atom-command";

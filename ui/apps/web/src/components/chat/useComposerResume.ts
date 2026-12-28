@@ -1,12 +1,8 @@
 import { useMessages, msg } from "gt-react";
 import { thrownErrorMessage } from "@zerux/client-runtime/errors";
 
-import {
-  type EnvironmentId,
-  type ProviderInteractionMode,
-  type RunId,
-  type RuntimeMode,
-} from "@zerux/contracts";
+import type { EnvironmentId, RunId } from "@zerux/contracts/baseSchemas";
+import type { ProviderInteractionMode, RuntimeMode } from "@zerux/contracts/providerPolicy";
 import type { EnvironmentThreadShell } from "@zerux/client-runtime/state/shell";
 import {
   isAtomCommandInterrupted,

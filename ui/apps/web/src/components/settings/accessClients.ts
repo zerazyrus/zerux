@@ -4,9 +4,9 @@ import type {
   AuthClientSession,
   AuthConnectDevice,
   AuthPairingLink,
-  EnvironmentId,
-  EnvironmentMachineKind,
-} from "@zerux/contracts";
+} from "@zerux/contracts/auth";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@zerux/contracts/environment";
 import { formatRelativeTimeLabel } from "@zerux/client-runtime/relative-time";
 import * as DateTime from "effect/DateTime";
 import { type M, msg } from "gt-react";

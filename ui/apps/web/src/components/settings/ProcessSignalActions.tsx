@@ -1,4 +1,4 @@
-import type { ServerProcessSignal } from "@zerux/contracts";
+import type { ServerProcessSignal } from "@zerux/contracts/server";
 import { T, useGT, Var } from "gt-react";
 
 import { InlineButton } from "../ui/button";

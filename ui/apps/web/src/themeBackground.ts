@@ -1,6 +1,6 @@
 import { resolveAssetUrl } from "@zerux/client-runtime/state/assets";
 import { executeAtomQuery } from "@zerux/client-runtime/state/runtime";
-import type { EnvironmentId } from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
 
 import { appAtomRegistry, subscribeAtomChanges } from "./rpc/atomRegistry";
 import { assetEnvironment } from "./state/assets";

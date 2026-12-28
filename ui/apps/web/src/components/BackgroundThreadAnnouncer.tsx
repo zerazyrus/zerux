@@ -1,8 +1,8 @@
 import { scopeThreadRef, scopedThreadKey } from "@zerux/client-runtime/environment";
 import { effectiveSnoozed } from "@zerux/client-runtime/state/thread-settled";
-import { isListedThreadLineage } from "@zerux/contracts";
+import { isListedThreadLineage } from "@zerux/contracts/orchestrationV2";
 import type { AnyRouter } from "@tanstack/react-router";
-import type { AtomRegistry } from "effect/reactivity";
+import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
 import type { MessageResolver } from "../i18n/messages";
 import { useComposerDraftStore } from "../composerDraftStore";

@@ -1,4 +1,5 @@
-import { ProviderDriverKind, ProviderInstanceId, type ServerProvider } from "@zerux/contracts";
+import { ProviderDriverKind, ProviderInstanceId } from "@zerux/contracts/providerInstance";
+import type { ServerProvider } from "@zerux/contracts/server";
 import { describe, expect, it } from "vite-plus/test";
 
 import { groupWelcomeAgents } from "./welcomePage.logic";

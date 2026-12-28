@@ -1,13 +1,12 @@
 import { thrownErrorMessage } from "@zerux/client-runtime/errors";
-
 import { scopeProjectRef, scopeThreadRef } from "@zerux/client-runtime/environment";
 import { squashAtomCommandFailure } from "@zerux/client-runtime/state/runtime";
-import type { EnvironmentId, ScopedThreadRef } from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
 import { promptLinkAppPath } from "@zerux/shared/promptLinks";
 import { useRouter } from "@tanstack/react-router";
 import { useMessages, useGT } from "gt-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-
 import { openFileInPreview, openUrlInPreview } from "../../browser/openFileInPreview";
 import { isPreviewAvailableFor } from "../../browser/previewRuntime";
 import { isLocalEnvironmentDisabled } from "../../localEnvironment";

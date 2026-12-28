@@ -4,11 +4,11 @@ import {
   connectionRouteLabelText,
   connectionRoutes,
 } from "@zerux/client-runtime/connection";
-import type { DesktopSshEnvironmentTarget, EnvironmentMachineKind } from "@zerux/contracts";
+import type { EnvironmentMachineKind } from "@zerux/contracts/environment";
+import type { DesktopSshEnvironmentTarget } from "@zerux/contracts/ipc";
 import * as Option from "effect/Option";
 import { mSource, msg, useMessages } from "gt-react";
 import type { ReactNode } from "react";
-
 import { cn } from "~/lib/utils";
 import type { EnvironmentPresentation } from "~/state/environments";
 import { usePreparedConnection } from "~/state/session";

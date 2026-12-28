@@ -1,9 +1,8 @@
 import { scopedThreadKey, scopeThreadRef } from "@zerux/client-runtime/environment";
 import { readRightPanelSheetLayout } from "~/hooks/useRightPanelSheetLayout";
-import type { ScopedThreadRef } from "@zerux/contracts";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
 import { mSource, msg, useGT, useMessages, plural, part } from "gt-react";
 import { FolderGit2Icon, TerminalIcon } from "lucide-react";
-import type { AnimationEvent } from "react";
 import type { MessageResolver } from "../i18n/messages";
 import {
   useEnvironmentLabel,
@@ -11,6 +10,7 @@ import {
   usePrimaryEnvironmentId,
 } from "../state/environments";
 import { EnvironmentMachineIcon } from "./EnvironmentMachineIcon";
+import type { AnimationEvent } from "react";
 import { cn } from "../lib/utils";
 import { revealThreadTerminal } from "../lib/revealThreadTerminal";
 import { threadPopoutWindow } from "../threadPopoutStore";
@@ -147,36 +147,9 @@ export function ThreadWorktreeIndicator({
   );
 }
 
-function ThreadStatusLabel({
-  status,
-  compact = false,
-}: {
-  status: ThreadStatusPill;
-  compact?: boolean;
-}) {
+function ThreadStatusLabel({ status }: { status: ThreadStatusPill }) {
   const m = useMessages();
   const label = m(status.label);
-  if (compact) {
-    return (
-      <SharedTooltipTrigger
-        render={
-          <span
-            role="img"
-            aria-label={label}
-            className={`inline-flex size-3.5 shrink-0 items-center justify-center ${status.colorClass}`}
-          />
-        }
-        label={label}
-      >
-        <span
-          className={`size-[9px] rounded-full ${status.dotClass} ${
-            status.pulse ? "motion-safe:animate-status-pulse" : ""
-          }`}
-        />
-      </SharedTooltipTrigger>
-    );
-  }
-
   return (
     <SharedTooltipTrigger
       render={

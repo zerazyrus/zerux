@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import { appSignInTargetForRemote } from "@zerux/client-runtime/source-control-clients";
 import { runAtomCommand } from "@zerux/client-runtime/state/runtime";
 import { getMessages, msg } from "gt-react";

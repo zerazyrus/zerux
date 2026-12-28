@@ -1,6 +1,5 @@
-import { type TimestampFormat } from "@zerux/contracts/settings";
+import type { TimestampFormat } from "@zerux/contracts/settings";
 import { mSource, getLocale, msg } from "gt-react";
-
 import { DEFAULT_LOCALE } from "./i18n/locales";
 import type { MessageResolver } from "./i18n/messages";
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import type { ServerProviderSkill } from "@zerux/contracts";
+import type { ServerProviderSkill } from "@zerux/contracts/server";
 
 import { searchProviderSkills } from "./providerSkillSearch";
 

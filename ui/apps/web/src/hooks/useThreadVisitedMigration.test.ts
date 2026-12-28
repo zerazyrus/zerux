@@ -1,8 +1,10 @@
 import { scopeThreadRef, scopedThreadKey } from "@zerux/client-runtime/environment";
 import { runAtomCommand } from "@zerux/client-runtime/state/runtime";
 import type { EnvironmentThreadShell } from "@zerux/client-runtime/state/shell";
-import { EnvironmentId } from "@zerux/contracts";
-import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
+import { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
+import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { environmentThreadShells } from "../state/threads";

@@ -1,8 +1,6 @@
-import {
-  ProviderDriverKind,
-  type ModelCapabilities,
-  type ServerProviderModel,
-} from "@zerux/contracts";
+import type { ModelCapabilities } from "@zerux/contracts/model";
+import { ProviderDriverKind } from "@zerux/contracts/providerInstance";
+import type { ServerProviderModel } from "@zerux/contracts/server";
 import { describe, expect, it } from "vite-plus/test";
 
 import { getProviderModelCapabilities } from "./providerModels";

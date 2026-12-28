@@ -62,6 +62,7 @@ const CAPABILITIES: &[&str] = &[
     "freshContext",
     "usageModelAliases",
     "agentMcpServerUpdates",
+    "projectMcpServerEdits",
     "htmlPreviewTheme",
 ];
 

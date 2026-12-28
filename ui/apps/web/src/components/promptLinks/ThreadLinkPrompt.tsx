@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@zerux/contracts";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
 import { withoutPromptLinkParams } from "@zerux/shared/promptLinks";
 import { parseThreadLinkPrompt } from "@zerux/shared/promptLinksCopy";
 import { useLocation, useNavigate } from "@tanstack/react-router";

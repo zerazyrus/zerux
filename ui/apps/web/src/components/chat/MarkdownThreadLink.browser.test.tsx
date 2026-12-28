@@ -1,9 +1,8 @@
 import { RegistryContext } from "@effect/atom-react";
-import { EnvironmentId, ProjectId, ThreadId } from "@zerux/contracts";
+import { EnvironmentId, ProjectId, ThreadId } from "@zerux/contracts/baseSchemas";
 import * as Cause from "effect/Cause";
 import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
 import { expect, it, vi } from "vite-plus/test";
-
 import { act, render } from "../../../test/render";
 import { MarkdownThreadLink } from "./MarkdownThreadLink";
 

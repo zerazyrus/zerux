@@ -1,6 +1,5 @@
 import { T, msg, useGT, useMessages } from "gt-react";
 import { thrownErrorMessage } from "@zerux/client-runtime/errors";
-
 import { useStableCallback } from "../../hooks/useStableCallback";
 import {
   isAtomCommandInterrupted,
@@ -12,11 +11,13 @@ import { stackedThreadToast, toastManager } from "../ui/toast";
 import { useRemoveClonedProject } from "../../hooks/useRemoveClonedProject";
 import { sourceControlEnvironment } from "../../state/sourceControl";
 import { useProjectClone } from "../../state/projectClones";
-import { projectCloneDisplayName, type ScopedProjectRef } from "@zerux/contracts";
+import type { ScopedProjectRef } from "@zerux/contracts/environment";
+import { projectCloneDisplayName } from "@zerux/contracts/projectClone";
 import { projectCloneProgressSummary } from "@zerux/client-runtime/contract-labels";
-import { type ComposerBannerStackItem } from "./ComposerBannerStack";
+import type { ComposerBannerStackItem } from "./ComposerBannerStack";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { Button } from "../ui/button";
+
 /**
  * A project still being cloned into place: the composer banner with its cancel,
  * retry, and remove actions, and the reason sending waits until it is done.

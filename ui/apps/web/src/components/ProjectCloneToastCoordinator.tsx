@@ -6,16 +6,11 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@zerux/client-runtime/state/runtime";
-import {
-  projectCloneDisplayName,
-  type EnvironmentId,
-  type ProjectCloneSnapshot,
-  type ProjectId,
-} from "@zerux/contracts";
+import type { EnvironmentId, ProjectId } from "@zerux/contracts/baseSchemas";
+import { projectCloneDisplayName, type ProjectCloneSnapshot } from "@zerux/contracts/projectClone";
 import { projectCloneProgressSummary } from "@zerux/client-runtime/contract-labels";
 import { useEffect, useRef } from "react";
 import { getMessages, useLocale, useMessages, msg } from "gt-react";
-
 import { useNewThreadHandler } from "../hooks/useHandleNewThread";
 import { useRemoveClonedProject } from "../hooks/useRemoveClonedProject";
 import { useEnvironmentIdentities } from "../state/environments";

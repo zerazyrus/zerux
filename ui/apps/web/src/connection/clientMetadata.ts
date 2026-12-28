@@ -1,9 +1,9 @@
 import type {
   AuthClientMetadataDeviceType,
   AuthClientPresentationMetadata,
-  ClientOs,
-  DesktopBridge,
-} from "@zerux/contracts";
+} from "@zerux/contracts/auth";
+import type { ClientOs } from "@zerux/contracts/baseSchemas";
+import type { DesktopBridge } from "@zerux/contracts/ipc";
 
 export interface BrowserIdentity {
   readonly userAgent: string;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
-import { MessageId } from "@zerux/contracts";
-import { AsyncResult } from "effect/reactivity";
+import { MessageId } from "@zerux/contracts/baseSchemas";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 
 import {
   codexFeedbackNotice,

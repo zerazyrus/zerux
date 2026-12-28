@@ -1,4 +1,5 @@
-import type { EnvironmentId, UsageLimitsReport } from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { UsageLimitsReport } from "@zerux/contracts/providerUsageLimits";
 import type { TimestampFormat } from "@zerux/contracts/settings";
 import { limitsNotice } from "@zerux/shared/usageLimitsCopy";
 import { mSource, msg, T, useGT, useMessages, plural, part } from "gt-react";

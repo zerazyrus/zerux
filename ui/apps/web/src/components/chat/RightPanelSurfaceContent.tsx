@@ -1,18 +1,16 @@
-import type {
-  EditorId,
-  EnvironmentId,
-  PreviewAnnotationPayload,
-  ProjectId,
-  ProjectScript,
-  ResolvedKeybindingsConfig,
-  ScopedThreadRef,
-} from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { EditorId } from "@zerux/contracts/editor";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
+import type { PreviewAnnotationPayload } from "@zerux/contracts/ipc";
+import type { ResolvedKeybindingsConfig } from "@zerux/contracts/keybindings";
+import type { ProjectScript } from "@zerux/contracts/project";
 import { scopedThreadKey } from "@zerux/client-runtime/environment";
-import { lazy, Suspense } from "react";
+import { Suspense } from "react";
 import SideThreadPane from "./SideThreadPane";
 import { ThreadSubagentsPanel } from "./ThreadSubagentsPanel";
 import type { ComposerImageAttachment, DraftId } from "../../composerDraftStore";
 import type { ShortcutMatchContext } from "../../keybindings";
+import { lazyPanel } from "../../lib/lazyPanel";
 import type { SideChatParentPanel } from "../../lib/sideChatPane";
 import {
   type FileTabMode,
@@ -25,11 +23,11 @@ import {
 } from "../PersistentThreadTerminals";
 import { getConfiguredPreviewUrls } from "../preview/previewEmptyStateLogic";
 
-const PreviewPanel = lazy(() =>
-  import("../preview/PreviewPanel").then((module) => ({ default: module.PreviewPanel })),
-);
-const DiffPanel = lazy(() => import("../DiffPanel"));
-const FilePreviewPanel = lazy(() => import("../files/FilePreviewPanel"));
+const PreviewPanel = lazyPanel(async () => ({
+  default: (await import("../preview/PreviewPanel")).PreviewPanel,
+}));
+const DiffPanel = lazyPanel(() => import("../DiffPanel"));
+const FilePreviewPanel = lazyPanel(() => import("../files/FilePreviewPanel"));
 
 type RightPanelTerminalProps = Omit<
   PersistentThreadTerminalPanelProps,

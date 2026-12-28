@@ -1,6 +1,7 @@
 import { thrownErrorMessage } from "@zerux/client-runtime/errors";
 import { runAtomCommand, squashAtomCommandFailure } from "@zerux/client-runtime/state/runtime";
-import type { PreviewViewportSetting, ScopedThreadRef } from "@zerux/contracts";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
+import type { PreviewViewportSetting } from "@zerux/contracts/preview";
 import * as Schema from "effect/Schema";
 import { getMessages, msg } from "gt-react";
 

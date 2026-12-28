@@ -3,17 +3,16 @@ import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
 } from "@zerux/client-runtime/state/project-grouping";
-import type {
-  EnvironmentProject,
-  EnvironmentThreadShell,
-} from "@zerux/client-runtime/state/shell";
-import type { EnvironmentId } from "@zerux/contracts";
+import type { EnvironmentProject, EnvironmentThreadShell } from "@zerux/client-runtime/state/shell";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import type { AnyRouter } from "@tanstack/react-router";
 
 import { hasPendingKeys } from "./components/chat/pendingKeys";
+import { countPreparingComposerImages } from "./components/chat/preparingComposerImages";
 import { sortScopedProjectsForSidebar } from "./components/Sidebar.logic";
 import { composerDraftHasUserContent, useComposerDraftStore } from "./composerDraftStore";
 import { getClientSettings } from "./hooks/useSettings";
+import { readNewThreadProject } from "./lib/newThreadProject";
 import { appAtomRegistry } from "./rpc/atomRegistry";
 import { readProjects, readThreadShell, readVisibleThreadShells } from "./state/entities";
 import { readEnvironment, readPrimaryEnvironmentId } from "./state/environments";
@@ -52,13 +51,14 @@ export function isHomeDraftOpen(router: AnyRouter): boolean {
   const target = resolveThreadRouteTarget(router.state.matches.at(-1)?.params ?? {});
   if (target?.kind !== "draft") return false;
   const primaryId = readPrimaryEnvironmentId();
-  const project = pickHomeProject({
+  const homeProject = pickHomeProject({
     projects: readProjects(),
     threads: readVisibleThreadShells(),
     connectedEnvironmentIds: appAtomRegistry.get(environmentSummaries.connectedEnvironmentIdsAtom),
     primary: primaryId === null ? null : readEnvironment(primaryId),
   });
-  if (project === null) return false;
+  if (homeProject === null) return false;
+  const project = readNewThreadProject(homeProject);
   const { getComposerDraft, getDraftSessionByLogicalProjectKey } = useComposerDraftStore.getState();
   const draft = getDraftSessionByLogicalProjectKey(
     deriveLogicalProjectKeyFromSettings(
@@ -74,6 +74,7 @@ export function isHomeDraftOpen(router: AnyRouter): boolean {
     draft.promotedTo == null &&
     readThreadShell(scopeThreadRef(draft.environmentId, draft.threadId)) === null &&
     !hasPendingKeys(target.draftId) &&
+    countPreparingComposerImages(target.draftId) === 0 &&
     !composerDraftHasUserContent(getComposerDraft(target.draftId))
   );
 }

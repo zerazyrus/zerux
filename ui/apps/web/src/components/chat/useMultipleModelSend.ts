@@ -1,12 +1,9 @@
 import { useMessages, msg, plural, part } from "gt-react";
 import { thrownErrorMessage } from "@zerux/client-runtime/errors";
 
-import {
-  type EnvironmentId,
-  type ModelSelection,
-  type RuntimeMode,
-  type ThreadId,
-} from "@zerux/contracts";
+import type { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
+import type { ModelSelection } from "@zerux/contracts/modelSelection";
+import type { RuntimeMode } from "@zerux/contracts/providerPolicy";
 import { scopeThreadRef } from "@zerux/client-runtime/environment";
 import { settlePromise, squashAtomCommandFailure } from "@zerux/client-runtime/state/runtime";
 import type { EnvironmentProject } from "@zerux/client-runtime/state/shell";

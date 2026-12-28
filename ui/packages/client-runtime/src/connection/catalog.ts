@@ -1,4 +1,5 @@
-import { DesktopSshEnvironmentTargetSchema, EnvironmentId } from "@zerux/contracts";
+import { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import { DesktopSshEnvironmentTargetSchema } from "@zerux/contracts/ipc";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 

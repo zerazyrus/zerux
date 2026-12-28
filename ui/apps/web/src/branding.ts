@@ -1,8 +1,5 @@
-import type { DesktopAppBranding } from "@zerux/contracts";
-import {
-  formatAppDisplayName,
-  resolveWebAppStageLabel,
-} from "./branding.logic";
+import type { DesktopAppBranding } from "@zerux/contracts/ipc";
+import { formatAppDisplayName, resolveWebAppStageLabel } from "./branding.logic";
 
 function readInjectedDesktopAppBranding(): DesktopAppBranding | null {
   if (typeof window === "undefined") {

@@ -1,4 +1,4 @@
-import { TerminalWriteInput } from "@zerux/contracts";
+import { TerminalWriteInput } from "@zerux/contracts/terminal";
 import * as Schema from "effect/Schema";
 import { describe, expect, it, vi } from "vite-plus/test";
 

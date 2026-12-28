@@ -1,5 +1,4 @@
 import { thrownErrorMessage } from "@zerux/client-runtime/errors";
-
 import { scopeProjectRef } from "@zerux/client-runtime/environment";
 import {
   canCreateProjectInEnvironment,
@@ -16,10 +15,7 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@zerux/client-runtime/state/runtime";
-import type {
-  EnvironmentProject,
-  EnvironmentThreadShell,
-} from "@zerux/client-runtime/state/shell";
+import type { EnvironmentProject, EnvironmentThreadShell } from "@zerux/client-runtime/state/shell";
 import {
   type NewThreadLink,
   type PromptLinkRepository,
@@ -29,11 +25,11 @@ import { useAtomValue } from "@effect/atom-react";
 import { useLocation } from "@tanstack/react-router";
 import { useMessages, T, useGT } from "gt-react";
 import { type ReactNode, useEffect, useEffectEvent, useRef, useState } from "react";
-
 import { useComposerDraftStore } from "~/composerDraftStore";
 import { isElectron } from "~/env";
 import { useNewThreadHandler } from "~/hooks/useHandleNewThread";
 import { useScratchProject } from "~/hooks/useScratchProject";
+import { readNewThreadProject } from "~/lib/newThreadProject";
 import { newProjectId } from "~/lib/utils";
 import { readThreadShells, useProjects, waitForProject } from "~/state/entities";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
@@ -42,7 +38,6 @@ import { environmentPresentations } from "~/state/presentation";
 import { allReachableShellsLiveAtom } from "~/state/shell";
 import { sourceControlEnvironment } from "~/state/sourceControl";
 import { useAtomCommand } from "~/state/use-atom-command";
-
 import { sortScopedProjectsForSidebar } from "../Sidebar.logic";
 import { Button } from "../ui/button";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "../ui/empty";
@@ -230,10 +225,11 @@ export function NewThreadLinkView({ link }: { readonly link: NewThreadLink }) {
   if (ready && state.status === "opening" && !started) {
     setStarted(true);
     const repository = link.repository;
-    const project =
+    const recentProject =
       repository === null
         ? undefined
         : findPromptLinkProjects(recentProjects(readThreadShells()), repository)[0];
+    const project = recentProject && readNewThreadProject(recentProject);
     if (repository === null) {
       setLaunch({ kind: "scratch" });
     } else if (project === undefined) {

@@ -1,5 +1,5 @@
 import { rankComposerModelMentions } from "@zerux/client-runtime/composer-model-mentions";
-import type { ProviderInstanceId } from "@zerux/contracts";
+import type { ProviderInstanceId } from "@zerux/contracts/providerInstance";
 
 import { isProviderInstancePickerReady, type ProviderInstanceEntry } from "../../providerInstances";
 import type { ComposerCommandItem } from "./ComposerCommandMenu";

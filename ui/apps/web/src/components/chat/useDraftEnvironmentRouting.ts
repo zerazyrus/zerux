@@ -1,16 +1,12 @@
 import { useMessages, msg } from "gt-react";
 import { pastedSecretReferenceFiles } from "@zerux/client-runtime/secret-request";
 import { thrownErrorMessage } from "@zerux/client-runtime/errors";
-
 import { useLogicalProjectEnvironments } from "../../hooks/useLogicalProjectEnvironments";
 import { useScratchProject } from "../../hooks/useScratchProject";
 import { useStableCallback } from "../../hooks/useStableCallback";
-import {
-  type EnvironmentId,
-  type ProviderDriverKind,
-  type ProviderInstanceId,
-  type ScopedProjectRef,
-} from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@zerux/contracts/environment";
+import { type ProviderDriverKind, ProviderInstanceId } from "@zerux/contracts/providerInstance";
 import {
   scopedThreadKey,
   scopeProjectRef,
@@ -29,12 +25,11 @@ import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
 } from "@zerux/client-runtime/state/project-grouping";
-import { useComposerDraftStore, DraftId } from "../../composerDraftStore";
+import { useComposerDraftStore, DraftId, type DraftSessionState } from "../../composerDraftStore";
 import { currentClientMetadata } from "../../connection/platform";
 import { readProject, readProjects, subscribeProjects, useProjects } from "../../state/entities";
 import { serverEnvironment } from "../../state/server";
 import { useAtomCommand } from "../../state/use-atom-command";
-import type { DraftSessionState } from "../../composerDraftStore";
 import { appAtomRegistry } from "../../rpc/atomRegistry";
 import { retargetDraftWorkspace } from "../../lib/retargetDraftWorkspace";
 import { vcsEnvironment } from "../../state/vcs";

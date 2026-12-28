@@ -1,4 +1,4 @@
-import type { DesktopPreviewAnnotationTheme } from "@zerux/contracts";
+import type { DesktopPreviewAnnotationTheme } from "@zerux/contracts/ipc";
 
 const readVariable = (styles: CSSStyleDeclaration, name: string, fallback: string): string =>
   styles.getPropertyValue(name).trim() || fallback;

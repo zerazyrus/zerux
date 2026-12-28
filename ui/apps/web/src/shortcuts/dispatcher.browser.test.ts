@@ -1,4 +1,4 @@
-import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@zerux/contracts";
+import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@zerux/contracts/keybindings";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import {

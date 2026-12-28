@@ -1,7 +1,8 @@
-import type { ContextMenuItem, KeybindingCommand, ThreadGroup } from "@zerux/contracts";
+import type { ContextMenuItem } from "@zerux/contracts/ipc";
+import type { KeybindingCommand } from "@zerux/contracts/keybindings";
+import type { ThreadGroup } from "@zerux/contracts/orchestrationV2";
 import type { SnoozePreset } from "@zerux/client-runtime/state/thread-settled";
 import { mSource, msg } from "gt-react";
-
 import type { MessageResolver } from "../i18n/messages";
 
 export type ThreadActionMenuId =

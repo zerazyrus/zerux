@@ -1,8 +1,6 @@
-import type {
-  OrchestrationThreadSearchMatch,
-  OrchestrationV2SearchThreadResult,
-  ScopedThreadRef,
-} from "@zerux/contracts";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
+import type { OrchestrationV2SearchThreadResult } from "@zerux/contracts/orchestrationV2";
+import type { OrchestrationThreadSearchMatch } from "@zerux/contracts/threadSearch";
 import { parseScopedThreadKey, scopedThreadKey } from "@zerux/client-runtime/environment";
 import {
   findMessagePhrase,

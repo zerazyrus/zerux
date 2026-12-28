@@ -7,15 +7,12 @@ import {
   threadRuntimeIsActive,
   type EnvironmentThreadShell,
 } from "@zerux/client-runtime/state/shell";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { environmentThreadShells } from "~/state/threads";
-import type {
-  ContextMenuItem,
-  EnvironmentId,
-  PreviewSessionSnapshot,
-  ResolvedKeybindingsConfig,
-  ThreadId,
-} from "@zerux/contracts";
+import type { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
+import type { ContextMenuItem } from "@zerux/contracts/ipc";
+import type { ResolvedKeybindingsConfig } from "@zerux/contracts/keybindings";
+import type { PreviewSessionSnapshot } from "@zerux/contracts/preview";
 import { getTerminalLabel } from "@zerux/shared/terminalLabelsCopy";
 import { formatSubagentDisplayTitle } from "@zerux/client-runtime/state/subagent-display";
 import {
@@ -62,7 +59,6 @@ import {
   useRef,
   useState,
 } from "react";
-
 import { isElectron } from "~/env";
 import type { DesktopPreviewOverlay } from "~/previewStateStore";
 import { isPreviewFileSurface, type RightPanelSurface } from "~/rightPanelStore";
@@ -93,7 +89,6 @@ import { faviconUrlForOrigin } from "@zerux/shared/favicon";
 import { useTheme } from "~/hooks/useTheme";
 import type { PreviewPanelInlineSize } from "~/hooks/usePreviewPanelInlineSize";
 import { COLLAPSED_SIDEBAR_TITLEBAR_INSET_CLASS } from "~/workspaceTitlebar";
-
 import { PreviewPanelShell, type PreviewPanelMode } from "./preview/PreviewPanelShell";
 import { FaviconImage } from "./preview/PreviewFaviconIcon";
 import { previewBridge } from "./preview/previewBridge";
@@ -182,6 +177,7 @@ const SURFACE_DISABLED_REASONS = {
 // Closed keepMounted popups must stop blocking shortcuts once their exit transition ends.
 const LAUNCHER_SHORTCUT_BLOCKING_LAYERS = [
   "dialog-popup",
+  "media-dialog-popup",
   "alert-dialog-popup",
   "command-dialog-popup",
   "menu-popup",

@@ -1,4 +1,4 @@
-import type { PreviewViewportSetting, PreviewViewportSize } from "@zerux/contracts";
+import type { PreviewViewportSetting, PreviewViewportSize } from "@zerux/contracts/preview";
 import {
   useEffect,
   useLayoutEffect,

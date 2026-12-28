@@ -1,12 +1,11 @@
-import {
-  type DesktopSshEnvironmentTarget,
-  type EnvironmentId,
-  type OrchestrationV2ShellSnapshot,
-  type OrchestrationV2ThreadDetailSnapshot,
-  type ServerConfig,
-  type ThreadId,
-  type VcsListRefsResult,
-} from "@zerux/contracts";
+import type { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
+import type { VcsListRefsResult } from "@zerux/contracts/git";
+import type { DesktopSshEnvironmentTarget } from "@zerux/contracts/ipc";
+import type {
+  OrchestrationV2ShellSnapshot,
+  OrchestrationV2ThreadDetailSnapshot,
+} from "@zerux/contracts/orchestrationV2";
+import type { ServerConfig } from "@zerux/contracts/server";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
@@ -14,7 +13,6 @@ import * as PubSub from "effect/PubSub";
 import * as Random from "effect/Random";
 import * as Stream from "effect/Stream";
 import * as SubscriptionRef from "effect/SubscriptionRef";
-
 import * as TokenStore from "../src/authorization/tokenStore.ts";
 import type {
   ConnectionCredential,
@@ -23,11 +21,11 @@ import type {
   PlatformConnectionRegistration,
 } from "../src/connection/catalog.ts";
 import * as ConnectionCredentialStore from "../src/connection/credentialStore.ts";
-import {
-  type ConnectionAttemptError,
-  type ConnectionTarget,
-  type NetworkStatus,
-  type PersistedConnectionTarget,
+import type {
+  ConnectionAttemptError,
+  ConnectionTarget,
+  NetworkStatus,
+  PersistedConnectionTarget,
 } from "../src/connection/model.ts";
 import * as ConnectionProfileStore from "../src/connection/profileStore.ts";
 import { connectionRouteId } from "../src/connection/routes.ts";
@@ -420,7 +418,14 @@ export const makeInMemoryStorage = (): InMemoryStorage => {
             Effect.sync(() => {
               const key = threadKey(environmentId, snapshot.projection.thread.id);
               const stored = threadCache.get(key);
-              if (!wanted() || (stored?.snapshotSequence ?? -1) >= snapshot.snapshotSequence)
+              const sameLog =
+                stored?.eventLogId === undefined ||
+                snapshot.eventLogId === undefined ||
+                stored.eventLogId === snapshot.eventLogId;
+              if (
+                !wanted() ||
+                (sameLog && (stored?.snapshotSequence ?? -1) >= snapshot.snapshotSequence)
+              )
                 return false;
               counters.threadSaves += 1;
               threadCache.set(key, snapshot);

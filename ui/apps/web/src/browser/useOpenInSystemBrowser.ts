@@ -1,5 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { AuthTerminalOperateScope, type EnvironmentId } from "@zerux/contracts";
+import { AuthTerminalOperateScope } from "@zerux/contracts/auth";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import { isWildcardHost } from "@zerux/shared/hostClassification";
 import { isLoopbackHost } from "@zerux/shared/preview";
 import { msg, useMessages } from "gt-react";

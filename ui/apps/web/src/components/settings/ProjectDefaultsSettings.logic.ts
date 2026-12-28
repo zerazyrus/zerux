@@ -1,4 +1,6 @@
-import type { ModelSelection, ProjectId, ServerProvider } from "@zerux/contracts";
+import type { ProjectId } from "@zerux/contracts/baseSchemas";
+import type { ModelSelection } from "@zerux/contracts/modelSelection";
+import type { ServerProvider } from "@zerux/contracts/server";
 import type { UnifiedSettings } from "@zerux/contracts/settings";
 import { mSource, msg } from "gt-react";
 

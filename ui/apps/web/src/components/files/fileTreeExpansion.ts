@@ -1,4 +1,4 @@
-import type { ProjectEntry } from "@zerux/contracts";
+import type { ProjectEntry } from "@zerux/contracts/project";
 import * as Schema from "effect/Schema";
 
 import { getLocalStorageItem, setLocalStorageItem } from "~/hooks/useLocalStorage";

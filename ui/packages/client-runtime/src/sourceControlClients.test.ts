@@ -1,6 +1,5 @@
-import { SourceControlProviderKind } from "@zerux/contracts";
+import { SourceControlProviderKind } from "@zerux/contracts/sourceControl";
 import { describe, expect, it } from "vite-plus/test";
-
 import { appSignInTargetForRemote, sourceControlClients } from "./sourceControlClients.ts";
 
 const parse = (url: string) => {
@@ -201,10 +200,7 @@ describe("sourceControlClients repository keys", () => {
   it.each([
     ["git@github.com:ZeraZyrus/Zerux.git", "github.com/zerazyrus/zerux"],
     ["ssh://git@gitlab.company.com:2222/team/project.git", "gitlab.company.com/team/project"],
-    [
-      "git@ssh.dev.azure.com:v3/Zerux/Platform/Zerux",
-      "dev.azure.com/zerux/platform/_git/zerux",
-    ],
+    ["git@ssh.dev.azure.com:v3/Zerux/Platform/Zerux", "dev.azure.com/zerux/platform/_git/zerux"],
   ])("keys %s as %s", (remote, key) => {
     expect(sourceControlClients.repositoryKeyFromRemote(remote)).toBe(key);
   });

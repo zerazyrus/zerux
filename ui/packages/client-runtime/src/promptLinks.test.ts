@@ -1,10 +1,6 @@
-import {
-  ProviderDriverKind,
-  ProviderInstanceId,
-  type RepositoryIdentity,
-} from "@zerux/contracts";
+import type { RepositoryIdentity } from "@zerux/contracts/environment";
+import { ProviderDriverKind, ProviderInstanceId } from "@zerux/contracts/providerInstance";
 import { describe, expect, it } from "vite-plus/test";
-
 import {
   findPromptLinkProjects,
   parseNewThreadLink,

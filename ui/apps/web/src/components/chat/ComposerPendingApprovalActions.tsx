@@ -1,10 +1,9 @@
-import {
-  AuthSettingsWriteScope,
-  type EnvironmentId,
-  type ProviderApprovalDecision,
-  type ProviderApprovalOption,
-  type RuntimeRequestId,
-} from "@zerux/contracts";
+import { AuthSettingsWriteScope } from "@zerux/contracts/auth";
+import type { EnvironmentId, RuntimeRequestId } from "@zerux/contracts/baseSchemas";
+import type {
+  ProviderApprovalDecision,
+  ProviderApprovalOption,
+} from "@zerux/contracts/providerPolicy";
 import { PROJECT_APPROVAL_LABEL } from "@zerux/client-runtime/state/thread-requests";
 import { msg, useGT, useMessages } from "gt-react";
 import { memo } from "react";

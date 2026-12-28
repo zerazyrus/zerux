@@ -2,12 +2,12 @@ import { thrownErrorMessage } from "@zerux/client-runtime/errors";
 
 import { useAtomValue } from "@effect/atom-react";
 import { settlePromise, squashAtomCommandFailure } from "@zerux/client-runtime/state/runtime";
-import type { DesktopUpdateChannel } from "@zerux/contracts";
+import type { DesktopUpdateChannel } from "@zerux/contracts/ipc";
 import { acceptsTrackSwitchRelease, desktopUpdateChannelOf } from "@zerux/shared/cliRelease";
 import { isMacPlatform } from "@zerux/shared/keybindings";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { useState } from "react";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 
 import { APP_VERSION } from "~/branding";
 import { isLocalEnvironmentDisabled } from "~/localEnvironment";

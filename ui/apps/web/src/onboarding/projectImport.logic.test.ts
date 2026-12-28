@@ -1,6 +1,6 @@
-import { EnvironmentId, ProjectId, type AgentSessionProjectCandidate } from "@zerux/contracts";
+import type { AgentSessionProjectCandidate } from "@zerux/contracts/agentSessions";
+import { EnvironmentId, ProjectId } from "@zerux/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
-
 import {
   groupOnboardingProjects,
   isNewOnboardingProject,

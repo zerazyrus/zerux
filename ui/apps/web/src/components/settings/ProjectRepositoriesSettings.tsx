@@ -8,13 +8,10 @@ import {
   getBrowseParentPath,
   suggestedTrackedFolders,
 } from "@zerux/client-runtime/state/projects";
-import {
-  AuthOrchestrationOperateScope,
-  PROJECT_TRACKED_FOLDERS_MAX,
-  type EnvironmentId,
-  type ProjectTrackedFolder,
-  type WorkspaceFolderState,
-} from "@zerux/contracts";
+import { AuthOrchestrationOperateScope } from "@zerux/contracts/auth";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import { PROJECT_TRACKED_FOLDERS_MAX, type ProjectTrackedFolder } from "@zerux/contracts/project";
+import type { WorkspaceFolderState } from "@zerux/contracts/workspaceFolders";
 import { FolderIcon, PlusIcon } from "lucide-react";
 import { msg, T, useGT, useMessages, Var, type Msg } from "gt-react";
 import { useId, useState } from "react";

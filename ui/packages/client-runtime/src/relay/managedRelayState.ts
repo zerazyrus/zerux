@@ -1,6 +1,6 @@
 import { msg } from "gt-i18n";
 import { MarkedText, messageFromError, translatableMessage } from "../errors/translatable.ts";
-import type { EnvironmentId } from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import type { RelayHostRequest } from "@zerux/contracts/relay";
 import { hostKeyThumbprint, hostRequestCode } from "@zerux/shared/hostRequest";
 import { decodeRelayJwt } from "@zerux/shared/relayJwt";
@@ -10,7 +10,9 @@ import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
-import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
+import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
 import { findErrorTraceId } from "../errors/errorTrace.ts";
 import * as ManagedRelay from "./managedRelay.ts";
@@ -245,13 +247,13 @@ export const createManagedRelayZeruxChatLinkRequest = Effect.fn(
   return (yield* relay.createZeruxChatLinkRequest({ clerkToken })).url;
 });
 
-export const unlinkManagedRelayZeruxChat = Effect.fn("clientRuntime.managedRelaySession.unlinkZeruxChat")(
-  function* (registry: AtomRegistry.AtomRegistry, input: { readonly accountId: string }) {
-    const clerkToken = yield* requireSessionClerkToken(registry, input.accountId, "unlink-zeruxchat");
-    const relay = yield* ManagedRelay.ManagedRelayClient;
-    yield* relay.unlinkZeruxChat({ clerkToken });
-  },
-);
+export const unlinkManagedRelayZeruxChat = Effect.fn(
+  "clientRuntime.managedRelaySession.unlinkZeruxChat",
+)(function* (registry: AtomRegistry.AtomRegistry, input: { readonly accountId: string }) {
+  const clerkToken = yield* requireSessionClerkToken(registry, input.accountId, "unlink-zeruxchat");
+  const relay = yield* ManagedRelay.ManagedRelayClient;
+  yield* relay.unlinkZeruxChat({ clerkToken });
+});
 
 export type HostRequestDecision = "approve" | "reject";
 

@@ -1,11 +1,6 @@
-import {
-  EnvironmentId,
-  ProjectId,
-  ProviderInstanceId,
-  ScheduledTaskId,
-  ThreadId,
-  type ScheduledTask,
-} from "@zerux/contracts";
+import { EnvironmentId, ProjectId, ScheduledTaskId, ThreadId } from "@zerux/contracts/baseSchemas";
+import { ProviderInstanceId } from "@zerux/contracts/providerInstance";
+import type { ScheduledTask } from "@zerux/contracts/scheduledTask";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 import type {

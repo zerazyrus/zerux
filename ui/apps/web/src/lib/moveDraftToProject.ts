@@ -5,8 +5,8 @@ import {
   selectProjectGroupingSettings,
 } from "@zerux/client-runtime/state/project-grouping";
 import type { EnvironmentProject } from "@zerux/client-runtime/state/shell";
-
 import { hasPendingKeys } from "../components/chat/pendingKeys";
+import { countPreparingComposerImages } from "../components/chat/preparingComposerImages";
 import { carryFanoutSelections } from "../components/chat/useDraftEnvironmentRouting";
 import {
   composerDraftHasUserContent,
@@ -20,8 +20,9 @@ import { retargetDraftWorkspace } from "./retargetDraftWorkspace";
 import { seedDraftModelSelection } from "./seedDraftModelSelection";
 
 /**
- * Moves an unsent draft with content or pending keys to `project`. For an empty draft, the caller
- * should open the project's own draft to avoid replacing it and stranding browser tabs on it.
+ * Moves an unsent draft with content, preparing images or pending keys to
+ * `project`. For an empty draft with none of these, the caller should open the project's own
+ * draft to avoid replacing it and stranding browser tabs on it.
  */
 export function moveDraftToProject(draftId: DraftId, project: EnvironmentProject): boolean {
   const store = useComposerDraftStore.getState();
@@ -32,7 +33,9 @@ export function moveDraftToProject(draftId: DraftId, project: EnvironmentProject
     session.promotedTo != null ||
     (session.environmentId !== project.environmentId &&
       pastedSecretReferenceFiles(draft?.prompt ?? "").length > 0) ||
-    (!composerDraftHasUserContent(draft) && !hasPendingKeys(composerTargetKey(draftId)))
+    (!composerDraftHasUserContent(draft) &&
+      countPreparingComposerImages(composerTargetKey(draftId)) === 0 &&
+      !hasPendingKeys(composerTargetKey(draftId)))
   ) {
     return false;
   }

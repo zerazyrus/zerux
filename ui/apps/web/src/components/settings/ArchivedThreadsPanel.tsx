@@ -1,5 +1,6 @@
+import { foldSearchText } from "@zerux/shared/path";
 import { thrownErrorMessage } from "@zerux/client-runtime/errors";
-import type { ContextMenuSource } from "@zerux/contracts";
+import type { ContextMenuSource } from "@zerux/contracts/ipc";
 import { contextMenuSourceOf } from "../../contextMenuSource";
 
 import { settingsScopeEnvironmentLabels } from "./settingsScopeAxis";
@@ -214,9 +215,9 @@ export function ArchivedThreadsPanel() {
   })();
 
   const filteredGroups = (() => {
-    const query = searchQuery.trim().toLocaleLowerCase();
+    const query = foldSearchText(searchQuery.trim());
     const foldedQuery = foldSearchQuery(searchQuery);
-    const matches = (text: string) => text.toLocaleLowerCase().includes(query);
+    const matches = (text: string) => foldSearchText(text).includes(query);
     const filtered = [];
     let firstRow = 0;
     for (const group of archivedGroups) {

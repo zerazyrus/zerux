@@ -1,9 +1,7 @@
-import {
-  AuthFilesystemReadScope,
-  FILESYSTEM_METADATA_PATH_MAX_LENGTH,
-  type EnvironmentId,
-  type ScopedThreadRef,
-} from "@zerux/contracts";
+import { AuthFilesystemReadScope } from "@zerux/contracts/auth";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
+import { FILESYSTEM_METADATA_PATH_MAX_LENGTH } from "@zerux/contracts/filesystem";
 import {
   joinPath,
   parseFileUrlHref,

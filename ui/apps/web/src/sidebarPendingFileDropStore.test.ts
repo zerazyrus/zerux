@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 
 import { scopeThreadRef } from "@zerux/client-runtime/environment";
-import { type EnvironmentId, ThreadId } from "@zerux/contracts";
+import { type EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
 
 import {
   useSidebarPendingFileDropStore,

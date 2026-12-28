@@ -1,4 +1,5 @@
-import type { ExecutionEnvironmentPlatformOs, FileManagerRevealKind } from "@zerux/contracts";
+import type { FileManagerRevealKind } from "@zerux/contracts/editor";
+import type { ExecutionEnvironmentPlatformOs } from "@zerux/contracts/environment";
 import { mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "~/i18n/messages";

@@ -1,9 +1,7 @@
 import { thrownErrorMessage } from "@zerux/client-runtime/errors";
-import {
-  AuthOrchestrationOperateScope,
-  type EditorId,
-  type EnvironmentId,
-} from "@zerux/contracts";
+import { AuthOrchestrationOperateScope } from "@zerux/contracts/auth";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { EditorId } from "@zerux/contracts/editor";
 import { squashAtomCommandFailure } from "@zerux/client-runtime/state/runtime";
 import { useMessages, T, useGT, Var } from "gt-react";
 

@@ -1,4 +1,4 @@
-import type { EnvironmentContextRecord } from "@zerux/contracts";
+import type { EnvironmentContextRecord } from "@zerux/contracts/composerContext";
 
 import { useGT } from "gt-react";
 

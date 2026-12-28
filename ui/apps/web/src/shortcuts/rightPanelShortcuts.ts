@@ -1,4 +1,4 @@
-import type { KeybindingCommand } from "@zerux/contracts";
+import type { KeybindingCommand } from "@zerux/contracts/keybindings";
 
 import { isContextMenuOpen } from "../contextMenuFallback";
 

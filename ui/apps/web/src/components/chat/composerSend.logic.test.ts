@@ -1,12 +1,9 @@
-import { EnvironmentId, ThreadId } from "@zerux/contracts";
+import { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
 import { scopeThreadRef } from "@zerux/client-runtime/environment";
 import { describe, expect, it } from "vite-plus/test";
 import type { ComposerThreadDraftState } from "../../composerDraftStore";
 import { threadContextRecord } from "@zerux/shared/composerContextReferences";
-import {
-  composerDraftContentChanged,
-  multipleModelSendBlock,
-} from "./composerSend.logic";
+import { composerDraftContentChanged, multipleModelSendBlock } from "./composerSend.logic";
 
 const local = EnvironmentId.make("local");
 const localThread = threadContextRecord(scopeThreadRef(local, ThreadId.make("a")), "Local");

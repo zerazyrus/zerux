@@ -1,5 +1,5 @@
 import { projectEntryPath, projectPanelPath } from "@zerux/client-runtime/project-entry-path";
-import type { ProjectEntry } from "@zerux/contracts";
+import type { ProjectEntry } from "@zerux/contracts/project";
 import { isWindowsAbsolutePath, isHostPath } from "@zerux/shared/path";
 
 export interface FileBreadcrumb {

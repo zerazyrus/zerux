@@ -1,6 +1,7 @@
-import { ChatAttachmentId, ComposerContextId, EnvironmentId } from "@zerux/contracts";
+import { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import { ChatAttachmentId } from "@zerux/contracts/chatAttachment";
+import { ComposerContextId } from "@zerux/contracts/composerContext";
 import { describe, expect, it } from "vite-plus/test";
-
 import { composerFileNeedsReattach } from "~/composerDraftStore";
 import {
   attachmentContextRecord,

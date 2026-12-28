@@ -1,16 +1,16 @@
-import {
-  EnvironmentAuthInvalidError,
-  type AuthBrowserSessionResult,
-  type AuthCreatePairingCredentialInput,
-  type AuthSessionState,
-  type DesktopBridge,
-} from "@zerux/contracts";
+import type {
+  AuthBrowserSessionResult,
+  AuthCreatePairingCredentialInput,
+  AuthSessionState,
+} from "@zerux/contracts/auth";
+import { EnvironmentAuthInvalidError } from "@zerux/contracts/environmentHttp";
+import type { DesktopBridge } from "@zerux/contracts/ipc";
 import { createBrowserHistory } from "@tanstack/react-router";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
-import { HttpClientError, HttpClientRequest } from "effect/http";
+import * as HttpClientError from "effect/http/HttpClientError";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
-
 import { installEnvironmentHttpTest } from "../test/environmentHttpTest";
 import { __setPrimaryHttpRunnerForTests } from "./lib/runtime";
 
@@ -147,6 +147,7 @@ describe("resolveInitialServerAuthGateState", () => {
 
     const testWindow = installTestBrowser("http://localhost/");
     testWindow.desktopBridge = {
+      getLocalEnvironmentBearerToken: async () => null,
       getLocalEnvironmentBootstraps: () => [
         {
           id: "primary",
@@ -193,6 +194,7 @@ describe("resolveInitialServerAuthGateState", () => {
 
     const testWindow = installTestBrowser("http://localhost/");
     testWindow.desktopBridge = {
+      getLocalEnvironmentBearerToken: async () => null,
       getLocalEnvironmentBootstraps: () => [
         {
           id: "primary",

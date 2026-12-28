@@ -1,10 +1,8 @@
-import type { AssetResource, EnvironmentId } from "@zerux/contracts";
+import type { AssetResource } from "@zerux/contracts/assets";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import { use, useEffect, useRef, useState } from "react";
-
 import { useAssetUrlState } from "~/assets/assetUrls";
-
 import { WorkspaceMutationIdContext } from "../chat/ChatMarkdownMedia";
-
 import { AudioPreview } from "./AudioPreview";
 
 export function InlineAudioPreview(props: {

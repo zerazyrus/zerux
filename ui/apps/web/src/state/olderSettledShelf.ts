@@ -8,7 +8,7 @@ import {
   wantedOlderSettledPages,
   type OlderSettledScope,
 } from "@zerux/client-runtime/state/threads";
-import type { EnvironmentId, ProjectId } from "@zerux/contracts";
+import type { EnvironmentId, ProjectId } from "@zerux/contracts/baseSchemas";
 import { useEffect, useState } from "react";
 
 import { appAtomRegistry } from "../rpc/atomRegistry";

@@ -1,4 +1,4 @@
-import { isLocalEditorFileUrl } from "@zerux/contracts";
+import { isLocalEditorFileUrl } from "@zerux/contracts/editor";
 import { fileBasename, isAbsolutePath, workspaceRelativeFilePath } from "@zerux/shared/path";
 import {
   inlineCodeFilePathCandidate,

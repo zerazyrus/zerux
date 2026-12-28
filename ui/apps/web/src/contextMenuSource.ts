@@ -1,4 +1,4 @@
-import type { ContextMenuSource } from "@zerux/contracts";
+import type { ContextMenuSource } from "@zerux/contracts/ipc";
 
 // Menus opened by openContextMenuFromKeyboard; a script-made event cannot keep button -1.
 const keyboardContextMenus = new WeakSet<Event>();

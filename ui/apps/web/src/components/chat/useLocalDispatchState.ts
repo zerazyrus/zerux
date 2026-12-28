@@ -1,9 +1,5 @@
-import {
-  type EnvironmentId,
-  type MessageId,
-  type ProviderInstanceId,
-  type RuntimeRequestId,
-} from "@zerux/contracts";
+import type { EnvironmentId, MessageId, RuntimeRequestId } from "@zerux/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@zerux/contracts/providerInstance";
 import { useState } from "react";
 import { type ComposerSubmissionIntent } from "../../composer-logic";
 import { type SessionPhase, type Thread } from "../../types";

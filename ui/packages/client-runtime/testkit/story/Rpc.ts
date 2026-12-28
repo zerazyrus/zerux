@@ -1,15 +1,14 @@
+import { ClientActivityReportInput } from "@zerux/contracts/background";
+import { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import { WS_METHODS } from "@zerux/contracts/rpc";
 import {
-  ClientActivityReportInput,
-  DEFAULT_SERVER_SETTINGS,
-  EnvironmentId,
   ServerConfig,
   ServerConfigStreamEvent,
-  WS_METHODS,
   compactProviderModelCapabilities,
-  encodeSparseServerSettings,
   type ServerConfig as ServerConfigType,
   type ServerConfigStreamEvent as ServerConfigStreamEventType,
-} from "@zerux/contracts";
+} from "@zerux/contracts/server";
+import { DEFAULT_SERVER_SETTINGS, encodeSparseServerSettings } from "@zerux/contracts/settings";
 import { splitSocketFrame } from "@zerux/shared/socketFrameParts";
 import { expect } from "@effect/vitest";
 import * as Clock from "effect/Clock";

@@ -1,12 +1,11 @@
+import type { ModelSelection } from "@zerux/contracts/modelSelection";
 import type {
-  ModelSelection,
   OrchestrationV2ModelSwitch,
   OrchestrationV2Run,
   OrchestrationV2TurnItem,
-  ProviderInstanceId,
-  ServerProvider,
-  ServerProviderModel,
-} from "@zerux/contracts";
+} from "@zerux/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@zerux/contracts/providerInstance";
+import type { ServerProvider, ServerProviderModel } from "@zerux/contracts/server";
 import {
   DEFAULT_VARIANT_CHOICE_ID,
   getModelSelectionStringOptionValue,

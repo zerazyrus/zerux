@@ -1,4 +1,4 @@
-import type { DesktopBridge } from "@zerux/contracts";
+import type { DesktopBridge } from "@zerux/contracts/ipc";
 
 type PhoneWindow = {
   readonly webkit?: {

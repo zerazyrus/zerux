@@ -1,12 +1,8 @@
 import { useAtomValue } from "@effect/atom-react";
-import {
-  allowsPreviewTunnel,
-  type EnvironmentId,
-  type PreviewRuntime,
-  type PreviewSessionSnapshot,
-} from "@zerux/contracts";
-import { Atom } from "effect/reactivity";
-
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import { allowsPreviewTunnel } from "@zerux/contracts/managedPolicy";
+import type { PreviewRuntime, PreviewSessionSnapshot } from "@zerux/contracts/preview";
+import * as Atom from "effect/reactivity/Atom";
 import { environmentCatalog } from "~/connection/catalog";
 import { isPreviewSupportedInRuntime } from "~/previewStateStore";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
@@ -16,7 +12,6 @@ import {
   useEnvironmentSupportsServerBrowser,
 } from "~/state/entities";
 import { environmentServerConfigsAtom } from "~/state/server";
-
 import { tunnelsEnvironmentLoopback } from "./browserTargetResolver";
 
 /** Whether this desktop loads the environment's localhost itself: it is local, or its tunnel is on. */

@@ -1,4 +1,5 @@
-import { ProviderInstanceId, ThreadId } from "@zerux/contracts";
+import { ThreadId } from "@zerux/contracts/baseSchemas";
+import { ProviderInstanceId } from "@zerux/contracts/providerInstance";
 import { describe, expect, it } from "vite-plus/test";
 import {
   buildThreadFindInput,

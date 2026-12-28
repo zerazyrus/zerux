@@ -3,12 +3,11 @@ import {
   CheckpointId,
   CheckpointScopeId,
   NodeId,
-  ProviderDriverKind,
-  ProviderInstanceId,
   ThreadId,
   TurnItemId,
-  type OrchestrationV2TurnItem,
-} from "@zerux/contracts";
+} from "@zerux/contracts/baseSchemas";
+import type { OrchestrationV2TurnItem } from "@zerux/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@zerux/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 
 import {

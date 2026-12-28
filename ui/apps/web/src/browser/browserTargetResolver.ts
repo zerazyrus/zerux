@@ -1,8 +1,8 @@
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import type {
   BrowserNavigationTarget,
-  EnvironmentId,
   PreviewUrlResolution,
-} from "@zerux/contracts";
+} from "@zerux/contracts/previewAutomation";
 import { isLoopbackHost, normalizePreviewUrl } from "@zerux/shared/preview";
 import {
   isLocalLoopbackHost,

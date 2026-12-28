@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
-import { ProviderInstanceId, type ModelCapabilities } from "@zerux/contracts";
+import type { ModelCapabilities } from "@zerux/contracts/model";
+import { ProviderInstanceId } from "@zerux/contracts/providerInstance";
 
 import {
   applyClaudePromptEffortPrefix,

@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@zerux/contracts";
+import { SourceControlProviderKind } from "@zerux/contracts/sourceControl";
 import {
   defineSourceControl,
   isChangeRequestInProjectRepository,

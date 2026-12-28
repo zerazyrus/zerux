@@ -28,17 +28,16 @@ import {
   canDetachThreadProviderSession,
   resolveLatestMergeBackRun,
 } from "@zerux/client-runtime/state/thread-workflows";
+import { NodeId, type EnvironmentId, type ThreadId } from "@zerux/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
 import {
+  canStopNativeSubagent,
   isProviderNativeSubagentThread,
-  NodeId,
-  type EnvironmentId,
   type OrchestrationV2Subagent,
   type OrchestrationV2ThreadShell,
-  type ScopedThreadRef,
-  type ThreadId,
-} from "@zerux/contracts";
+} from "@zerux/contracts/orchestrationV2";
 import { deriveSubagentElapsedMs } from "@zerux/shared/orchestrationTiming";
-import { groupBy } from "effect/Array";
+import * as Arr from "effect/Array";
 import { useNavigate } from "@tanstack/react-router";
 import {
   ArrowRightIcon,
@@ -46,18 +45,17 @@ import {
   ChevronDownIcon,
   CornerLeftUpIcon,
   GitForkIcon,
-  GitMergeIcon,
   MessagesSquareIcon,
   MoreHorizontalIcon,
   PanelRightIcon,
   PlusIcon,
   SquareIcon,
   UnplugIcon,
+  GitMergeIcon,
 } from "lucide-react";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { memo, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import type { MessageResolver } from "~/i18n/messages";
-
 import { useArchivedThreadSnapshots } from "../../lib/archivedThreadsState";
 import { buildThreadRouteParams } from "../../threadRoutes";
 import type { SideThreadOpenIntent } from "@zerux/client-runtime/side-thread";
@@ -94,7 +92,6 @@ import {
   useRightPanelStore,
   withoutConversationSurfaces,
 } from "../../rightPanelStore";
-
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from "../ui/menu";
 import { Tooltip, TooltipPopup, TooltipProvider, TooltipTrigger } from "../ui/tooltip";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
@@ -488,7 +485,7 @@ export const ThreadRelationshipsPanel = memo(function ThreadRelationshipsPanel(p
     active = [],
     previous = [],
     sideChats = [],
-  } = groupBy(visibleRelationships, ({ threadId, edge }) => {
+  } = Arr.groupBy(visibleRelationships, ({ threadId, edge }) => {
     const isParent = isParentThreadRelationship(edge, props.threadId);
     if (!isParent && graph.nodes.get(threadId)?.thread?.lineage.sideChat === true)
       return "sideChats";
@@ -699,11 +696,7 @@ export const ThreadRelationshipsPanel = memo(function ThreadRelationshipsPanel(p
     const canStop =
       agent &&
       (agent.origin === "app_owned" ||
-        (agent.origin === "provider_native" &&
-          agent.driver === "claudeAgent" &&
-          agent.runId != null &&
-          agent.nativeTaskRef?.strength === "strong" &&
-          agent.nativeTaskRef.nativeId !== null &&
+        (canStopNativeSubagent(agent) &&
           ["pending", "running", "waiting"].includes(agent.nativeStatus))) &&
       agent.startedAt &&
       ["pending", "running", "waiting"].includes(agent.status);
@@ -950,11 +943,7 @@ export const ThreadRelationshipsPanel = memo(function ThreadRelationshipsPanel(p
           }
           // A lone "Previous agents" row names itself; the heading returns for status or actions.
           showHeading={
-            hasSubagents ||
-            runningCount > 0 ||
-            canDetach ||
-            related.length > 0 ||
-            active.length > 0
+            hasSubagents || runningCount > 0 || canDetach || related.length > 0 || active.length > 0
           }
           data-thread-relationships-panel
           actions={

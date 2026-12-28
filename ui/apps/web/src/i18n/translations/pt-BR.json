@@ -1,4 +1,17 @@
 {
+  "aba00bc39c08e837": [
+    "Já adicionado em ",
+    [
+      "environments"
+    ]
+  ],
+  "6b938dd7b55e7e27": [
+    "Não disponível em ",
+    [
+      "environments"
+    ]
+  ],
+  "24d9cbd49d4a3685": "A conexão caiu antes de isto terminar.",
   "58340a699c9ec941": "Chat paralelo",
   "ee478f4526b4ca8f": "Thread",
   "d168aa43f84324d6": "Verificar o projeto e a branch base",
@@ -175,6 +188,7 @@
     "."
   ],
   "9596ea2497ab3328": "Adicione um token do Bitbucket em Configurações → Controle de versão e issues.",
+  "671c73d3ed8f966e": "Adicione a URL do seu servidor Bitbucket e um token de acesso HTTP em Configurações → Controle de versão e issues.",
   "6af062189346cfa1": [
     "Instale a CLI do Origin com ",
     [
@@ -395,6 +409,25 @@
       "rest"
     ]
   ],
+  "02e51bc910b0155a": "Todo agente deste ambiente o recebe.",
+  "bf4c74081225126d": "Só os agentes que trabalham neste projeto o recebem.",
+  "eb22edcd2cf76393": "O Zerux já tem um servidor com este nome.",
+  "4c8fdccc2aa47bd4": "Use letras minúsculas, dígitos, - e _, começando com uma letra.",
+  "8adcfd90f83553fa": "Digite o comando que inicia o servidor.",
+  "e7a5f92008d567ce": "Digite a URL do servidor.",
+  "aa8cc502f57e502a": "Digite uma URL http:// ou https://.",
+  "a94333217d0fcbd4": "Digite o ID do cliente que você registrou.",
+  "91472d01d2cbe260": "Digite o segredo do cliente novamente. Ele fica no ambiente que o tem.",
+  "77ce0bd6f40f4c08": "Dê um nome sem espaços.",
+  "ea8581ebb8f9741b": "Este nome já está em uso acima.",
+  "053e2daa6d09b84c": "Digite um valor ou remova-o.",
+  "d0ac7748c5bef346": [
+    "Escreva ",
+    [
+      "reference"
+    ],
+    " para ler um valor das variáveis do ambiente em vez de salvá-lo aqui."
+  ],
   "ecc6d3027eee509d": "Normal",
   "4d4fa2e9cff279f9": [
     [
@@ -410,6 +443,9 @@
   ],
   "b6bcd5a674924f68": "Pull requests",
   "883cb1fd1467ce6f": "Uso",
+  "a08fa7fae2c83e8c": "Codex com sua assinatura do ChatGPT",
+  "a1dd2ca7b02c0f85": "ACP Registry",
+  "281495af8cfb8c0b": "Pesquise agentes compatíveis com o Agent Client Protocol",
   "a4656c0da1840e7b": [
     "Usar ",
     [
@@ -512,6 +548,7 @@
       }
     ]
   ],
+  "304d81d7536cfb68": "Misto",
   "fdd298e5952bda51": "Responda à pergunta para editar as mensagens na fila",
   "ea21c65daf87e2cb": "Digite um nome para esta visualização.",
   "e904762129dd1de6": [
@@ -554,6 +591,41 @@
       "number"
     ],
     " precisa de um caminho em body, headers ou query e de um valor."
+  ],
+  "9015fb7c3fbd1578": [
+    "Não é possível alterar ",
+    [
+      "environment"
+    ]
+  ],
+  "940ee98ee3c7a51e": [
+    "Não é possível alterar ",
+    [
+      "count"
+    ],
+    " ambientes"
+  ],
+  "4412335bf4a482f1": [
+    "Misto · desativado em ",
+    [
+      "environment"
+    ]
+  ],
+  "eccdc8dd7a6b0ddd": [
+    "Misto · ativado em ",
+    [
+      "environment"
+    ]
+  ],
+  "2218eeffd86ecfd6": [
+    "Misto · ativado em ",
+    [
+      "count"
+    ],
+    " de ",
+    [
+      "total"
+    ]
   ],
   "56bee13ecd65205d": "Armazenado com segurança, nunca mostrado ao agente",
   "ae5217891f33d8de": "Acesso do agente 24 h",
@@ -5347,12 +5419,15 @@
   "b069ded57ef01684": "Revisar os textos de boas-vindas",
   "01f591cca48d38b4": "Atualizar o editor para a nova API",
   "10205cfa484b5416": "Descobrir por que a barra lateral pula ao redimensionar a janela na tela dividida",
+  "1b12271e05852cff": "Os agentes no Zerux deixarão de carregar este servidor. A configuração original será mantida. Você pode reativá-lo em “Encontrados nos seus agentes”.",
+  "25364b4e13e92e7e": "O Zerux encerra a sessão, a menos que outra configuração a utilize.",
+  "96374a742e23c012": "Os agentes deixam de recebê-lo do Zerux.",
   "cbf47c59b0ae22c4": "Conectado",
   "a41f942a5d5544d7": "Precisa de login",
   "c7b3ae5f93e6f973": "Outros servidores",
   "e68dd637d9cfef4e": "O Gateway MCP está desativado, então você não pode fazer login aqui.",
   "ebdbdde697bb064d": "O Gateway MCP está desativado, então os agentes não usam estes logins.",
-  "8fe865d8891b046f": "O Gateway MCP está desativado. Ative-o em Labs para usar logins aqui.",
+  "3a5b4b9346aff588": "O Gateway MCP está desativado: você não pode entrar aqui e os agentes não usam estes logins.",
   "d6064ab3de2ceb9b": "Esquecer esta tentativa de envio?",
   "95f6e6eb39eb739a": "A entrega não foi confirmada. A mensagem original ainda pode chegar.",
   "5862b59a59f2ffb3": "Seu rascunho ficará aqui. Se você esquecer esta tentativa, o próximo envio iniciará outro chat lateral.",
@@ -5383,6 +5458,7 @@
   "f2364cf2e915fb11": "Não foi possível criar a prova de autorização do websocket.",
   "fa218ed09d743bea": "Seu login na nuvem mudou. Entre novamente para autorizar o ambiente.",
   "63cfbdb784b1afbb": "Aguardando o login do Zerux Connect carregar.",
+  "ca174403b1df0897": "O login do Zerux Connect não carregou.",
   "84d2e00915e85ac4": "Não foi possível criar a prova de autorização do ambiente.",
   "bb92b468263bf828": "Não foi possível carregar a chave de autorização do ambiente.",
   "10a08bee0ec77b65": "Tempo esgotado ao renovar a credencial do ambiente.",
@@ -5402,6 +5478,7 @@
   ],
   "061db4286660c980": "Este dispositivo está offline",
   "486eb45f7d584b33": "Este dispositivo ainda está carregando o login do Zerux Connect",
+  "fb5862abae2173cb": "O login do Zerux Connect deste dispositivo não carregou",
   "bc1e9f13486ec3a5": [
     [
       "host"
@@ -5542,6 +5619,20 @@
     " expirou. Tente novamente ou saia do Zerux Connect e faça login novamente."
   ],
   "e3f82d69d5f4af68": "Se continuar falhando, copie o diagnóstico e relate o problema.",
+  "7b65c4848127c203": [
+    "Tente novamente. Se continuar falhando, reinicie o Zerux em ",
+    [
+      "host"
+    ],
+    "."
+  ],
+  "f16d78453be7fb57": [
+    "Se isso não ajudar, copie o diagnóstico e procure o ID de rastreamento no log do Zerux em ",
+    [
+      "host"
+    ],
+    "."
+  ],
   "d33e1aa187078063": [
     "Verifique se ",
     [
@@ -5957,6 +6048,9 @@
     " inesperado."
   ],
   "bd055d4efd68d359": "Ficou offline por um tempo, então o túnel do Zerux Connect foi removido. Inicie o Zerux naquele computador e atualize-o para a versão mais recente para reconectar.",
+  "0ce6b5627e006c0b": "O Zerux Connect atingiu o tempo limite. Tente novamente.",
+  "cb3cc90b0f248e64": "Não foi possível acessar o Zerux Connect. Verifique sua rede.",
+  "ced58c7325bef11b": "O Zerux Connect não está disponível. Tente novamente.",
   "2047a3b7ca77f365": "Não foi possível carregar a chave de prova DPoP do relay.",
   "9516251633488486": "A troca do token de acesso DPoP do relay atingiu o tempo limite.",
   "1860144bdea16f13": "A listagem de ambientes do relay atingiu o tempo limite.",
@@ -6050,6 +6144,18 @@
       "timeoutMs"
     ],
     " ms."
+  ],
+  "4060dde727a89567": [
+    [
+      "environment"
+    ],
+    " não respondeu."
+  ],
+  "62542601efda1082": [
+    [
+      "environment"
+    ],
+    " deu uma resposta inesperada."
   ],
   "62111f83eab9de94": [
     "O endpoint do ambiente remoto retornou uma resposta inválida de ",
@@ -6161,10 +6267,44 @@
     ],
     "."
   ],
+  "7999bde7698883fb": [
+    "'",
+    [
+      "name"
+    ],
+    "' excede o limite de anexo de ",
+    [
+      "limit"
+    ],
+    " MB pelo Zerux Connect. Conecte-se por LAN ou Tailscale para anexar arquivos de até ",
+    [
+      "directLimit"
+    ],
+    " GB."
+  ],
+  "41bbc658cf19dbe0": [
+    "'",
+    [
+      "name"
+    ],
+    "' excede o limite de anexo de ",
+    [
+      "limit"
+    ],
+    " MB nesta conexão. Conecte-se por LAN ou Tailscale para anexar arquivos de até ",
+    [
+      "directLimit"
+    ],
+    " GB."
+  ],
   "b4761d662bed1fc9": "Não é possível criar um fork a partir da última resposta.",
   "eb6ece736b73c30b": "Não há um assinante DPoP disponível para autorizar a solicitação ao ambiente.",
   "1cc3606699b32265": "Não foi possível criar a prova de autorização da solicitação ao ambiente.",
   "80f2e896f90df81a": "O ambiente não está conectado.",
+  "e284e166130fb6fb": "Escolha pelo menos um ambiente.",
+  "178bd873eaeb52d1": "Ativado",
+  "bb037186150844ec": "Desativado",
+  "3f8d665962f5a2a4": "Não adicionado",
   "b99d23b1147d1483": "Não há um serviço de autorização do relay disponível para a solicitação ao ambiente.",
   "4e2c7d3a46bfc1a4": "Não foi possível autorizar a solicitação ao ambiente.",
   "a38602a0ece3f34d": "O ambiente rejeitou a autorização da sessão renovada.",
@@ -7397,9 +7537,9 @@
   "581c0a331106a4b4": "Não foi possível verificar o acesso desta conexão ao diagnóstico e ao uso.",
   "89e943b7b71b1bef": "Esta conexão não tem acesso ao diagnóstico e ao uso.",
   "9f57a1daf0a75a15": "Histórico de sessões e login",
-  "a8c1a1e41c6653b5": "Banco de dados de uso e chave do Go",
-  "38d3b175ee996092": "Uso da conta obtido da Cursor",
   "991b6ef93df44316": "Histórico de sessões",
+  "ef9d3e7f01b1a88c": "Conta o histórico de sessões e usa o login para verificar os limites.",
+  "03e35fd2806ede07": "Conta o histórico de sessões na sua página Uso.",
   "ffe2543835965fb9": [
     "Atualizando ",
     [
@@ -7502,6 +7642,15 @@
     ]
   ],
   "db330a304b3c7a17": "Não conectado",
+  "c8b24d4dfd6623cf": "Não conectado. O último salvamento pode ter chegado a ele.",
+  "846d77f0e8c8d837": "Os detalhes não mudam até que todos os ambientes escolhidos os tenham. Edite-os depois.",
+  "c68c3eb6b02115cb": "O último salvamento pode ter chegado a um ambiente que não está conectado. Desmarque-o para alterar os detalhes.",
+  "76533165ad41b82e": [
+    "Ainda não é possível salvar em: ",
+    [
+      "environments"
+    ]
+  ],
   "5bd53cc3c8ecec50": "Carregando ambientes",
   "06a6837ef2355d03": "Verificando os ambientes salvos neste dispositivo.",
   "476fd625ccf17b09": "Nenhum ambiente conectado",
@@ -9648,15 +9797,6 @@
   "946012c2d263ccd3": "Pensando",
   "e9425ec49c42b470": "Raciocínio",
   "547f96861c267f10": "Leu o arquivo",
-  "7e2c9d593ebbeb07": [
-    [
-      "path"
-    ],
-    " e mais ",
-    [
-      "count"
-    ]
-  ],
   "571efb12978c1c17": [
     "Contexto compactado após ",
     [
@@ -9665,7 +9805,6 @@
     " ocioso"
   ],
   "c2c58c0234355f79": "Subagente",
-  "812f4df4864ba0f4": "Comando",
   "2f7cc468e7ae06d8": [
     [
       "fileName"
@@ -9676,60 +9815,15 @@
   "9e804a6f336ca577": "Aprovação solicitada",
   "07f0df035a3cea89": "Resposta solicitada",
   "8ddb4a77c3d05bb4": "Checkpoint capturado",
-  "e2927f34730718d0": "Interrupção solicitada",
   "bd4f319919f61b8c": "Execução interrompida",
   "499d4cb718be8538": "Limite de uso atingido",
   "257edec5a125ff6e": "Erro do provedor",
-  "dd4c9171aa1932db": "Contexto transferido",
-  "93518930036bf744": "Thread ramificada",
-  "680804065f42e3a9": "Thread criada",
   "26fbe11066eaab99": "Feedback para a equipe do Zerux",
-  "fd895c390f33d87d": "Mover esta conversa",
-  "804788512db53b4b": [
-    "Vincular ",
-    [
-      "target"
-    ]
-  ],
   "3731506899160dae": "Chamada de ferramenta",
   "16f96e4020f1904a": "Plano proposto",
-  "91fd96002f12aebc": "Plano atualizado",
   "dcd6d2153897f9d9": "Mensagem do usuário",
-  "f43267cdde770d6a": "Mensagem do assistente",
-  "9e04b82c3fc2dbe5": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          [
-            "count"
-          ],
-          " arquivo alterado"
-        ],
-        "other": [
-          [
-            "count"
-          ],
-          " arquivos alterados"
-        ]
-      }
-    ]
-  ],
-  "1b8bff3c6b607a41": [
-    [
-      "completed"
-    ],
-    "/",
-    [
-      "total"
-    ],
-    " concluídos"
-  ],
   "765df8cc0e8f9ddd": "Alteração de arquivo",
-  "91c3bfc16eff1f65": "Pesquisa de arquivos",
   "eb3d2650a8b6632a": "Pesquisa na web",
-  "1f04bb13e0cc55da": "Ferramenta",
   "58f82f7100dc158f": [
     "Você parou após ",
     [
@@ -9751,7 +9845,6 @@
     ]
   ],
   "01d648b9b0fedad7": "Continuou",
-  "5ede12d8455e7071": "Trabalho anterior",
   "01a5a4203bb508e0": [
     "Executando ",
     [
@@ -10387,6 +10480,7 @@
   ],
   "2ecc2a03a970aa21": "Não foi possível abrir o arquivo",
   "b493dfbf4be54572": "Não foi possível mostrar o arquivo",
+  "b703a07bf0c84227": "Copiar arquivo",
   "1526b2291263031f": "Não foi possível abrir o link.",
   "0e9bcadb0926d4dd": "Não foi possível abrir as Configurações do Sistema.",
   "1fa5fc7da32a345d": "O Open VSX retornou detalhes de tema malformados.",
@@ -10511,7 +10605,7 @@
     ],
     ")"
   ],
-  "bbcaa620cee86923": [
+  "263afa19a3ef31de": [
     [
       "attempt",
       "plural",
@@ -10521,7 +10615,7 @@
           [
             "progress"
           ],
-          " tentativas)"
+          " tentativa)"
         ],
         "other": [
           "Provedor recuperado (",
@@ -10533,7 +10627,7 @@
       }
     ]
   ],
-  "4eabca0c205a03e4": [
+  "52d574b7f1eaf3ce": [
     [
       "attempt",
       "plural",
@@ -10543,7 +10637,7 @@
           [
             "progress"
           ],
-          " tentativas"
+          " tentativa"
         ],
         "other": [
           "Limite de uso atingido após ",
@@ -10555,7 +10649,7 @@
       }
     ]
   ],
-  "16c4ec04bb4ced1f": [
+  "a0b431fe56ba143a": [
     [
       "attempt",
       "plural",
@@ -10565,7 +10659,7 @@
           [
             "progress"
           ],
-          " tentativas"
+          " tentativa"
         ],
         "other": [
           "Erro do provedor após ",
@@ -10584,19 +10678,19 @@
     ],
     ")"
   ],
-  "e30ed48a0b98a0ca": [
-    "Tentando novamente em ",
+  "50d8a6c06dd7907e": [
+    "Aguardando ",
     [
       "delay"
     ],
-    "ms."
+    "ms antes de tentar novamente."
   ],
-  "6a566abbb26c0730": [
-    "Tentando novamente em ",
+  "9a4d11b95b014f0e": [
+    "Aguardando ",
     [
       "delay"
     ],
-    "s."
+    "s antes de tentar novamente."
   ],
   "47f95f4de9ad6ad4": "Thread criada",
   "087a8b438583ce99": "Pensando",
@@ -10635,6 +10729,11 @@
   "36831bc0db6942ef": "Agrupar por caminho do repositório",
   "8d8e2265dc1a2795": "Manter separados",
   "9540ac14fc2ed0ee": "Personalizado (compatível com OpenAI)",
+  "74b268ebb7cc202f": "Este segredo foi salvo para a URL antiga. Escolha outro ou remova este gerador e adicione-o novamente.",
+  "1793f7e5eb11a599": "Digite a chave de API.",
+  "91a95e69a4d05127": "A chave salva não é enviada para uma nova URL. Informe-a novamente se esta precisar dela.",
+  "a4ac071959ee3a5d": "Digite um endereço http:// ou https://.",
+  "2440f2872d96a896": "Este gerador de texto não existe mais.",
   "ad2f325760285323": [
     "A cor de \"",
     [
@@ -10884,6 +10983,9 @@
   "26ae99e654c28a70": "Esta máquina",
   "3d7a303d3e2151e2": "Iniciando…",
   "10da7d087cc8511f": "Fechar",
+  "1019f7f4e0084b01": "Descartar alterações?",
+  "93ba9bd4e6aea7c1": "Suas alterações não salvas serão perdidas.",
+  "30276660969a337e": "Continuar editando",
   "68c3fc91482c027e": "Fechar (Esc)",
   "cfbdf75fdb0c8102": "Frontend personalizado",
   "3fe91fa543770231": "Configurar…",
@@ -11152,6 +11254,18 @@
   "b10f802fa3f8a882": "Tente responder depois que a conexão ou a resposta pendente for resolvida.",
   "837993cecee361ca": "Conversa",
   "8199deb7ae65312b": "Thread principal",
+  "da7eaac788ee189c": [
+    "Fork de ",
+    [
+      "title"
+    ]
+  ],
+  "9387a8ef7971f6fa": [
+    "Iniciada por ",
+    [
+      "title"
+    ]
+  ],
   "687716a9a272fdbc": [
     "Não foi possível baixar ",
     [
@@ -11164,6 +11278,7 @@
   "730483f0d07d3c11": "O editor de mensagens está ocupado; tente novamente quando estiver pronto.",
   "271a3606de81e9f3": "Mensagens de apps precisam de uma thread iniciada.",
   "94dd8557c6472b2a": "Não foi possível enviar a mensagem do app.",
+  "06833c1a3d034eac": "Thread de origem",
   "a3bf0c85c10be78d": "Chats paralelos não podem iniciar chats paralelos.",
   "809d0e3585ae77f9": "Threads de subagentes não podem iniciar chats paralelos.",
   "2bf8fbd744403f7e": "Os chats paralelos ainda não estão prontos. Tente novamente em instantes.",
@@ -11198,6 +11313,7 @@
   "4a57287a5c4bd4c6": "Preparando a máquina",
   "0d6d366bbbfd7ebe": "Voltando a conversa",
   "5fe8a6634a3529f6": "Enviando feedback",
+  "9ec134e05179b9f0": "Não foi possível carregar a conversa",
   "67a503b54c93e830": "Carregando mensagens",
   "1d71de619ed453a1": "Preparando o worktree",
   "14e47f82040ceff1": "A API da área de transferência não está disponível ao copiar o comando.",
@@ -12113,15 +12229,6 @@
       "v": "v"
     }
   ],
-  "ca25a5a511f44f1f": [
-    "Executar ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "93fa9502d3486944": "Ações do projeto",
-  "4951ced799fd3053": "Adicionar ação do projeto…",
   "58ed621df434a204": "Ações de script",
   "b61178c878fa19de": "Ações",
   "497de5948b2f22db": [
@@ -12210,6 +12317,62 @@
   ],
   "c36d8cc2ca5c87b3": "Falha ao atualizar o provedor",
   "cddefc89c74b753c": "Falha ao atualizar os provedores",
+  "ee259f524d89c2a9": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " atualização em ",
+          [
+            "environment"
+          ],
+          "."
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " atualizações em ",
+          [
+            "environment"
+          ],
+          "."
+        ]
+      }
+    ]
+  ],
+  "a2dc6f9019170ad9": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " atualização em ",
+          [
+            "environments"
+          ],
+          " ambientes."
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " atualizações em ",
+          [
+            "environments"
+          ],
+          " ambientes."
+        ]
+      }
+    ]
+  ],
   "f6fa827ac8537e98": [
     "Atualizando ",
     [
@@ -12413,6 +12576,7 @@
   "15c3625e1fb38d6f": "Rolar abas para a esquerda",
   "9d797b98df95cd23": "Rolar abas para a direita",
   "9eb2dbf6073def42": "Salvar",
+  "0b1e6f5608826387": "Carregar o arquivo e descartar minhas alterações",
   "bff2cac3aec08574": "Baixando…",
   "e0f68c2e11d6a0a1": "Reiniciando…",
   "b9a9dfcbe4b1749e": [
@@ -13954,6 +14118,13 @@
     ],
     "."
   ],
+  "9b85cddd49582738": [
+    "Modelo indisponível em ",
+    [
+      "environments"
+    ],
+    ". A seleção anterior foi mantida nesses ambientes."
+  ],
   "5ddd22b70b76ed3e": "Abrir no painel lateral",
   "8d739f39efade9eb": [
     "Não foi possível copiar. Digite ",
@@ -14026,7 +14197,9 @@
     "\"?"
   ],
   "6695b76e97426e7a": "A thread sairá da seção de fixadas.",
+  "9238b273e323d140": "Falha ao desfazer o adiamento",
   "705d2c620bd5c963": "Thread excluída, mas a navegação falhou",
+  "4c0c891c91aca1dd": "Não foi possível marcar a thread como não lida",
   "e7948a6f2bea1555": "Falha ao desfazer o arquivamento",
   "99a1e8b0fadf39c2": "Esta é a única thread vinculada a este worktree:",
   "82c8341b89d7abbf": "Excluir o worktree também?",
@@ -14322,6 +14495,56 @@
     ],
     "."
   ],
+  "169e08ba80f5ac2b": "Esta sessão pode ver os provedores, mas não pode alterar as configurações deles.",
+  "20fb9b2fa519d081": "Já adicionado",
+  "6f09460a39aa7994": "Os detalhes usam um segredo de outro ambiente. Adicione o provedor aqui separadamente.",
+  "f2d17df44c89ca5c": [
+    [
+      "provider"
+    ],
+    " não está instalado. Você pode instalá-lo ao entrar."
+  ],
+  "7e8b2685127adcda": [
+    [
+      "provider"
+    ],
+    " não está instalado. Você pode adicioná-lo agora, e ele funcionará quando estiver."
+  ],
+  "d413fdd7f41e0e04": [
+    [
+      "provider"
+    ],
+    " não está instalado em ",
+    [
+      "environments"
+    ],
+    ". Você pode instalá-lo lá ao entrar."
+  ],
+  "3be8ce79df0ae6b8": [
+    [
+      "provider"
+    ],
+    " não está instalado em ",
+    [
+      "environments"
+    ],
+    ". Você pode adicioná-lo agora, e ele funcionará lá quando estiver."
+  ],
+  "9d3ca8196b1cd077": [
+    "O Zerux verifica se ",
+    [
+      "provider"
+    ],
+    " está instalado quando você o adiciona."
+  ],
+  "50a7509fbd1ffd51": "Fechar enquanto está sendo adicionado?",
+  "aa2eaad62af67d7b": "Ele ainda será adicionado quando isso terminar.",
+  "6b5c7ae770d1cd1c": [
+    "Não foi possível adicionar ",
+    [
+      "provider"
+    ]
+  ],
   "32fc030f2962f0cf": "Conecte-se a este servidor para verificar as versões.",
   "14cba9a2080ebbc9": "Este servidor não permite consultas ao registro. Atualize-o antes de trocar de canal.",
   "5d381e48fec89417": "Não foi possível verificar o registro npm deste ambiente. Verifique a conexão e as configurações do registro.",
@@ -14346,6 +14569,7 @@
     " caracteres."
   ],
   "78d84dfb70888176": "A solicitação ao ambiente falhou.",
+  "95b073613e3f05cc": "Sessão sem título",
   "aaef714545c093db": "Inicializando o repositório",
   "19002185afc9bed1": "Publicando o repositório",
   "516ba3b741c07f77": "Entrada de inicialização do terminal inválida",
@@ -14492,6 +14716,7 @@
   "3f14c9a413fb5094": "Encurtar seleção",
   "66181bbbc33b88fc": "Citar",
   "b6b373dd217d8ca9": "Perguntar no chat paralelo",
+  "a64fc1719e73c34e": "Ler a partir daqui",
   "b4e94c16db1d9373": "subagente",
   "a296bc3c238859b9": "comando",
   "b6ef047cb7b6c0dd": "monitor",
@@ -14672,6 +14897,8 @@
     }
   ],
   "1b1131295f62c44c": "O processo do provedor não existe mais. Interrompa ou reinicie a thread filha para responder.",
+  "40adb5cd08074f76": "Saída truncada",
+  "08f051faff6541de": "Copiar caminho do log",
   "410ca2b79a82f31f": [
     "Não foi possível carregar a saída: ",
     {
@@ -15637,14 +15864,6 @@
   ],
   "08a0961d90770ea1": "Escolher editor",
   "a034c6eed75c3256": "Nenhum editor instalado encontrado",
-  "264293d91243f251": [
-    "Abrir no ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "d951cb8c12ccd52e": "Abrir no…",
   "88c91fd12cf0f7d7": "Escolher editor",
   "cdda050d769e26c1": "Alternar painel de detalhes da thread",
   "635f510f4af6bde9": [
@@ -15821,6 +16040,31 @@
   ],
   "4a14ba73f6dafbae": "Instale e entre. Leva cerca de um minuto.",
   "dee784c753004b05": "Entre para usá-lo aqui.",
+  "5dd2d5fdf0a8b7c2": [
+    "Entre para usá-lo em ",
+    [
+      "environment"
+    ],
+    "."
+  ],
+  "41379495b4ddb3c5": [
+    "Isso também desconecta o Copilot no terminal e todos os outros provedores do GitHub Copilot que usam este login em ",
+    [
+      "environment"
+    ],
+    "."
+  ],
+  "78331b9f7518abcd": "O Copilot está usando seu login do GitHub CLI, então não é possível sair aqui. Use “Trocar de conta” para dar ao Copilot um login próprio.",
+  "e5b98b9e13862f12": [
+    [
+      "provider"
+    ],
+    " não encontrou um chaveiro do sistema em ",
+    [
+      "environment"
+    ],
+    ". Ele pode salvar seu login lá em um arquivo sem criptografia. Qualquer pessoa que possa ler seus arquivos poderia usá-lo."
+  ],
   "c363944848453019": [
     "Dispensar configuração de ",
     [
@@ -16005,7 +16249,6 @@
   "aa48b4d278b7fae5": "Editando no editor de mensagens",
   "49414ffb9aed57ab": "Remover da fila",
   "4e9b8a1fa2aeace1": "Enviado pelo Zerux",
-  "ded43a280aed9f20": "Abrir thread",
   "7635dd64bbbe10ec": "Abrir automação",
   "d11234c744676a1e": [
     "Mostrar ",
@@ -16289,6 +16532,12 @@
       }
     ]
   ],
+  "a799e6d770a336e4": [
+    [
+      "size"
+    ],
+    " liberados"
+  ],
   "9f6da3c4955bdd3a": "Não iniciada",
   "8e87a705b94895b2": "Em andamento",
   "923f23c203c37117": "Tarefas",
@@ -16523,6 +16772,12 @@
   "70821a606b7a7b4f": "Parar todo o workflow",
   "14172f88d51d8511": "Com falha",
   "2a61b633ec5035a5": "Nenhum agente ainda",
+  "ef739f0494c3851b": [
+    "Abrir a thread ",
+    [
+      "title"
+    ]
+  ],
   "46a1f59b084a6fbe": "Iniciando",
   "9d5919ee08628e3e": "Executando",
   "e5a415ec6e6134ad": "Na fila",
@@ -16684,6 +16939,64 @@
   "92347683e33e9f02": "Encaminhar para esta máquina, para qualquer app aqui",
   "3c7763243445b28d": "Parar servidor",
   "98221e86b713e652": "Verificando…",
+  "434454a0d31e8eab": "Falha ao iniciar",
+  "e64431d59b1605cf": [
+    "Encontrado em ",
+    [
+      "agents"
+    ]
+  ],
+  "135da465e56d2ce3": [
+    [
+      "count"
+    ],
+    " de ",
+    [
+      "total"
+    ]
+  ],
+  "0e3fe0755dea4902": [
+    "Precisa de login em ",
+    [
+      "environment"
+    ]
+  ],
+  "54028c4f8c1efe1e": [
+    "Precisa de login em ",
+    [
+      "count"
+    ],
+    " ambientes"
+  ],
+  "4167f1bf8f061fad": "Não foi possível salvar as configurações.",
+  "e2b87d2ef6a9ce0d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "Não foi salvo em ",
+          [
+            "count"
+          ],
+          " ambiente"
+        ],
+        "other": [
+          "Não foi salvo em ",
+          [
+            "count"
+          ],
+          " ambientes"
+        ]
+      }
+    ]
+  ],
+  "a01dd5f8cb988636": [
+    "Salvo em: ",
+    [
+      "environments"
+    ]
+  ],
   "82bae19370780d87": "Verificar novamente",
   "16a8dea865f34121": "Projeto de destino",
   "0ee67c40e79362f8": "Pasta de trabalho ausente",
@@ -16746,7 +17059,9 @@
     ],
     " (convidado)"
   ],
+  "70e007bc58648755": "Cancelado",
   "2f61fd8d7d7dc60d": "Aguardando o agente ler isto. Ele lê os direcionamentos entre as etapas, depois que um comando em execução termina.",
+  "c200964be0b383bb": "Interrompido antes de o agente confirmar a leitura. A mensagem pode não ter sido entregue.",
   "90005ecaf617a07c": "Estava na fila e depois foi promovido para direcionar o turno ativo",
   "ad7ed8b0d622f0f2": "Direcionou o turno ativo",
   "5661986afecc9e5e": "Direcionamento · aguardando leitura",
@@ -16922,6 +17237,18 @@
     }
   ],
   "91aadfc843c600de": "Verificar conta Google",
+  "0aee0f02b1b40ceb": [
+    {
+      "c": "respondida por",
+      "i": 1,
+      "t": "span"
+    },
+    " ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "a2aaca7ff8310186": "Abrir chat",
   "3a02a2fef4bc8115": "Atividade",
   "2e3883e61e916493": "imagem",
@@ -17098,6 +17425,7 @@
   "d62145682f19ece0": "Abrir a conversa de origem",
   "576dfa37e05731fb": "Abrir fork",
   "173bb3a942561a0e": "Nova sessão",
+  "1ab7245a1a413ac2": "Contexto mesclado de volta. Sua próxima mensagem vai incluí-lo.",
   "e068ab7312d3a55a": "Transferência de contexto pendente",
   "50f167ba2a9765f4": "Transferência de contexto",
   "37c5c772522019f5": [
@@ -17395,14 +17723,6 @@
     ],
     " anexos."
   ],
-  "d9f5bf8eeef91a04": [
-    "Remover ",
-    [
-      "name"
-    ],
-    " da mensagem?\nEle é referenciado no seu texto; removê-lo também remove todas as referências."
-  ],
-  "4d88bf4222a02fd6": "Remover esta imagem da mensagem?\nEla é referenciada no seu texto; removê-la também remove todas as referências.",
   "7761fa9716fb211b": "O texto colado é grande demais para esta mensagem",
   "9b670a4e1fb62e4a": "Remova parte do texto ou um anexo e cole novamente.",
   "76818662686601b1": "O texto colado é grande demais para anexar",
@@ -17695,6 +18015,7 @@
     ],
     " está aguardando para aprovar este dispositivo"
   ],
+  "9dd77e422b415643": "O login do Zerux Connect não carregou",
   "a6528cf818473317": [
     [
       "environment"
@@ -17706,6 +18027,13 @@
       "environment"
     ],
     " está offline"
+  ],
+  "1ac67990326d3510": [
+    "Recarregue para reconectar ",
+    [
+      "environment"
+    ],
+    "."
   ],
   "231ebd12f91c2ba1": "Tentar agora",
   "79be67c8885af022": "Reconectar",
@@ -17819,6 +18147,9 @@
   "f019762dfe74c117": "Outros clientes",
   "d957c0b43a644b6a": "Links de pareamento",
   "c97264361b2fcd48": "Quer acesso",
+  "6b1268f8b7ceaff8": "Offline",
+  "fb1e0a1a9e287b2d": "Precisa de login",
+  "da240aea90636e95": "Não foi possível verificar",
   "870561906726e7b1": "Sem acesso",
   "262df8122345f4bc": "O que cada máquina informa sobre este cliente",
   "eae1124565a84f49": [
@@ -17830,6 +18161,15 @@
   "fe07417ad744e88c": "Acesso dos agentes",
   "bb13948928f4ce11": "Instalando…",
   "0ff2465b58b32b0c": "Não instalado",
+  "6f48899fbea9f978": "A ferramenta de linha de comando deste provedor não foi encontrada.",
+  "9deda1e8c90d6d82": [
+    "Não conectado · ",
+    [
+      "method"
+    ]
+  ],
+  "2da10feda785e931": "Não conectado",
+  "35652ef65092fb27": "Login não verificado",
   "ba30007427030d21": "Nenhum",
   "09c824c2dfe2fb8c": "Notificações",
   "6e5333e2ae0c75fd": "Aparência",
@@ -17856,6 +18196,7 @@
   "d0cb6c38a4897276": "Este arquivo é grande demais para ser mostrado por inteiro. As contagens incluem todas as alterações.",
   "0b4cc8a51ae0f25f": "Recolher todas as pastas",
   "da8a86d407f89058": "Expandir todas as pastas",
+  "9e0d01a5e08c6f0a": "Esta linha é longa demais para leitores de tela. Desative a quebra de linha para lê-la.",
   "7e23a7462deca63c": "Removido",
   "9aea542ec6a53fc9": "Adicionado",
   "3f2254956e8df58c": "Mostrar o código Mermaid",
@@ -18018,6 +18359,28 @@
       }
     ]
   ],
+  "09f1f528b665c4e2": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "[blob: ",
+          [
+            "count"
+          ],
+          " byte]"
+        ],
+        "other": [
+          "[blob: ",
+          [
+            "count"
+          ],
+          " bytes]"
+        ]
+      }
+    ]
+  ],
   "9d4119a99c21a0ed": "Pré-visualização limitada ao primeiro 1 MB.",
   "ebd8fcabd21bedb9": "Somente leitura. Até 50 colunas e 1.024 caracteres por célula. O conteúdo de blobs é omitido.",
   "8962eefd148dc310": "Nome",
@@ -18054,6 +18417,28 @@
   "3e7ac644de5ef747": "Pesquisar arquivos",
   "fa7de5b27d4622aa": "Abrir em uma nova aba",
   "c505637f45050dc1": "Abrir pré-visualização",
+  "078164415705e2c6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "Baixar ",
+          [
+            "count"
+          ],
+          " arquivo"
+        ],
+        "other": [
+          "Baixar ",
+          [
+            "count"
+          ],
+          " arquivos"
+        ]
+      }
+    ]
+  ],
   "9b06e8601b5b3727": "Copiar menção",
   "b0e67819483ba238": "Falha ao copiar a menção",
   "95acc5776c80a51d": "Abra um chat deste projeto e tente novamente.",
@@ -18083,10 +18468,33 @@
   "6e121d73fc197357": "Redimensionar o explorador de arquivos",
   "d4f11bddd5433567": "Senha do arquivo",
   "51cbb1c3dc221ce0": "Desbloquear",
+  "8251def45cd3f5ad": "Abrir no painel",
   "d3712f31ab236465": "Este arquivo não está disponível.",
   "7cf00bd57f039338": "Arquivo",
   "d78cfeb7477ba03b": "Esta conexão não pode ler arquivos do host.",
   "9fff0b93f46f5dc7": "Abrir o arquivo no navegador de pré-visualização",
+  "4e60689cde19adc6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "Salvar ",
+          [
+            "count"
+          ],
+          " arquivo"
+        ],
+        "other": [
+          "Salvar ",
+          [
+            "count"
+          ],
+          " arquivos"
+        ]
+      }
+    ]
+  ],
   "66d2a0e6e11d4d16": "Ocultar o explorador de arquivos",
   "7d27e8133c7cd702": "Mostrar o explorador de arquivos",
   "9e2ee18abaf3ec2a": [
@@ -18116,6 +18524,7 @@
   "bc03e11dd5872fd5": "Não foi possível carregar a imagem do workspace.",
   "fa1583b41113bf2e": "Verificando acesso aos arquivos...",
   "94e68b57b9d38925": "Conexão somente leitura. As edições não salvas são mantidas até o acesso de gravação voltar.",
+  "5912d817be03247a": "O arquivo mudou no disco enquanto você editava. Salvar substitui essa alteração.",
   "4e6e18388a5ac6da": [
     "Caminho tentado",
     {
@@ -18272,6 +18681,12 @@
   "aaf2510c07249f3b": "O caminho leva a um local fora do workspace.",
   "18f26fa9b4f77e2a": "Não foi possível acessar a pasta do workspace.",
   "623482ca8f86ccef": "Não foi possível acessar ou ler o arquivo. Ele pode não existir ou estar inacessível.",
+  "f05f9e7ce750bfdf": [
+    [
+      "path"
+    ],
+    " mudou no disco enquanto você editava. Abra-o novamente para escolher qual versão manter."
+  ],
   "ae5369a4ed8ad286": "Carregando o arquivo",
   "e94ce5cca0d498b3": "Carregar mesmo assim",
   "f1437ead1647b865": "Não foi possível carregar o arquivo. Feche-o e tente novamente.",
@@ -18391,7 +18806,9 @@
     "' não existe."
   ],
   "889dc706634b035f": "Não foi possível carregar a pasta.",
-  "fd0322cdd77dacec": "Preparando o download do arquivo…",
+  "354e20c203638cd8": "Baixando o arquivo…",
+  "11ac2059c450348e": "Você poderá colá-lo quando o download terminar.",
+  "21394636104a9b95": "Copiando o arquivo…",
   "5b1c5de444b1e917": "Não foi possível baixar o arquivo",
   "74f2a3cac928b01b": "Mostrar tudo",
   "af7eb4f9c7f0f575": "Filtros",
@@ -18437,8 +18854,32 @@
     ")."
   ],
   "9fa58f15744d91b3": "Não foi possível buscar o arquivo. Verifique a conexão e tente novamente.",
+  "cde589a75b36d8bb": "Arquivo copiado",
+  "f7546885f7689f27": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "Baixando ",
+          [
+            "count"
+          ],
+          " arquivo…"
+        ],
+        "other": [
+          "Baixando ",
+          [
+            "count"
+          ],
+          " arquivos…"
+        ]
+      }
+    ]
+  ],
   "e015c4babeb9ea41": "Não foi possível buscar o arquivo. O host pode bloquear o acesso do navegador (CORS) ou a conexão pode estar indisponível.",
   "da0bbcbc9e959289": "Este link retornou uma página da web em vez de mídia. Abra a URL original.",
+  "aed6bdfce1106a08": "Não foi possível salvar o arquivo neste computador. Verifique o espaço livre em disco.",
   "7d9ccc7743329c4f": "O navegador não conseguiu decodificar esta imagem para copiar. Tente salvá-la.",
   "c437138069a08cb9": "Esta imagem é grande demais ou não tem dimensões utilizáveis. Tente salvá-la.",
   "4f4ef19ac038646d": "Não é possível copiar imagens neste navegador.",
@@ -18460,6 +18901,52 @@
   "4591b4cd227d043e": "Instalado · a seguir",
   "0275eb1124b6ad4a": "A seguir",
   "8eacea665a81477b": "Não configurado",
+  "6d57d44e56da252c": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " precisa de atenção"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " precisam de atenção"
+        ]
+      }
+    ]
+  ],
+  "c48010c7d9c100a0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " precisa de login"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " precisam de login"
+        ]
+      }
+    ]
+  ],
+  "fe670bac1732e300": [
+    "Esta sessão pode ver os provedores, mas não pode alterar as configurações deles em: ",
+    [
+      "environments"
+    ]
+  ],
   "2fd5c6bab62300f4": "Atualizar",
   "c1e424b1544bf550": "Detalhes",
   "5104a3fd52b9baa2": [
@@ -18512,7 +18999,6 @@
   ],
   "b9c52595a28114dd": "Não foi possível instalar.",
   "3cb18bcc0f51cfd2": "Iniciando o instalador oficial…",
-  "fafa2027faa4bc6f": "Instala com o instalador oficial.",
   "1f9bc880de61009e": "Instalar",
   "f171602fc732804c": "Ocultar comando",
   "baeff3aad0343559": "Mostrar comando",
@@ -18592,6 +19078,7 @@
     ],
     " em uma nova aba. Cole seu código lá."
   ],
+  "485513f4125ce404": "Salve seu login",
   "0c9ac171477867e2": "Seu código",
   "38d0ce562f196c74": "Copie seu código",
   "2eb756ce7da7d95d": "Pronto",
@@ -19013,7 +19500,7 @@
   "d6383e4d9c5818ca": "Mais",
   "9a4b206f464e2a69": "Localizar na página",
   "ca25cfeda6c731f5": "Recarregamento forçado",
-  "7632e576bfdde552": "Abrir DevTools",
+  "60596eecf48fd5ad": "Alternar DevTools",
   "a1f05362e8741905": "Aparência",
   "b9bc0e4256a4f6a5": "Zoom",
   "c3f240817daeb15f": [
@@ -19352,7 +19839,6 @@
   "0e814c9db0cce5b4": "Desconectar todos os outros clientes",
   "20c4328b8a2ecc7e": "Nenhum ambiente selecionado",
   "732f68fd72e6c3ad": "Conecte um ambiente para ver as configurações e o acesso dele.",
-  "9b43664a04147b5d": "Não foi possível preparar o ACP.",
   "c1700d02d01e7577": "Pesquisar no ACP Registry",
   "63d9d513f86087ec": "Pesquisar agentes…",
   "c7cec4c4386e7d75": "Pesquisando no ACP Registry.",
@@ -19377,20 +19863,15 @@
       }
     ]
   ],
+  "cea19a1a20b54e79": "Preparando…",
   "dd9d2b582d4110bb": "Baixando",
-  "2511766c65226760": "Preparando",
   "a8a9cf4dbacb6fa0": [
     "Sobre ",
     [
       "name"
     ]
   ],
-  "7bad506049b1cd9a": [
-    [
-      "name"
-    ],
-    " já foi adicionado"
-  ],
+  "afaab3d308f72f6b": "Adicionado",
   "2c2a108aee32383b": [
     "Baixando ",
     [
@@ -19403,21 +19884,23 @@
       "name"
     ]
   ],
-  "616ec985c9a18180": [
-    "Adicionar ",
+  "dd40ef869c96dde8": [
+    "Escolher ",
     [
       "name"
     ]
   ],
+  "b200d3baf817d04d": "Escolher",
+  "602a8b205e7ab83d": "Mais agentes",
+  "99054ade1160b33f": "Agentes do ACP Registry, uma lista aberta de agentes de código.",
+  "c8e9ab0cddc6190e": "Configurar manualmente",
+  "d2071dff895158c1": "Executar um comando local",
+  "0496b6ae3e55e1c2": "Informar um ID do registro",
+  "d48b9ea6a410557c": "Carregando agentes…",
   "5ada4dd68270c9ff": "Adicionado",
   "d4ae9caca464f4da": "Não adicionado · Online",
   "11f45a14c3dece7f": "Não adicionado · Offline",
   "26f1c8878ff5e122": "Adicionando…",
-  "74c9bbb10516e2f7": "Adicionar",
-  "25a62c0f3cb82bf9": "Escolha um agente",
-  "38c1697744ef934b": "Informar manualmente",
-  "75eb4fd9db07ee00": "Comando ACP local",
-  "0dc3b4628cc4ee7e": "Pesquisando no registro...",
   "8069bbfda001437c": "Nenhum agente compatível encontrado",
   "5c143e386f171670": "Tente uma pesquisa mais ampla.",
   "9b4da8fc2f0b9a30": [
@@ -19428,6 +19911,15 @@
     }
   ],
   "72c4913365ddfd69": "A operação ACP falhou.",
+  "222f13f4adfb81ed": [
+    "Continue como ",
+    [
+      "email"
+    ],
+    " na OpenAI."
+  ],
+  "5696b3feccd997fa": "Desconecte o Zerux também nas configurações do ChatGPT.",
+  "505101204c4bea25": "Na OpenAI, entre com a conta que você escolher aqui.",
   "f77ac1fe59643605": "Os headers precisam ser um JSON válido.",
   "160709a0460c0139": "Os headers precisam ser um objeto JSON com valores string.",
   "5225dbce031c356d": "Não foi possível listar as sessões ACP",
@@ -19502,15 +19994,23 @@
   "615119bd425385a3": "Configure o roteamento não secreto. Os headers são somente gravação.",
   "ab5a2a5731282a75": "Desativar",
   "6a2ffa44596f88ca": "Pessoal",
+  "dafa1c0cae067d9b": "Informe um ID.",
+  "73e304eefc9e47c0": "O ID precisa ter no máximo 64 caracteres.",
+  "76122d21c4e854f8": "O ID precisa começar com uma letra e usar só letras, dígitos, '-' ou '_'.",
+  "66832a3226e84f55": [
+    "Outro provedor já usa o ID ",
+    [
+      "id"
+    ],
+    ". Escolha um diferente."
+  ],
   "ec1861cb511607a6": "Adicionar conta do ChatGPT",
-  "2586a4f199e1b2ab": "Cada conta tem a própria instância e o próprio login do Codex. Escolha a outra conta na página de login.",
-  "0708395b968a9c69": "Runtime do Codex",
-  "67aa733858141cde": "Preparando a configuração gerenciada.",
+  "9d88e63ffa9b0cf5": "O Zerux instala a própria cópia do Codex e depois faz login pelo seu navegador.",
   "9c239cd8bbce4799": "Nome da conta",
   "e15b371d6fbeeadd": "Exibido na lista de provedores e no seletor de modelos.",
   "47ccc853f0820a36": "ex.: Pessoal ou Trabalho",
-  "512373bedfc9726f": "Adicionando a conta…",
   "dcd0fc3afe1b15d5": "Concluir depois",
+  "844d0b58acce190d": "Adicionando…",
   "3012aa4f77a3c1cb": "Ambiente adicionado",
   "7a8dae29148e27a5": "O ambiente foi salvo e vai se reconectar quando o app iniciar.",
   "51b74d20061e5f02": "CODIGO",
@@ -19520,55 +20020,29 @@
   "8b6cb291e1c97c2a": "Pareie outro ambiente com este cliente. Naquele computador, abra Configurações → Compartilhamento e escolha Criar link.",
   "e147ee6a5a38e6cd": "Host",
   "1b623443ebf74d30": "Provedor",
-  "f52bb55b43d2db0c": "Identidade",
-  "13b83d289879b6f2": "Configuração",
-  "9a31e29d56f5ffe8": "Login",
-  "0e8544b32529eff2": "O ID da instância é obrigatório.",
-  "2769938afa6ea521": "O ID da instância precisa ter até 64 caracteres.",
-  "26be4b5c77d7d068": "O ID da instância precisa começar com uma letra e usar só letras, dígitos, '-' ou '_'.",
-  "1353c99d1abbf66b": [
-    "Já existe uma instância chamada '",
-    [
-      "id"
-    ],
-    "'."
-  ],
-  "b32fc56bbecf4451": [
-    "Workspace do ",
-    [
-      "provider"
-    ]
-  ],
-  "a9985abc10c7d5b5": "O executável é obrigatório.",
-  "6d514bae93eaa6c6": "Selecione um ACP ou configure um manualmente.",
-  "41f5ded3b43327ed": "Comando ACP local",
-  "f2c54a3cbb70d886": "ACP local",
-  "4d4bae0235d33bf5": "Não foi possível adicionar a instância do provedor",
-  "bdd4f321d5e8a584": "Falha ao atualizar as configurações.",
-  "6b2748dff14da0f2": "Instância do provedor adicionada",
-  "2d287723ff1c491a": [
-    "A instância '",
-    [
-      "instanceId"
-    ],
-    "' do ",
-    [
-      "provider"
-    ],
-    " foi adicionada."
-  ],
-  "df0b1926f0b24578": "Adicionar provedor",
-  "c269e209043238c5": "Mostrar mais",
-  "f26ff5861e819ae9": "Mais provedores",
-  "b52d5696e3dd83ca": "Informar manualmente",
-  "c3f9fa259cdecbbd": [
-    "Execute um executável ACP instalado em ",
+  "bb51cc638d157ff8": "CLI do Codex",
+  "fc4d2ea1ab923309": [
+    "Usa a CLI do Codex em ",
     [
       "environment"
     ],
-    "."
+    " e o login dela."
   ],
-  "75f79257fbe9b637": "Informe um ID oficial do registro e qualquer substituição local de executável ou autenticação.",
+  "97be2c49543cd54c": "O Zerux instala a própria cópia do Codex e faz login nela pelo seu navegador.",
+  "8c82b755603a9f0b": "Como executar o Codex",
+  "bdd4f321d5e8a584": "Falha ao atualizar as configurações.",
+  "d6cd96276e3373fc": "As configurações salvas dele, incluindo qualquer comando personalizado, serão removidas.",
+  "2d27e987622232bd": [
+    "Remover o provedor ",
+    [
+      "provider"
+    ],
+    "?"
+  ],
+  "df0b1926f0b24578": "Adicionar provedor",
+  "c269e209043238c5": "Mostrar mais",
+  "b52d5696e3dd83ca": "Informar manualmente",
+  "89f5fbe6118a6737": "Um ID do registro ou um comando do ambiente",
   "27fc1a3908e0c7bd": [
     "Abrir a documentação de ",
     [
@@ -19592,14 +20066,34 @@
     ")"
   ],
   "bc0c8d53701032db": "Código-fonte",
+  "be65e234ab3f7cfd": "Informe o comando que inicia o agente.",
+  "186c9831a7c1429d": [
+    "Informe o ID do agente como aparece no ACP Registry, por exemplo, ",
+    [
+      "example"
+    ],
+    "."
+  ],
+  "3368bf13f62b9406": [
+    [
+      "provider"
+    ],
+    " adicionado"
+  ],
+  "f0aac9d87b0a1a38": "ID do registro",
+  "0f76020eb2fe072e": [
+    "Entrar no ",
+    [
+      "provider"
+    ]
+  ],
+  "babcd67ab9473f54": "Detalhes",
+  "912790f27bfcf28f": "Nome",
   "b4f559305d53abfa": "Rótulo",
   "f127c8501fcc93c3": "ex.: Trabalho",
   "92dc35c84197a455": "Cor de destaque",
   "a32bedfa7112003e": "Marcador opcional exibido no seletor.",
-  "a48b34d1adb829b6": "Adicionando...",
-  "2d83ef9a9653d5cc": "Entrar no Codex",
-  "90678cefd1e1704a": "Continuar para o login",
-  "8e7ed4a9fd24edb6": "Adicionar instância",
+  "c4172aeb7f424acc": "Avançado",
   "7d7b55d8d56519b0": [
     "Adicione uma conta ou configure um provedor em ",
     {
@@ -19608,44 +20102,64 @@
     },
     "."
   ],
-  "ad7e13b5449c0e58": "Conectar uma conta do ChatGPT",
-  "87885e38700e366f": "Ou escolha no ACP Registry",
-  "2b69552f9e747c4e": "Pesquisar no registro",
+  "3acb3ded546dd009": [
+    "Versão ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "9588289bb956e0d6": "Documentação",
-  "100e99f08fd3ab4b": "Exibido na lista de provedores.",
   "e628a0c1626b11b1": "ID da instância",
-  "dc87902396b8ade4": "Letras, dígitos, '-' ou '_'.",
-  "251dfec07b7c3612": "Este driver não exige configuração. Você pode adicionar a instância agora.",
-  "08fe32f007e788f1": "Configurar manualmente",
+  "327f1a37166d0f01": "É como os arquivos de configuração se referem a este provedor. Não é possível alterar depois.",
+  "3d21e9115ddf0a35": [
+    [
+      "name"
+    ],
+    " adicionado"
+  ],
+  "bde9e40c80e13334": [
+    [
+      "name"
+    ],
+    " salvo"
+  ],
+  "0de065df6e36ae2b": "Os limites aparecem em Uso → Limites.",
   "bc6f486ec0d07be1": "Token Bearer (opcional)",
   "31effb8eda96d61c": "Chave de gerenciamento",
-  "3c5d56cf95f2d856": "Usa o nome do host do hub por padrão",
-  "0c026221dcd2820b": "Adicionar uma fonte de cotas HTTP",
-  "e3548407052e9e12": "Adicionar um hub CLIProxyAPI",
-  "cedbce06121a1d2f": [
-    "Consulte as cotas em um endpoint em ",
+  "db74f059aba8a91f": "Adicionar uma fonte de cotas HTTP",
+  "0ded9605a06570bd": "Adicionar um hub CLIProxyAPI",
+  "621fe63f7fb5f2d8": "Se vazio, usa o nome do host",
+  "c948329262f8f503": "Adicionando",
+  "025d5fcc1a524acf": "Adicionar fonte",
+  "0e8ec6f5afaaa5a3": [
+    "Mostra os limites informados por um endpoint. ",
     {
       "i": 1,
       "v": "v"
     },
-    "."
+    " faz a consulta e armazena o token."
   ],
-  "f371e2fcc7fad6bc": [
-    "Mostra a cota de cada conta do Codex, Claude e Grok agrupada pelo hub, ao lado dos provedores em",
+  "223c62acd08f8765": [
+    "Mostra os limites de todas as contas do Codex, Claude e Grok agrupadas pelo hub.",
     " ",
     {
       "i": 1,
       "v": "v"
     },
-    ". A chave fica nesse servidor."
+    " faz a consulta e armazena a chave."
   ],
   "2324770ba91371ac": "URL do endpoint",
   "556a695b117565ac": "URL do hub",
-  "e4e5b75bba51396c": "Token Bearer (opcional)",
-  "e62cedcbcdbafc75": "Chave de gerenciamento",
-  "f1b3d0634ec035cb": "Rótulo (opcional)",
   "b35256ca61016104": "Adicionar fonte",
-  "52814dd6f7d0a15c": "Adicionar hub",
+  "0977ca3ea5cec45d": [
+    "Os limites dela deixam de aparecer em Uso. Qualquer chave armazenada em ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " é excluída."
+  ],
   "27b770d3402abfa2": "Avançado",
   "2f0c483a5aea8b35": "Arte",
   "e1ade8e1d15f6e0d": "Arte do Nightly",
@@ -19742,6 +20256,7 @@
   "83415d81aad5dbb9": "Criando…",
   "ec5e89ce54bc1048": "Criar link",
   "3b920b9d4a91546f": "Expirado",
+  "8cdd7f00d12998d9": "Expira em instantes",
   "6d29eb163aa86dc7": [
     "Expira em ",
     [
@@ -20152,12 +20667,40 @@
   ],
   "d3722a98d1a94d63": "Remover",
   "d2e7dfe2f633a200": "Instalar",
+  "060d025da8aa6031": "Preparando o login…",
+  "ef7038eacbf0bbee": "Codex",
+  "ca1046fdbb1aecbe": [
+    "Login feito em ",
+    [
+      "provider"
+    ]
+  ],
+  "c9b90032051f2253": "Codex atualizado",
   "e1a304bf7c2b8eb1": "Chave de API",
+  "617b6ba3157b9a24": "Projeto do Google Cloud",
+  "584afe8e711a8224": "Região do Google Cloud",
+  "9c7ffc65bc6812e1": "Origem do agente",
+  "2497bdefc05504a8": "ID do agente",
   "8257030da7a4ad4e": "Modelo",
   "a875ca0320fde4a2": "Conta do ChatGPT",
   "96e0b0d8c9ffbc58": "Preparando o login.",
   "94906bc2c1703d86": "Falha na configuração do Codex. Tente novamente.",
   "b249c84b9e937927": "Não foi possível concluir o login neste computador. Tente novamente.",
+  "3a85e018bd1899bc": [
+    "Sair de ",
+    [
+      "provider"
+    ],
+    "? Isso interrompe as threads em execução que compartilham este login. O histórico das threads é mantido."
+  ],
+  "73a35c5c3ff4a2e2": [
+    "Você saiu de ",
+    [
+      "provider"
+    ]
+  ],
+  "c0c61fa8c91af55f": "Concluindo o login…",
+  "1bcb921a0efb6bc8": "Aguardando você concluir no navegador…",
   "f2acf239c3e064d4": [
     "Baixando ",
     [
@@ -20192,57 +20735,35 @@
     ],
     "."
   ],
-  "ce84e0c74d921247": "Usando o Codex instalado.",
-  "1ef33783c20dd2e0": "Gerenciado pelo Zerux.",
+  "b9c862d60252ffbd": "Atualizar o Codex",
+  "24e64c9fa03cebcc": "Usa o comando personalizado abaixo.",
+  "f93d5eec6c979315": "O Zerux não pode instalá-lo aqui.",
   "a6e25aea263fd7b0": "O Zerux baixa e gerencia o Codex para você.",
-  "66f98835467ce801": "Concluindo o login...",
-  "ba40572040ee5f0f": "Conclua o login no seu navegador.",
   "ed66a38561f3551f": "Alternar a visibilidade do e-mail da conta",
   "b7dfcbdfda54b4e4": "Clique para revelar o e-mail",
   "7d0ec1fcdf687fe3": "Clique para ocultar o e-mail",
   "41fced39ff944767": "Conectado com o ChatGPT.",
   "fad27a16da82f2b0": "Use sua assinatura do ChatGPT.",
   "d5f214a66343da58": "Tentar conectar novamente",
-  "26aca7d6598f91f2": "Abrir o login do ChatGPT",
-  "667cfc8bcb7590ba": "Abrir a página de login",
-  "1fc22d9ddebdebbc": "Entrando...",
   "4013359d1e4b68ef": "URL de redirecionamento do login do ChatGPT",
   "7199856a5d1f82f9": "Cole a URL da aba de login",
-  "28b88ea0d7fa181a": "Problemas para entrar?",
-  "9556324c52e143d4": "Configuração do Codex",
-  "e9f0097131f9f67a": "Configurando...",
   "564d9e9e3de4ea8d": "Não foi possível ler o status da configuração do Codex. Reconecte e tente novamente.",
-  "9a12ec418f919ea5": "Caminho do binário",
-  "f245dc120c46f4f6": "Selecionado pelo Zerux.",
-  "5154ad8f04662671": "Caminho do binário do Codex",
   "3dade534f028d632": "Não foi possível ler o caminho do runtime",
-  "9fe8ab688d5a67b8": "Caminho do CODEX_HOME",
-  "4992466c2c61f2c6": "Configuração, sessões e estado compartilhados do Codex.",
-  "cf362bc1264f9954": "Caminho do home do Codex",
+  "38fffb0076fa9012": "Onde o Codex guarda as configurações e sessões.",
   "8ab5d91052fe32ad": "Indisponível",
-  "1f4893a50a931882": "Caminho do home sombra",
-  "2974e73ecd67808c": "Home específico da conta que compartilha o estado do Codex acima.",
-  "35bde43752e9bb65": "Esta instância usa o home compartilhado do Codex diretamente.",
-  "d384ffb94a5cd878": "Caminho do home sombra do Codex",
-  "9f8126f4ba0d14c7": "Não usado",
-  "cf752b8679a723c4": "Conclua o login no seu navegador.",
-  "2c2643bd8741ad26": [
-    "Conectado como",
-    " ",
+  "1f0e37c0f3c68f22": "Contém o login desta conta. Todo o resto é compartilhado com a pasta de configuração.",
+  "6e53bf4c35eb194f": [
+    "Conectado como ",
     {
-      "t": "RedactedSensitiveText",
-      "i": 1
-    },
-    "."
+      "i": 1,
+      "t": "AccountEmail"
+    }
   ],
   "efed0099a4ccbf88": "Se o login não voltar ao Zerux, cole a URL da página final do localhost.",
   "90f46dbf8782cfde": "Conectar",
-  "2c2103f711ffceb5": "Tente entrar pelo navegador",
-  "f2400365e53495c3": "Outras formas de conectar",
   "c1e619cda74fb10d": "Use the Zerux app for automatic return",
+  "2f056879bcdd3ef5": "Problemas para entrar?",
   "ee07cdc25d1562d0": "Atualizar o Codex",
-  "c4e68ca143d1cb28": "Trocar de conta",
-  "d356add77d113720": "Desconectar",
   "ad6392ce4488c5dc": "Usar o CLI existente",
   "485d8d60c22f0aaa": [
     "Aguardando aprovação ·",
@@ -20323,6 +20844,7 @@
   "0d9dff4351bab226": "Entre para disponibilizar este ambiente aos seus outros dispositivos pelo Zerux Connect.",
   "32fcb0bff95857a2": "O Zerux Connect está ativado, mas outros dispositivos não conseguem acessar este ambiente.",
   "98c390f5dff9de36": "Ativar Zerux Connect",
+  "5f6b022c19233280": "Não foi possível baixar o agente. Tente novamente.",
   "e07af20313f28479": "Este app",
   "5b2287f7b10cfa2f": "Offline",
   "7925ae502ce5cf55": "valor",
@@ -20348,6 +20870,7 @@
       "number"
     ]
   ],
+  "f247c4aa7ee54eb2": "Remover opção",
   "3679cb3d5dfacae3": "Copiar opções de um modelo integrado",
   "d4703b165d6e7c97": "Personalizado…",
   "a3ff891f04a7a07f": "Escolhas",
@@ -20360,7 +20883,7 @@
   "eb7bc66b7b9b37bf": "Banco de dados",
   "42753134eeeb6c33": "Recuperar espaço liberado do banco de dados",
   "28a7fc63df8afd24": "Estes bancos de dados ainda retêm o espaço liberado pela limpeza do histórico.",
-  "60edca873aeab5aa": "Estes bancos de dados ainda retêm o espaço liberado pela limpeza do histórico. Execute o comando em cada máquina para recuperá-lo. Isso reinicia o serviço em segundo plano. Feche o app desktop antes se ele hospedar o ambiente.",
+  "627edeaa6c3ac7d9": "Estes bancos de dados ainda retêm o espaço liberado pela limpeza do histórico. Se uma máquina mostrar um comando, execute-o nela. Isso reinicia o serviço em segundo plano. Feche o app desktop antes se ele hospedar o ambiente.",
   "63e94f9165c2d8be": [
     [
       "amount"
@@ -20405,6 +20928,13 @@
     [
       "reason"
     ]
+  ],
+  "dcb4d2ed694b72a6": [
+    "Diminui sozinho com o tempo. Recuperar o espaço agora reinicia o Zerux nessa máquina. Ele ficará offline por cerca de ",
+    [
+      "minutes"
+    ],
+    " min."
   ],
   "2b083cdcf213ce2f": "Recuperar",
   "32441d85d8403ba4": "Copiar comando",
@@ -20718,6 +21248,9 @@
     }
   ],
   "5f6aaaac8ca19fe2": "Informe uma referência de segredo válida.",
+  "4bf2add612400e42": "Comando",
+  "8dc285159861f5c6": "Pasta de configuração",
+  "754cfe546c4ca89f": "Pasta da conta",
   "e2308f51e089a1a7": "Opcional",
   "e2095f820dbc3072": [
     "via ",
@@ -21036,6 +21569,7 @@
     ]
   ],
   "23cc5aaa9124554a": "Comando",
+  "0dc36a4a23106cef": "A cópia do Codex que o Zerux instalou.",
   "a0fc44bac27fef26": "Pesquisar",
   "81675c35f60dde97": "Atalho de teclado do novo atalho",
   "4db91e06263028d3": "Editar a cláusula when do novo atalho de teclado",
@@ -21139,9 +21673,7 @@
   "305dbd9eab931373": "Remover cabeçalho",
   "a8f1086a51ee475d": "Remover variável",
   "f01630f922ae39a2": "Todo agente o recebe do Zerux. A configuração do próprio agente continua como está.",
-  "c6441dec648218e1": "Todo agente deste ambiente o recebe.",
   "dc634d8a4725cea7": "URL",
-  "4b38d6d240fa28ea": "Argumentos, um por linha",
   "6447d18e36447191": "Cabeçalhos",
   "9cdd790f59a62a8e": "Variáveis de ambiente",
   "c9ecf66bcd100d79": "Adicionar cabeçalho",
@@ -21166,23 +21698,14 @@
   "7cdd2d273988c65d": "Endpoint de token, se não estiver no endereço do emissor",
   "ef9d2fa913e924e7": "Este servidor MCP não existe mais.",
   "27b44316eab62b46": "Adicionar servidor",
-  "7beca70516490eab": "O Zerux já tem um servidor com este nome.",
-  "d5ae1220fef464ca": "Use letras minúsculas, dígitos, - e _, começando com uma letra.",
-  "b8f689eb90bde889": "Digite o comando que inicia o servidor.",
-  "5997d8db800cf069": "Digite a URL do servidor.",
-  "eed34bc76fe74838": "Digite uma URL http:// ou https://.",
-  "7c9b0b2119661b39": "Digite o ID do cliente que você registrou.",
-  "c2ac0eee8da337ef": "Dê um nome sem espaços.",
-  "25a4a012dd886310": "Este nome já está em uso acima.",
-  "00d8e3b4b0df9b81": "Digite um valor ou remova-o.",
   "5528dc2da8d80128": "Secreto",
-  "5637cc968bc05717": [
-    "We do not recommend managing multiple ",
+  "66d9449344e7d7f3": [
+    "Não recomendamos gerenciar várias contas do ",
     {
       "i": 1,
       "v": "v"
     },
-    " accounts in Zerux."
+    " no Zerux."
   ],
   "3889a233bf80f45b": "Alertas do sistema quando uma thread termina, falha ou precisa de uma resposta ou aprovação. Vale para este dispositivo enquanto o Zerux está aberto.",
   "77ed3a8ee4c895f3": [
@@ -21199,6 +21722,7 @@
     ],
     " para baixo"
   ],
+  "e0f88f83bf61971c": "Remover",
   "8f3543ce0f2efc8f": "As notificações exigem um navegador compatível via HTTPS ou o app desktop. A opção só som continua disponível.",
   "ef17f1556922239b": "As notificações não estão disponíveis neste navegador. A opção só som continua disponível.",
   "9ee6f063bf6f5ed6": "Permita notificações nas configurações do navegador ou do sistema e escolha esta opção novamente. A opção só som continua disponível.",
@@ -21537,7 +22061,6 @@
     ]
   ],
   "6dfc513ab89edf28": "Adicionar cor",
-  "b6475c221b0fa725": "Alterar cor de destaque",
   "68f5659ea150ca22": "Limpar cor",
   "09455633d6d8eb3a": "Cor de destaque",
   "99dc2bc33b72657d": "Contas",
@@ -21552,6 +22075,7 @@
   "1930483bf4818623": "Verificando sua conta…",
   "134a7d9754fc2217": "Conclua o login no terminal abaixo.",
   "effd613ec02d2f4c": "Informe suas credenciais abaixo.",
+  "7ce2be46cd87362b": "Escolha abaixo como salvar seu login.",
   "d68d810c04a8abd6": "O próximo turno usa a conta selecionada.",
   "69861b27fc01e772": "Adicione outra conta para alternar entre elas.",
   "4bcd32cb12f7639a": [
@@ -21562,22 +22086,44 @@
     "."
   ],
   "0739a81c1e02a6b3": "Conectado.",
-  "87db335d17f1a59a": "Descobrindo métodos de login…",
-  "706a381ab54273c1": "Nenhum login no app foi anunciado. Siga a documentação do provedor para concluir a configuração.",
-  "381447d7c9182f7e": [
-    "Conecte-se em ",
+  "3a94f973b9a860e6": [
+    "Ative ",
     [
-      "environment"
+      "provider"
     ],
-    " para carregar os modelos."
+    " para entrar."
   ],
-  "3447b7e316cd3161": [
+  "887fc319c9b3e00a": [
+    "Verificando ",
+    [
+      "provider"
+    ],
+    "…"
+  ],
+  "c510b1a477fdfb55": "Verificando como entrar…",
+  "f0fc6cba13e97e5f": [
     "Entre em ",
     [
-      "environment"
+      "provider"
     ],
-    "."
+    " fora do Zerux."
   ],
+  "440ffdf357dbf164": [
+    "Se ",
+    [
+      "provider"
+    ],
+    " precisar de uma conta, entre fora do Zerux."
+  ],
+  "a4122720df3b4983": [
+    "Instale ",
+    [
+      "provider"
+    ],
+    " para entrar."
+  ],
+  "6523e021bc166520": "O Zerux não consegue saber se você está conectado.",
+  "d8845dd7a67b22d2": "Não conectado.",
   "2ff57f87e8109ebd": "O login no provedor falhou. Tente novamente.",
   "445d87468187ff0e": "Este link de login não é um endereço web, então não foi aberto.",
   "fc4d22d805be5987": "Conta",
@@ -21604,13 +22150,19 @@
   "d39e030af0146164": "Dispositivos móveis conectados à sua conta.",
   "b40217dc5989ea0e": "Gerenciar conta",
   "50528e41401a698f": "Método de login",
-  "1327f20ad8a52cb1": "Padrão do provedor",
   "21ed11c81a6d836a": "Copiar link de login",
+  "6807a49afa0a3a1a": "Entrar com",
+  "505a2a9deaa8fa0e": "Sair",
+  "7358fc924eb75c35": "Gerenciar conta",
+  "31bd498e7f9f1e6a": "Gerenciar",
   "d1ed830af3585884": "Não foi possível copiar o link de login.",
   "e3149348ae6d1a75": "Cancelar login",
+  "85c39a6b8c168241": "Cancelar instalação",
+  "17d92bc7d0d96b75": "Trocar de conta",
+  "c74ffc545a4653eb": "Uso do ChatGPT",
+  "bc9821c7b9267781": "Seus limites e créditos, no site do ChatGPT.",
   "b8d55740e2ea0ea6": "Add model provider",
   "783bc75769839629": "Adicionar conta",
-  "dee7577532a78229": "Trocar de conta",
   "8be9d7f3874364ef": "Tentar entrar novamente",
   "54696ff0d5fe1b8e": "Conectar",
   "71aecae4e088c882": [
@@ -21627,17 +22179,6 @@
   "25e4a1d72061dd37": "Remover esta conta da lista? Para usá-la de novo, será preciso entrar nela novamente.",
   "16eb9cfd35dd38cd": "O terminal de login do provedor não está mais disponível.",
   "918e0fc512a9f13b": "Não foi possível enviar entrada ao terminal de login do provedor.",
-  "3dc5298b137a9434": [
-    "Conectado como",
-    " ",
-    {
-      "t": "RedactedSensitiveText",
-      "i": 1
-    }
-  ],
-  "f507d41f66760d83": "Padrão do provedor",
-  "366e370da9d8b04c": "Abrir navegador",
-  "50c877d9fa8db3ec": "Copiar link de login",
   "663df6ba60de573b": "Abrir documentação",
   "3995f924bb3479ee": "Salvar conta",
   "78a1a02732fc74e8": "Sair",
@@ -21660,6 +22201,10 @@
   ],
   "a11d2816a2b3106c": "Carregando terminal de login…",
   "b2f7638eb3def111": "Se a página final em localhost não carregar, cole a URL completa dela aqui.",
+  "59984eb7e6bf5d9e": "Salvar sem criptografia",
+  "e04df0aa4c7bceef": "Não salvar",
+  "8d9626235d787e94": "Ainda não foi salva. Informe um nome.",
+  "171f352beb263cc5": "Outra variável tem este nome. Só a última é usada.",
   "c47139011d99f0e2": "Atualizando",
   "3cc17a9a8be985ae": [
     "Instalar ",
@@ -21675,8 +22220,6 @@
       "field"
     ]
   ],
-  "7933b7e2039e7160": "Variáveis",
-  "105ecbbcd01f2146": "Chaves de API, URLs base e outras configurações de CLI por instância.",
   "0cb6a967590dccb3": [
     "Nome da variável de ambiente ",
     [
@@ -21689,6 +22232,16 @@
       "name"
     ]
   ],
+  "3ee966dd3c55a8f6": "Definidas sempre que este provedor é iniciado, por exemplo, uma chave de API ou uma URL base.",
+  "809c4cb33e21de85": "As alterações nas outras variáveis serão salvas quando a marcada for corrigida.",
+  "834ec34e71d9b2f0": "Para renomear um segredo salvo ou torná-lo texto simples, informe o valor novamente.",
+  "09f4b6575da2ea05": [
+    "Comando de instalação do ",
+    [
+      "provider"
+    ],
+    " copiado"
+  ],
   "cf7fe486f775ae12": [
     "Marcar a variável de ambiente ",
     [
@@ -21696,7 +22249,9 @@
     ],
     " como sensível"
   ],
-  "478a8ec798376936": "Sensível, armazenado separadamente",
+  "bd350795fa7f2f34": "Salvo como segredo. Informe um novo valor para torná-lo texto simples.",
+  "7e54983ce1c17e0d": "Segredo. Clique para torná-lo texto simples, que continua visível.",
+  "bb823fe6d2d64edb": "Texto simples. Clique para torná-lo um segredo, que fica oculto depois de salvo.",
   "f8104fd35fd5272a": "valor",
   "448ccd6e59d4ea70": [
     "Valor da variável de ambiente ",
@@ -21704,14 +22259,12 @@
       "number"
     ]
   ],
-  "b41cbbf5a30e12b5": "Valores sensíveis são armazenados separadamente e nunca são devolvidos ao app. Informe um novo valor para renomear um valor salvo ou torná-lo texto simples.",
-  "8daf99417e8bf8ee": "Valores sensíveis são armazenados separadamente e nunca são devolvidos ao app.",
   "4bdc66353acfe160": "Projeto",
   "7362e5585220163d": "Dispositivo",
   "d4928279c839faef": "Substituído neste projeto. Mostrar de onde vem este valor",
   "6354a335c8a432c8": "Ativado",
   "90fc5f40ed8b2f39": "Desativado",
-  "9c879fc1e77251e8": "Desativado",
+  "5902846c59211876": "Ative este provedor para usá-lo em novas threads.",
   "34021b408b41eecb": "Reinstalação necessária",
   "33c02c55555d380f": "Faltam arquivos necessários para iniciar esta instalação. Reinstale-a para corrigir o problema.",
   "ec1f688f2993ccac": "Iniciando atualização",
@@ -21722,34 +22275,22 @@
     ],
     " copiado"
   ],
+  "610612a4b2b704cc": "Execute-o em um terminal e depois atualize.",
   "f8629709823c09c4": "Execute-o em um terminal quando estiver pronto para atualizar.",
+  "d75ab904cb3e778a": [
+    "Não foi possível copiar o comando de instalação do ",
+    [
+      "provider"
+    ]
+  ],
   "1dab73615bc88ab3": [
     "Não foi possível copiar o comando de atualização do ",
     [
       "provider"
     ]
   ],
-  "d756b352c0ab8b98": "Incompatível",
-  "cefb1c0307768675": "Sem suporte",
+  "916402678a8b045a": "Copiar comando de instalação",
   "bd07ccc79ad985fc": "Suporte limitado",
-  "99bf362c59c64097": [
-    [
-      "status"
-    ],
-    ", ver detalhes"
-  ],
-  "2e8d6bb7d3ab294e": [
-    "Selecionar ",
-    [
-      "provider"
-    ]
-  ],
-  "18e3d04a9ccf0009": [
-    "Atualizando · ",
-    [
-      "progress"
-    ]
-  ],
   "c8dd07c646952679": [
     "Redefinir a ativação do ",
     [
@@ -21764,27 +22305,103 @@
       "provider"
     ]
   ],
-  "edf15df3ca3a5494": [
-    "Excluir a instância ",
-    [
-      "instanceId"
-    ]
-  ],
-  "6b841ed86e53896b": "Driver",
   "2ae162803828606a": "Status",
   "c2beebce85252a36": "Nome de exibição",
-  "502e1de56ce98af5": "Rótulo da instância",
-  "9cd256a649ccf009": "Acesso ao uso",
-  "8b47a54db7cec7b7": [
-    "Acesso ao uso de ",
-    [
-      "provider"
-    ]
-  ],
-  "35ec87449559ba42": "Configuração",
-  "7785b9c923092c58": "Runtime",
+  "6bd604785a6b0659": "Nome do provedor",
   "245c4473a9c5c88f": "Modelos",
   "e141c49816ed7a1f": "Substituído neste projeto",
+  "3d82e47755a19e14": [
+    "Remover ",
+    [
+      "name"
+    ],
+    "?"
+  ],
+  "3f98eba45c230647": "Isso também remove as opções, a marcação de favorito e a posição dele na lista.",
+  "cb40c47b5a89fb8e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " modelo oculto no seletor de modelos"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " modelos ocultos no seletor de modelos"
+        ]
+      }
+    ]
+  ],
+  "95f483d76a2445da": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " modelo exibido no seletor de modelos"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " modelos exibidos no seletor de modelos"
+        ]
+      }
+    ]
+  ],
+  "bc78f915b8c95569": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "Ocultar ",
+          [
+            "count"
+          ],
+          " correspondência"
+        ],
+        "other": [
+          "Ocultar ",
+          [
+            "count"
+          ],
+          " correspondências"
+        ]
+      }
+    ]
+  ],
+  "da78f073e341d2f3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "Mostrar ",
+          [
+            "count"
+          ],
+          " correspondência"
+        ],
+        "other": [
+          "Mostrar ",
+          [
+            "count"
+          ],
+          " correspondências"
+        ]
+      }
+    ]
+  ],
   "efdd729d1ffcfa07": [
     "Autenticado como",
     " ",
@@ -21793,37 +22410,50 @@
       "v": "v"
     }
   ],
-  "04f54f84318fea01": "ou atualize manualmente usando",
   "8e728d2eab98cf3d": "Continuar autenticação",
-  "a6f85db69fe94dc7": [
-    "Esta instância usa",
+  "b21d1ed2a7aa12bc": "Editar comando",
+  "45f3da96abae2650": "Mostrar em Uso",
+  "6c76872f3e57d39e": [
+    "Este provedor usa",
     " ",
     {
-      "t": "code",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "code"
     },
-    ", que não está disponível nesta build. A configuração dela é preservada."
+    ", que esta versão do Zerux não inclui. As configurações dele são mantidas."
   ],
-  "b534d4cd528ede39": "As preferências de modelo e os modelos personalizados são salvos no ambiente selecionado e compartilhados entre os dispositivos conectados.",
   "7a011c17a2c1423b": "Modo rápido",
   "5d6fbee1bb17357c": "Sem raciocínio",
-  "b04661ee57be5a4b": "Informe o slug de um modelo.",
   "e636ebfc847ff8c6": "Esse modelo já é integrado.",
-  "ce06f2664d54ec51": [
-    "Os slugs de modelo devem ter no máximo ",
+  "d6494eca8dfe4e45": [
+    "Os IDs de modelo devem ter no máximo ",
     [
       "max"
     ],
     " caracteres."
   ],
   "90c8a3431ca24c6e": "Esse modelo personalizado já está salvo.",
+  "14ce896054d6b8ed": "Fechar enquanto está sendo salvo?",
+  "6d742512a8304825": "Fechar não interrompe. Você verá uma mensagem se falhar.",
   "c7e606cf784c839f": "Filtrar modelos",
-  "9a2449c6baaee57c": "Ativar todos",
-  "6b1b2a61ea19e415": "Desativar todos",
+  "6635869734a8b102": [
+    "Mostrar todas as ",
+    [
+      "count"
+    ],
+    " correspondências"
+  ],
+  "0bbd6d5274c50a2d": [
+    "Mostrar todos os ",
+    [
+      "count"
+    ],
+    " modelos"
+  ],
   "d418eea30fe3a72c": [
     [
       "count",
@@ -21864,8 +22494,46 @@
       }
     ]
   ],
-  "984d1a8ef47aef2a": "Nenhum modelo corresponde.",
-  "a75d7b59cdac8aa8": "Nenhum modelo informado por este provedor ainda.",
+  "4cdc2d7b7cd5c7bb": "Nenhum ainda",
+  "0e59aa604cecfd47": [
+    [
+      "shown"
+    ],
+    " de ",
+    [
+      "total"
+    ],
+    " visíveis"
+  ],
+  "c2d0e4704ad13ae2": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "Ocultar ",
+          [
+            "count"
+          ],
+          " modelo?"
+        ],
+        "other": [
+          "Ocultar todos os ",
+          [
+            "count"
+          ],
+          " modelos?"
+        ]
+      }
+    ]
+  ],
+  "806253588c3c3610": [
+    "Eles saem do seletor de modelos em ",
+    [
+      "environment"
+    ],
+    ". Quais estavam ocultos antes não fica registrado."
+  ],
   "3771eea5f0948aef": "Todos",
   "b6fe0eff47b6e3ff": "Oculto no seletor",
   "97b6b88a5ee56086": "Adicionar",
@@ -21893,56 +22561,53 @@
     ],
     " no seletor de modelos"
   ],
+  "f68ed8825779e084": "Nenhum modelo ainda. Eles aparecem aqui quando este provedor estiver configurado.",
+  "91bccaef24c10509": "Esta conexão não tem permissão para alterar configurações no ambiente selecionado.",
+  "66de5cd574abe427": "Desative um modelo para ocultá-lo no seletor de modelos.",
   "1f52ac7bf9eba697": "Adicionar modelo personalizado",
-  "05766f1d708a32a9": "Mover para cima",
-  "f3208165e06efd92": "Mover para baixo",
   "b6ad307ba765d6f4": "Editar nome e opções",
-  "082c6baa31baf1c7": "Remover modelo personalizado",
   "6dd647ab5f06aad0": "Argumentos de inicialização",
-  "1133859d617c8eea": "Caminho do CLAUDE_CONFIG_DIR",
   "edc61db5a86061b3": "Compactar automaticamente após",
   "7fd508716da071e1": "Compactar threads ociosas",
-  "5c23fb5b38762b09": "Projeto do GCP",
-  "fddda8ab066bb6b8": "Local do GCP",
-  "ec1c7c1a84bb3b28": "Origem do ACP",
-  "ab30616d31f823d5": "ID do agente no registro",
-  "4e2a2bf842db5e74": "Substituição do executável",
-  "5a12444804ce2cf4": "Método de autenticação",
   "a1ec7bc698dcd42b": "URL do servidor",
   "2f6d5cdc3188d0ea": "Senha do servidor",
   "68ef4fc97532f710": "Token de acesso",
+  "37dee2b03e62bf76": "Token de acesso HTTP",
   "2d451f6a5f3aa80f": "E-mail da conta Atlassian",
   "c70da95957fbc4d7": "Token de API",
   "1d089571ab447acf": "Token",
-  "e38cfe6e90541f57": "Caminho do binário do Codex usado por esta instância.",
-  "54d4c057eb766ef7": "Diretório home e de configuração personalizado do Codex.",
-  "2e4a6392eaf22792": "Home do Codex específico da conta. Mantém o auth.json separado e compartilha o estado do CODEX_HOME.",
-  "3942eafaea191250": "Argumentos de CLI adicionais passados ao codex app-server no início da sessão.",
-  "ceb988ed045d885d": "Caminho do binário do Claude usado por esta instância.",
-  "64c54bc5fecc68d1": "Diretório home e de configuração personalizado do Claude. Mantém .claude.json e .claude separados.",
-  "a3b693fb7ca3174e": "Argumentos de CLI adicionais passados no início da sessão.",
-  "551d98dc74df638a": "Compactar após 100.000 a 1.000.000 tokens. Deixe vazio para usar o padrão do Claude.",
-  "82b13c46005c2eab": "Quando compactar uma thread ociosa com mais de 200.000 tokens: depois que você voltar, pouco antes de o cache do prompt expirar ou nunca. Substitui o padrão em Provedores > Avançado.",
-  "64565bcf0b25ff9e": "Conta Google e Gemini Enterprise usam seu plano atual. Chave de API do Gemini e Agent Platform cobram por uso na sua chave ou projeto do Google Cloud.",
-  "d7577da004121503": "Chave express do Gemini ou do Vertex AI. Armazenada separadamente no host.",
-  "2dffea5b1668724a": "Obrigatório para o Gemini Enterprise. O Agent Platform usa quando nenhuma chave de API está definida.",
-  "ffa97dd5c4bd21b8": "Região do Gemini Enterprise ou do Agent Platform.",
-  "30bad0c6cb77f288": "Executável ACP personalizado. Deixe vazio para selecionar automaticamente.",
-  "932e463812a5ab62": "Identificador do agente no ACP Registry oficial, por exemplo 'devin'.",
-  "99fa02dff9a66a37": "Executável neste ambiente. Para agentes do registro, substitui o executável da distribuição mantendo os argumentos e o ambiente dele.",
-  "1bcc50cc8d8214f3": "ID opcional do método de autenticação ACP. Por padrão, o primeiro método gerenciado pelo agente é selecionado.",
-  "cea6169a06d7fac8": "Caminho do binário fx. Todas as instâncias do fx nesta máquina compartilham o login do fx.",
-  "49c842ce00271970": "Caminho do binário da CLI do Kiro.",
-  "8c50f508a32ef536": "Caminho do binário do Muse Code neste ambiente. Entre com muse login nesse host.",
-  "55c5e772a15a272b": "Caminho do binário do OpenCode.",
-  "c5f4d80f3bae9b52": "Deixe em branco para o Zerux iniciar o servidor quando necessário.",
-  "85ed7d87f9d82e97": "Armazenado separadamente no host.",
-  "05100e67460b0231": "Caminho do binário do agente de código Pi.",
-  "0cd1d572e8d4d0de": "Argumentos de CLI adicionais passados ao pi --mode rpc no início da sessão.",
+  "3c7a5cdba2f0ac13": "Programa a executar, como nome ou caminho completo.",
+  "04e7b762ed2c5c71": "Onde o Codex guarda as configurações, o login e as sessões. Define CODEX_HOME.",
+  "742e4ad73b370b2e": "Onde o Claude guarda as configurações, o login e as sessões. Define CLAUDE_CONFIG_DIR.",
+  "73cd3de8811baafb": "Login separado para uma segunda conta.",
+  "a11d4aaba4b92904": "Argumentos adicionais para codex app-server.",
+  "fd8cd77752d4afdb": "Argumentos adicionais para claude.",
+  "132f8e552eb8d55f": "De 100.000 a 1.000.000 de tokens.",
+  "ac60d03ec5c82a45": "Para threads ociosas com mais de 200.000 tokens.",
+  "2467f0a5748bffe2": "A chave de API e o Agent Platform cobram por uso.",
+  "ff96bb4d949b8f78": "Chave do Gemini ou chave expressa do Vertex AI.",
+  "945b72d3ecaa2705": "O ID do projeto, não o nome.",
+  "b0da3250ca08b8a4": "Necessária junto com o projeto.",
+  "da416e6391e24b47": "Do ACP Registry, como devin.",
+  "fcbc7f7fe0d10ae4": "Executado no lugar do programa do registro.",
+  "b42f06e659480a8b": "ID de um método de login oferecido pelo agente.",
+  "39b701fc735678e2": "Deixe vazio e o Zerux inicia um.",
+  "6cc2a57cc714f6f8": "Só se esse servidor pedir uma.",
+  "f32851a69a452712": "Argumentos adicionais para pi --mode rpc.",
+  "2a89ab4eaa034e67": "Requer o Kiro Pro ou superior.",
+  "bf39449557e29fba": "Usar chave de API",
+  "75b9361eaba00ded": "Usar token do GitHub",
+  "cb8834b40a574ab5": "Faça login ou use uma chave de API.",
+  "54962e426f6186ef": "Faça login ou use um token do GitHub.",
+  "7564fa8f97d6c805": "Cole a chave de API",
+  "613ae4d89c5c78fe": "Token do GitHub",
+  "4a43e60d3c993ac6": "Cole o token",
   "5de5b5e2925cbf52": "Restrito a um repositório, projeto ou workspace. Crie-o nas configurações do Bitbucket desse item.",
   "9e5b039959e38eb3": "Com um token de API em vez de um token de acesso.",
   "6a1b4100eb1d93cb": "Acessa todos os repositórios que sua conta Atlassian acessa.",
   "f747f15315fb3022": "Criar um token de API",
+  "8a68d7e4d75cdb7b": "O endereço em que você abre o Bitbucket, incluindo qualquer caminho depois do host.",
+  "72910cbbe2869563": "Crie-o no Bitbucket em Manage account → HTTP access tokens, com acesso de gravação aos repositórios.",
   "733db4a56e82c7a4": "Um token do git.cafe, usado antes de CAFE_TOKEN e do cafe login, para que o GitCafe funcione sem login na CLI.",
   "cac6fd72a138de86": "ex.: --chrome",
   "517b443f80c8d58e": "ex.: 300000",
@@ -21953,11 +22618,9 @@
   "03061f8b23d9e122": "Conta Google",
   "acb057fb20f6832a": "Chave de API do Gemini",
   "100e50358fc96dc1": "Comando local",
-  "f22bc7b2110bce2c": "Executável",
-  "b3cc9547be2143e3": "Nome ou caminho do executável neste ambiente.",
   "179f379d4573d10f": "ex.: dsh",
   "f01602eaa3509e7f": "Argumentos",
-  "ae7447aa55b1f564": "Um argumento literal por linha, na ordem de execução.",
+  "65b8ffd0eb87c542": "Um por linha, em ordem. Cada um é passado exatamente como escrito, então não use aspas.",
   "a5da2235db62fa30": [
     "Argumento ",
     [
@@ -21970,12 +22633,9 @@
       "number"
     ]
   ],
+  "19def0a8e6ba5851": "Remover argumento",
   "deb8ed2903a131cd": "Adicionar argumento",
   "3b21cf1c0ea2f677": "Informe um valor válido. Ele não foi salvo.",
-  "9d724d24906767b7": "As configurações salvas dele, incluindo qualquer caminho de binário personalizado, serão removidas.",
-  "b43d4173a5e01eb9": "Dispositivo principal",
-  "d1e5de2eda5d830b": "Dispositivo local",
-  "e7b9b5e4a3ea91e6": "Dispositivo remoto",
   "1f6bf8c7cb64883d": "Carregando configurações do provedor",
   "1751d18a38fa7550": "Não foi possível conectar a este dispositivo",
   "f5e6fabea1e206a2": "As configurações do provedor não estão disponíveis",
@@ -21989,14 +22649,14 @@
   ],
   "d9a5354fa8141ace": "Dispositivo indisponível",
   "048f85ecd7dc17b2": "Reconecte este dispositivo para configurar o provedor ou selecione outro dispositivo.",
-  "1270f500ab82a525": "Nenhum dispositivo conectado",
   "2420c0c7634ef489": "Carregando dispositivos",
-  "f2d49e0ae3c10f18": "Conecte um ambiente de execução antes de configurar provedores.",
   "2ecca76dafee06b1": "Lendo os ambientes de execução conectados.",
   "9cc93de0cf9819ba": "A solicitação de autenticação expirou",
   "d1b107ee81a58916": "Atualize o provedor e inicie o fluxo de autenticação novamente.",
   "2ddfb76a951c7630": "Não foi possível continuar a autenticação",
   "0fcc8a418b02afa2": "A solicitação de autenticação expirou.",
+  "2516928ad554c376": "Não foi possível atualizar os provedores",
+  "cd063ce87d230a33": "O ambiente não respondeu.",
   "e466d65f3252de93": [
     "Não foi possível atualizar o ",
     [
@@ -22004,18 +22664,26 @@
     ]
   ],
   "f3d22b20bb1626fd": "Não foi possível iniciar o comando de atualização do provedor.",
-  "bf8dc75bfb03ff52": "Não foi possível atualizar a instância do provedor",
-  "619afdd9fb9ebbeb": "Este ambiente não suporta esta configuração. Atualize o Zerux nele.",
-  "169deb753849aaea": [
-    "Remover a instância do provedor ",
+  "c9c8ffa71bb76ec4": "Não foi possível salvar as configurações do provedor",
+  "6fb5c81c01edfa2a": "Não foi possível redefinir o provedor",
+  "d7e1ff677dddce3c": "Não foi possível remover o provedor",
+  "5a4626e28dcc11ad": [
     [
       "provider"
     ],
-    "?"
+    " redefinido para o padrão"
   ],
-  "c7cbf68c5346e288": "Não foi possível excluir a instância do provedor",
-  "e2b388715f77b641": "Provedor excluído, mas os arquivos gerenciados permanecem",
+  "fd99cc331613fa09": [
+    [
+      "provider"
+    ],
+    " removido"
+  ],
+  "aa0c68302867f8aa": "Provedor removido, mas os arquivos instalados dele permanecem",
+  "619afdd9fb9ebbeb": "Este ambiente não suporta esta configuração. Atualize o Zerux nele.",
   "07d441d36e89e44a": "A limpeza do binário gerenciado falhou.",
+  "7e711a0ac38e9d8c": "Atualizar status do provedor",
+  "7588f9ca8cb7e819": "Este provedor não está mais disponível neste dispositivo.",
   "589d377cc1945adc": [
     "Redefinir o provedor ",
     [
@@ -22023,10 +22691,35 @@
     ],
     " para os padrões?"
   ],
-  "a8c47158ab868bc5": "Ele também será desativado.",
-  "83df3974f69b8f9e": "Não foi possível redefinir a instância do provedor",
-  "0886ab613479add3": "Atualizando provedores",
-  "70637b2572ccdabd": "Permissões limitadas",
+  "5331d5657b1f0a31": "As configurações salvas dele, incluindo qualquer comando personalizado, serão removidas. Ele também será desativado.",
+  "434e8eab2cae6cc0": [
+    "Não foi possível iniciar ",
+    [
+      "command"
+    ]
+  ],
+  "19f8f13ec6f2eb91": [
+    "Instale o ",
+    [
+      "provider"
+    ],
+    " ou informe o caminho completo."
+  ],
+  "6fb46dcb3fdcdc6b": [
+    "Altere o comando ou limpe-o para usar ",
+    [
+      "command"
+    ],
+    "."
+  ],
+  "9b48dee535176302": [
+    "O projeto selecionado não tem checkout em ",
+    [
+      "environment"
+    ],
+    "."
+  ],
+  "80fc2800a419891f": "Ativado em alguns checkouts deste projeto e desativado em outros.",
   "edfb4e1dda239c75": [
     "Esta sessão pode ver os provedores de ",
     [
@@ -22034,8 +22727,14 @@
     ],
     ", mas não pode alterar as configurações deles."
   ],
-  "9445febcf106dd58": "Esta instância do provedor não está mais disponível neste dispositivo.",
-  "414fa5c5df73621c": "Nenhum provedor configurado.",
+  "2b31a6cfb4988b01": "Segure e arraste para reordenar.",
+  "506a52049f391bdb": [
+    "Salvo em ",
+    [
+      "environment"
+    ],
+    " para todos os seus dispositivos."
+  ],
   "caba0d2991f8a230": "Avançado",
   "f3198ade4e95d5ae": "Este intervalo é configurado aqui, e a política compartilhada de atividade em segundo plano decide se as verificações do provedor podem rodar quando o timer dispara. Intervalos personalizados aparecem como Avançado nas configurações de Manutenção.",
   "77332cc497e36943": "Atualiza o status, as versões e os modelos do provedor em segundo plano. Defina como 0 para desativar.",
@@ -22043,30 +22742,31 @@
   "8c1ea46356f640a8": "Diminuir o intervalo de verificação dos provedores",
   "a36126c542953a4f": "Intervalo de verificação dos provedores em segundos",
   "0992fd545f355637": "Aumentar o intervalo de verificação dos provedores",
-  "dafdcff7a36c60ef": "Conta do Grok Build",
-  "5c1087e4c251fd0e": "Usando CURSOR_API_KEY. Remova-a do ambiente deste provedor para entrar pelo navegador.",
-  "8692642720160391": [
-    "Redefinir as configurações do provedor ",
+  "676ecb4db84abd47": [
+    "Usa a CURSOR_API_KEY definida em ",
     [
-      "provider"
+      "environment"
     ],
-    " para o padrão"
+    "."
   ],
+  "229961ee1c32a532": "Permissões limitadas",
+  "2ed2c209d7d5f72d": "Nenhum provedor ainda. Adicione um para começar a trabalhar com um agente.",
   "1a0c999db1e9896a": "Adicionar provedor",
-  "5f4280344b1853ea": "Atualizar status do provedor",
-  "2aa206bd0360e04e": [
-    "Configuração do ",
-    [
-      "name"
-    ]
-  ],
-  "adee23dfba3ea5b5": "Dispositivo que executa este provedor.",
   "1d487dc5b3bc2704": [
     "Ativar ",
     [
       "name"
     ]
   ],
+  "61eb4b3061c7057d": [
+    [
+      "name"
+    ],
+    " removido"
+  ],
+  "bb83d16f0aa72f6c": "Removendo",
+  "795f6b613f378165": "Remover",
+  "975655e836e0d160": "Desativado",
   "c5dc359ae97ce1e9": "Configuração indisponível",
   "a7480b33edca5a5a": "A configuração do provedor é somente leitura.",
   "4a5322248e3eb6a1": "Atualização necessária",
@@ -22081,6 +22781,31 @@
     "Verificando o ",
     [
       "name"
+    ],
+    "."
+  ],
+  "2d2ebf90be26bf17": [
+    "Executa o instalador da ",
+    [
+      "vendor"
+    ],
+    ", que também pode alterar seu perfil do shell."
+  ],
+  "f069a45313594bae": [
+    "Instala em ",
+    [
+      "environment"
+    ],
+    "."
+  ],
+  "661c0c350ffee76c": [
+    "Baixa ",
+    [
+      "size"
+    ],
+    " MB em ",
+    [
+      "environment"
     ],
     "."
   ],
@@ -22126,7 +22851,21 @@
   ],
   "a910641d182b4244": "Não instalado.",
   "cd5668bfc4cbc581": "A configuração do provedor falhou. Tente novamente.",
+  "8e6c8c07eba842cb": [
+    "Não foi possível instalar ",
+    [
+      "name"
+    ]
+  ],
   "5eea4fa67809479c": "A configuração do provedor falhou.",
+  "aa78a8ca0a26b798": "Instalação",
+  "383572f987d1bb09": [
+    "Não é preciso fazer login. ",
+    [
+      "provider"
+    ],
+    " está pronto."
+  ],
   "fb5a760be0ab6e2c": [
     "Remover o runtime do Antigravity baixado de ",
     [
@@ -22134,22 +22873,22 @@
     ],
     "? O login do Google e o histórico das threads são mantidos."
   ],
-  "f4bdaf05eef27e2a": "Removendo runtime",
-  "5238c68d252eb7bf": [
-    "Instale e gerencie o ",
+  "75935c9a2d549b9f": "Não foi possível remover o runtime baixado",
+  "574ef8cf52bb6ad0": "Runtime baixado removido",
+  "558f3f297f08986b": [
     [
       "name"
     ],
-    "."
+    " instalado"
   ],
+  "0cfa6de6ef93102e": "Verifique o comando abaixo.",
+  "06d8e020372820c8": "O Zerux não consegue instalá-lo aqui. Instale-o você mesmo ou defina o comando dele abaixo.",
   "eacca1311c486942": [
     "Download do ",
     [
       "name"
     ]
   ],
-  "0f617530b2649b5d": "Cancelando instalação",
-  "69c610cad71bf4d5": "Iniciando instalação",
   "dd3b83e636657ab8": [
     "Atualizar ",
     [
@@ -22171,11 +22910,6 @@
     ]
   ],
   "d7e47f109b65f645": "Remover runtime baixado",
-  "38ba1e4df20cf7d1": "Usa o caminho de binário personalizado abaixo. A instalação mantém esse caminho.",
-  "562e6d8722eaec1e": "Instalação automática indisponível. Defina um caminho de binário ou use outro ambiente.",
-  "b66d68c080ce9070": "Cancelar instalação",
-  "5970e844f127f37f": "Remover runtime baixado",
-  "b539d9ac22f1d10e": "Verificar status da configuração novamente",
   "47707c446d5d4f6b": "Pular por enquanto",
   "7f10ee15336ca09e": "A aprovação de novos dispositivos está desativada, então um dispositivo revogado conectado à sua conta Zerux Connect pode se conectar novamente sozinho.",
   "080160002915c666": "Exigir aprovação para novos dispositivos",
@@ -22504,6 +23238,14 @@
       "i": 1
     }
   ],
+  "95b576909ec269d0": [
+    "Agendada por",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "f2a687289f3b3c81": "Entregas",
   "fdf273ca647a967f": "Excluir",
   "bb8f728be563f991": [
@@ -22544,9 +23286,75 @@
   "c252355a8f2e8f2d": "Executar a cada",
   "a64cd4ce499fb678": "Ativado",
   "a8fad08ceff4e04f": "Tarefas desativadas continuam salvas, mas não são executadas.",
-  "defe064067aaf23a": "Segredo armazenado, informe um novo valor para substituir",
+  "ac2bf5a209f469cb": "Salvo, digite para substituir",
   "baae238d32303934": "Não definido",
   "7b421fa00833aeca": "Informe um nome.",
+  "dd83c01adadf55a9": [
+    "O Zerux usa o nome ",
+    [
+      "name"
+    ],
+    " para o próprio provedor. Escolha outro para esta conta."
+  ],
+  "d6e51caf0bf1df54": "Salvo",
+  "964bf1f1730cb384": [
+    [
+      "provider"
+    ],
+    " não está instalado"
+  ],
+  "a7176246592abe76": "Somente leitura",
+  "12be08143e973c23": "Desativado",
+  "e057f123111a678b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "A cada ",
+          [
+            "count"
+          ],
+          " minuto"
+        ],
+        "other": [
+          "A cada ",
+          [
+            "count"
+          ],
+          " minutos"
+        ]
+      }
+    ]
+  ],
+  "f0dc72d44eabad5a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "A cada ",
+          [
+            "count"
+          ],
+          " segundo"
+        ],
+        "other": [
+          "A cada ",
+          [
+            "count"
+          ],
+          " segundos"
+        ]
+      }
+    ]
+  ],
+  "bed764f3d7060bcc": "Antes de expirar o cache",
+  "66d9d64f86af6d49": "Use letras, números e sublinhados no nome e não comece com um número.",
+  "39c008a0b477ef12": "Este provedor já tem uma variável com esse nome.",
+  "9f9e7a9a88cb93e1": "Esta variável tem um campo próprio em Configuração. Defina-a lá.",
+  "2686d440417a2cd8": "Esta variável foi removida em outro dispositivo.",
+  "cec3e9be0100d829": "Sua organização gerencia esta variável.",
   "ee817488b5716bc0": "Informe a conta do 1Password.",
   "75302d75e5939d6a": "Já existe um provedor de segredos com este nome.",
   "96f46fc6fb6f61f4": [
@@ -22574,6 +23382,14 @@
     [
       "label"
     ]
+  ],
+  "b03271ecfb2fd66c": "Digitado aqui. Clique para ler de um provedor de segredos.",
+  "a6ed0b95cb91fdfe": [
+    "Lido de ",
+    [
+      "source"
+    ],
+    ". Clique para alterar."
   ],
   "d9f3b43b0caae8f3": "Não foi possível acessar o servidor",
   "5e1345a5470b935d": "Você não pode verificar segredos neste ambiente",
@@ -22636,6 +23452,9 @@
     "?"
   ],
   "0d5b3b39f92c04e4": "Remover provedor",
+  "1730d6b8786f9dd9": "Redefinir para o padrão",
+  "c9f2ac30cb3c05f3": "O interruptor vale para este projeto. Tudo abaixo vale para o ambiente inteiro.",
+  "b55c4d86905fe4d2": "Entre para continuar",
   "7702fc857b2ebb7c": [
     "Nada lê de ",
     {
@@ -22736,6 +23555,7 @@
   ],
   "c8587e0c341ca0d0": "Redefinir",
   "fffe0c4762768026": "Redefinir tudo",
+  "e52765b6de6e856c": "Aplicar a todos",
   "3fa51936e068fcb4": "Igual em todas as máquinas",
   "fd8f43bc63f03412": "Substituído por",
   "eca8f0f5e82dca02": "Diagnóstico",
@@ -22771,6 +23591,7 @@
   "555bc7814e684f24": "Pressionar duas vezes",
   "99143ca58211f28b": "Ocultar bem-sucedidas",
   "729aee320c60dae6": "Ocultar todas",
+  "88a0640fe7a05a52": "Estes modelos se aplicam a todo o ambiente. Selecione Todos os projetos para alterá-los.",
   "4163cfa6a394f351": "Zen",
   "85ac30df7483e3fa": "Só status",
   "f3941fb9826ff5bc": "Status e mensagens",
@@ -22859,6 +23680,7 @@
   "707775b217e0ff0b": "Atalho de envio",
   "606a5e428d8689d7": "Comportamento de mensagens de acompanhamento",
   "a31a6194d7041928": "Abrir subagentes e chats paralelos em",
+  "fef3b2a44c4bbc0f": "Abrir links de arquivos em",
   "9ef3a733ac26bb62": "Chamadas de ferramentas no chat",
   "a9790e6e86fd66cb": "Anúncios do leitor de tela",
   "b885cead8901c361": "Título da janela para leitor de tela",
@@ -22974,6 +23796,10 @@
   "18b71ad624469523": "Redefinir onde subagentes e chats paralelos abrem para o padrão",
   "8467ff4782eb3d00": "Painel lateral",
   "2843b5e02c1d158e": "Visualização principal",
+  "43101688c1b8ad39": "Links de arquivos",
+  "f1cf825eb937c677": "Onde um arquivo abre quando você clica nele no chat. A caixa de diálogo deixa o painel lateral como está.",
+  "39e88767c80a4321": "Redefinir onde links de arquivos abrem para o padrão",
+  "50abca311e4884c6": "Caixa de diálogo",
   "67ade6d93560c517": "Leitor de tela",
   "f81a46ae2bdf1781": "Oculta os comandos, edições e pesquisas que os agentes executam. \"Ocultar bem-sucedidas\" mantém as falhas. Zen mostra só as respostas finais. Aprovações, perguntas e erros sempre aparecem.",
   "d9507e2ba61f5d8a": "Redefinir as chamadas de ferramentas no chat para o padrão",
@@ -23058,6 +23884,7 @@
   "c711b55bc1500f08": "Direcionar",
   "e79128045796685d": "Painel lateral",
   "d81dc62319ba223e": "Visualização principal",
+  "fd95adc37a0f38d4": "Caixa de diálogo",
   "54139af0114a2729": "Vermelho e verde (padrão)",
   "8d4a851d370639e4": "Azul e laranja",
   "b1d7c1ea891b7db5": "Expandido",
@@ -23574,6 +24401,7 @@
   "594fa01cbad3b4d8": "Ocultar conta",
   "322059d6f238fa35": "Conectado, mas o token salvo abaixo é usado enquanto puder ser lido.",
   "2c5ad3233c3687d6": "Conectado",
+  "1e827ff95187f71f": "Pronto",
   "2cc1ee6977e4b43a": "Aprove o app no GitHub para concluir o login.",
   "7979a498bb621ce5": "Um limite de requisições da API do GitHub bem maior que o de um token pessoal ou do gh login.",
   "f3884f4e29e50718": "Entrar com o GitHub",
@@ -23951,9 +24779,9 @@
   "3d0e295b86d9e213": "Remove worktrees esta quantidade de dias após a thread deles ser concluída. Defina 0 dias para removê-los na próxima limpeza. Os branches e o histórico das threads são mantidos.",
   "4b1741f3c194a123": "Excluir worktrees sem alterações",
   "c05ccb338ab7c6a5": "Remove worktrees sem commits além do branch padrão.",
-  "3a8efe91af5691da": "Inclui arquivos ignorados, exceto node_modules.",
-  "57b6da999c6ba69d": "Exclui arquivos não rastreados e ignorados, incluindo .env.",
-  "1076a32182269155": "Mantém edições e arquivos não rastreados. Exclui arquivos ignorados, incluindo .env.",
+  "bcd03e39c08fb78a": "Inclui arquivos ignorados, exceto node_modules. Os worktrees mantidos perdem apenas node_modules.",
+  "f34614273868765e": "Exclui arquivos não rastreados e ignorados, incluindo .env. Os worktrees mantidos perdem apenas pacotes instalados e caches de build.",
+  "0a01f3b2f73aa22e": "Mantém edições e arquivos não rastreados. Exclui arquivos ignorados, incluindo .env. Os worktrees mantidos perdem apenas pacotes instalados e caches de build.",
   "574584b1cd0a6a88": "Manter worktrees com alterações locais",
   "e065d797ff57c64b": "Excluir artefatos antigos do navegador",
   "bd4222786f070821": "Exclui as capturas do navegador salvas após esta quantidade de dias. Links de capturas mais antigas deixarão de abrir.",
@@ -23978,15 +24806,32 @@
   "1be0173cb31a7f78": "Usar",
   "55691ca2a2110600": "Títulos de threads e outros textos gerados",
   "2445d23d94ec5409": "Mensagens de commit, pull requests e nomes de branches",
+  "a0125554345ca151": "APIs de modelo que escrevem títulos de threads, mensagens de commit e outros textos curtos sem iniciar um agente de código.",
   "6cb5f2443c1202cc": "Nenhum gerador de texto ainda",
-  "797a847b60405422": "Adicione uma API de modelo para escrever títulos de threads, mensagens de commit e outros textos curtos sem iniciar um agente de código.",
-  "6cd8b646b9e46f4f": "Desativado · ",
   "9f06f839d33cb550": [
     "Mais ações para ",
     [
       "name"
     ]
   ],
+  "3d7bbc303ccd2dd1": "Mais ações",
+  "5fc756f8de16e0cc": [
+    [
+      "provider"
+    ],
+    " está desativado neste ambiente. Ative-o para instalar ou fazer login."
+  ],
+  "61441afa6ae2c9e4": "Ativar",
+  "c21ed74734e70117": [
+    "Mostrar ",
+    [
+      "provider"
+    ],
+    " em Uso"
+  ],
+  "2e2425116104b789": "Configurações de inicialização",
+  "2bf4a47937791d44": "Sem suporte",
+  "029de4292ab28678": "Aparece no seletor de modelos e nas threads.",
   "0faf99576edf98ea": "Adicionar um gerador de texto",
   "cb48e98d00817f82": "Escreve títulos de threads, mensagens de commit e outros textos curtos sem iniciar um agente de código. Sua chave de API é armazenada neste ambiente.",
   "cb36fd455e309749": "Serviço",
@@ -24058,27 +24903,18 @@
   ],
   "6ea933f0a2f54eea": "Adicionar gerador",
   "c38a2b82dbc18e94": "Mostrar modelos",
-  "c9ce3a4f828ff265": [
-    "Remover",
+  "7a878897a8f2e4b6": [
+    "Tudo o que estiver configurado para usá-lo volta para o modelo de geração de texto. Qualquer chave armazenada em",
     " ",
     {
       "i": 1,
       "v": "v"
     },
-    "?"
-  ],
-  "8848060105e09176": [
-    "Isso exclui a chave de API armazenada em ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ". Tudo o que estiver configurado para usar este gerador volta para o modelo de geração de texto."
+    " é excluída."
   ],
   "2e487089c231536b": "Serviço",
   "c732b08a5fa8c3d7": "URL base",
   "3953d1cccd71ab7e": "Nome (opcional)",
-  "ab87d14b862648c5": "Este gerador de texto não existe mais.",
   "9d9bb2b3999c408b": [
     {
       "i": 1,
@@ -24088,6 +24924,7 @@
   ],
   "74718b8533319acb": "Segue o modelo de geração de texto",
   "b2ae5ae37b088f1b": "Nenhum modelo corresponde.",
+  "c85644c8d8640aec": "Limpar filtro",
   "726e44c1a56e4a44": "Fundo",
   "89d6e86f80c8fc6b": "Fundo da barra de ferramentas",
   "27fa2e889df0f1ce": "Texto da barra de ferramentas",
@@ -24790,6 +25627,8 @@
   "5652411f2225b766": "Roda nesta máquina. O Zerux ainda mantém o login.",
   "4fb23f60717d69d3": "HTTP simples",
   "51efed620ba22be0": "HTTP sem criptografia para outra máquina; o Zerux não envia login para ele. O Zerux ainda mantém o login.",
+  "500ee9f256ddaf2f": "Certificado não confiável",
+  "4fdba6755ffa2832": "O Zerux não conseguiu verificar o certificado TLS do servidor MCP ao consultar as opções de login. Se você usa uma autoridade certificadora privada, defina NODE_EXTRA_CA_CERTS com o caminho do arquivo PEM dessa autoridade e reinicie o servidor do Zerux.",
   "eb18941d08cbd941": "Inacessível",
   "56f2dbd498ad43c7": "Não foi possível acessá-lo para verificar se pede login.",
   "6e26e63dc5feafca": "Usa cabeçalhos",
@@ -24797,8 +25636,8 @@
   "2c61b7165fa9c4bb": "Usa os cabeçalhos definidos aqui. Todo agente deste projeto o recebe.",
   "599789f783e8fee1": "Sem login",
   "9eac33b5dfe37339": "Não precisa de login. Todo agente o recebe.",
+  "ad480c858a398334": "É executado nesta máquina.",
   "c81395b5770debd2": "Não precisa de login. Todo agente deste projeto o recebe.",
-  "df44fd2648fe2216": "Roda nesta máquina; os agentes o iniciam por conta própria.",
   "deae2ff84867f4bf": "HTTP sem criptografia para outra máquina; o Zerux não envia login para ele.",
   "87f474254f5564fe": "Desativado nas configurações.",
   "d7bf7c4fdd617190": "Verificando seus servidores MCP…",
@@ -24808,10 +25647,6 @@
   "dd2e77252c30ab9d": "Nenhum servidor MCP configurado neste ambiente.",
   "d2186474e9a34805": "Servidor",
   "e0f1789c4964d62c": "Endereço ou comando",
-  "96a93da2b0cbb58c": "Abrir Labs",
-  "3cab15b592e4d5b6": "Os agentes no Zerux deixarão de carregar este servidor. A configuração original será mantida. Você pode reativá-lo em “Encontrados nos seus agentes”.",
-  "473872c582d3957e": "O Zerux encerra a sessão, a menos que outra configuração a utilize.",
-  "60762dce21331780": "Os agentes deixam de recebê-lo do Zerux.",
   "ce3e67b64d87bb9c": "Saindo…",
   "7d15dc75ec276b91": "Lendo as configurações dos seus agentes…",
   "14f96c8b70800339": "Não foi possível ler as configurações dos seus agentes",
@@ -24907,16 +25742,26 @@
       "v": "v"
     }
   ],
-  "72c93eccca3a0af2": "Nenhuma fonte de uso configurada.",
+  "7925550c4d9551dd": "Limites de todas as contas agrupadas por um hub",
+  "4fa3e805b41f6eef": "Limites que seu próprio endpoint informa em JSON",
+  "65164a711b5687f0": "Outros lugares de onde ler os limites de assinatura. Eles aparecem em Uso → Limites.",
+  "0eedad2dfa1dc01a": "Nenhuma fonte de uso ainda",
   "2a942f0bc16dcc63": "Fonte de cotas HTTP",
-  "d0c48c036ea14b08": [
+  "29a6a6d521123af2": "Hub do CLIProxyAPI",
+  "f20ee2c76af24213": "Digite o endereço.",
+  "c020430e7b7833a0": "Digite uma URL http:// ou https:// sem nome de usuário nem senha.",
+  "d28936354d61e983": [
     [
       "name"
     ],
-    " · Desativado"
+    " já usa esta URL."
   ],
-  "c792e744936dbe1b": "Adicionar fonte HTTP",
-  "4032a03ee5301037": "A conexão salva e suas credenciais são removidas deste ambiente.",
+  "caf9dab7c6bc4634": "Este segredo foi salvo para a URL antiga. Escolha outro ou remova esta fonte e adicione-a novamente.",
+  "c1146da2a8d51049": "Digite a chave de gerenciamento.",
+  "6f9e1bc0ab328cd3": "O token salvo não é enviado para uma nova URL. Informe-o novamente se esta precisar dele.",
+  "4c78d6804746db58": "A chave salva não é enviada para uma nova URL. Informe-a novamente.",
+  "e5b72721f81ce828": "Não foi possível ler os limites",
+  "0c99a61a1bb526cd": "Esta fonte de uso não existe mais.",
   "cddc988a3dec56bf": "Usa o commit mais recente do branch remoto rastreado pelo branch base, mesmo que o nome seja diferente. Caso contrário, usa o branch de mesmo nome no origin. Usa seu branch local se esse branch remoto não existir.",
   "16c4d5f3c37666d0": "Redefinir \"Novos worktrees começam a partir do remoto\" para o padrão",
   "d013fecdabd3c75f": "Iniciar novos worktrees do remoto por padrão",
@@ -25026,27 +25871,17 @@
   "d0e96f3fe761fab8": "Endpoint de API personalizado",
   "8666717172688da8": "Verificando o status do provedor",
   "e855a298a345f695": "Aguardando o servidor informar os detalhes de instalação e autenticação.",
-  "ddf45d01c2255de9": "Este provedor está instalado, mas desativado para novas sessões no Zerux.",
-  "0e32cc7d63961210": "Não encontrado",
-  "f07b905ec4f8c3cb": "CLI não detectado no PATH.",
-  "08edaeb8f59af541": [
-    "Não autenticado · ",
-    [
-      "method"
-    ]
-  ],
-  "95ed222ecd6d69b3": "Instalado · Login não verificado",
   "969c6dfdfacd5f51": "Precisa de atenção",
   "847d799e8022d258": "O provedor está instalado, mas o servidor não conseguiu verificá-lo completamente.",
   "93195db6f63012c0": "Indisponível",
+  "9a846ab3fcde34c3": "Ainda não verificado",
   "0beaafddbbdc15ea": "O provedor falhou nas verificações de inicialização.",
-  "bcc224427dcbd12b": [
-    "Autenticado · ",
+  "e691be40ec3556a0": [
+    "Conectado · ",
     [
       "method"
     ]
   ],
-  "c3d8eeb0eb52e4da": "Disponível",
   "ae7501d6e36b6604": "Versão sem suporte",
   "ba7fdeef79575be4": "Versão com problemas conhecidos",
   "2b9999cdd82a2860": [
@@ -25057,14 +25892,6 @@
     " para suporte completo."
   ],
   "cbd76164d9b3af6b": "Atualize para ter suporte completo.",
-  "de77a717df4b04a4": [
-    "Atualização disponível: instale ",
-    [
-      "version"
-    ],
-    "."
-  ],
-  "84f8299ec3ca6406": "Atualização disponível: instale a versão mais recente do provedor.",
   "34eb59d0956c8bd9": "Por webhook",
   "2b216db27a077978": [
     "Uma vez, ",
@@ -25222,6 +26049,7 @@
   "bc8eac5a8919c85d": "Manutenção",
   "65be55ab7a5695a0": "Labs",
   "b9048fe222bb7936": "Sobre",
+  "816a5b426cba009e": "Arquivar",
   "b9bb3d505fb6423f": "Versões e issues",
   "aba29d437ae25c42": "Preferências",
   "6eefc4a4a2fea182": "Código",
@@ -25306,7 +26134,8 @@
   "6aa85bf2d9d5f5e1": "enter return command ctrl várias linhas prompt nova linha editor de mensagens",
   "f4746c09bca05263": "fila enfileirar direcionar turno em execução enviar comportamento padrão editor de mensagens",
   "638e14382e89a758": "subagente chat paralelo thread vinculada clique painel direito painel lateral visualização principal comando ctrl clique do meio",
-  "dc537c6650e2c7b3": "cli instaladas versões mais novas disponíveis codex claude cursor grok fx kiro opencode",
+  "9c14669e3cb7e075": "clique arquivo caminho chip pré-visualização caixa de diálogo popup modal painel direito painel lateral",
+  "ab41235eeda43783": "cli instaladas versões mais novas disponíveis codex claude cursor grok fx kiro opencode copilot",
   "e53f6cbec5550e10": "retomar em execução ativo interrompido trabalho reiniciar reboot máquina falha atualização do desktop automaticamente",
   "613eaeb9848690c9": "caffeinate repouso impedir manter acordado energia notebook tampa inibir",
   "97da9f198299a802": "equilibrado desempenho economia de bateria avançado git fetch verificação de provedores atualizar host energia monitor política de ociosidade",
@@ -25330,11 +26159,14 @@
   "53950e7deed2d40e": "cli terminal shell path instalar linha de comando",
   "85f5f7c3376675f8": "Página de boas-vindas",
   "52cc0414cbdbfbcf": "integração configuração primeira execução primeiros passos agentes importar projetos",
+  "9906104070d69f39": "Diagnóstico de traces",
+  "b0736c7edcc00af4": "Logs de spans",
   "ed563ada609c0b4a": "logs traces processos histórico de recursos falhas spans cpu memória",
   "5201b8c26ff58c79": "atalhos de teclado teclas de atalho comandos bindings json",
-  "7d8c4fc69eb08bd8": "agentes cli codex claude cursor grok fx kiro opencode antigravity google entrar sair instalar assinatura instâncias autenticação chave de api modelos configuração caminho do binário diretório de configuração codex_home shadow home endpoint argumentos variáveis de ambiente nome de exibição cor de destaque personalizado favorito oculto compactação automática sessões nativas importar retomar",
-  "c7d523a8080278d1": "Provedores de uso",
-  "5adabd515ad931c3": "fontes de uso CLIProxyAPI proxy de CLI hub cota assinatura limites chave de gerenciamento adicionar remover",
+  "b4b040ea31e8cc1f": "Mostrar em Uso",
+  "f6457c64a3cc42bc": "agentes cli codex claude cursor grok fx kiro opencode github copilot antigravity google entrar sair instalar assinatura instâncias autenticação chave de api modelos configuração caminho do binário diretório de configuração codex_home shadow home endpoint argumentos variáveis de ambiente nome de exibição cor de destaque personalizado favorito oculto compactação automática sessões nativas importar retomar",
+  "6979c1e59fade2f9": "Fontes de uso",
+  "a1a6a5996a7a0957": "provedores fontes de uso CLIProxyAPI proxy de CLI hub HTTP cota assinatura limites chave de gerenciamento token bearer adicionar editar remover",
   "9064800223f7e641": "Geradores de texto",
   "4789486105d5b4aa": "modelo api chave de api openai openrouter anthropic ollama lm studio endpoint personalizado url base títulos de threads mensagens de commit",
   "ba742ef27be1950e": "Intervalo de verificação de saúde",
@@ -25437,7 +26269,6 @@
     ],
     ". Selecione esse ambiente para escolher o modelo dele separadamente."
   ],
-  "d0e044944aaf0bfb": "Este modelo não está disponível em um ambiente selecionado. Selecione esse ambiente para escolher o modelo dele separadamente.",
   "b5550427288c7e1b": "Esta conexão não tem permissão para alterar estas configurações.",
   "1c87438d92076772": [
     "Não foi possível salvar em ",
@@ -26606,6 +27437,10 @@
   ],
   "9e415f0ae5ad30e1": "Atualização do provedor interrompida",
   "aed147971ae54e39": "Falha ao copiar",
+  "d4891938718928e2": "Calendário",
+  "72d1c7bd9f9a10ec": "Mês anterior",
+  "8b20245acb50edfd": "Próximo mês",
+  "a30f97d7f85ecb99": "Selecionado",
   "6f1987ad33d55517": [
     "Saturação e brilho de ",
     [
@@ -26680,11 +27515,6 @@
   "02ffec3f7718944e": "O Zerux lê isso de cada agente em todo o sistema. Escolha quais agentes permitir.",
   "d0eb90f0a42166b7": "Não permitir",
   "c23c1f8ee3808edb": "Permitir",
-  "bdce0ad68690fdc1": "Lê o histórico de sessões e o login para associar os limites à sua conta e consultar na Anthropic seus créditos de redefinição.",
-  "693a46777fff9c2c": "Lê o banco de dados de uso e a chave do Go para consultar na OpenCode seus limites do Go.",
-  "642b2fc0473884a4": "Lê o histórico de conversas e o login para consultar no Google seus limites.",
-  "06bd5aefbacf026f": "Consulta no Grok Build o uso da sua conta com a chave de API que você deu ao Zerux.",
-  "dd05e52097323d6a": "Lê o histórico de sessões.",
   "7c9ec5cf59c9dbda": "Acima do ritmo: consumindo mais rápido do que a janela passa",
   "5c8b7faca2aff2b3": "No ritmo da janela",
   "3ea87db0d6b77043": "Abaixo do ritmo: sobra margem para o resto da janela",
@@ -27121,6 +27951,9 @@
     ]
   ],
   "a88a5f313dac798f": "Salvo",
+  "58f04cd10c2f65f4": "Não salvo",
+  "ab4abf4e5a6f6057": "Não salvo",
+  "1e850b13fa5eae43": "Salvo",
   "842d1da3568f931c": [
     "As alterações valem para ",
     [
@@ -27129,6 +27962,7 @@
   ],
   "e9c2ea712df2dc1c": "Descartar alterações pendentes",
   "a96c8598ac960564": "Descartar alterações",
+  "e4bb872214805946": "Este modelo personalizado não existe mais.",
   "94bad292dda970dc": "Tentar novamente os salvamentos que falharam",
   "444207c5e39fb191": "Preços personalizados de modelos",
   "551ebfb727b3c9a4": "Preços e mapeamentos valem para todo o uso passado e futuro nos ambientes selecionados.",
@@ -27156,12 +27990,6 @@
   "d1d1a52cef61e4ec": "Padrão",
   "713e62905a105d79": "Rápido",
   "b451c62a2d45932a": "Ultrarrápido",
-  "f8bfe6b9e3a7d662": [
-    [
-      "target"
-    ],
-    " mapeia este modelo. Remova-o de \"Aplicar a\" ou limpe o mapeamento dele primeiro."
-  ],
   "bb2db27d3ed868e3": "Mapeie para outro modelo.",
   "71d97f138542bbf4": [
     [
@@ -27173,13 +28001,40 @@
     ],
     "."
   ],
+  "49a7a4ee4cebf518": "Os mapeamentos de modelos não podem formar um ciclo.",
   "e54f751c41b4342b": "Use números não negativos para os preços.",
+  "479fd7841e2bcf7c": [
+    [
+      "field"
+    ],
+    " é obrigatória."
+  ],
   "ffcc98184d347eb2": [
     "Os mapeamentos de modelos não podem formar um ciclo em ",
     [
       "target"
     ],
     "."
+  ],
+  "c3de9d2c72180c5a": [
+    [
+      "count",
+      "plural",
+      {
+        "=1": [
+          [
+            "target"
+          ],
+          " mapeia este modelo. Remova-o de \"Aplicar a\" ou limpe o mapeamento dele primeiro."
+        ],
+        "other": [
+          [
+            "target"
+          ],
+          " mapeiam este modelo. Remova-os de \"Aplicar a\" ou limpe os mapeamentos deles primeiro."
+        ]
+      }
+    ]
   ],
   "bb73dd0d9c91a45a": "Atualize o servidor para mapear modelos",
   "00933e00ea3ba26b": "Não foi possível salvar. Tente novamente.",
@@ -27278,6 +28133,13 @@
     " não está vinculado à sua conta do Zerux Connect"
   ],
   "9a99ee989f8e8c1c": "O Zerux Connect retornou um erro",
+  "f7cf86e9ee95340b": [
+    "O Zerux em ",
+    [
+      "host"
+    ],
+    " retornou um erro"
+  ],
   "99764ff16fb386f2": [
     "Este dispositivo não tem permissão para acessar ",
     [
@@ -27308,6 +28170,8 @@
   "858732e6ea275191": "Conecte este dispositivo à internet. O Zerux se reconecta sozinho.",
   "12b94127112d2258": "Aguarde um momento. O Zerux tenta novamente sozinho.",
   "0e8afcc8949a13e8": "Se continuar aguardando, recarregue ou reinicie o Zerux neste dispositivo.",
+  "98b7cd4203962e92": "Recarregue ou reinicie o Zerux neste dispositivo.",
+  "5aa77e045af50e1b": "Se ainda não carregar, entre no Zerux Connect novamente em Configurações.",
   "296de0abdaad2844": [
     "A sessão deste dispositivo em ",
     [
@@ -27702,8 +28566,20 @@
       "tokens"
     ]
   ],
+  "b0147a5f9ad9ba7e": [
+    "Em cache: ",
+    [
+      "tokens"
+    ]
+  ],
   "a9de1f058a7e1f55": [
     "Saída: ",
+    [
+      "tokens"
+    ]
+  ],
+  "b2a0a04b4f8b6bcc": [
+    "Compacta em ",
     [
       "tokens"
     ]
@@ -28279,6 +29155,12 @@
         ]
       }
     ]
+  ],
+  "8f8ba5038bf094fa": [
+    [
+      "count"
+    ],
+    "s"
   ],
   "945d51eefb352167": "Um convidado enviou uma mensagem para esta thread. Revise-a antes de adiar a thread.",
   "1e7db752035af50b": "Esta thread ainda está iniciando um turno. Tente novamente quando ela estiver em execução."

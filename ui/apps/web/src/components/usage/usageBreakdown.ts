@@ -1,4 +1,4 @@
-import type { UsageTokenTotals } from "@zerux/contracts";
+import type { UsageTokenTotals } from "@zerux/contracts/usage";
 import {
   isModelCostUnknown,
   splitOutputTokens,

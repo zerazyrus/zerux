@@ -1,7 +1,6 @@
-import { EnvironmentId } from "@zerux/contracts";
+import { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import { describe, expect, it } from "@effect/vitest";
 import * as Schema from "effect/Schema";
-
 import * as TokenStore from "../authorization/tokenStore.ts";
 import {
   BearerConnectionCredential,

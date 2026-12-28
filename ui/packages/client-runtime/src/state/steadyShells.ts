@@ -1,12 +1,10 @@
 // oxlint-disable effecttsgo/global-timers -- The release timer runs in web and native clients, outside an Effect runtime.
-import type {
-  EnvironmentId,
-  OrchestrationV2ShellSnapshot,
-  ServerConfig,
-  ThreadId,
-} from "@zerux/contracts";
+import type { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
+import type { OrchestrationV2ShellSnapshot } from "@zerux/contracts/orchestrationV2";
+import type { ServerConfig } from "@zerux/contracts/server";
 import * as Option from "effect/Option";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 
 import { AVAILABLE_CONNECTION_STATE, type SupervisorConnectionState } from "../connection/model.ts";
 import { type EnvironmentCatalogState, enabledEnvironmentIds } from "./connections.ts";

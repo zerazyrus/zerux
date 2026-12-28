@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vite-plus/test";
-
 import {
   ZERUX_MCP_TOOL_NAMES,
   resolveZeruxMcpSummaryAction,
@@ -41,6 +40,12 @@ describe("resolveZeruxMcpSummaryAction", () => {
       "thread-transfers",
     );
     expect(resolveZeruxMcpSummaryAction("zerux_thread_configure", {})).toBe("thread-configuration");
+    expect(
+      resolveZeruxMcpSummaryAction("zerux_thread_configure", {
+        toolName: "zerux_thread_configure",
+        args: { modelSelection: { provider: "codex", model: "gpt-5" } },
+      }),
+    ).toBe("thread-configure");
     expect(resolveZeruxMcpSummaryAction("schedule_task", { scheduledTaskId: "task-1" })).toBe(
       "schedule-update",
     );

@@ -3,10 +3,9 @@ import type {
   ContextMenuItem,
   ContextMenuSource,
   LocalApi,
-} from "@zerux/contracts";
+} from "@zerux/contracts/ipc";
 import { getMessages, msg } from "gt-react";
-
-import { isWebUrl } from "./browser/webUrl";
+import { isWebUrl } from "@zerux/shared/url";
 import { requestConfirmDialog } from "./confirmDialog";
 import { dismissContextMenu, showContextMenuFallback } from "./contextMenuFallback";
 import { readBrowserClientSettings, writeBrowserClientSettings } from "./clientPersistenceStorage";

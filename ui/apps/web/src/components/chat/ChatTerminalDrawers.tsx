@@ -1,4 +1,4 @@
-import type { ResolvedKeybindingsConfig } from "@zerux/contracts";
+import type { ResolvedKeybindingsConfig } from "@zerux/contracts/keybindings";
 import {
   parseScopedThreadKey,
   scopedThreadKey,

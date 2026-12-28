@@ -1,14 +1,15 @@
-import { EnvironmentId, ThreadId, TurnItemId } from "@zerux/contracts";
+import { EnvironmentId, ThreadId, TurnItemId } from "@zerux/contracts/baseSchemas";
 import { describe, expect, it, vi } from "vite-plus/test";
-
 import {
   injectMcpAppDocumentBootstrap,
   MCP_APP_DOCUMENT_MESSAGE,
   MCP_APP_DOCUMENT_TIMEOUT_MS,
 } from "@zerux/shared/mcpApp";
+import { fakeTimers, render } from "../../../test/render";
+import { McpAppFrame } from "./McpAppFrame";
+import { attachMcpAppDocumentLink } from "./mcpAppDocumentLink";
 
 import "~/index.css";
-import { fakeTimers, render } from "../../../test/render";
 
 const DOCUMENT_PROOF = "document-proof";
 
@@ -62,9 +63,6 @@ vi.mock(import("~/assets/longLivedAssetUrls"), () => ({
     expiresAt: Date.now() + 60 * 60_000,
   }),
 }));
-
-import { McpAppFrame } from "./McpAppFrame";
-import { attachMcpAppDocumentLink } from "./mcpAppDocumentLink";
 
 describe("McpAppFrame", () => {
   it("stops the bridge when the app navigates away", async () => {

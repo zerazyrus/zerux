@@ -1,9 +1,13 @@
-import type { ResolvedKeybindingsConfig, ScopedThreadRef } from "@zerux/contracts";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
+import type { ResolvedKeybindingsConfig } from "@zerux/contracts/keybindings";
 import { DEFAULT_RESOLVED_KEYBINDINGS } from "@zerux/shared/keybindings";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { describe, expect, it, vi } from "vite-plus/test";
-
 import { act, render } from "../../test/render";
+import { useClosedViewStore } from "../closedViewStore";
+import { useRightPanelStore } from "../rightPanelStore";
+import { useTerminalUiStateStore } from "../terminalUiStateStore";
+import { ReopenClosedViewShortcut } from "./ReopenClosedViewShortcut";
 
 const state = vi.hoisted(() => ({
   keybindings: [] as ResolvedKeybindingsConfig,
@@ -77,11 +81,6 @@ vi.mock(import("./ui/toast"), async (original) => {
   const actual = await original();
   return { ...actual, toastManager: { ...actual.toastManager, add: state.toast } };
 });
-
-import { useClosedViewStore } from "../closedViewStore";
-import { useRightPanelStore } from "../rightPanelStore";
-import { useTerminalUiStateStore } from "../terminalUiStateStore";
-import { ReopenClosedViewShortcut } from "./ReopenClosedViewShortcut";
 
 const ref = { environmentId: "remote", threadId: "thread-1" } as ScopedThreadRef;
 const snapshot = {

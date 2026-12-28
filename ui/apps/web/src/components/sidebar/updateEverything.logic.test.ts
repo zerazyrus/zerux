@@ -1,8 +1,6 @@
-import {
-  EnvironmentId,
-  ProviderDriverKind,
-  type ServerSelfUpdateCapability,
-} from "@zerux/contracts";
+import { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { ServerSelfUpdateCapability } from "@zerux/contracts/environment";
+import { ProviderDriverKind } from "@zerux/contracts/providerInstance";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -229,10 +227,7 @@ describe("collectChannelSwitchTargets", () => {
       ],
       ["old-desktop", "change the update track on that machine"],
       ["behind-desktop", "update Zerux on that machine"],
-      [
-        "no-nightly",
-        "Example Corp manages Zerux updates. Only stable releases can be installed.",
-      ],
+      ["no-nightly", "Example Corp manages Zerux updates. Only stable releases can be installed."],
     ]);
   });
 });

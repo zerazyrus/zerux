@@ -1,10 +1,7 @@
-import type {
-  ChatAttachment,
-  ChatFileAttachment,
-  EnvironmentId,
-  ScopedThreadRef,
-} from "@zerux/contracts";
-import { formatAttachmentSize } from "@zerux/client-runtime/state/attachments";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { ChatAttachment, ChatFileAttachment } from "@zerux/contracts/chatAttachment";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
+import { addedOrderIndex, formatAttachmentSize } from "@zerux/client-runtime/state/attachments";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
 import { T, useGT, useMessages, plural, part } from "gt-react";
 import {
@@ -17,8 +14,7 @@ import {
   PlayIcon,
   XIcon,
 } from "lucide-react";
-import { type Ref } from "react";
-
+import type { Ref } from "react";
 import {
   type ComposerFileAttachment,
   type ComposerImageAttachment,
@@ -171,123 +167,128 @@ export function ComposerAttachmentMediaRow({
   const messages = useMessages();
   const uploadsByImageId = useAttachmentUploadStore((state) => state.uploadsByImageId);
   const nonPersistedImageIdSet = new Set(nonPersistedImageIds);
+  const tiles: {
+    id: string;
+    image: ComposerImageAttachment | PreparingComposerImage;
+    ready: ComposerImageAttachment | null;
+  }[] = expandedImages.map((image) => ({ id: image.id, image, ready: image }));
+  // A preparing image's tile sits where the image will join the draft, ahead of ones added later.
+  for (const image of preparingImages) {
+    tiles.splice(addedOrderIndex(tiles, image.addition), 0, { id: image.id, image, ready: null });
+  }
   return (
     <div className="mb-3 flex max-w-full flex-wrap gap-2">
       {/* A preparing image renders through the same tile, keyed by the id its compressed image
           takes, so the thumbnail element survives the swap. */}
-      {[
-        ...expandedImages.map((image) => ({ image, ready: image })),
-        ...preparingImages.map((image) => ({ image, ready: null })),
-      ].map(({ image, ready }) => {
-          const upload =
-            ready && supportsAttachmentUploads ? uploadsByImageId[image.id] : undefined;
-          return (
-            <div
-              key={image.id}
-              data-chat-composer-expanded-image="true"
-              className="relative h-16 w-16 shrink-0 snap-start overflow-hidden rounded-lg border border-border/80 bg-background"
-            >
-              {!ready || ready.previewUrl ? (
-                <button
-                  type="button"
-                  className={cn("h-full w-full", ready && "cursor-zoom-in")}
-                  aria-label={gt`Preview ${{ name: image.name }}`}
-                  disabled={!ready}
-                  onClick={() => {
-                    const preview = buildExpandedImagePreview(images, image.id, onSaveImageEdit);
-                    if (!preview) return;
-                    onExpandImage(preview);
-                  }}
-                >
-                  <ComposerImageThumbnail
-                    file={image.file}
-                    alt={image.name}
-                    className="h-full w-full object-cover"
-                    fallback={
-                      ready && isHeicImageFile({ name: ready.name, type: ready.mimeType }) ? (
-                        <AttachmentImage
-                          name={ready.name}
-                          mimeType={ready.mimeType}
-                          src={ready.previewUrl}
-                          alt=""
-                          className="h-full w-full object-cover"
-                        />
-                      ) : (
-                        <ComposerImageFallback />
-                      )
-                    }
-                  />
-                </button>
-              ) : (
-                <ComposerImageFallback />
-              )}
-              {nonPersistedImageIdSet.has(image.id) && (
-                <SharedTooltipTrigger
-                  render={
-                    <span
-                      role="img"
-                      aria-label={gt`Draft attachment may not persist`}
-                      className="absolute left-1 top-1 inline-flex items-center justify-center rounded bg-background/85 p-0.5 text-warning-foreground"
-                    >
-                      <CircleAlertIcon className="size-3" />
-                    </span>
-                  }
-                  label={
-                    <>
-                      <T>
-                        Draft attachment could not be saved locally and may be lost on navigation.
-                      </T>
-                    </>
+      {tiles.map(({ image, ready }) => {
+        const upload = ready && supportsAttachmentUploads ? uploadsByImageId[image.id] : undefined;
+        return (
+          <div
+            key={image.id}
+            data-chat-composer-expanded-image="true"
+            className="relative h-16 w-16 shrink-0 snap-start overflow-hidden rounded-lg border border-border/80 bg-background"
+          >
+            {!ready || ready.previewUrl ? (
+              <button
+                type="button"
+                className={cn("h-full w-full", ready && "cursor-zoom-in")}
+                aria-label={gt`Preview ${{ name: image.name }}`}
+                disabled={!ready}
+                onClick={() => {
+                  const preview = buildExpandedImagePreview(images, image.id, onSaveImageEdit);
+                  if (!preview) return;
+                  onExpandImage(preview);
+                }}
+              >
+                <ComposerImageThumbnail
+                  file={image.file}
+                  alt={image.name}
+                  className="h-full w-full object-cover"
+                  fallback={
+                    ready && isHeicImageFile({ name: ready.name, type: ready.mimeType }) ? (
+                      <AttachmentImage
+                        name={ready.name}
+                        mimeType={ready.mimeType}
+                        src={ready.previewUrl}
+                        alt=""
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <ComposerImageFallback />
+                    )
                   }
                 />
-              )}
-              {(!ready || upload?.status === "uploading") && (
-                <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-background/85 px-1 text-center text-3xs text-foreground">
-                  {upload?.status === "uploading" ? (
-                    <ComposerAttachmentUploadProgress id={image.id} upload={upload} />
-                  ) : (
-                    gt({
-                      context: "attachment status while an image is being processed",
-                    })`Preparing`
-                  )}
-                </span>
-              )}
-              {ready && upload?.status === "failed" && (
-                <SharedTooltipTrigger
-                  render={
-                    <Button
-                      variant="overlay"
-                      size="icon-xs"
-                      className="absolute bottom-1 left-1"
-                      onClick={() =>
-                        retryAttachmentUpload({
-                          environmentId,
-                          image: ready,
-                          draftTarget: attachmentDraftTarget,
-                        })
-                      }
-                      disabled={!canOperateThread}
-                      aria-label={gt`Retry upload for ${{ name: image.name }}`}
-                    />
-                  }
-                  label={attachmentUploadFailureText(upload, messages)}
-                >
-                  <RefreshIcon />
-                </SharedTooltipTrigger>
-              )}
-              <span className="absolute right-1 top-1 flex">
-                <Button
-                  variant="media-close"
-                  size="icon-xs"
-                  onClick={() => onRemoveImage(image.id)}
-                  aria-label={gt`Remove ${{ name: image.name }}`}
-                >
-                  <XIcon />
-                </Button>
+              </button>
+            ) : (
+              <ComposerImageFallback />
+            )}
+            {nonPersistedImageIdSet.has(image.id) && (
+              <SharedTooltipTrigger
+                render={
+                  <span
+                    role="img"
+                    aria-label={gt`Draft attachment may not persist`}
+                    className="absolute left-1 top-1 inline-flex items-center justify-center rounded bg-background/85 p-0.5 text-warning-foreground"
+                  >
+                    <CircleAlertIcon className="size-3" />
+                  </span>
+                }
+                label={
+                  <>
+                    <T>
+                      Draft attachment could not be saved locally and may be lost on navigation.
+                    </T>
+                  </>
+                }
+              />
+            )}
+            {(!ready || upload?.status === "uploading") && (
+              <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-background/85 px-1 text-center text-3xs text-foreground">
+                {upload?.status === "uploading" ? (
+                  <ComposerAttachmentUploadProgress id={image.id} upload={upload} />
+                ) : (
+                  gt({
+                    context: "attachment status while an image is being processed",
+                  })`Preparing`
+                )}
               </span>
-            </div>
-          );
-        })}
+            )}
+            {ready && upload?.status === "failed" && (
+              <SharedTooltipTrigger
+                render={
+                  <Button
+                    variant="overlay"
+                    size="icon-xs"
+                    className="absolute bottom-1 left-1"
+                    onClick={() =>
+                      retryAttachmentUpload({
+                        environmentId,
+                        image: ready,
+                        draftTarget: attachmentDraftTarget,
+                      })
+                    }
+                    disabled={!canOperateThread}
+                    aria-label={gt`Retry upload for ${{ name: image.name }}`}
+                  />
+                }
+                label={attachmentUploadFailureText(upload, messages)}
+              >
+                <RefreshIcon />
+              </SharedTooltipTrigger>
+            )}
+            <span className="absolute right-1 top-1 flex">
+              <Button
+                variant="media-close"
+                size="icon-xs"
+                onClick={() => onRemoveImage(image.id)}
+                aria-label={gt`Remove ${{ name: image.name }}`}
+              >
+                <XIcon />
+              </Button>
+            </span>
+          </div>
+        );
+      })}
       {videos.map((file) => {
         const fileCanUpload =
           supportsAttachmentUploads &&

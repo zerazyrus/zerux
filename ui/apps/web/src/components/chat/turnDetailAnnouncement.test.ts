@@ -1,4 +1,5 @@
-import { MessageId, RunId, type ScreenReaderAnnouncements } from "@zerux/contracts";
+import { MessageId, RunId } from "@zerux/contracts/baseSchemas";
+import type { ScreenReaderAnnouncements } from "@zerux/contracts/settings";
 import { describe, expect, it } from "vite-plus/test";
 
 import type { TimelineEntry, WorkLogEntry } from "../../session-logic";

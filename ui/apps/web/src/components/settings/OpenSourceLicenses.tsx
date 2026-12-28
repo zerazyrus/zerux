@@ -1,16 +1,13 @@
-import {
-  MarkedText,
-  translatableMessage,
-  thrownErrorMessage,
-} from "@zerux/client-runtime/errors";
+import { MarkedText, translatableMessage, thrownErrorMessage } from "@zerux/client-runtime/errors";
 import { ChevronRightIcon, ExternalLinkIcon, SearchIcon } from "lucide-react";
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
-import { FetchHttpClient, HttpClient } from "effect/http";
-import { Atom } from "effect/reactivity";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as HttpClient from "effect/http/HttpClient";
+import * as Atom from "effect/reactivity/Atom";
 import { getMessages, msg, T, useGT, useMessages, plural, part } from "gt-react";
 import { useState } from "react";
 

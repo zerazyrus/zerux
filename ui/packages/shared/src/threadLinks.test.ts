@@ -1,11 +1,10 @@
 import { describe, expect, it, vi } from "vite-plus/test";
-import { EnvironmentId, ThreadId, type ScopedThreadRef } from "@zerux/contracts";
-import { mSource } from "gt-i18n";
+import { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
+import { mSource, type M } from "gt-i18n";
 import type { Nodes } from "mdast";
 import remarkParse from "remark-parse";
 import { unified } from "unified";
-import type { M } from "gt-i18n";
-
 import {
   formatThreadLink,
   guessThreadLinkRef,
@@ -95,9 +94,9 @@ describe("thread links", () => {
     expect(relabelThreadLinks("[Old](zerux-thread://v1/t1)", local, () => undefined)).toBe(
       "[Old](zerux-thread://v1/t1)",
     );
-    expect(relabelThreadLinks("See <zerux-thread://v1/gone>", local, () => undefined, japanese)).toBe(
-      "See スレッドは利用できなくなりました",
-    );
+    expect(
+      relabelThreadLinks("See <zerux-thread://v1/gone>", local, () => undefined, japanese),
+    ).toBe("See スレッドは利用できなくなりました");
   });
 
   it("shows a title with square brackets as written", () => {
@@ -151,7 +150,10 @@ describe("thread links", () => {
       separated,
     );
     expect(labels).toEqual(["Label\u2028> > example"]);
-    for (const escaped of ["\\``<zerux-thread://v2/env-1/t1>`", "\\```<zerux-thread://v2/env-1/t1>``"]) {
+    for (const escaped of [
+      "\\``<zerux-thread://v2/env-1/t1>`",
+      "\\```<zerux-thread://v2/env-1/t1>``",
+    ]) {
       expect(threadLinkRefs(escaped, local)).toEqual([]);
     }
     const indented = "    <zerux-thread://v2/local/demo>\n\nSee <zerux-thread://v2/local/prose>";
@@ -165,9 +167,9 @@ describe("thread links", () => {
     expect(relabelThreadLinks(">     <zerux-thread://v2/local/demo>", local, () => "New")).toBe(
       ">     <zerux-thread://v2/local/demo>",
     );
-    expect(relabelThreadLinks("Intro\n    <zerux-thread://v2/local/prose>", local, () => "New")).toBe(
-      "Intro\n    [New](zerux-thread://v2/local/prose)",
-    );
+    expect(
+      relabelThreadLinks("Intro\n    <zerux-thread://v2/local/prose>", local, () => "New"),
+    ).toBe("Intro\n    [New](zerux-thread://v2/local/prose)");
     for (const eol of ["\n", "\r\n", "\r"]) {
       const unclosed = `Open \`tick${eol}${eol}See <zerux-thread://v2/local/t1> \``;
       expect(threadLinkRefs(unclosed, local)).toEqual([ref("local", "t1")]);
@@ -228,9 +230,9 @@ describe("thread links", () => {
         return match;
       });
     });
-    expect(threadLinkRefs("<zerux-thread://v2/local/t1> [a](zerux-thread://v2/there/t2)", local)).toEqual(
-      [ref("local", "t1"), ref("there", "t2")],
-    );
+    expect(
+      threadLinkRefs("<zerux-thread://v2/local/t1> [a](zerux-thread://v2/there/t2)", local),
+    ).toEqual([ref("local", "t1"), ref("there", "t2")]);
   });
 
   it("keeps a title's backslashes and markup characters as written", () => {
@@ -287,9 +289,9 @@ describe("thread links", () => {
     expect(relabelThreadLinks("[first\\\nsecond](zerux-thread://v2/there/t1)", local, title)).toBe(
       "[first second](zerux-thread://v2/there/t1)",
     );
-    expect(relabelThreadLinks("[![Logo](logo.png)](zerux-thread://v2/there/t1)", local, title)).toBe(
-      "[Logo](zerux-thread://v2/there/t1)",
-    );
+    expect(
+      relabelThreadLinks("[![Logo](logo.png)](zerux-thread://v2/there/t1)", local, title),
+    ).toBe("[Logo](zerux-thread://v2/there/t1)");
   });
 
   it("writes a titleless autolink that opens that exact thread", () => {
@@ -319,7 +321,9 @@ describe("hosted thread links", () => {
   it("escapes every id character a sentence or path could claim, and reads it back", () => {
     const thread = ref("env.1", "thread:delegated/mcp%3A1.");
     const link = hostedThreadLink(thread);
-    expect(link).toBe("https://app.zerux.thezera.net/threads/env%2E1/thread%3Adelegated%2Fmcp%253A1%2E");
+    expect(link).toBe(
+      "https://app.zerux.thezera.net/threads/env%2E1/thread%3Adelegated%2Fmcp%253A1%2E",
+    );
     expect(parseThreadLinkHref(link)).toEqual({ ...thread, hosted: true });
     expect(hostedThreadLink(thread, "https://preview.zerux.thezera.net/")).toMatch(
       /^https:\/\/preview\.zerux\.thezera\.net\/threads\//,
@@ -352,8 +356,12 @@ describe("hosted thread links", () => {
       hosted: true,
     });
     expect(parseThreadLinkHref("https://app.zerux.thezera.net/threads/local/task.")).toBeNull();
-    expect(parseThreadLinkHref("https://app.zerux.thezera.net/threads/env-1/thread-1?prompt=go")).toBeNull();
-    expect(parseThreadLinkHref("https://app.zerux.thezera.net/threads/env-1/thread-1/extra")).toBeNull();
+    expect(
+      parseThreadLinkHref("https://app.zerux.thezera.net/threads/env-1/thread-1?prompt=go"),
+    ).toBeNull();
+    expect(
+      parseThreadLinkHref("https://app.zerux.thezera.net/threads/env-1/thread-1/extra"),
+    ).toBeNull();
     expect(parseThreadLinkHref("https://app.zerux.thezera.net/threads/env-1")).toBeNull();
     expect(parseThreadLinkHref("https://app.zerux.thezera.net/env-1/thread-1")).toBeNull();
     expect(parseThreadLinkHref("https://evil.test/threads/env-1/thread-1")).toBeNull();
@@ -409,17 +417,17 @@ describe("hosted thread links", () => {
     expect(
       relabelThreadLinks("https://app.zerux.thezera.net/threads/there/t1", local, () => undefined),
     ).toBe("Thread on another machine");
-    expect(threadLinkRefs("Open https://app.zerux.thezera.net/threads/there/t%3A1", local)).toEqual([
-      ref("there", "t:1"),
-    ]);
+    expect(threadLinkRefs("Open https://app.zerux.thezera.net/threads/there/t%3A1", local)).toEqual(
+      [ref("there", "t:1")],
+    );
     expect(threadLinkRefs("https://app.zerux.thezera.net/threads/local/task.foo", local)).toEqual([
       ref("local", "task.foo"),
     ]);
-    expect(threadLinkRefs("|a|\n|-|\n|https://app.zerux.thezera.net/threads/local/t1|", local)).toEqual([
-      ref("local", "t1"),
-    ]);
-    expect(threadLinkRefs("https://app.zerux.thezera.net/threads/local/task.foo?prompt=go", local)).toEqual(
-      [],
-    );
+    expect(
+      threadLinkRefs("|a|\n|-|\n|https://app.zerux.thezera.net/threads/local/t1|", local),
+    ).toEqual([ref("local", "t1")]);
+    expect(
+      threadLinkRefs("https://app.zerux.thezera.net/threads/local/task.foo?prompt=go", local),
+    ).toEqual([]);
   });
 });

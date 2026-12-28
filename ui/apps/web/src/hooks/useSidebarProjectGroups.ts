@@ -8,9 +8,10 @@ import {
   getThreadSortTimestamp,
   toSortableTimestamp,
 } from "@zerux/client-runtime/state/thread-sort";
-import type { EnvironmentId, ProjectId, ScopedProjectRef } from "@zerux/contracts";
+import type { EnvironmentId, ProjectId } from "@zerux/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@zerux/contracts/environment";
 import type { SidebarProjectSortOrder } from "@zerux/contracts/settings";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { useMessages } from "gt-react";
 
 import { orderItemsByPreferredIds } from "../components/Sidebar.logic";

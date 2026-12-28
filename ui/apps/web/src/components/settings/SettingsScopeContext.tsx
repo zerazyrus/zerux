@@ -1,7 +1,9 @@
-import { type EnvironmentId, ZERUX_PROJECT_FILE_NAME, type ZeruxProjectFile } from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import { ZERUX_PROJECT_FILE_NAME, type ZeruxProjectFile } from "@zerux/contracts/zeruxProjectFile";
 import { parseZeruxProjectFile } from "@zerux/shared/zeruxProjectFile";
 import { useAtomValue } from "@effect/atom-react";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { useMessages } from "gt-react";
 import { createContext, type ReactNode, useContext } from "react";
 

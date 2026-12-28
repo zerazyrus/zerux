@@ -1,3 +1,5 @@
+import type { EnvironmentId, MessageId, ThreadId } from "@zerux/contracts/baseSchemas";
+import type { ChatFileAttachment, ChatImageAttachment } from "@zerux/contracts/chatAttachment";
 import {
   COMPOSER_CONTEXT_ELEMENT_STYLES_MAX_CHARS,
   COMPOSER_CONTEXT_PREVIEW_COMMENT_MAX_CHARS,
@@ -7,27 +9,20 @@ import {
   COMPOSER_CONTEXT_REVIEW_TEXT_MAX_CHARS,
   COMPOSER_CONTEXT_SHORT_STRING_MAX_CHARS,
   COMPOSER_CONTEXT_TERMINAL_TEXT_MAX_CHARS,
-} from "@zerux/contracts";
-import type {
-  ChatFileAttachment,
-  ChatImageAttachment,
-  ComposerContextId,
-  ComposerContextRecord,
-  EnvironmentContextRecord,
-  EnvironmentId,
-  FileContextRecord,
-  ImageContextRecord,
-  KnownComposerContextRecord,
-  MessageId,
-  OrchestrationMessageContext,
-  PreviewAnnotationContextRecord,
-  PreviewAnnotationPayload,
-  ResponseContextRecord,
-  ReviewCommentContextRecord,
-  TerminalContextRecord,
-  ThreadContextRecord,
-  ThreadId,
-} from "@zerux/contracts";
+  type ComposerContextId,
+  type ComposerContextRecord,
+  type EnvironmentContextRecord,
+  type FileContextRecord,
+  type ImageContextRecord,
+  type KnownComposerContextRecord,
+  type OrchestrationMessageContext,
+  type PreviewAnnotationContextRecord,
+  type ResponseContextRecord,
+  type ReviewCommentContextRecord,
+  type TerminalContextRecord,
+  type ThreadContextRecord,
+} from "@zerux/contracts/composerContext";
+import type { PreviewAnnotationPayload } from "@zerux/contracts/ipc";
 import { mSource, msg, plural as gtPlural, part } from "gt-react";
 import { upgradeLegacyContextMessage } from "@zerux/shared/composerContextLegacy";
 import { graphemeCutIndex, trimCutPrefix } from "@zerux/shared/String";
@@ -43,7 +38,6 @@ import {
   clampReviewCommentShortString,
   clampReviewCommentText,
 } from "@zerux/shared/reviewCommentFormat";
-
 import {
   type ComposerContextReference,
   producerIdFromComposerContextId,

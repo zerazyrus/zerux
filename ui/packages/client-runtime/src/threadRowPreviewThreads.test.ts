@@ -1,4 +1,5 @@
-import { EnvironmentId, ProviderInstanceId } from "@zerux/contracts";
+import { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import { ProviderInstanceId } from "@zerux/contracts/providerInstance";
 import { expect, it } from "vite-plus/test";
 
 import { previewThreads, seededPreviewRandom } from "./threadRowPreviewThreads.ts";

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { DEFAULT_TERMINAL_ID } from "@zerux/contracts";
+import { DEFAULT_TERMINAL_ID } from "@zerux/contracts/terminal";
 
 import { nextTerminalId } from "./terminalLabels.ts";
 

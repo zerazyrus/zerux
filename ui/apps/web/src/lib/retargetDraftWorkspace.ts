@@ -1,8 +1,6 @@
-import {
-  DEFAULT_SERVER_SETTINGS,
-  type ScopedProjectRef,
-  type ZeruxProjectFile,
-} from "@zerux/contracts";
+import type { ScopedProjectRef } from "@zerux/contracts/environment";
+import { DEFAULT_SERVER_SETTINGS } from "@zerux/contracts/settings";
+import type { ZeruxProjectFile } from "@zerux/contracts/zeruxProjectFile";
 import { resolveNewThreadEnvMode, resolveProjectSettings } from "@zerux/shared/projectSettings";
 
 import type { DraftSessionState } from "../composerDraftStore";

@@ -10,12 +10,12 @@ import { threadSearchRecency } from "@zerux/client-runtime/state/thread-search";
 import { threadWokeAt } from "@zerux/client-runtime/state/thread-settled";
 import { resolveThreadActivityTimestamp } from "@zerux/client-runtime/state/thread-sort";
 import { movedThreadCopyKeys } from "@zerux/client-runtime/state/threads";
-import type { EnvironmentMachineKind, ScopedThreadRef } from "@zerux/contracts";
+import type { EnvironmentMachineKind, ScopedThreadRef } from "@zerux/contracts/environment";
 import { isMacPlatform } from "@zerux/shared/keybindings";
 import { threadRecentUse } from "@zerux/shared/paletteSearch";
 import { useRouter, type AnyRouter } from "@tanstack/react-router";
 import { T, useGT } from "gt-react";
-import { type AtomRegistry } from "effect/reactivity";
+import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { use, useId, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 
@@ -80,7 +80,7 @@ const threadKeyOf = (thread: Pick<EnvironmentThreadShell, "environmentId" | "id"
 
 // Closed popups can stay mounted, so only open ones count.
 const MODAL_SELECTOR =
-  '[data-slot="dialog-popup"][data-open],[data-slot="alert-dialog-popup"][data-open],[data-slot="sheet-popup"][data-open]';
+  '[data-slot="dialog-popup"][data-open],[data-slot="media-dialog-popup"][data-open],[data-slot="alert-dialog-popup"][data-open],[data-slot="sheet-popup"][data-open]';
 
 // Window listeners added after the dispatcher's, such as the chat's while the terminal is
 // focused, act on handled keys too.
@@ -110,6 +110,7 @@ function createRecentThreadSwitcher(router: AnyRouter, registry: AtomRegistry.At
   };
 
   const routeThreadRef = () => resolveThreadRouteRef(router.state.matches.at(-1)?.params ?? {});
+  const readShortcutContext = () => threadShortcutContext(routeThreadRef());
 
   const navigateTo = (key: string) => {
     const ref = parseScopedThreadKey(key);
@@ -158,7 +159,7 @@ function createRecentThreadSwitcher(router: AnyRouter, registry: AtomRegistry.At
       matchCommand: (candidate) =>
         candidate === "thread.recent.next" || candidate === "thread.recent.previous",
       readContext: () => ({
-        ...threadShortcutContext(routeThreadRef()),
+        ...readShortcutContext(),
         editableFocus: isEditableFocused(event.target),
       }),
     });
@@ -211,7 +212,7 @@ function createRecentThreadSwitcher(router: AnyRouter, registry: AtomRegistry.At
         },
         {
           capture: true,
-          context: () => threadShortcutContext(routeThreadRef()),
+          context: readShortcutContext,
           keybindings: () => registry.get(primaryServerKeybindingsAtom),
         },
       ),

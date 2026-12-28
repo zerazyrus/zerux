@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId } from "@zerux/contracts";
+import { EnvironmentId, ProjectId } from "@zerux/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import type {

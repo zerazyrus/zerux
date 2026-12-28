@@ -1,10 +1,10 @@
 import { managedCapabilityDenial } from "@zerux/client-runtime/contract-labels";
 import { squashAtomCommandFailure } from "@zerux/client-runtime/state/runtime";
-import {
-  AuthTerminalOperateScope,
-  type WorktreeLayoutCommand,
-  type WorktreeLayoutCommandKind,
-} from "@zerux/contracts";
+import { AuthTerminalOperateScope } from "@zerux/contracts/auth";
+import type {
+  WorktreeLayoutCommand,
+  WorktreeLayoutCommandKind,
+} from "@zerux/contracts/workspaceFolders";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { useState } from "react";
 
@@ -119,13 +119,13 @@ function CheckoutWorktreeLayout({
       <p className="px-3 py-2.5 text-xs text-muted-foreground sm:px-4">
         {policyDenial ?? (
           <T>
-            This project's <code>zerux.json</code> sets up worktree threads with its own commands. They
-            run on this environment's machine with your permissions, and only as approved here: a
-            command whose text changes needs approval again.
+            This project's <code>zerux.json</code> sets up worktree threads with its own commands.
+            They run on this environment's machine with your permissions, and only as approved here:
+            a command whose text changes needs approval again.
           </T>
         )}
         {showCheckout ? (
-          <span className="mt-1 block truncate">
+          <span dir="ltr" className="mt-1 block truncate">
             {member.environmentLabel ?? gt`Environment`} · {member.workspaceRoot}
           </span>
         ) : null}

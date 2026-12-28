@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import type { TimestampFormat } from "@zerux/contracts/settings";
 import { mSource, msg } from "gt-react";
 import {

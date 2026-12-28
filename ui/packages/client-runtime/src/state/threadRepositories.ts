@@ -1,21 +1,19 @@
-import { mSource, msg, plural, part } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mSource, msg, plural, part, type M } from "gt-i18n";
+import type { CheckpointScopeId, RunId } from "@zerux/contracts/baseSchemas";
+import type { ThreadTurnRepositoryDiff } from "@zerux/contracts/checkpointDiff";
+import type { VcsStatusResult } from "@zerux/contracts/git";
 import {
   repositoryRewindCheckpoint,
+  type OrchestrationV2Checkpoint,
+  type OrchestrationV2CheckpointFileTotals,
+  type OrchestrationV2CheckpointScope,
+  type OrchestrationV2ThreadProjection,
+} from "@zerux/contracts/orchestrationV2";
+import {
   TASK_FOLDER_DEFAULT_REPOSITORIES_MAX,
   type TaskFolder,
-} from "@zerux/contracts";
-import type {
-  CheckpointScopeId,
-  OrchestrationV2Checkpoint,
-  OrchestrationV2CheckpointFileTotals,
-  OrchestrationV2CheckpointScope,
-  OrchestrationV2ThreadProjection,
-  RunId,
-  ThreadTurnRepositoryDiff,
-  VcsStatusResult,
-  WorkspaceFolder,
-} from "@zerux/contracts";
+  type WorkspaceFolder,
+} from "@zerux/contracts/workspaceFolders";
 import { quoteGitPatchPath, unquoteGitPatchPath } from "@zerux/shared/gitPatchPath";
 import { fileBasename, isAbsolutePath } from "@zerux/shared/path";
 

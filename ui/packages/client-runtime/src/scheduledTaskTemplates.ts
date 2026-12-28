@@ -1,4 +1,4 @@
-import type { ScheduledTask } from "@zerux/contracts";
+import type { ScheduledTask } from "@zerux/contracts/scheduledTask";
 import { msg } from "gt-i18n";
 
 export interface ScheduledTaskTemplate {

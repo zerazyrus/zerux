@@ -1,8 +1,10 @@
 import { useAtomValue } from "@effect/atom-react";
 import { parseScopedProjectKey, scopedProjectKey } from "@zerux/client-runtime/environment";
-import type { EnvironmentId, ProjectCloneSnapshot, ScopedProjectRef } from "@zerux/contracts";
-import { AsyncResult, Atom } from "effect/reactivity";
-
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@zerux/contracts/environment";
+import type { ProjectCloneSnapshot } from "@zerux/contracts/projectClone";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { environmentServerConfigsAtom } from "./server";
 import { sourceControlEnvironment } from "./sourceControl";
 

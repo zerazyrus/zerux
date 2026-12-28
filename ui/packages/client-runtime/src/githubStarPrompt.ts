@@ -1,4 +1,5 @@
-import { type EnvironmentId, SourceControlProviderKind } from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import { SourceControlProviderKind } from "@zerux/contracts/sourceControl";
 
 // The GitHub star prompt's rules, shared by every client: when to ask, what counts as a
 // dismissal, and which servers still need one written.

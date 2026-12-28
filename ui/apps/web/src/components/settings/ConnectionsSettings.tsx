@@ -1,9 +1,8 @@
-import { resolveEnvironmentMachineKind } from "@zerux/contracts";
+import { resolveEnvironmentMachineKind } from "@zerux/contracts/server";
 import { connectionErrorText, connectionStatusText } from "@zerux/client-runtime/connection";
 import { mSource, msg, T, useGT, useMessages, Var } from "gt-react";
 import { ChevronsLeftRightEllipsisIcon, EllipsisIcon } from "lucide-react";
 import { useState } from "react";
-
 import { AccountComputerRows } from "~/connect/AccountComputerRows";
 import { isSignedIn, useAccount } from "~/connect/account";
 import { keepOut, setAttempt, useConnectRecord } from "~/connect/computers";

@@ -1,4 +1,4 @@
-import type { AuthClientMetadata, AuthConnectDevice } from "@zerux/contracts";
+import type { AuthClientMetadata, AuthConnectDevice } from "@zerux/contracts/auth";
 import { type M, msg } from "gt-react";
 
 /** How a device describes itself. It can say anything, so the number is what to trust. */

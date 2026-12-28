@@ -1,18 +1,11 @@
-import {
-  atomCommandFailureMessage,
-  isAtomCommandInterrupted,
-} from "@zerux/client-runtime/state/runtime";
-import { getPairingTokenFromUrl } from "@zerux/shared/remote";
-import { getMessages, T, useGT } from "gt-react";
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
-
-import { connectPairing } from "~/connection/onboarding";
-import { makeVerificationCode } from "~/lib/verificationCode";
-import { usePrimaryEnvironment } from "~/state/environments";
-import { useAtomCommand } from "~/state/use-atom-command";
-import { AnimatedHeight } from "../AnimatedHeight";
-import { Button } from "../ui/button";
+import { T, useGT, getMessages } from "gt-react";
+import {
+  isAtomCommandInterrupted,
+  atomCommandFailureMessage,
+} from "@zerux/client-runtime/state/runtime";
+import { Input } from "../ui/input";
 import {
   Dialog,
   DialogDescription,
@@ -22,8 +15,14 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "../ui/dialog";
-import { Input } from "../ui/input";
 import { toastManager } from "../ui/toast";
+import { Button } from "../ui/button";
+import { AnimatedHeight } from "../AnimatedHeight";
+import { getPairingTokenFromUrl } from "@zerux/shared/remote";
+import { connectPairing } from "~/connection/onboarding";
+import { makeVerificationCode } from "~/lib/verificationCode";
+import { usePrimaryEnvironment } from "~/state/environments";
+import { useAtomCommand } from "~/state/use-atom-command";
 
 function readPairingUrl(text: string): { readonly host: string; readonly code: string } | null {
   const trimmed = text.trim();

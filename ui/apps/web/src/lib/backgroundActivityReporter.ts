@@ -4,12 +4,9 @@ import {
   request,
   type EnvironmentRpcSubscriptionObservation,
 } from "@zerux/client-runtime/rpc";
-import {
-  type BackgroundScope,
-  type ClientActivityReportInput,
-  type EnvironmentId,
-  WS_METHODS,
-} from "@zerux/contracts";
+import type { BackgroundScope, ClientActivityReportInput } from "@zerux/contracts/background";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import { WS_METHODS } from "@zerux/contracts/rpc";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

@@ -1,9 +1,7 @@
-import {
-  ProviderInstanceId,
-  RunId,
-  type OrchestrationV2ThreadProjection,
-  type ServerProvider,
-} from "@zerux/contracts";
+import { RunId } from "@zerux/contracts/baseSchemas";
+import type { OrchestrationV2ThreadProjection } from "@zerux/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@zerux/contracts/providerInstance";
+import type { ServerProvider } from "@zerux/contracts/server";
 import { describe, expect, it } from "vite-plus/test";
 import {
   resolveModelSwitchChange,

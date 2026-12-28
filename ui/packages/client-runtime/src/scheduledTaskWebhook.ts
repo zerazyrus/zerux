@@ -5,7 +5,7 @@ import {
   type ScheduledTaskWebhookFilter,
   type ScheduledTaskWebhookFilterOp,
   type ScheduledTaskSchedule,
-} from "@zerux/contracts";
+} from "@zerux/contracts/scheduledTask";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { mSource, msg } from "gt-i18n";

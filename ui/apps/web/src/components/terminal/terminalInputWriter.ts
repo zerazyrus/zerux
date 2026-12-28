@@ -3,7 +3,7 @@ import {
   chunkTerminalWrite,
   terminalWritePhase,
   type TerminalWriteInput,
-} from "@zerux/contracts";
+} from "@zerux/contracts/terminal";
 
 // v0.1.12 ignores plainWrite, so it holds no paste. Its RPC decoder rejects empty
 // data with this exact string defect before the terminal handler runs.

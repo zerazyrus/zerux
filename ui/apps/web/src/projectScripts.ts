@@ -1,11 +1,11 @@
+import type { ProjectId } from "@zerux/contracts/baseSchemas";
 import {
   MAX_SCRIPT_ID_LENGTH,
   SCRIPT_RUN_COMMAND_PATTERN,
   type KeybindingCommand,
-  type ProjectId,
-  type ProjectScript,
-  type ServerSettings,
-} from "@zerux/contracts";
+} from "@zerux/contracts/keybindings";
+import type { ProjectScript } from "@zerux/contracts/project";
+import type { ServerSettings } from "@zerux/contracts/settings";
 import { resolveProjectScripts } from "@zerux/shared/projectScripts";
 import * as Schema from "effect/Schema";
 const isScriptRunCommand = Schema.is(SCRIPT_RUN_COMMAND_PATTERN);

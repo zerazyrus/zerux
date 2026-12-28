@@ -1,16 +1,11 @@
-import {
-  isListedThreadLineage,
-  type EnvironmentId,
-  type ScopedThreadRef,
-  type ThreadId,
-} from "@zerux/contracts";
+import type { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
+import { isListedThreadLineage } from "@zerux/contracts/orchestrationV2";
 import { foldSearchQuery, rankSearchItems, scoreThreadSearch } from "@zerux/shared/paletteSearch";
 import { fileBasename } from "@zerux/shared/path";
-
 import type { EnvironmentProject, EnvironmentThreadShell } from "./state/models.ts";
 import type { ThreadOpenLedger, ThreadSearchShell } from "./state/threadSearch.ts";
-import { mSource, msg } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mSource, msg, type M } from "gt-i18n";
 
 const COMPOSER_THREAD_RESULT_LIMIT = 5;
 

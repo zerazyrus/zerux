@@ -8,7 +8,7 @@ use crate::background_settings;
 use crate::settings::Object;
 
 /// Every key this module takes out of a patch.
-const KEYS: [&str; 16] = [
+const KEYS: [&str; 17] = [
     "textGenerationModelSelection",
     "migrateModelPreferences",
     "setModelFavorites",
@@ -23,6 +23,7 @@ const KEYS: [&str; 16] = [
     "rememberCodexMcpToolApproval",
     "revokeCodexMcpToolApprovals",
     "removeProjectMcpServer",
+    "setProjectMcpServer",
     "idleCompaction",
     "compactIdleThreads",
 ];
@@ -113,6 +114,7 @@ impl Ops {
                 "rememberCodexMcpToolApproval" => is_approval(value),
                 "revokeCodexMcpToolApprovals" => list(is_approval),
                 "removeProjectMcpServer" => is_text(&value["projectId"]) && is_text(&value["name"]),
+                "setProjectMcpServer" => is_text(&value["projectId"]) && is_text(&value["name"]) && value["server"].is_object(),
                 "idleCompaction" => value.as_str().is_some_and(|mode| COMPACTION_MODES.contains(&mode)),
                 "compactIdleThreads" => value.is_boolean() || value.as_str().is_some_and(|mode| COMPACTION_MODES.contains(&mode)),
                 _ => value.is_object(),
@@ -168,6 +170,10 @@ impl Ops {
             if let Some(Value::Object(servers)) = project.and_then(|project| project.get_mut("mcpServers")) {
                 servers.remove(gone["name"].as_str().unwrap_or_default());
             }
+        }
+        if let Some(set) = ops.get("setProjectMcpServer") {
+            let projects = next.entry("projectSettingsOverrides").or_insert_with(|| json!({}));
+            projects[set["projectId"].as_str().unwrap_or_default()]["mcpServers"][set["name"].as_str().unwrap_or_default()] = set["server"].clone();
         }
         let mode = match (ops.get("idleCompaction"), ops.get("compactIdleThreads")) {
             (Some(Value::String(mode)), _) | (None, Some(Value::String(mode))) => mode.as_str(),
@@ -389,6 +395,10 @@ mod tests {
         let servers = patched(&defaults, json!({ "projectSettingsOverrides": { "p": { "mcpServers": { "a": { "enabled": false }, "b": { "enabled": false } } } } }));
         let left = patched(&servers, json!({ "removeProjectMcpServer": { "projectId": "p", "name": "a" } }));
         assert_eq!(left["projectSettingsOverrides"]["p"]["mcpServers"], json!({ "b": { "enabled": false } }));
+        let own = json!({ "enabled": true, "transport": { "type": "http", "url": "https://a.test", "headers": [] } });
+        let set = |project: &str| patched(&left, json!({ "setProjectMcpServer": { "projectId": project, "name": "a", "server": own } }));
+        assert_eq!(set("p")["projectSettingsOverrides"]["p"]["mcpServers"], json!({ "a": own, "b": { "enabled": false } }));
+        assert_eq!(set("q")["projectSettingsOverrides"]["q"]["mcpServers"], json!({ "a": own }));
     }
 
     #[test]

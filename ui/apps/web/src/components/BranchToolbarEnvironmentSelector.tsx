@@ -3,10 +3,9 @@ import { ComposerContextLabel } from "./ComposerContextLabel";
 import { useAtomValue } from "@effect/atom-react";
 import { shortcutLabelForCommand } from "../keybindings";
 import { primaryServerKeybindingsAtom } from "../state/server";
-import type { EnvironmentId } from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import { Fragment, memo, useState } from "react";
 import { T, useGT } from "gt-react";
-
 import {
   handleHighlightedPinKeyDown,
   isPinnedSectionBoundary,
@@ -150,10 +149,7 @@ export const BranchToolbarEnvironmentSelector = memo(function BranchToolbarEnvir
             return (
               <Fragment key={env.environmentId}>
                 {showPinnedBreak ? <SelectSeparator /> : null}
-                <SelectItem
-                  value={env.environmentId}
-                  data-pin-item-id={env.environmentId}
-                >
+                <SelectItem value={env.environmentId} data-pin-item-id={env.environmentId}>
                   <span className="flex w-full min-w-0 items-center gap-1.5">
                     <EnvironmentMachineIcon kind={env.machine} className="size-3 shrink-0" />
                     <span className="min-w-0 flex-1 truncate" dir={textDirection(env.label)}>

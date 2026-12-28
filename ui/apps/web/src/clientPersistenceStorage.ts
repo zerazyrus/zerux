@@ -1,4 +1,4 @@
-import { ClientSettingsSchema, type ClientSettings } from "@zerux/contracts";
+import { ClientSettingsSchema, type ClientSettings } from "@zerux/contracts/settings";
 
 import { getLocalStorageItem, setLocalStorageItem } from "./hooks/useLocalStorage";
 

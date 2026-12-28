@@ -1,4 +1,5 @@
-import { ProjectId, ThreadId, WS_METHODS } from "@zerux/contracts";
+import { ProjectId, ThreadId } from "@zerux/contracts/baseSchemas";
+import { WS_METHODS } from "@zerux/contracts/rpc";
 import { describe, it } from "@effect/vitest";
 
 import * as Story from "../testkit/story/Story.ts";

@@ -1,6 +1,5 @@
-import { EnvironmentId, ThreadId } from "@zerux/contracts";
+import { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
-
 import { threadKey } from "./entities.ts";
 import { hiddenThreadKeys } from "./threadTagFilter.ts";
 
@@ -87,5 +86,4 @@ describe("hiddenThreadKeys", () => {
   it("applies each environment's own tags", () => {
     expect(hiddenIds(null, ["client", "private"])).toEqual([key(linked, "linked-client")]);
   });
-
 });

@@ -1,13 +1,13 @@
+import type { EnvironmentId, ProjectId, ThreadId } from "@zerux/contracts/baseSchemas";
 import type {
   DesktopAppActivationFailure,
   DesktopAppActivationRequest,
   DesktopAppActivationResponse,
-  EnvironmentId,
+} from "@zerux/contracts/desktopAppActivation";
+import type {
   ExecutionEnvironmentPlatformOs,
-  ProjectId,
   ScopedProjectRef,
-  ThreadId,
-} from "@zerux/contracts";
+} from "@zerux/contracts/environment";
 
 export interface DesktopAppActivationProject {
   readonly id: ProjectId;

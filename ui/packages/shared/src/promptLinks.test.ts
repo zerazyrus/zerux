@@ -1,6 +1,5 @@
-import { EnvironmentId, ThreadId } from "@zerux/contracts";
+import { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
-
 import {
   buildNewThreadLink,
   parseNewThreadLink,
@@ -155,9 +154,9 @@ describe("link round trips", () => {
     expect(promptLinkAppPath("https://app.zerux.thezera.net/threads/env-1/thread-1")).toBe(
       "/env-1/thread-1",
     );
-    expect(promptLinkAppPath("https://app.zerux.thezera.net/threads/env-1/thread-1?prompt=go")).toBe(
-      "/env-1/thread-1?prompt=go",
-    );
+    expect(
+      promptLinkAppPath("https://app.zerux.thezera.net/threads/env-1/thread-1?prompt=go"),
+    ).toBe("/env-1/thread-1?prompt=go");
     // The web app's own thread route, reloaded, is no link.
     expect(promptLinkAppPath("https://app.zerux.thezera.net/env-1/thread-1")).toBeNull();
     expect(promptLinkAppPath("https://app.zerux.thezera.net/threads/env-1")).toBeNull();
@@ -170,7 +169,9 @@ describe("link round trips", () => {
     const canParse = URL.canParse;
     Reflect.deleteProperty(URL, "canParse");
     try {
-      expect(promptLinkAppPath("https://app.zerux.thezera.net/new?prompt=hi")).toBe("/new?prompt=hi");
+      expect(promptLinkAppPath("https://app.zerux.thezera.net/new?prompt=hi")).toBe(
+        "/new?prompt=hi",
+      );
       expect(promptLinkAppPath("https://app.zerux.thezera.net/")).toBeNull();
       expect(promptLinkAppPath("not a url")).toBeNull();
     } finally {

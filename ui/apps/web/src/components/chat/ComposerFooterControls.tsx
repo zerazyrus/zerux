@@ -1,8 +1,9 @@
-import type { ModelSelection, ProviderInstanceId, RuntimeMode } from "@zerux/contracts";
-import { createModelSelection } from "@zerux/shared/model";
+import type { ModelSelection } from "@zerux/contracts/modelSelection";
+import type { ProviderInstanceId } from "@zerux/contracts/providerInstance";
+import type { RuntimeMode } from "@zerux/contracts/providerPolicy";
+import { createModelSelection, normalizeSelectionOptions } from "@zerux/shared/model";
 import { T, useGT, useMessages } from "gt-react";
 import { type ComponentProps, memo, use, useId, useRef, useState } from "react";
-
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { Menu, MenuPopup, MenuTrigger } from "../ui/menu";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
@@ -11,6 +12,7 @@ import { focusRequestedPermission, useComposerMenuProps } from "./composerEventS
 import { ComposerPrimaryActions, type ComposerStopHandle } from "./ComposerPrimaryActions";
 import { resolveModelPickerSelectedModel } from "./ModelPickerContent";
 import { ProviderModelPicker } from "./ProviderModelPicker";
+import { rememberedModelOptions } from "./useComposerSelection";
 import { resolveRuntimeModeOption } from "./runtimeModeConfig";
 import { useComposerMenuState } from "./useComposerMenuState";
 import {
@@ -296,9 +298,9 @@ export function ComposerModelPicker({
   const { instanceEntries, modelOptionsByInstance } = pickerProps;
   const toggleModel = (instanceId: ProviderInstanceId, model: string) => {
     const current = multipleModelSelections ?? [selectedModelSelection];
+    const entry = instanceEntries.find((entry) => entry.instanceId === instanceId);
     const matchesModel = (selection: ModelSelection) => {
       if (selection.instanceId !== instanceId) return false;
-      const entry = instanceEntries.find((entry) => entry.instanceId === selection.instanceId);
       const resolvedModel = resolveModelPickerSelectedModel({
         driverKind: entry?.driverKind,
         model: selection.model,
@@ -309,7 +311,14 @@ export function ComposerModelPicker({
     const exists = current.some(matchesModel);
     const next = exists
       ? current.filter((selection) => !matchesModel(selection))
-      : [...current, createModelSelection(instanceId, model)];
+      : [
+          ...current,
+          normalizeSelectionOptions(
+            createModelSelection(instanceId, model, rememberedModelOptions(instanceId, model)),
+            entry?.driverKind,
+            entry?.models.find((candidate) => candidate.slug === model)?.capabilities,
+          ),
+        ];
     if (next.length > 1) {
       onMultipleModelSelectionsChange(next);
     } else {

@@ -1,4 +1,4 @@
-import type { ScopedProjectRef } from "@zerux/contracts";
+import type { ScopedProjectRef } from "@zerux/contracts/environment";
 import { flushSync } from "react-dom";
 
 import { type DraftId, type DraftSessionState, useComposerDraftStore } from "../composerDraftStore";

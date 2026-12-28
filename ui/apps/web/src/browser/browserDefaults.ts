@@ -2,11 +2,13 @@ import {
   DEFAULT_BROWSER_PROFILE_ID,
   resolveBrowserProfiles,
   type BrowserProfile,
-  type DesktopPreviewTabDefaults,
-  type PreviewAppearancePreference,
-  type PreviewViewportSetting,
-  type PreviewZoomFactor,
-} from "@zerux/contracts";
+} from "@zerux/contracts/browserProfile";
+import type { DesktopPreviewTabDefaults } from "@zerux/contracts/ipc";
+import type {
+  PreviewAppearancePreference,
+  PreviewViewportSetting,
+  PreviewZoomFactor,
+} from "@zerux/contracts/preview";
 
 import {
   ensureClientSettingsHydrated,

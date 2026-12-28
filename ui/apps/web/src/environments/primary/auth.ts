@@ -4,26 +4,22 @@ import {
   thrownErrorMessage,
 } from "@zerux/client-runtime/errors";
 import type {
-  AuthBrowserSessionRequest,
   AuthBrowserSessionResult,
-  AuthClientMetadata,
-  AuthConnectDeviceRequest,
-  AuthEnvironmentScope,
-  ServerAuthSessionMethod,
-  AuthSessionId,
   AuthSessionState,
-} from "@zerux/contracts";
-import { EnvironmentHttpCommonError, PRIMARY_LOCAL_ENVIRONMENT_ID } from "@zerux/contracts";
-import type { EnvironmentHttpCommonError as EnvironmentHttpCommonErrorType } from "@zerux/contracts";
+  AuthBrowserSessionRequest,
+} from "@zerux/contracts/auth";
+import {
+  EnvironmentHttpCommonError,
+  type EnvironmentHttpCommonError as EnvironmentHttpCommonErrorType,
+} from "@zerux/contracts/environmentHttp";
+import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@zerux/contracts/ipc";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
-import { HttpClientError } from "effect/http";
-
+import * as HttpClientError from "effect/http/HttpClientError";
 import {
   getPairingTokenFromUrl,
   stripPairingTokenFromUrl as stripPairingTokenUrl,
 } from "@zerux/shared/remote";
-
 import { PrimaryEnvironmentHttpClient } from "./httpClient";
 import { runPrimaryHttp } from "../../lib/runtime";
 import { getMessages, msg } from "gt-react";
@@ -189,14 +185,18 @@ function getDesktopBootstrapCredential(): string | null {
     : null;
 }
 
+async function requestSessionState(): Promise<AuthSessionState> {
+  return runPrimaryHttp(
+    PrimaryEnvironmentHttpClient.pipe(
+      Effect.flatMap((client) => client.auth.session({ headers: {} })),
+    ),
+  );
+}
+
 export async function fetchSessionState(): Promise<AuthSessionState> {
   return retryTransientBootstrap(async () => {
     try {
-      return await runPrimaryHttp(
-        PrimaryEnvironmentHttpClient.pipe(
-          Effect.flatMap((client) => client.auth.session({ headers: {} })),
-        ),
-      );
+      return await requestSessionState();
     } catch (error) {
       throw PrimaryEnvironmentRequestError.fromCause({
         operation: "fetch-session-state",

@@ -8,8 +8,8 @@ import {
   squashAtomCommandFailure,
 } from "@zerux/client-runtime/state/runtime";
 import type { EnvironmentProject } from "@zerux/client-runtime/state/shell";
-import type { EnvironmentId } from "@zerux/contracts";
-import type { AtomRegistry } from "effect/reactivity";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { getMessages, msg } from "gt-react";
 import { useContext } from "react";
 

@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProjectId } from "@zerux/contracts";
+import type { EnvironmentId, ProjectId } from "@zerux/contracts/baseSchemas";
 import { createContext } from "react";
 
 export interface ComposerContextActions {

@@ -1,4 +1,4 @@
-import { GitCommandError } from "@zerux/contracts";
+import { GitCommandError } from "@zerux/contracts/git";
 import * as Schema from "effect/Schema";
 
 const isGitCommandError = Schema.is(GitCommandError);

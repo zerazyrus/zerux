@@ -1,7 +1,7 @@
 import { scopedThreadKey, scopeThreadRef } from "@zerux/client-runtime/environment";
-import { type EnvironmentId, type PreviewSessionSnapshot, ThreadId } from "@zerux/contracts";
+import { type EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
+import type { PreviewSessionSnapshot } from "@zerux/contracts/preview";
 import { describe, expect, it, vi } from "vite-plus/test";
-
 import { browserMiniPlayerSource, usePreviewMiniPlayerStore } from "../../previewMiniPlayerStore";
 import {
   __testing as previewStateTesting,

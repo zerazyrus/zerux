@@ -1,7 +1,8 @@
 import { useAtomValue } from "@effect/atom-react";
 import type { EnvironmentThreadShell } from "@zerux/client-runtime/state/models";
-import type { EnvironmentId, ScopedThreadRef } from "@zerux/contracts";
-import { Atom } from "effect/reactivity";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
+import * as Atom from "effect/reactivity/Atom";
 import { useGT, useMessages } from "gt-react";
 import {
   formatHostedThreadLink,
@@ -10,15 +11,22 @@ import {
   type ThreadLink,
 } from "@zerux/shared/threadLinks";
 import { unknownThreadLinkLabel } from "@zerux/shared/threadLinksCopy";
-
-import { configuredHostedAppUrl } from "../../hostedAppUrl";
 import { useThreadRefs } from "../../state/entities";
-import { useEnvironmentIdentities } from "../../state/environments";
+import { readPreparedConnection } from "../../state/session";
+import { useEnvironmentSaved } from "../../state/environments";
 import { orchestrationEnvironment } from "../../state/orchestration";
 import { useEnvironmentQuery } from "../../state/query";
 import { environmentThreadShells } from "../../state/threads";
 import { UnresolvedChip } from "../contextChipParts";
 import { ThreadContextChip } from "../ThreadContextChip";
+import { configuredHostedAppUrl } from "../../hostedAppUrl";
+
+/** Origins whose thread routes show as chips: this page's, the hosted app's, the message's server's. */
+export const threadLinkOrigins = (environmentId: EnvironmentId | null) => [
+  window.location.origin,
+  configuredHostedAppUrl(),
+  ...(environmentId ? [readPreparedConnection(environmentId)?.httpBaseUrl ?? ""] : []),
+];
 
 const NO_THREAD_SHELL = Atom.make<EnvironmentThreadShell | null>(null);
 const selectShellTitle = (shell: EnvironmentThreadShell | null) =>
@@ -45,9 +53,7 @@ export function MarkdownThreadLink(props: {
   const candidates = threadLinkCandidates(props.link, props.environmentId);
   const writtenRef = candidates[0]!;
   const written = useThreadLinkShellSummary(writtenRef);
-  const saved = useEnvironmentIdentities().some(
-    (environment) => environment.environmentId === writtenRef.environmentId,
-  );
+  const saved = useEnvironmentSaved(writtenRef.environmentId);
   const lookup = useEnvironmentQuery(
     written === null && saved
       ? orchestrationEnvironment.threadLinkMetadata({

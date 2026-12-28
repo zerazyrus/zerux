@@ -1,13 +1,11 @@
-import { mSource, msg } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mSource, msg, type M } from "gt-i18n";
+import type { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
+import type { ExecutionEnvironmentDescriptor } from "@zerux/contracts/environment";
 import {
   ORCHESTRATION_V2_WS_METHODS,
-  type EnvironmentId,
-  type ExecutionEnvironmentDescriptor,
   type OrchestrationV2ShellSnapshot,
   type OrchestrationV2ShellStreamItem,
-  type ThreadId,
-} from "@zerux/contracts";
+} from "@zerux/contracts/orchestrationV2";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Clock from "effect/Clock";
@@ -26,7 +24,6 @@ import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 import * as SubscriptionRef from "effect/SubscriptionRef";
 import * as SynchronizedRef from "effect/SynchronizedRef";
-
 import { observeServerTime } from "../clock.ts";
 import { connectionProjectionPhase, type PreparedConnection } from "../connection/model.ts";
 import * as EnvironmentRegistry from "../connection/registry.ts";
@@ -299,10 +296,9 @@ export const makeEnvironmentShellState = Effect.fn("EnvironmentShellState.make")
   const persistence = yield* Queue.sliding<OrchestrationV2ShellSnapshot>(1);
 
   const persistenceLock = yield* Semaphore.make(1);
-  let lastPersisted: LiveShell | undefined =
-    Option.isSome(cachedSnapshot)
-      ? { snapshot: cachedSnapshot.value, origin: cachedOrigin }
-      : undefined;
+  let lastPersisted: LiveShell | undefined = Option.isSome(cachedSnapshot)
+    ? { snapshot: cachedSnapshot.value, origin: cachedOrigin }
+    : undefined;
   const persistLatest = Effect.fn("EnvironmentShellState.persistLatest")(function* (
     flush: boolean,
   ) {
@@ -605,7 +601,7 @@ export const makeEnvironmentShellState = Effect.fn("EnvironmentShellState.make")
           const wasWaiting = waiting;
           waiting = false;
           const currentSnapshot = next.snapshot.value;
-          const snapshot =
+          const caughtUp =
             wasWaiting &&
             allowThroughSequence &&
             !receivedAuthoritativeSnapshot &&
@@ -613,6 +609,11 @@ export const makeEnvironmentShellState = Effect.fn("EnvironmentShellState.make")
             item.throughSequence > currentSnapshot.snapshotSequence
               ? { ...currentSnapshot, snapshotSequence: item.throughSequence }
               : currentSnapshot;
+          // The server accepted the cursor, so later events extend it under the server's own id.
+          const snapshot =
+            item.eventLogId === undefined || item.eventLogId === caughtUp.eventLogId
+              ? caughtUp
+              : { ...caughtUp, eventLogId: item.eventLogId };
           next = {
             ...next,
             snapshot: snapshot === currentSnapshot ? next.snapshot : Option.some(snapshot),
@@ -791,16 +792,17 @@ export const makeEnvironmentShellState = Effect.fn("EnvironmentShellState.make")
     session: Effect.Effect<RpcSession | undefined>,
   ) {
     const held = yield* SubscriptionRef.get(state);
-    const resumeFrom =
+    const resumable =
       Option.isSome(held.snapshot) &&
       canResumeFrom(yield* Ref.get(origin), identity, yield* Clock.currentTimeMillis)
-        ? held.snapshot.value.snapshotSequence
+        ? held.snapshot.value
         : undefined;
     // HTTP and the socket must agree, or omitted children would return through the socket.
     const answer = yield* snapshotLoader.load(prepared, {
       omitIdleSubagents: identity?.omitIdleSubagents === true,
       omitOlderSettled: identity?.omitOlderSettled === true,
-      ...(resumeFrom === undefined ? {} : { resumeFrom }),
+      ...(resumable === undefined ? {} : { resumeFrom: resumable.snapshotSequence }),
+      ...(resumable?.eventLogId === undefined ? {} : { eventLogId: resumable.eventLogId }),
     });
     if (Option.isNone(answer)) return { kind: "failed" } satisfies HttpShellOutcome;
     if ("resumable" in answer.value) return { kind: "resumable" } satisfies HttpShellOutcome;
@@ -1108,6 +1110,9 @@ export const makeEnvironmentShellState = Effect.fn("EnvironmentShellState.make")
             ? { ...omission, requestCompletionMarker: true as const }
             : {
                 afterSequence: current.snapshot.value.snapshotSequence,
+                ...(current.snapshot.value.eventLogId === undefined
+                  ? {}
+                  : { eventLogId: current.snapshot.value.eventLogId }),
                 // Only rows the client already held may be refused; a cursor from the snapshot just
                 // loaded falls back to the socket snapshot, so a refusal cannot loop.
                 ...(resumingHeldRows ? { httpSnapshotFallback: true as const } : {}),

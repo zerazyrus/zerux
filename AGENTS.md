@@ -45,7 +45,7 @@ Before you stop, when the user switches AI/machine, or says "handoff" / "lưu co
 - Phát hành: theo `RELEASING.md` (chỉ khi anh bảo): nâng số bản, ghi `CHANGELOG.md`, đẩy `main`, rồi `gh workflow run release.yml`. Build thử: thêm `-f publish=false`. Tag do workflow tạo ở bước cuối, không tự đẩy tag.
 - Khoá ký ở environment `release` trên GitHub (chỉ nhánh `main` đọc được), chỉ job `publish` dùng; job này không được biên dịch hay cài gói của dự án.
 - Repo công khai: không ghi tên khách hàng, đồng nghiệp hay máy chủ nội bộ vào code, commit, `agents/`. Không dùng runner tự host, không thêm trigger `pull_request_target`. Chỉ đẩy `main`.
-- Test `ui/packages/*` (chạy `../../node_modules/.bin/vp test run` trong từng gói) có 12 test và file `threadFeed.test.ts` hỏng từ trước: client-runtime 3, shared 8, contracts 1. Chỉ lo khi số này tăng.
+- Test `ui/packages/*` (chạy `../../node_modules/.bin/vp test run` trong từng gói) có 9 test hỏng từ trước: shared 8, contracts 1 (client-runtime qua hết). Chỉ lo khi số này tăng.
 - Sửa code có `#[cfg(windows)]`: kiểm tại chỗ bằng `cargo xwin check -p zerux-server --all-targets --target x86_64-pc-windows-msvc`; test Windows/Linux chỉ chạy trong workflow `release` (đẩy code không chạy gì), chạy riêng bằng `-f publish=false`.
 - `.gitignore` chung của máy bỏ qua `scripts/*` và `CHANGELOG.md`: file mới ở đó phải `git add -f`.
 - Cửa sổ Zerux bị app khác che thì ảnh chụp và cây accessibility ra trắng (WebKit ngừng vẽ), không phải lỗi. Xem log WebKit `window occluded` trước khi đi sửa.

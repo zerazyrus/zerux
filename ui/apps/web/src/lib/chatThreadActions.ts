@@ -1,11 +1,8 @@
 import { scopeProjectRef } from "@zerux/client-runtime/environment";
 import type { EnvironmentThreadShell } from "@zerux/client-runtime/state/shell";
-import type {
-  EnvironmentId,
-  ModelSelection,
-  ProjectId,
-  ScopedProjectRef,
-} from "@zerux/contracts";
+import type { EnvironmentId, ProjectId } from "@zerux/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@zerux/contracts/environment";
+import type { ModelSelection } from "@zerux/contracts/modelSelection";
 import type { ComposerThreadDraftState, DraftThreadEnvMode } from "../composerDraftStore";
 
 type ComposerModelSelectionState = Pick<

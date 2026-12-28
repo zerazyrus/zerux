@@ -1,4 +1,4 @@
-import type { ClientSettings } from "@zerux/contracts";
+import type { ClientSettings } from "@zerux/contracts/settings";
 import { arrayMove } from "@dnd-kit/sortable";
 import { msg } from "gt-react";
 

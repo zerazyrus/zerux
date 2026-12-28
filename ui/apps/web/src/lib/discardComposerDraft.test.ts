@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId, ThreadId } from "@zerux/contracts";
+import { EnvironmentId, ProjectId, ThreadId } from "@zerux/contracts/baseSchemas";
 import { scopeProjectRef, scopeThreadRef } from "@zerux/client-runtime/environment";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 

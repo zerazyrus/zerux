@@ -1,5 +1,5 @@
 import { scopeThreadRef } from "@zerux/client-runtime/environment";
-import { EnvironmentId, MessageId, ThreadId } from "@zerux/contracts";
+import { EnvironmentId, MessageId, ThreadId } from "@zerux/contracts/baseSchemas";
 import { messageMatcher } from "@zerux/shared/paletteSearch";
 import { countThreadSearchOccurrences } from "@zerux/shared/threadSearch";
 import { describe, expect, it, vi } from "vite-plus/test";

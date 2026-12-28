@@ -2,10 +2,10 @@ import {
   retainTerminalSnapshotHistory,
   skipTerminalSnapshotContinuation,
   TERMINAL_SEQUENCE_GROUND,
-  type TerminalSessionSnapshot,
   terminalSequenceEnd,
   terminalSequenceStateAfter,
-} from "@zerux/contracts";
+  type TerminalSessionSnapshot,
+} from "@zerux/contracts/terminal";
 
 export interface TerminalOutputChunk {
   readonly startOffset: number;

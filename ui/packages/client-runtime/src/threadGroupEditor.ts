@@ -1,10 +1,9 @@
+import { sameThreadGroup, type ThreadGroup } from "@zerux/contracts/orchestrationV2";
 import {
   ProjectMonogramText,
-  sameThreadGroup,
   type ProjectIconColor,
   type ProjectIconOverride,
-  type ThreadGroup,
-} from "@zerux/contracts";
+} from "@zerux/contracts/project";
 import { PROJECT_ICON_COLORS } from "@zerux/shared/mobileTheme";
 import { countProjectMonogramGraphemes, projectMonogram } from "@zerux/shared/projectMonogram";
 import * as Schema from "effect/Schema";

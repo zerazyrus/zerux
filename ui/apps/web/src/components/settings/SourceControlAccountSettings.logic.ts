@@ -1,8 +1,8 @@
+import type { RepositoryIdentity } from "@zerux/contracts/environment";
 import type {
-  RepositoryIdentity,
   SourceControlProviderAuth,
   SourceControlProviderKind,
-} from "@zerux/contracts";
+} from "@zerux/contracts/sourceControl";
 import {
   type HostCredentialSettings,
   hostAccountsFor,

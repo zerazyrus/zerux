@@ -1,12 +1,12 @@
 import type { ElementType } from "react";
-import { GitPullRequestArrowIcon } from "lucide-react";
-import type { SourceControlProviderInfo } from "@zerux/contracts";
-import { sourceControlClients } from "@zerux/client-runtime/source-control-clients";
-import type {
-  ChangeRequestTerminology,
-  SourceControlDefinition,
+import type { SourceControlProviderInfo } from "@zerux/contracts/sourceControl";
+import {
+  sourceControlClients,
+  type ChangeRequestTerminology,
+  type SourceControlDefinition,
 } from "@zerux/client-runtime/source-control-clients";
 import { SourceControlIconArtwork } from "./components/SourceControlIconArtwork";
+import { GitPullRequestArrowIcon } from "lucide-react";
 
 export type { ChangeRequestTerminology } from "@zerux/client-runtime/source-control-clients";
 

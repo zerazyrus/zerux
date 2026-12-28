@@ -1,15 +1,18 @@
 import "~/index.css";
-import {
-  EnvironmentId,
-  NodeId,
-  ThreadId,
-  type OrchestrationV2ThreadFamily,
-  type ServerProvider,
-} from "@zerux/contracts";
+import { EnvironmentId, NodeId, ThreadId } from "@zerux/contracts/baseSchemas";
+import type { OrchestrationV2ThreadFamily } from "@zerux/contracts/orchestrationV2";
+import type { ServerProvider } from "@zerux/contracts/server";
 import * as Cause from "effect/Cause";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
+import { scopeThreadRef } from "@zerux/client-runtime/environment";
+import { render } from "../../../test/render";
+import { isMacPlatform } from "../../lib/utils";
+import { selectThreadRightPanelState, useRightPanelStore } from "../../rightPanelStore";
+import { makeThreadProjectionFixture } from "../../test-fixtures";
+import { ToastProvider } from "../ui/toast";
+import { ThreadRelationshipsPanel } from "./ThreadRelationshipsControl";
 
 import "~/index.css";
 
@@ -105,15 +108,6 @@ vi.mock(import("../../state/use-atom-command"), () => ({
       ? AsyncResult.success(undefined)
       : AsyncResult.failure(Cause.fail(new Error("Connection lost")))) as never,
 }));
-
-import { scopeThreadRef } from "@zerux/client-runtime/environment";
-
-import { render } from "../../../test/render";
-import { isMacPlatform } from "../../lib/utils";
-import { selectThreadRightPanelState, useRightPanelStore } from "../../rightPanelStore";
-import { makeThreadProjectionFixture } from "../../test-fixtures";
-import { ToastProvider } from "../ui/toast";
-import { ThreadRelationshipsPanel } from "./ThreadRelationshipsControl";
 
 const environmentId = EnvironmentId.make("environment");
 const threadId = ThreadId.make("fork");

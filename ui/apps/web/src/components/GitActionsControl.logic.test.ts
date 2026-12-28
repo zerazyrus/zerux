@@ -1,4 +1,4 @@
-import { type VcsStatusResult } from "@zerux/contracts";
+import type { VcsStatusResult } from "@zerux/contracts/git";
 import { resolveAutoFeatureBranchName } from "@zerux/shared/git";
 import { assert, describe, it } from "vite-plus/test";
 import {

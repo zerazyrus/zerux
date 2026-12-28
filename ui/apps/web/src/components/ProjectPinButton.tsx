@@ -1,4 +1,4 @@
-import type { ResolvedKeybindingsConfig } from "@zerux/contracts";
+import type { ResolvedKeybindingsConfig } from "@zerux/contracts/keybindings";
 import { useGT } from "gt-react";
 import { PinIcon, PinOffIcon } from "lucide-react";
 import type { KeyboardEvent } from "react";

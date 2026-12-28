@@ -1,6 +1,5 @@
 import { T, useGT } from "gt-react";
 import { Trash2Icon } from "lucide-react";
-import type { ReactNode } from "react";
 
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
@@ -19,7 +18,6 @@ export function ProviderAccountList({
   accounts,
   disabled,
   canSelect,
-  signOut,
   onSave,
   onSelect,
   onRemove,
@@ -27,8 +25,6 @@ export function ProviderAccountList({
   readonly accounts: readonly ProviderAccountRow[];
   readonly disabled: boolean;
   readonly canSelect: boolean;
-  /** Shown beside the account in use. */
-  readonly signOut: ReactNode;
   readonly onSave: () => void;
   readonly onSelect: (id: string) => void;
   readonly onRemove: (id: string) => void;
@@ -74,9 +70,7 @@ export function ProviderAccountList({
                 <T>Save account</T>
               </Button>
             ) : null}
-            {active ? (
-              signOut
-            ) : id === null ? null : (
+            {active || id === null ? null : (
               <>
                 <Button
                   size="xs"

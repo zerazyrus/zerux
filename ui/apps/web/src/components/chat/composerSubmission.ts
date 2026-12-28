@@ -1,4 +1,4 @@
-import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@zerux/contracts";
+import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@zerux/contracts/chatAttachment";
 import { expandAssistantCitationsForProvider } from "@zerux/shared/assistantCitations";
 import { mSource, getLocale, msg, plural, part } from "gt-react";
 

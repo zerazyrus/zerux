@@ -1,9 +1,6 @@
-import {
-  ProjectId,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  type ServerProvider,
-} from "@zerux/contracts";
+import { ProjectId } from "@zerux/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@zerux/contracts/providerInstance";
+import type { ServerProvider } from "@zerux/contracts/server";
 import { DEFAULT_UNIFIED_SETTINGS, type UnifiedSettings } from "@zerux/contracts/settings";
 import { describe, expect, it } from "vite-plus/test";
 import { createModelSelection } from "@zerux/shared/model";

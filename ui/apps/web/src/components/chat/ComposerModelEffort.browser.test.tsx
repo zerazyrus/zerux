@@ -1,9 +1,6 @@
-import {
-  ProviderDriverKind,
-  ProviderInstanceId,
-  type ProviderOptionSelection,
-  type ServerProviderModel,
-} from "@zerux/contracts";
+import type { ProviderOptionSelection } from "@zerux/contracts/model";
+import { ProviderDriverKind, ProviderInstanceId } from "@zerux/contracts/providerInstance";
+import type { ServerProviderModel } from "@zerux/contracts/server";
 import { createModelCapabilities } from "@zerux/shared/model";
 import { useState } from "react";
 import { createPortal } from "react-dom";

@@ -1,4 +1,5 @@
-import { makeProviderSettingsSchema, SourceControlProviderKind } from "@zerux/contracts";
+import { makeProviderSettingsSchema } from "@zerux/contracts/settings";
+import { SourceControlProviderKind } from "@zerux/contracts/sourceControl";
 import { canonicalRepositoryPath } from "@zerux/shared/git";
 import {
   buildCommitUrl,

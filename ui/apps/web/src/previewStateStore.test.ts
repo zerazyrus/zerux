@@ -1,10 +1,6 @@
 import { scopedThreadKey, scopeThreadRef } from "@zerux/client-runtime/environment";
-import {
-  type EnvironmentId,
-  type PreviewEvent,
-  type PreviewSessionSnapshot,
-  ThreadId,
-} from "@zerux/contracts";
+import { type EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
+import type { PreviewEvent, PreviewSessionSnapshot } from "@zerux/contracts/preview";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 
 import {

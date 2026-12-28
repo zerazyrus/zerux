@@ -1,4 +1,4 @@
-import type { ProviderOptionDescriptor } from "@zerux/contracts";
+import type { ProviderOptionDescriptor } from "@zerux/contracts/model";
 import { DEFAULT_VARIANT_CHOICE_ID } from "@zerux/shared/model";
 import { ZapIcon } from "lucide-react";
 

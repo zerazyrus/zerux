@@ -2,11 +2,9 @@ import {
   managedRuntimeModeDenial,
   providerRuntimeModeLimitMessage,
 } from "@zerux/client-runtime/contract-labels";
-import type {
-  ManagedPolicySummary,
-  ProviderRuntimeModeLimit,
-  RuntimeMode,
-} from "@zerux/contracts";
+import type { ManagedPolicySummary } from "@zerux/contracts/managedPolicy";
+import type { RuntimeMode } from "@zerux/contracts/providerPolicy";
+import type { ProviderRuntimeModeLimit } from "@zerux/contracts/server";
 import { mSource, msg, type Msg } from "gt-react";
 import type { MessageResolver } from "~/i18n/messages";
 import {

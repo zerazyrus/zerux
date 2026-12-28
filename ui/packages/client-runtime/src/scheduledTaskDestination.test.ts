@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId, ThreadId } from "@zerux/contracts";
+import { EnvironmentId, ProjectId, ThreadId } from "@zerux/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import { scheduledTaskDestinationRows } from "./scheduledTaskDestination.ts";

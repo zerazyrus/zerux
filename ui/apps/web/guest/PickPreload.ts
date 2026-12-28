@@ -12,8 +12,7 @@ import type {
   PreviewAnnotationStrokeTarget,
   PreviewAnnotationStyleChange,
   PreviewAnnotationSubmission,
-} from "@zerux/contracts";
-
+} from "@zerux/contracts/ipc";
 import { createAnnotationIdSource } from "./AnnotationIds.ts";
 import { resolveAnnotationSubmission } from "./AnnotationKeyboard.ts";
 import {
@@ -46,6 +45,7 @@ import {
   START_PICK_CHANNEL,
   THUMB_PRESS_CHANNEL,
 } from "./GuestProtocol.ts";
+
 const OVERLAY_ATTRIBUTE = "data-zerux-annotation-ui";
 const INPUT_LAYER_ATTRIBUTE = "data-zerux-annotation-input";
 const Z_INDEX_OVERLAY = 2147483646;

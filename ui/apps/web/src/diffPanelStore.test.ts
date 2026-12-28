@@ -1,4 +1,4 @@
-import { EnvironmentId, RunId, ThreadId, TurnItemId } from "@zerux/contracts";
+import { EnvironmentId, RunId, ThreadId, TurnItemId } from "@zerux/contracts/baseSchemas";
 import * as DateTime from "effect/DateTime";
 import { scopedThreadKey } from "@zerux/client-runtime/environment";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";

@@ -7,10 +7,10 @@ import {
   ApprovalRequestId,
   EnvironmentId,
   ProjectId,
-  PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   RuntimeRequestId,
   ThreadId,
-} from "@zerux/contracts";
+} from "@zerux/contracts/baseSchemas";
+import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@zerux/contracts/chatAttachment";
 import { threadContextRecord } from "@zerux/shared/composerContextReferences";
 import { beforeEach, expect, it, onTestFinished, vi } from "vite-plus/test";
 import {
@@ -22,7 +22,6 @@ import { DraftId, queuedRunEditDraftId, useComposerDraftStore } from "./composer
 import { formatInlineContextReference } from "@zerux/client-runtime/composer-editor/inline-context-references";
 import { threadContextReference } from "./lib/composerContextRecords";
 import {
-  createPendingUserInputAnswerDraft,
   questionAttachmentDraftId,
   changeQuestionAttachmentPreparation,
   clearQuestionAttachmentDraft,
@@ -32,6 +31,7 @@ import {
   usePendingUserInputAnswers,
   usePendingUserInputQuestionIndex,
   useQuestionAttachmentPreparation,
+  createPendingUserInputAnswerDraft,
 } from "./questionAttachments";
 
 const release = vi.hoisted(() => vi.fn());
@@ -185,7 +185,7 @@ it("clears attachment drafts for requests the thread resolved, wherever they wer
     threadId,
   )([
     { id: pending, status: "pending" },
-    { id: resolved, status: "resolved" },
+    { id: resolved, status: "resolved", answers: { first: "Sent" } },
   ]);
 
   expect(store.getComposerDraft(keep)?.prompt).toBe("Answer context");

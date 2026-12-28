@@ -1,8 +1,6 @@
-import {
-  makeProviderSettingsSchema,
-  SettingsSecretValue,
-  SourceControlProviderKind,
-} from "@zerux/contracts";
+import { makeProviderSettingsSchema } from "@zerux/contracts/settings";
+import { SettingsSecretValue } from "@zerux/contracts/settingsSecretValue";
+import { SourceControlProviderKind } from "@zerux/contracts/sourceControl";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import {

@@ -1,7 +1,6 @@
-import { EnvironmentId } from "@zerux/contracts";
+import { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
-
 import {
   type ConnectionRegistration,
   ConnectionCredential,

@@ -5,18 +5,15 @@ import {
   threadChipCopyTarget,
   type ThreadReferenceCopyTarget,
 } from "@zerux/client-runtime/thread-reference";
-import type {
-  ComposerContextClipboardFragment,
-  EnvironmentId,
-  ScopedThreadRef,
-} from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { ComposerContextClipboardFragment } from "@zerux/contracts/composerContextClipboard";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   encodeComposerContextFragment,
 } from "@zerux/shared/composerContextClipboard";
 import { resolvePathLinkTarget } from "@zerux/shared/fileLinks";
 import { mSource, getMessages, msg } from "gt-react";
-
 import { stackedThreadToast, toastManager } from "../components/ui/toast";
 import type { DiffPanelSelection } from "../diffPanelStore";
 import { type ClipboardTarget, writeTextToClipboard } from "../hooks/useCopyToClipboard";

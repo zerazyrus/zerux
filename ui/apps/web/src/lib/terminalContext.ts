@@ -1,4 +1,4 @@
-import type { ThreadId } from "@zerux/contracts";
+import type { ThreadId } from "@zerux/contracts/baseSchemas";
 import { msg } from "gt-react";
 import {
   formatComposerContextReference,

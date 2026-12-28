@@ -23,10 +23,10 @@ export function StandalonePageHeader({
   return (
     <>
       <div className="flex items-baseline justify-between gap-3 text-muted-foreground">
-        <span className="flex items-baseline gap-1.5" role="img" aria-label="Zerux">
-          <ZeruxMark className="h-3 w-auto shrink-0 text-foreground" aria-hidden />
+        <span className="flex items-center gap-2" role="img" aria-label="Zerux">
+          <ZeruxMark className="size-5 shrink-0 text-foreground" aria-hidden />
           {/* oxlint-disable-next-line zerux/no-untranslated-copy -- product wordmark */}
-          <span className="text-lg font-medium tracking-tight">Code</span>
+          <span className="text-lg font-medium tracking-tight">Zerux</span>
         </span>
         {context ? <span className="text-sm">{context}</span> : null}
       </div>

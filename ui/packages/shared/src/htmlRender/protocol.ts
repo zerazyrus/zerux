@@ -10,6 +10,10 @@ export const THEME_FRAGMENT_KEY = "zerux-theme";
 
 export const CONTAIN_SCROLL_FRAGMENT_KEY = "zerux-contain-scroll";
 
+export const INERT_LINKS_FRAGMENT_KEY = "zerux-inert-links";
+
 export const FILE_PREVIEW_SCROLL_METHOD = "zerux/notifications/file-preview-scroll";
 export const FILE_PREVIEW_RESTORE_SCROLL_METHOD = "zerux/file-preview/restore-scroll";
-export const FILE_PREVIEW_SCROLL_RESTORED_METHOD = "zerux/notifications/file-preview-scroll-restored";
+export const FILE_PREVIEW_SCROLL_RESTORED_METHOD =
+  "zerux/notifications/file-preview-scroll-restored";
+export const SELECTION_METHOD = "zerux/notifications/selection";

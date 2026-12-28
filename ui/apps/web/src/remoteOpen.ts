@@ -3,15 +3,15 @@ import {
   type ConnectionRoute,
   type ConnectionTarget,
 } from "@zerux/client-runtime/connection";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import {
   REMOTE_CAPABLE_EDITOR_IDS,
   type EditorId,
-  type EnvironmentId,
   type RemoteOpenTarget,
-} from "@zerux/contracts";
+} from "@zerux/contracts/editor";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { useAtomValue } from "@effect/atom-react";
 
 import { browserClientOs, type BrowserIdentity } from "~/connection/clientMetadata";

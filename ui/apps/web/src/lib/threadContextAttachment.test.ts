@@ -1,4 +1,4 @@
-import { EnvironmentId, ThreadId, TurnItemId } from "@zerux/contracts";
+import { EnvironmentId, ThreadId, TurnItemId } from "@zerux/contracts/baseSchemas";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 

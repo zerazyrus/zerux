@@ -1,14 +1,14 @@
+import { worstHostPressureLevel } from "@zerux/contracts/resourceTelemetry";
 import {
   applyServerProviderCheckStamps,
   applyServerProviderDeltas,
-  applyServerSettingsWirePatch,
   applyUsageLimitSourceCheckStamps,
   expandCompactServerConfig,
   expandProviderModelCapabilities,
-  worstHostPressureLevel,
   type ServerConfig,
   type ServerConfigStreamEvent,
-} from "@zerux/contracts";
+} from "@zerux/contracts/server";
+import { applyServerSettingsWirePatch } from "@zerux/contracts/settings";
 import { mergeWithDefaultKeybindings } from "@zerux/shared/keybindings";
 import * as Equal from "effect/Equal";
 import * as Option from "effect/Option";
@@ -190,16 +190,21 @@ export function expandServerConfigStreamEvent(
             payload: { providers: expandProviderModelCapabilities(providers, profiles) },
           };
     }
-    case "settingsPatched":
-      return currentConfig === undefined
-        ? event
-        : {
-            version: 1,
-            type: "settingsUpdated",
-            payload: {
-              settings: applyServerSettingsWirePatch(currentConfig.settings, event.payload),
-            },
-          };
+    case "settingsPatched": {
+      if (currentConfig === undefined) return event;
+      const { set, reset, ...telemetryStatus } = event.payload;
+      return {
+        version: 1,
+        type: "settingsUpdated",
+        payload: {
+          settings: applyServerSettingsWirePatch(currentConfig.settings, {
+            set,
+            ...(reset === undefined ? {} : { reset }),
+          }),
+          ...telemetryStatus,
+        },
+      };
+    }
     default:
       return event;
   }
@@ -273,11 +278,16 @@ export function applyServerConfigProjection(
     case "settingsUpdated":
       return Option.map(current, (projection) => {
         const settings = reuseUnchanged(projection.config.settings, event.payload.settings);
+        // A host sends its telemetry status with the push when the status changed.
+        const observability = reuseUnchanged(projection.config.observability, {
+          ...projection.config.observability,
+        });
         return {
           config:
-            settings === projection.config.settings
+            settings === projection.config.settings &&
+            observability === projection.config.observability
               ? projection.config
-              : { ...projection.config, settings },
+              : { ...projection.config, settings, observability },
           latestEvent: event,
           source: "live",
         };

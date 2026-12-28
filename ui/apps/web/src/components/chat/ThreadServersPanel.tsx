@@ -1,13 +1,9 @@
 import { useAtomValue } from "@effect/atom-react";
 import { thrownErrorMessage } from "@zerux/client-runtime/errors";
 import { scopeThreadRef } from "@zerux/client-runtime/environment";
-import {
-  AuthPreviewOperateScope,
-  AuthTerminalOperateScope,
-  type DiscoveredLocalServer,
-  type EnvironmentId,
-  type ThreadId,
-} from "@zerux/contracts";
+import { AuthPreviewOperateScope, AuthTerminalOperateScope } from "@zerux/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
+import type { DiscoveredLocalServer } from "@zerux/contracts/preview";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,

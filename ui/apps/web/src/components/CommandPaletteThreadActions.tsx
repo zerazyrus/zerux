@@ -1,4 +1,5 @@
-import type { ContextMenuItem, ScopedThreadRef } from "@zerux/contracts";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
+import type { ContextMenuItem } from "@zerux/contracts/ipc";
 import {
   ArchiveIcon,
   CheckIcon,
@@ -24,7 +25,6 @@ import {
   TimerIcon,
   Trash2Icon,
 } from "lucide-react";
-
 import { useThreadActionMenu } from "../hooks/useThreadActionMenu";
 import {
   ADDON_ICON_CLASS,

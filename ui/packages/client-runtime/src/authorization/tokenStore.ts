@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@zerux/contracts";
+import { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import { RelayManagedEndpoint } from "@zerux/contracts/relay";
 import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";

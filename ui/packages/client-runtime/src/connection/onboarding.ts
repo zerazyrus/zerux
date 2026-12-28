@@ -1,10 +1,8 @@
 import { msg } from "gt-i18n";
 import { detailFromError, translatableDetail } from "../errors/translatable.ts";
-import type {
-  DesktopSshEnvironmentTarget,
-  EnvironmentId,
-  ExecutionEnvironmentDescriptor,
-} from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { ExecutionEnvironmentDescriptor } from "@zerux/contracts/environment";
+import type { DesktopSshEnvironmentTarget } from "@zerux/contracts/ipc";
 import { resolveRemotePairingTarget } from "@zerux/shared/remote";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -15,7 +13,6 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as SubscriptionRef from "effect/SubscriptionRef";
 import * as HttpClient from "effect/http/HttpClient";
-
 import {
   bootstrapRemoteBearerSession,
   exchangeRemoteDpopAccessToken,
@@ -345,9 +342,7 @@ const pairDirectlyConnection = Effect.fn("clientRuntime.connection.onboarding.pa
         );
       }
       if (!supportsDirectPairing(prepared.descriptor)) {
-        return yield* directPairingError(
-          msg("Update Zerux on this environment to pair directly."),
-        );
+        return yield* directPairingError(msg("Update Zerux on this environment to pair directly."));
       }
       return yield* executeConnectedEnvironmentHttpRequest({
         group: "auth",

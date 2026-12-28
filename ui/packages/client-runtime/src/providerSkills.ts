@@ -1,15 +1,15 @@
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { ProjectReadFileResult } from "@zerux/contracts/project";
+import type { ProviderInstanceId } from "@zerux/contracts/providerInstance";
 import {
-  type EnvironmentId,
-  type ProjectReadFileResult,
   isProviderWorkspaceSnapshotCurrent,
   isProviderWorkspaceSnapshotPending,
   PROVIDER_WORKSPACE_SNAPSHOT_TTL_MS,
-  type ProviderInstanceId,
   type ServerProvider,
   type ServerProviderSkill,
   type ServerProviderSlashCommand,
-} from "@zerux/contracts";
-import { Atom } from "effect/reactivity";
+} from "@zerux/contracts/server";
+import * as Atom from "effect/reactivity/Atom";
 
 import { deadlineStore } from "./clock.ts";
 import { maskMarkdownFrontmatter } from "@zerux/shared/markdownFrontmatter";

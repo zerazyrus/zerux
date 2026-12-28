@@ -5,13 +5,13 @@ import {
   type SourceControlAppSignIn,
   type SourceControlDefinition,
 } from "@zerux/source-control-core/shared/definition";
-import {
-  PullRequestUnavailableError,
-  type ServerSettings,
-  type SourceControlAppAccessInput,
-  type SourceControlProviderDiscoveryItem,
-  type SourceControlProviderKind,
-} from "@zerux/contracts";
+import { PullRequestUnavailableError } from "@zerux/contracts/pullRequest";
+import type { ServerSettings } from "@zerux/contracts/settings";
+import type {
+  SourceControlAppAccessInput,
+  SourceControlProviderDiscoveryItem,
+  SourceControlProviderKind,
+} from "@zerux/contracts/sourceControl";
 import { parseGitRemoteRepository } from "@zerux/shared/git";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
@@ -45,7 +45,7 @@ export function pullRequestAuthenticationSettingsProvider(
   if (
     !isPullRequestUnavailable(failure) ||
     failure.reason !== "cli-unauthenticated" ||
-    failure.provider !== "bitbucket"
+    (failure.provider !== "bitbucket" && failure.provider !== "bitbucket-data-center")
   ) {
     return undefined;
   }

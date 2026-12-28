@@ -1,16 +1,15 @@
 import { layerRemoteHttpClient } from "@zerux/client-runtime/rpc";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import { FetchHttpClient, HttpClient, HttpClientError, HttpClientRequest } from "effect/http";
-
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientError from "effect/http/HttpClientError";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import { readDesktopPrimaryBearerToken } from "./desktopAuth";
 import { resolvePrimaryEnvironmentHttpUrl } from "./target";
 
 function isSameOriginBrowserPrimary(): boolean {
-  if (
-    typeof window === "undefined" ||
-    !window.location.origin.startsWith("http")
-  ) {
+  if (typeof window === "undefined" || !window.location.origin.startsWith("http")) {
     return false;
   }
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { ThreadId } from "@zerux/contracts";
+import { ThreadId } from "@zerux/contracts/baseSchemas";
 import * as DateTime from "effect/DateTime";
 
 import {

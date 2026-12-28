@@ -1,9 +1,6 @@
-import type {
-  OrchestrationV2SearchThreadInput,
-  ProviderInstanceId,
-  RunId,
-  ThreadId,
-} from "@zerux/contracts";
+import type { RunId, ThreadId } from "@zerux/contracts/baseSchemas";
+import type { OrchestrationV2SearchThreadInput } from "@zerux/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@zerux/contracts/providerInstance";
 
 export type ThreadFindStart = NonNullable<OrchestrationV2SearchThreadInput["start"]>;
 export type ThreadFindPositionReader = (query: string) => ThreadFindStart | undefined;

@@ -3,14 +3,8 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./shared/definition": {
-      "types": "./src/shared/definition.ts",
-      "import": "./src/shared/definition.ts"
-    },
-    "./shared/threadPullRequests": {
-      "types": "./src/shared/threadPullRequests.ts",
-      "import": "./src/shared/threadPullRequests.ts"
-    }
+    "./shared/definition": "./src/shared/definition.ts",
+    "./shared/threadPullRequests": "./src/shared/threadPullRequests.ts"
   },
   "scripts": {
     "test": "vp test run"

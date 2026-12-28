@@ -3,13 +3,10 @@ import {
   scopedThreadKey,
   scopeProjectRef,
 } from "@zerux/client-runtime/environment";
-import {
-  type EnvironmentId,
-  INCOGNITO_BROWSER_PROFILE_ID,
-  type PreviewSessionSnapshot,
-  type ScopedProjectRef,
-  type ScopedThreadRef,
-} from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import { INCOGNITO_BROWSER_PROFILE_ID } from "@zerux/contracts/browserProfile";
+import type { ScopedProjectRef, ScopedThreadRef } from "@zerux/contracts/environment";
+import type { PreviewSessionSnapshot } from "@zerux/contracts/preview";
 import { create } from "zustand";
 import { useShallow } from "zustand/react/shallow";
 

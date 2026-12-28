@@ -1,4 +1,4 @@
-import type { DesktopPreviewRecordingInput } from "@zerux/contracts";
+import type { DesktopPreviewRecordingInput } from "@zerux/contracts/ipc";
 
 import { readPreviewAnnotationTheme } from "./annotationTheme";
 

@@ -1,5 +1,4 @@
 import { useNavigate, useRouter, type AnyRouter } from "@tanstack/react-router";
-
 import { withoutAssistantCitationHash } from "../../lib/assistantCitationNavigation";
 import { resolveThreadRouteTarget, type ThreadRouteTarget } from "../../threadRoutes";
 

@@ -1,4 +1,5 @@
-import type { DesktopAccountDevice, EnvironmentId } from "@zerux/contracts";
+import type { DesktopAccountDevice } from "@zerux/contracts/ipc";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import { thrownErrorMessage } from "@zerux/client-runtime/errors";
 import {
   atomCommandFailureMessage,
@@ -7,7 +8,6 @@ import {
 import * as Schema from "effect/Schema";
 import { getMessages } from "gt-react";
 import { useSyncExternalStore } from "react";
-
 import { environmentCatalog } from "~/connection/catalog";
 import { connectPairing } from "~/connection/onboarding";
 import {

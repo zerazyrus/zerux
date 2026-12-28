@@ -1,10 +1,6 @@
-import {
-  AuthSettingsWriteScope,
-  type EnvironmentId,
-  type McpStartupFailure,
-  type ProviderThreadId,
-  type ThreadId,
-} from "@zerux/contracts";
+import { AuthSettingsWriteScope } from "@zerux/contracts/auth";
+import type { EnvironmentId, ProviderThreadId, ThreadId } from "@zerux/contracts/baseSchemas";
+import type { McpStartupFailure } from "@zerux/contracts/server";
 import { useAtomValue } from "@effect/atom-react";
 import { writeAgentMcpServerOff } from "@zerux/client-runtime/state/server";
 import { isAgentMcpServerOff, isZeruxMcpServer } from "@zerux/shared/agentTools";
@@ -50,7 +46,8 @@ export function McpSignInAction({
   const dismissedServers = settings?.dismissedMcpSignIns;
   // A server Zerux gives agents is switched in Settings → Tools; the agent's own one is turned off.
   // Codex config overrides split keys on every dot, so a dotted name cannot be turned off there.
-  const ownServer = settings != null && !isZeruxMcpServer(settings, server) && !server.includes(".");
+  const ownServer =
+    settings != null && !isZeruxMcpServer(settings, server) && !server.includes(".");
   const turnedOff = settings != null && isAgentMcpServerOff(settings, server);
   const updateSettings = useAtomCommand(serverEnvironment.updateSettings);
   if (!allowed) return null;

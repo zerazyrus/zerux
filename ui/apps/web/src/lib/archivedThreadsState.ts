@@ -10,8 +10,9 @@ import {
   createArchivedThreadSnapshotsAtomFamily,
   makeArchivedThreadsEnvironmentKey,
 } from "@zerux/client-runtime/state/threads";
-import type { EnvironmentId, ScopedProjectRef, ScopedThreadRef } from "@zerux/contracts";
-import { AsyncResult } from "effect/reactivity";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { ScopedProjectRef, ScopedThreadRef } from "@zerux/contracts/environment";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 
 import { orchestrationEnvironment } from "../state/orchestration";
 import { serverEnvironment } from "../state/server";

@@ -1,8 +1,5 @@
-import {
-  AuthTerminalOperateScope,
-  AuthTerminalReadScope,
-  type ScopedThreadRef,
-} from "@zerux/contracts";
+import { AuthTerminalOperateScope, AuthTerminalReadScope } from "@zerux/contracts/auth";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
 import { scopeProjectRef } from "@zerux/client-runtime/environment";
 import { isAtomCommandInterrupted } from "@zerux/client-runtime/state/runtime";
 import { projectScriptCwd, projectScriptRuntimeEnv } from "@zerux/shared/projectScripts";

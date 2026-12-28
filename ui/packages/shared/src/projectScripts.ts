@@ -1,4 +1,6 @@
-import type { ProjectId, ProjectScript, ServerSettings } from "@zerux/contracts";
+import type { ProjectId } from "@zerux/contracts/baseSchemas";
+import type { ProjectScript } from "@zerux/contracts/project";
+import type { ServerSettings } from "@zerux/contracts/settings";
 
 type ProjectScriptSettings = Pick<
   ServerSettings,

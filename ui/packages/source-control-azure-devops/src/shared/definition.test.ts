@@ -1,11 +1,10 @@
-import { SourceControlProviderKind } from "@zerux/contracts";
-import type { ChangeRequestProjectIdentity } from "@zerux/source-control-core/shared/definition";
+import { SourceControlProviderKind } from "@zerux/contracts/sourceControl";
 import {
+  type ChangeRequestProjectIdentity,
   makeSourceControlDefinitionRegistry,
   recognizeRemoteWith,
 } from "@zerux/source-control-core/shared/definition";
 import { describe, expect, it } from "vite-plus/test";
-
 import { definition } from "./definition.ts";
 
 const parse = (url: string) => definition.parseChangeRequestUrl(new URL(url));
@@ -18,13 +17,13 @@ describe("Azure DevOps change request URLs", () => {
       number: 17,
       repositoryUrl: "https://dev.azure.com/acme/platform/_git/zerux",
     });
-    expect(
-      parse("https://acme.visualstudio.com/platform/_git/zerux/pullrequest/17"),
-    ).toMatchObject({
-      host: "acme.visualstudio.com",
-      repository: "platform/_git/zerux",
-      number: 17,
-    });
+    expect(parse("https://acme.visualstudio.com/platform/_git/zerux/pullrequest/17")).toMatchObject(
+      {
+        host: "acme.visualstudio.com",
+        repository: "platform/_git/zerux",
+        number: 17,
+      },
+    );
   });
 
   it.each([

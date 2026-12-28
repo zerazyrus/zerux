@@ -1,6 +1,7 @@
 /// <reference types="vite-plus/client" />
 
-import type { DesktopBridge, ThreadId } from "@zerux/contracts";
+import type { ThreadId } from "@zerux/contracts/baseSchemas";
+import type { DesktopBridge } from "@zerux/contracts/ipc";
 
 interface ImportMetaEnv {
   readonly VITE_HTTP_URL: string;

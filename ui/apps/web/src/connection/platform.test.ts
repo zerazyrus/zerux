@@ -1,18 +1,15 @@
+import { AuthStandardClientScopes } from "@zerux/contracts/auth";
+import { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import {
-  AuthStandardClientScopes,
-  EnvironmentId,
   type DesktopBridge,
   type DesktopSshEnvironmentBootstrap,
   type DesktopSshEnvironmentTarget,
-} from "@zerux/contracts";
+} from "@zerux/contracts/ipc";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import { afterEach, vi } from "vite-plus/test";
-import {
-  ConnectionBlockedError,
-  ConnectionTransientError,
-} from "@zerux/client-runtime/connection";
+import { ConnectionBlockedError, ConnectionTransientError } from "@zerux/client-runtime/connection";
 
 import {
   canRetainCachedPlatformRegistrationAfterRefreshFailure,

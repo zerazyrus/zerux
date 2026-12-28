@@ -1,4 +1,4 @@
-import type { ProviderDriverKind } from "@zerux/contracts";
+import type { ProviderDriverKind } from "@zerux/contracts/providerInstance";
 import { resolveModelShortName } from "@zerux/client-runtime/provider-clients";
 
 export type ModelEsque = {
@@ -10,6 +10,7 @@ export type ModelEsque = {
   isDefault?: boolean | undefined;
   badge?: "new" | undefined;
   isLegacy?: boolean | undefined;
+  notice?: string | undefined;
   isUnavailable?: boolean | undefined;
 };
 

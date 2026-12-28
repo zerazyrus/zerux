@@ -3,10 +3,8 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./shared/definition": {
-      "types": "./src/shared/definition.ts",
-      "import": "./src/shared/definition.ts"
-    }
+    "./shared/definition": "./src/shared/definition.ts",
+    "./shared/icon": "./src/shared/icon.ts"
   },
   "scripts": {
     "test": "vp test run"

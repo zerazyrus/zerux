@@ -1,7 +1,6 @@
 import { deadlineAfter } from "@zerux/client-runtime/clock";
-import type { EnvironmentId } from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import { useState } from "react";
-
 import { useDeadlinePassed } from "./useDeadline";
 
 /**

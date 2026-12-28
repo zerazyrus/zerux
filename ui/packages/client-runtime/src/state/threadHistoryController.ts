@@ -1,4 +1,4 @@
-import type { EnvironmentId, RunId, ThreadId } from "@zerux/contracts";
+import type { EnvironmentId, RunId, ThreadId } from "@zerux/contracts/baseSchemas";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

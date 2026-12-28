@@ -3,7 +3,7 @@ import {
   unpinThreadRepository,
   type PinnedThreadRepository,
 } from "@zerux/client-runtime/state/thread-repositories";
-import type { ScopedThreadRef } from "@zerux/contracts";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
 import { create } from "zustand";
 
 const NO_PINS: ReadonlyArray<PinnedThreadRepository> = Object.freeze([]);

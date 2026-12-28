@@ -1,13 +1,11 @@
-import {
-  AuthOrchestrationOperateScope,
-  EnvironmentId,
-  ThreadId,
-  type ContextMenuItem,
-} from "@zerux/contracts";
-import { AsyncResult } from "effect/reactivity";
+import { AuthOrchestrationOperateScope } from "@zerux/contracts/auth";
+import { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
+import type { ContextMenuItem } from "@zerux/contracts/ipc";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
-
 import type { ThreadActionMenuId } from "../components/threadActionMenu.logic";
+import { registerSettleAndAdvance, registerSnoozeAndAdvance } from "../settleAndAdvance";
+import { useThreadActionMenu } from "./useThreadActionMenu";
 
 function deferred<T>() {
   let resolve!: (value: T) => void;
@@ -164,9 +162,6 @@ vi.mock("./useThreadActions", () => ({
       ]),
     ),
 }));
-
-import { registerSettleAndAdvance, registerSnoozeAndAdvance } from "../settleAndAdvance";
-import { useThreadActionMenu } from "./useThreadActionMenu";
 
 const target = {
   environmentId: EnvironmentId.make("secondary"),

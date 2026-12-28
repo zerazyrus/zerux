@@ -1,4 +1,4 @@
-import type { ProviderDriverKind } from "@zerux/contracts";
+import type { ProviderDriverKind } from "@zerux/contracts/providerInstance";
 
 import type { ModelEsque } from "./providerIconUtils";
 

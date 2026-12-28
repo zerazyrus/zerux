@@ -1,5 +1,4 @@
 import { type CSSProperties, memo } from "react";
-
 import {
   normalizeProviderAccentColor,
   providerAccentForegroundColor,
@@ -7,19 +6,17 @@ import {
   providerInstanceInitials,
   providerInstanceTabMetrics,
 } from "@zerux/client-runtime/state/provider-instance-display";
-
-import { ProviderDriverKind } from "@zerux/contracts";
+import { ProviderDriverKind } from "@zerux/contracts/providerInstance";
 import {
   AnthropicIcon,
   AntigravityIcon,
   ClaudeAI,
   Icon,
   OllamaIcon,
-  OmpIcon,
   OpenAI,
   OpenRouterIcon,
+  OmpIcon,
 } from "../Icons";
-
 import { cn } from "~/lib/utils";
 import { providerClients } from "../settings/providerDriverMeta";
 import { ProviderPackageIcon } from "./ProviderPackageIcon";

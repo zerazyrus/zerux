@@ -1,4 +1,5 @@
-import type { OrchestrationV2RunStatus, RunId } from "@zerux/contracts";
+import type { RunId } from "@zerux/contracts/baseSchemas";
+import type { OrchestrationV2RunStatus } from "@zerux/contracts/orchestrationV2";
 import {
   backgroundWorkHoldsCompletion,
   monitorHoldsWakeCompletion,

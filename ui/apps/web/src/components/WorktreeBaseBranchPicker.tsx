@@ -1,9 +1,8 @@
-import { trimAsciiWhitespace, type EnvironmentId } from "@zerux/contracts";
-import type { AsyncResult } from "effect/reactivity";
+import { trimAsciiWhitespace, type EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useGT, useMessages, plural, part } from "gt-react";
 import { ChevronDownIcon, GitBranchIcon } from "lucide-react";
 import { useEffect, useEffectEvent, useState } from "react";
-
 import { usePaginatedBranches } from "../state/queries";
 import { useEnvironmentQuery, useEnvironmentQuerySelector } from "../state/query";
 import { useAtomCommand } from "../state/use-atom-command";

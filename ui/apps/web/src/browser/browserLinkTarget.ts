@@ -1,13 +1,11 @@
-import {
-  AuthPreviewOperateScope,
-  type BrowserLinkTarget,
-  type ScopedThreadRef,
-} from "@zerux/contracts";
+import { AuthPreviewOperateScope } from "@zerux/contracts/auth";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
+import type { BrowserLinkTarget } from "@zerux/contracts/settings";
 
 import { ensureClientSettingsHydrated, getClientSettings } from "~/hooks/useSettings";
 import { readEnvironmentScope } from "~/state/session";
 import { isPreviewAvailableFor } from "./previewRuntime";
-import { isWebUrl } from "./webUrl";
+import { isWebUrl } from "@zerux/shared/url";
 
 export { isWebUrl };
 

@@ -1,12 +1,8 @@
 import { managedCapabilityDenial } from "@zerux/client-runtime/contract-labels";
 import { runAtomCommand, squashAtomCommandFailure } from "@zerux/client-runtime/state/runtime";
-import {
-  AuthFilesystemReadScope,
-  AuthTerminalOperateScope,
-  type EnvironmentId,
-  type ProjectId,
-  type WorktreeLayoutCommand,
-} from "@zerux/contracts";
+import { AuthFilesystemReadScope, AuthTerminalOperateScope } from "@zerux/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@zerux/contracts/baseSchemas";
+import type { WorktreeLayoutCommand } from "@zerux/contracts/workspaceFolders";
 import { getMessages, msg } from "gt-react";
 
 import { appAtomRegistry } from "./rpc/atomRegistry";

@@ -1,15 +1,14 @@
 import { act, render } from "../../../test/render";
+import { EnvironmentId, ProjectId } from "@zerux/contracts/baseSchemas";
+import type { ResolvedKeybindingsConfig } from "@zerux/contracts/keybindings";
+import type { ProjectScript } from "@zerux/contracts/project";
 import {
   DEFAULT_SERVER_SETTINGS,
-  EnvironmentId,
-  ProjectId,
-  type ProjectScript,
-  type ResolvedKeybindingsConfig,
   type ServerSettings,
   type ServerSettingsPatch,
-} from "@zerux/contracts";
+} from "@zerux/contracts/settings";
 import { applyServerSettingsPatch } from "@zerux/shared/serverSettings";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import type { NewProjectScriptInput } from "../projectScriptEditor";

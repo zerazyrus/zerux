@@ -1,13 +1,12 @@
-import {
-  type AuthClientPresentationMetadata,
-  type DesktopSshEnvironmentBootstrap,
-  type DesktopSshEnvironmentTarget,
-  EnvironmentId,
-} from "@zerux/contracts";
+import type { AuthClientPresentationMetadata } from "@zerux/contracts/auth";
+import { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type {
+  DesktopSshEnvironmentBootstrap,
+  DesktopSshEnvironmentTarget,
+} from "@zerux/contracts/ipc";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import type * as Option from "effect/Option";
-
 import type { ConnectionAttemptError } from "../connection/model.ts";
 
 export interface PreparedSshEnvironment {

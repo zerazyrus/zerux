@@ -1,4 +1,4 @@
-import { ClientSettingsSchema } from "@zerux/contracts";
+import { ClientSettingsSchema } from "@zerux/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

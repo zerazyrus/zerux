@@ -1,4 +1,5 @@
-import type { EnvironmentId, OrchestrationV2Run, RunId } from "@zerux/contracts";
+import type { EnvironmentId, RunId } from "@zerux/contracts/baseSchemas";
+import type { OrchestrationV2Run } from "@zerux/contracts/orchestrationV2";
 import { useSyncExternalStore } from "react";
 
 import type { Thread } from "../../types";

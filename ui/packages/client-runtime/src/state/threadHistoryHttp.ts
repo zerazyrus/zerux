@@ -1,4 +1,4 @@
-import type { ThreadId } from "@zerux/contracts";
+import type { ThreadId } from "@zerux/contracts/baseSchemas";
 import { restoreHistoryPageBodies } from "@zerux/shared/orchestrationV2DedupedBodies";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

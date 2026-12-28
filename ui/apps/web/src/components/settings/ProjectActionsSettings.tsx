@@ -2,8 +2,9 @@ import { thrownErrorMessage } from "@zerux/client-runtime/errors";
 
 import { useScopedSettingsWriteAllowed } from "./useScopedSettings";
 import { scopedSettingsTargetMember } from "./scopedSettings";
-import { AuthSettingsWriteScope } from "@zerux/contracts";
-import { EnvironmentId, type ZeruxProjectFileScript } from "@zerux/contracts";
+import { AuthSettingsWriteScope } from "@zerux/contracts/auth";
+import { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { ZeruxProjectFileScript } from "@zerux/contracts/zeruxProjectFile";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,

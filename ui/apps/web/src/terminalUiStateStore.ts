@@ -1,5 +1,5 @@
 import { parseScopedThreadKey, scopedThreadKey } from "@zerux/client-runtime/environment";
-import { type ScopedThreadRef } from "@zerux/contracts";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { resolveStorage } from "./lib/storage";

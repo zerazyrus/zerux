@@ -1,10 +1,6 @@
-import {
-  type EnvironmentId,
-  type EnvironmentMachineKind,
-  type VcsRef,
-  type ProjectId,
-  type WorktreeSubmodules,
-} from "@zerux/contracts";
+import type { EnvironmentId, ProjectId } from "@zerux/contracts/baseSchemas";
+import type { EnvironmentMachineKind, WorktreeSubmodules } from "@zerux/contracts/environment";
+import type { VcsRef } from "@zerux/contracts/git";
 import { gitCommandErrorDetail, thrownErrorMessage } from "@zerux/client-runtime/errors";
 import type { ThreadStructureRuntime } from "@zerux/client-runtime/state/shell";
 import * as Schema from "effect/Schema";
@@ -249,7 +245,7 @@ export interface BranchHold {
   readonly environmentId: EnvironmentId;
   /**
    * Each checkout the thread can show before it catches up, with the branch its status reported
-   * before the switch. A move from a worktree to the project root lists both.
+   * before the switch. A draft's move from a worktree to the project root lists both.
    */
   readonly checkouts: ReadonlyArray<{ readonly cwd: string; readonly replaces: string | null }>;
 }

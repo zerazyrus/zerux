@@ -1,5 +1,6 @@
 import { serviceTierSpeed } from "@zerux/client-runtime/model-traits";
-import type { ProviderDriverKind, ProviderOptionDescriptor } from "@zerux/contracts";
+import type { ProviderOptionDescriptor } from "@zerux/contracts/model";
+import type { ProviderDriverKind } from "@zerux/contracts/providerInstance";
 import { getProviderOptionCurrentValue } from "@zerux/shared/model";
 import { mSource, msg, T } from "gt-react";
 import { ZapIcon } from "lucide-react";

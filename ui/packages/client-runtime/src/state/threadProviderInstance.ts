@@ -1,8 +1,6 @@
-import {
-  resolveOfficialAcpRegistryIconUrl,
-  type EnvironmentId,
-  type ProviderDriverKind,
-} from "@zerux/contracts";
+import { resolveOfficialAcpRegistryIconUrl } from "@zerux/contracts/acpRegistry";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { ProviderDriverKind } from "@zerux/contracts/providerInstance";
 
 import type { EnvironmentThreadShell } from "./models.ts";
 import {

@@ -1,9 +1,6 @@
-import {
-  isSecretReference,
-  type EnvironmentId,
-  type SecretReference,
-  type SettingsSecretValue,
-} from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { SecretReference } from "@zerux/contracts/secretReference";
+import { isSecretReference, type SettingsSecretValue } from "@zerux/contracts/settingsSecretValue";
 import { T, useGT, Var } from "gt-react";
 import { ExternalLinkIcon } from "lucide-react";
 import { useState } from "react";
@@ -128,6 +125,7 @@ export function SourceControlTokenSettings({
               <T>Host</T>
             </Label>
             <Input
+              dir="ltr"
               id={`${definition.kind}-token-host-${environmentId}`}
               autoComplete="off"
               size="sm"

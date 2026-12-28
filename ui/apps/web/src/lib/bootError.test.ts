@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vite-plus/test";
-
 import { type BootErrorEnvironment, buildErrorReport } from "./bootError";
 
 const environment: BootErrorEnvironment = {

@@ -1,4 +1,4 @@
-import type { ServerProvider } from "@zerux/contracts";
+import type { ServerProvider } from "@zerux/contracts/server";
 import { describe, expect, it } from "vite-plus/test";
 
 import { reuseProvidersIgnoringCheckedAt } from "./serverProviders.logic";

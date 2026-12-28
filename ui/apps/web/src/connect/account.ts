@@ -1,4 +1,8 @@
-import type { DesktopAccountDevice, DesktopAccountState, DesktopBridge } from "@zerux/contracts";
+import type {
+  DesktopAccountDevice,
+  DesktopAccountState,
+  DesktopBridge,
+} from "@zerux/contracts/ipc";
 import { useSyncExternalStore } from "react";
 
 export type AccountBridge = NonNullable<DesktopBridge["account"]>;

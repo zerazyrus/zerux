@@ -1,4 +1,4 @@
-import type { ScopedProjectRef } from "@zerux/contracts";
+import type { ScopedProjectRef } from "@zerux/contracts/environment";
 import { resolveProjectSettings } from "@zerux/shared/projectSettings";
 import { resolveNewThreadModelSelection } from "@zerux/shared/usageLimits";
 

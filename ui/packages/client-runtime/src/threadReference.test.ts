@@ -1,11 +1,10 @@
-import { EnvironmentId, ThreadId } from "@zerux/contracts";
+import { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
 import {
   decodeComposerContextFragment,
   encodeComposerContextFragment,
 } from "@zerux/shared/composerContextClipboard";
 import { threadLinkContextReferences } from "@zerux/shared/composerContextReferences";
 import { describe, expect, it } from "vite-plus/test";
-
 import { threadChipCopyTarget } from "./threadReference.ts";
 
 const thread = {

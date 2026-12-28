@@ -1,6 +1,6 @@
 import { useMessages } from "gt-react";
 import { useLayoutEffect } from "react";
-import type { RunId } from "@zerux/contracts";
+import type { RunId } from "@zerux/contracts/baseSchemas";
 import type { ToolCallVisibility } from "@zerux/contracts/settings";
 import type { TimelineEntry } from "../../session-logic";
 import {

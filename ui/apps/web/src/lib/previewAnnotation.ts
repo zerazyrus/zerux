@@ -1,4 +1,4 @@
-import type { PreviewAnnotationPayload } from "@zerux/contracts";
+import type { PreviewAnnotationPayload } from "@zerux/contracts/ipc";
 
 import { dataUrlToFile } from "./imageCompression";
 

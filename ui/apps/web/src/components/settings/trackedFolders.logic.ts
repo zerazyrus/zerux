@@ -1,4 +1,4 @@
-import type { ProjectTrackedFolder } from "@zerux/contracts";
+import type { ProjectTrackedFolder } from "@zerux/contracts/project";
 import {
   hasTrailingPathSeparator,
   resolveProjectPathForDispatch,

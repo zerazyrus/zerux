@@ -5,15 +5,9 @@ import type {
   StartThreadTurnInput,
 } from "../operations/index.ts";
 import type { AtomCommandResult } from "./runtime.ts";
-import type {
-  EnvironmentId,
-  MessageId,
-  ModelSelection,
-  ProviderInteractionMode,
-  RunId,
-  RuntimeMode,
-  ThreadId,
-} from "@zerux/contracts";
+import type { EnvironmentId, MessageId, RunId, ThreadId } from "@zerux/contracts/baseSchemas";
+import type { ModelSelection } from "@zerux/contracts/modelSelection";
+import type { ProviderInteractionMode, RuntimeMode } from "@zerux/contracts/providerPolicy";
 
 type Command<Input, E> = (request: {
   readonly environmentId: EnvironmentId;

@@ -1,6 +1,6 @@
 import "~/index.css";
 
-import { EnvironmentId, MessageId, ThreadId } from "@zerux/contracts";
+import { EnvironmentId, MessageId, ThreadId } from "@zerux/contracts/baseSchemas";
 import { serializeAssistantCitation } from "@zerux/shared/assistantCitations";
 import { expect, it } from "vite-plus/test";
 

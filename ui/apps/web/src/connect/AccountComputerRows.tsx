@@ -1,13 +1,8 @@
-import type { DesktopAccountDevice } from "@zerux/contracts";
-import { resolveEnvironmentMachineKind } from "@zerux/contracts";
+import type { DesktopAccountDevice } from "@zerux/contracts/ipc";
+import { resolveEnvironmentMachineKind } from "@zerux/contracts/server";
 import { useGT } from "gt-react";
 import type { ReactNode } from "react";
-
-import {
-  ConnectionStatusDot,
-  connectionPhaseDotClassName,
-  connectionPhasePingClassName,
-} from "~/components/ConnectionStatusDot";
+import { ConnectionStatusDot, connectionPhaseDotClassName } from "~/components/ConnectionStatusDot";
 import { EnvironmentMachineIcon } from "~/components/EnvironmentMachineIcon";
 import { ITEM_ROW_CLASSNAME, ITEM_ROW_INNER_CLASSNAME } from "~/components/settings/itemRows";
 import { Button } from "~/components/ui/button";
@@ -83,7 +78,6 @@ function ComputerRow({
           <div className="flex items-center gap-2">
             <ConnectionStatusDot
               dotClassName={connectionPhaseDotClassName(phase)}
-              pingClassName={connectionPhasePingClassName(phase)}
               tooltipText={status}
             />
             <EnvironmentMachineIcon

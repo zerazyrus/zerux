@@ -4,7 +4,13 @@ import { rewindFileRestore } from "@zerux/client-runtime/state/thread-repositori
 import { rewindToMessage } from "./chat/chatViewSend";
 import * as session from "../state/session";
 import {
+  attachmentContextRecord,
   environmentContextReference,
+  previewAnnotationContextRecord,
+  previewAnnotationContextReference,
+  previewAnnotationFromRecord,
+  responseContextRecord,
+  responseContextReference,
   reviewCommentContextRecord,
   terminalContextRecord,
   threadContextReference,
@@ -19,41 +25,8 @@ import {
   hasThreadStartCheckpoint,
   snapshotComposerSend,
   resolveProactiveSubagentsOfferRevision,
-} from "./ChatView.logic";
-import {
-  deriveProactiveSubagentsKey,
-  reconcileProjectedSubagent,
-} from "./chat/threadSubagentsPanel.logic";
-import { NodeId, TurnItemId } from "@zerux/contracts";
-import * as DateTime from "effect/DateTime";
-import { resolveThreadErrorBanner } from "./ChatView.logic";
-import { ProviderDriverKind, type ServerProvider } from "@zerux/contracts";
-import { deriveProviderInstanceEntries } from "../providerInstances";
-import { ensureInlineContextReferences } from "@zerux/client-runtime/composer-editor/inline-context-references";
-import {
-  CheckpointId,
-  CheckpointScopeId,
-  ContextHandoffId,
-  CommandId,
-  EnvironmentId,
-  MessageId,
-  ProjectId,
-  ProviderInstanceId,
-  ProviderSessionId,
-  ProviderThreadId,
-  ThreadId,
-  RunId,
-} from "@zerux/contracts";
-import * as Option from "effect/Option";
-import { afterEach, describe, expect, it, vi } from "vite-plus/test";
-import { AsyncResult, Atom } from "effect/reactivity";
-import { appAtomRegistry } from "../rpc/atomRegistry";
-import { environmentThreadDetails } from "../state/threads";
-
-import type { Thread } from "../types";
-import { useComposerDraftStore } from "../composerDraftStore";
-import { makeThreadFixture, makeThreadProjectionFixture } from "../test-fixtures";
-import {
+  resolveProactiveTurnDiffRevision,
+  resolveThreadErrorBanner,
   getAntigravitySendBlockReason,
   resolveComposerProviderSelection,
   peekRememberedThreadTimeline,
@@ -65,6 +38,44 @@ import {
   hasServerAcknowledgedLocalDispatch,
   waitForRevertedMessage,
 } from "./ChatView.logic";
+import {
+  deriveProactiveSubagentsKey,
+  reconcileProjectedSubagent,
+} from "./chat/threadSubagentsPanel.logic";
+import {
+  NodeId,
+  TurnItemId,
+  CheckpointId,
+  CheckpointScopeId,
+  ContextHandoffId,
+  CommandId,
+  EnvironmentId,
+  MessageId,
+  ProjectId,
+  ProviderSessionId,
+  ProviderThreadId,
+  ThreadId,
+  RunId,
+} from "@zerux/contracts/baseSchemas";
+import { ChatAttachmentId } from "@zerux/contracts/chatAttachment";
+import { ComposerContextId } from "@zerux/contracts/composerContext";
+import { ProviderDriverKind, ProviderInstanceId } from "@zerux/contracts/providerInstance";
+import type { ServerProvider } from "@zerux/contracts/server";
+import * as DateTime from "effect/DateTime";
+import { deriveProviderInstanceEntries } from "../providerInstances";
+import {
+  ensureInlineContextReferences,
+  formatInlineContextReference,
+} from "@zerux/client-runtime/composer-editor/inline-context-references";
+import * as Option from "effect/Option";
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
+import { appAtomRegistry } from "../rpc/atomRegistry";
+import { environmentThreadDetails } from "../state/threads";
+import type { Thread } from "../types";
+import { useComposerDraftStore } from "../composerDraftStore";
+import { makeThreadFixture, makeThreadProjectionFixture } from "../test-fixtures";
 
 const environmentId = EnvironmentId.make("environment-local");
 const projectId = ProjectId.make("project-1");
@@ -453,7 +464,7 @@ describe("waitForRevertedMessage", () => {
 
   afterEach(() => vi.restoreAllMocks());
 
-  it("restores the rewound message's mentions, terminal excerpts and review comments beside the existing draft", async () => {
+  it("restores the rewound message's context and reply beside the existing draft", async () => {
     const { state, projection } = projectionAtom();
     vi.spyOn(session, "readPreparedConnection").mockReturnValue({
       httpBaseUrl: "http://localhost",
@@ -488,6 +499,44 @@ describe("waitForRevertedMessage", () => {
       text: "Verify the release date.",
       diff: "+New release note",
     });
+    const annotation = previewAnnotationContextRecord(
+      previewAnnotationFromRecord({
+        version: 1,
+        kind: "preview-annotation",
+        contextId: ComposerContextId.make("preview-annotation_button"),
+        label: "Button",
+        annotationId: "button",
+        pageUrl: "http://localhost:3000/",
+        pageTitle: "Home",
+        comment: "Make this button blue",
+        targetSummary: "",
+        styleChanges: [],
+      }),
+      { screenshotContextId: "button" },
+    );
+    const screenshot = {
+      type: "image" as const,
+      id: ChatAttachmentId.make("screenshot"),
+      name: "preview-annotation-button.png",
+      mimeType: "image/png",
+      sizeBytes: 3,
+    };
+    const reply = responseContextRecord({
+      citation: {
+        version: 1,
+        environmentId: threadRef.environmentId,
+        threadId: threadRef.threadId,
+        messageId: MessageId.make("sent-reply"),
+        text: "Earlier response",
+        start: 0,
+        end: 16,
+        prefix: "",
+        suffix: "",
+      },
+      itemId: TurnItemId.make("item:sent-reply"),
+      subagents: [],
+    });
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(new Uint8Array([1, 2, 3])));
     useComposerDraftStore.getState().addThreadContexts(threadRef, [drafted]);
     const draftPrompt = useComposerDraftStore.getState().getComposerDraft(threadRef)!.prompt;
     const sentPrompt = ensureInlineContextReferences("Review", [
@@ -495,6 +544,7 @@ describe("waitForRevertedMessage", () => {
       environmentContextReference(machine),
       { kind: "terminal", contextId: excerpt.contextId, label: excerpt.label },
       { kind: "review-comment", contextId: review.contextId, label: review.label },
+      previewAnnotationContextReference(previewAnnotationFromRecord(annotation)),
     ]).trim();
 
     const result = await rewindToMessage({
@@ -505,8 +555,24 @@ describe("waitForRevertedMessage", () => {
         streaming: false,
         createdAt: "2026-03-29T00:00:10.000Z",
         updatedAt: "2026-03-29T00:00:10.000Z",
-        text: sentPrompt,
-        context: { version: 1, records: [mentioned, machine, excerpt, review] },
+        text: `${formatInlineContextReference(responseContextReference(reply))} ${sentPrompt}`,
+        attachments: [screenshot],
+        context: {
+          version: 1,
+          records: [
+            mentioned,
+            machine,
+            excerpt,
+            review,
+            annotation,
+            attachmentContextRecord({
+              attachment: screenshot,
+              attachmentId: screenshot.id,
+              contextId: annotation.screenshotContextId!,
+            }),
+            reply,
+          ],
+        },
       },
       environmentId: threadRef.environmentId,
       routeThreadRef: threadRef,
@@ -516,9 +582,8 @@ describe("waitForRevertedMessage", () => {
       checkpoint: undefined,
       draftTarget: threadRef,
       composerHasPendingAttachments: false,
-      createAssetUrl: async () => {
-        throw new Error("No attachment expected");
-      },
+      createAssetUrl: async () =>
+        AsyncResult.success({ relativeUrl: "/api/assets/screenshot", expiresAt: 0 }),
       revertThreadCheckpoint: async () => {
         appAtomRegistry.set(state, {
           data: Option.some({
@@ -544,6 +609,10 @@ describe("waitForRevertedMessage", () => {
       environmentContexts: [machine],
       terminalContexts: [{ id: "excerpt", terminalId: "default", text: excerpt.text }],
       reviewComments: [{ id: "review", filePath: "notes.txt", text: review.text }],
+      previewAnnotations: [{ id: "button", comment: "Make this button blue" }],
+      // The annotation finds its screenshot by this shared id.
+      images: [{ id: "button", name: "preview-annotation-button.png" }],
+      replyTo: reply,
     });
   });
 
@@ -996,10 +1065,30 @@ describe("snapshotComposerSend", () => {
     replyTo: null,
   });
 
-  it("keeps the first line's indentation of a multi-line message", () => {
+  it("keeps the first line's indentation when sending a multi-line message or restoring a reply", () => {
     const fragment = '    if ready:\n        print("go")';
     expect(snapshotComposerSend(contents(`\n  \n${fragment}\n\n`)).messageText).toBe(fragment);
     expect(snapshotComposerSend(contents("  one line  ")).messageText).toBe("one line");
+
+    const responseText = "Show me the body of the function.";
+    const replyTo = responseContextRecord({
+      citation: {
+        version: 1,
+        environmentId: EnvironmentId.make("local"),
+        threadId: ThreadId.make("thread:reply"),
+        messageId: MessageId.make("message:response"),
+        text: responseText,
+        start: 0,
+        end: responseText.length,
+        prefix: "",
+        suffix: "",
+      },
+      itemId: TurnItemId.make("item:response"),
+      subagents: [],
+    });
+    const reference = formatInlineContextReference(responseContextReference(replyTo));
+    const snapshot = snapshotComposerSend({ ...contents(`${reference} ${fragment}`), replyTo });
+    expect(snapshot.draftText).toBe(fragment);
   });
 });
 
@@ -1043,6 +1132,36 @@ describe("resolveProactiveSubagentsOfferRevision", () => {
         activeSubagentsKey: "a1,a2",
       }),
     ).toBe(2);
+  });
+});
+
+describe("resolveProactiveTurnDiffRevision", () => {
+  const turn = RunId.make("turn-1");
+
+  it.each([
+    {
+      name: "opens with the deferred revision once the checkpoint lands",
+      deferral: { turnId: turn, revision: 1 },
+      completedTurnId: turn,
+      diffAction: "open",
+      expected: { revision: 1, deferral: undefined },
+    },
+    {
+      name: "starts the next turn from the current revision",
+      deferral: { turnId: turn, revision: 1 },
+      completedTurnId: RunId.make("turn-2"),
+      diffAction: "open",
+      expected: { revision: 2, deferral: undefined },
+    },
+  ] as const)("$name", ({ deferral, completedTurnId, diffAction, expected }) => {
+    expect(
+      resolveProactiveTurnDiffRevision({
+        deferral,
+        completedTurnId,
+        diffAction,
+        userActionRevision: 2,
+      }),
+    ).toEqual(expected);
   });
 });
 

@@ -6,11 +6,9 @@ import {
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
 } from "@zerux/shared/composerContextReferences";
-import {
-  type ModelSelection,
-  repositoryGroupingKeyOf,
-  type ServerProvider,
-} from "@zerux/contracts";
+import { repositoryGroupingKeyOf } from "@zerux/contracts/environment";
+import type { ModelSelection } from "@zerux/contracts/modelSelection";
+import type { ServerProvider } from "@zerux/contracts/server";
 import { trimMessageText } from "@zerux/shared/model";
 import {
   buildNewThreadLink,
@@ -18,14 +16,12 @@ import {
   type PromptLinkRepository,
   sanitizeLinkedPrompt,
 } from "@zerux/shared/promptLinks";
-
 import { type ComposerThreadTarget, useComposerDraftStore } from "~/composerDraftStore";
 import { writeTextToClipboard } from "~/hooks/useCopyToClipboard";
-import { configuredHostedAppUrl } from "~/hostedAppUrl";
 import { draftModelSelectionApplies } from "~/lib/chatThreadActions";
-
 import { stackedThreadToast, toastManager } from "../ui/toast";
 import { getMessages, msg } from "gt-react";
+import { configuredHostedAppUrl } from "~/hostedAppUrl";
 
 /** A shareable link to a prompt on the hosted app, or null when the prompt cannot fit in one. */
 export function promptLinkFor(

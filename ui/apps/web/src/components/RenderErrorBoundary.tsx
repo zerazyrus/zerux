@@ -34,6 +34,10 @@ export class RenderErrorBoundary extends Component<
     return { failed: true };
   }
 
+  override componentDidCatch(error: unknown) {
+    console.error(error);
+  }
+
   override render() {
     return this.state.failed ? this.props.fallback : this.props.children;
   }

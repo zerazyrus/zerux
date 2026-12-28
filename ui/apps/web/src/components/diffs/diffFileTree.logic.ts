@@ -71,7 +71,8 @@ export function diffFileTreeModel(paths: ReadonlyArray<string>) {
     paths: modelBySelectionPath.size === 0 ? paths : modelPaths,
     selectionPath: (modelPath: string) => selectionByModelPath.get(modelPath) ?? modelPath,
     modelPath: (path: string) => modelBySelectionPath.get(path) ?? path,
-    icons: modelBySelectionPath.size === 0 ? ZERUX_PIERRE_ICONS : { ...ZERUX_PIERRE_ICONS, byFileName },
+    icons:
+      modelBySelectionPath.size === 0 ? ZERUX_PIERRE_ICONS : { ...ZERUX_PIERRE_ICONS, byFileName },
   };
 }
 
@@ -88,6 +89,20 @@ export function collectDirectoryPaths(paths: ReadonlyArray<string>): ReadonlyArr
     directories.add(parent);
   }
   return [...directories];
+}
+
+/** Where each file, and each directory (with a trailing slash), first appears in `paths`. */
+export function diffFileTreePositions(paths: ReadonlyArray<string>): ReadonlyMap<string, number> {
+  const positions = new Map<string, number>();
+  paths.forEach((path, index) => {
+    positions.set(path, index);
+    let directory = "";
+    for (const segment of path.split("/").slice(0, -1)) {
+      directory += `${segment}/`;
+      if (!positions.has(directory)) positions.set(directory, index);
+    }
+  });
+  return positions;
 }
 
 export function compareDiffFileTreeEntries(

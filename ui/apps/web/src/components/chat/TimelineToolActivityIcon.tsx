@@ -1,5 +1,5 @@
 import type { WorkEntryIconName } from "@zerux/client-runtime/work-log/entry-icon";
-import { type ToolActivityIcon } from "@zerux/contracts";
+import type { ToolActivityIcon } from "@zerux/contracts/providerRuntime";
 import { toolActivityFaviconUrl } from "@zerux/shared/favicon";
 import { getProjectFaviconCacheKey } from "@zerux/shared/projectFavicon";
 import { use, useState } from "react";
@@ -9,20 +9,20 @@ import {
   BrainIcon,
   CheckIcon,
   CircleAlertIcon,
-  Code2Icon,
   EyeIcon,
-  GitPullRequestArrowIcon,
   GlobeIcon,
-  HammerIcon,
   ListTodoIcon,
   MessageCircleIcon,
   SearchIcon,
   SmartphoneIcon,
   SquarePenIcon,
   TerminalIcon,
+  HammerIcon,
   WrenchIcon,
+  Code2Icon,
   XIcon,
   ZapIcon,
+  GitPullRequestArrowIcon,
 } from "lucide-react";
 import { useAssetUrlState } from "../../assets/assetUrls";
 import { cn } from "~/lib/utils";

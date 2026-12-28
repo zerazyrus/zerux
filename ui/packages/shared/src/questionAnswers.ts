@@ -1,7 +1,5 @@
-import type {
-  OrchestrationV2UserInputQuestion,
-  UserInputAttachmentAnswerPayload,
-} from "@zerux/contracts";
+import type { OrchestrationV2UserInputQuestion } from "@zerux/contracts/orchestrationV2";
+import type { UserInputAttachmentAnswerPayload } from "@zerux/contracts/providerPolicy";
 import { composerContextProviderTextForDisplay } from "./composerContextReferences.ts";
 
 function record(value: unknown): Record<string, unknown> | undefined {

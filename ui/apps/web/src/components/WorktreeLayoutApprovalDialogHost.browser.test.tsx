@@ -1,10 +1,6 @@
-import {
-  AuthFilesystemReadScope,
-  AuthTerminalOperateScope,
-  EnvironmentId,
-  ProjectId,
-  type WorktreeLayoutCommand,
-} from "@zerux/contracts";
+import { AuthFilesystemReadScope, AuthTerminalOperateScope } from "@zerux/contracts/auth";
+import { EnvironmentId, ProjectId } from "@zerux/contracts/baseSchemas";
+import type { WorktreeLayoutCommand } from "@zerux/contracts/workspaceFolders";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { commands, page, userEvent } from "vite-plus/test/browser";
 

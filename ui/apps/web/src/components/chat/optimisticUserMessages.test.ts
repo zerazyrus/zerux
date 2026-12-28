@@ -1,4 +1,4 @@
-import { MessageId, ThreadId } from "@zerux/contracts";
+import { MessageId, ThreadId } from "@zerux/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import type { ChatMessage } from "../../types";

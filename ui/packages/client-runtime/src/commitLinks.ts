@@ -1,5 +1,4 @@
-import type { RepositoryIdentity } from "@zerux/contracts";
-
+import type { RepositoryIdentity } from "@zerux/contracts/environment";
 import { sourceControlClients } from "./sourceControlClients.ts";
 
 /** The commit's page on the repository's source control host, when the host has one. */

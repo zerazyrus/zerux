@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vite-plus/test";
 import type { ThreadStructureTurnItem } from "@zerux/client-runtime/state/shell";
-import { OrchestrationV2ProviderTurnTokenUsage } from "@zerux/contracts";
+import { ContextTransferId, ProviderThreadId, RunId, ThreadId } from "@zerux/contracts/baseSchemas";
+import { OrchestrationV2ProviderTurnTokenUsage } from "@zerux/contracts/orchestrationV2";
 import * as Schema from "effect/Schema";
 import { formatContextWindowCompactionMessage } from "../components/chat/compaction.logic";
 import * as DateTime from "effect/DateTime";
-import { ContextTransferId, ProviderThreadId, RunId, ThreadId } from "@zerux/contracts";
 import { makeThreadProjectionFixture } from "../test-fixtures";
 import { formatContextWindowTokens } from "./contextWindow";
 import {

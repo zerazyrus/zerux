@@ -1,5 +1,5 @@
 import { wholeUploadPercent } from "@zerux/client-runtime/upload-progress";
-import type { EnvironmentId } from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import { mSource, msg, type Msg } from "gt-react";
 
 import type { MessageResolver } from "../i18n/messages";

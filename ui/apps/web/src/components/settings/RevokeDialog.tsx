@@ -1,7 +1,6 @@
-import type { EnvironmentId } from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import { T } from "gt-react";
 import { useState } from "react";
-
 import { useUpdateEnvironmentSettings } from "~/hooks/useSettings";
 import {
   AlertDialog,

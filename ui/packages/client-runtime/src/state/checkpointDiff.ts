@@ -1,9 +1,8 @@
+import type { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   OrchestrationGetFullThreadDiffResult,
   OrchestrationGetTurnDiffResult,
-  ThreadId,
-} from "@zerux/contracts";
+} from "@zerux/contracts/checkpointDiff";
 
 export type CheckpointDiffResult =
   | OrchestrationGetTurnDiffResult

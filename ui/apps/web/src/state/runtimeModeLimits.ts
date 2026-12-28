@@ -1,8 +1,6 @@
-import type {
-  EnvironmentId,
-  ProviderInstanceId,
-  ProviderRuntimeModeLimit,
-} from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@zerux/contracts/providerInstance";
+import type { ProviderRuntimeModeLimit } from "@zerux/contracts/server";
 import { createContext } from "react";
 
 import { useEnvironmentQuery } from "./query";

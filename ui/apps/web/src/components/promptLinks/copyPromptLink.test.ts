@@ -1,5 +1,6 @@
 import { scopeThreadRef } from "@zerux/client-runtime/environment";
-import { EnvironmentId, ThreadId, type ComposerContextId } from "@zerux/contracts";
+import { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
+import type { ComposerContextId } from "@zerux/contracts/composerContext";
 import { formatComposerContextReference } from "@zerux/shared/composerContextReferences";
 import { parseNewThreadLink } from "@zerux/client-runtime/prompt-links";
 import { describe, expect, it } from "vite-plus/test";

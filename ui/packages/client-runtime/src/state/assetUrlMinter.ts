@@ -1,4 +1,6 @@
-import { type AssetCreateUrlInput, type EnvironmentId, WS_METHODS } from "@zerux/contracts";
+import type { AssetCreateUrlInput } from "@zerux/contracts/assets";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import { WS_METHODS } from "@zerux/contracts/rpc";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

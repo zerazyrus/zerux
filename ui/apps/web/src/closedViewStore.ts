@@ -1,14 +1,11 @@
 import { scopedThreadKey } from "@zerux/client-runtime/environment";
-import {
-  ChatFileAttachment,
-  INCOGNITO_BROWSER_PROFILE_ID,
-  PreviewSessionSnapshot,
-  ScopedThreadRef,
-} from "@zerux/contracts";
+import { INCOGNITO_BROWSER_PROFILE_ID } from "@zerux/contracts/browserProfile";
+import { ChatFileAttachment } from "@zerux/contracts/chatAttachment";
+import { ScopedThreadRef } from "@zerux/contracts/environment";
+import { PreviewSessionSnapshot } from "@zerux/contracts/preview";
 import * as Schema from "effect/Schema";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-
 import { createMemoryStorage, resolveStorage } from "./lib/storage";
 import { randomUUID } from "./lib/utils";
 import { decodeThreadSurface, type RightPanelSurface } from "./rightPanelStore";

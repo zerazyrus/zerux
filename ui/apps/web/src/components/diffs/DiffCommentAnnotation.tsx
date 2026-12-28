@@ -3,12 +3,10 @@ import { reviewCommentRangeText } from "~/lib/composerContextRecords";
 import { isMacPlatform } from "~/lib/utils";
 import { MessageCircle, Trash2 } from "lucide-react";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
-
 import { Button } from "~/components/ui/button";
-import { Textarea } from "~/components/ui/textarea";
 import { markdownProseDirection } from "~/textDirection";
-
 import { isCommentSubmitShortcut } from "./commentSubmitShortcut";
+import { Textarea } from "~/components/ui/textarea";
 
 interface DiffCommentSecondaryAction {
   readonly label: string;

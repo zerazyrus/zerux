@@ -1,4 +1,4 @@
-import type { DesktopPreviewPointerEvent } from "@zerux/contracts";
+import type { DesktopPreviewPointerEvent } from "@zerux/contracts/ipc";
 import { create } from "zustand";
 
 interface BrowserPointerStoreState {

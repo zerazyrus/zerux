@@ -1,4 +1,4 @@
-import { type AssistantCitation } from "@zerux/contracts";
+import type { AssistantCitation } from "@zerux/contracts/assistantCitations";
 
 import { MARKDOWN_CHROME_SELECTOR, mathWrapperOf } from "@zerux/shared/markdownClipboard";
 

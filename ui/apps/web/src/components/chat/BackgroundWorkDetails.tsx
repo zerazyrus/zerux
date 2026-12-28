@@ -3,12 +3,8 @@ import type { ThreadStructure } from "@zerux/client-runtime/state/shell";
 import type { CommandOutputView } from "@zerux/client-runtime/state/command-output";
 import { commandDisplayText } from "@zerux/client-runtime/work-log/command-label";
 import { formatSubagentDisplayTitle } from "@zerux/client-runtime/state/subagent-display";
-import {
-  type EnvironmentId,
-  type OrchestrationV2PendingBackgroundTask,
-  type ThreadId,
-  type TurnItemId,
-} from "@zerux/contracts";
+import type { EnvironmentId, ThreadId, TurnItemId } from "@zerux/contracts/baseSchemas";
+import type { OrchestrationV2PendingBackgroundTask } from "@zerux/contracts/orchestrationV2";
 import {
   backgroundWorkHoldsCompletion,
   isPullRequestWatchTask,
@@ -16,7 +12,6 @@ import {
 import * as DateTime from "effect/DateTime";
 import { T, useGT, useMessages } from "gt-react";
 import { useId, useState, type ComponentProps } from "react";
-
 import { cn } from "~/lib/utils";
 import { textDirection } from "~/textDirection";
 import { useSideThreadTrigger } from "../../hooks/useSideThreadTrigger";
@@ -127,7 +122,7 @@ function BackgroundWorkBranchRow({
         aria-hidden
         className="pointer-events-none absolute start-2.5 -top-px bottom-0 w-3 text-muted-foreground opacity-45"
       >
-        {isLast ? null : <span className="absolute inset-y-0 start-0 w-px bg-current" />}
+        {isLast ? null : <span className="absolute inset-y-0 start-0 border-s border-current" />}
         <span className="absolute start-0 top-0 h-[calc(50%+1px)] w-full rounded-es-md border-s border-b border-current" />
       </span>
       {children}
@@ -279,8 +274,7 @@ function BackgroundWorkDetailsContent(
                 {gt`Subagents`}
               </h3>
               {agents.map(({ task, agent, title, childThreadId, action }, index) => {
-                const isLast =
-                  index === agents.length - 1 && other.length === 0;
+                const isLast = index === agents.length - 1 && other.length === 0;
                 const row = !agent ? (
                   <PendingSubagentRow
                     environmentId={props.environmentId}
@@ -317,17 +311,18 @@ function BackgroundWorkDetailsContent(
             >
               {other.map(({ task, title, command, commandAsTitle, outputItemId, item }, index) => {
                 const isLast = index === other.length - 1;
+                const waiting = item?.status === "waiting" || backgroundWorkHoldsCompletion([task]);
                 const status = (
                   <BackgroundWorkStatus
                     label={
-                      (item ? item.status === "waiting" : backgroundWorkHoldsCompletion([task]))
+                      waiting
                         ? gt({ context: "status of background work" })`Waiting`
                         : gt({ context: "status of background work" })`Running`
                     }
                     timing={
                       item?.startedAt
                         ? {
-                            status: item.status,
+                            status: waiting && item.status === "running" ? "waiting" : item.status,
                             startedAt: DateTime.formatIso(item.startedAt),
                             completedAt: null,
                           }

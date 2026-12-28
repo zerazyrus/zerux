@@ -1,15 +1,11 @@
+import type { AssetCreateUrlResult, AssetResource } from "@zerux/contracts/assets";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
 import type { ComposerFileAttachment } from "../../composerDraftStore";
 import { type ChatFileAttachment, type ChatImageAttachment, isVideoAttachment } from "../../types";
-import type {
-  AssetCreateUrlResult,
-  AssetResource,
-  EnvironmentId,
-  ScopedThreadRef,
-} from "@zerux/contracts";
 import { imageMimeType } from "@zerux/shared/image";
 import { videoMimeType } from "@zerux/shared/video";
 import { getMessages, msg } from "gt-react";
-
 import { resolveMediaSource } from "@zerux/client-runtime/media-source";
 import { resolveAssetUrl } from "@zerux/client-runtime/state/assets";
 import {

@@ -1,11 +1,14 @@
-import {
-  AuthOrchestrationOperateScope,
-  AuthSourceControlWriteScope,
-  EnvironmentId,
-  SourceControlProviderKind,
-} from "@zerux/contracts";
-import { AsyncResult } from "effect/reactivity";
+import { AuthOrchestrationOperateScope, AuthSourceControlWriteScope } from "@zerux/contracts/auth";
+import { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import { SourceControlProviderKind } from "@zerux/contracts/sourceControl";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
+import {
+  useGitStackedAction,
+  useSourceControlPublishRepositoryAction,
+  useVcsInitAction,
+  useVcsPullAction,
+} from "./sourceControlActions";
 
 const state = vi.hoisted(() => ({
   scopes: new Map<string, Set<string>>(),
@@ -55,13 +58,6 @@ vi.mock("./vcs", () => ({
 vi.mock("./sourceControl", () => ({
   sourceControlEnvironment: { publishRepository: { action: "publish" } },
 }));
-
-import {
-  useGitStackedAction,
-  useSourceControlPublishRepositoryAction,
-  useVcsInitAction,
-  useVcsPullAction,
-} from "./sourceControlActions";
 
 const primary = EnvironmentId.make("primary");
 const secondary = EnvironmentId.make("secondary");

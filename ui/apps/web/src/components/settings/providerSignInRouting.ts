@@ -1,9 +1,8 @@
 import type { PreparedConnection } from "@zerux/client-runtime/connection";
-import type { EnvironmentId } from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import { isLoopbackHost } from "@zerux/shared/preview";
-
-import { hasDesktop } from "../../env";
 import { readPreparedConnection } from "../../state/session";
+import { hasDesktop } from "../../env";
 
 /**
  * Whether the server runs on this client's machine. An SSH tunnel also gives a loopback URL, but

@@ -1,10 +1,10 @@
-import {
-  EnvironmentId,
-  type ProviderInstanceId,
-  type ServerProvider,
-  type ServerProviderUsageLimits,
-  type UsageLimitSourceSnapshots,
-} from "@zerux/contracts";
+import { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@zerux/contracts/providerInstance";
+import type {
+  ServerProviderUsageLimits,
+  UsageLimitSourceSnapshots,
+} from "@zerux/contracts/providerUsageLimits";
+import type { ServerProvider } from "@zerux/contracts/server";
 import {
   collectLimitAccounts,
   collectLimitPools,

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { ComposerContextId, GuestMessageId } from "@zerux/contracts";
+import { GuestMessageId } from "@zerux/contracts/baseSchemas";
+import { ComposerContextId } from "@zerux/contracts/composerContext";
 
 import { resolveUserMessageFileCards, resolveUserMessagePresentation } from "./userMessage.ts";
 

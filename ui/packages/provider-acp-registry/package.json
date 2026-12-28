@@ -3,14 +3,8 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./client": {
-      "types": "./src/client.ts",
-      "import": "./src/client.ts"
-    },
-    "./settings": {
-      "types": "./src/settings.ts",
-      "import": "./src/settings.ts"
-    }
+    "./client": "./src/client.ts",
+    "./settings": "./src/settings.ts"
   },
   "scripts": {
     "test": "vp test run"

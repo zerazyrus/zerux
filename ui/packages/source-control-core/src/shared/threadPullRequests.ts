@@ -1,9 +1,9 @@
+import type { OrchestrationV2AppThread } from "@zerux/contracts/orchestrationV2";
 import type {
-  OrchestrationV2AppThread,
   ThreadLinkedPullRequest,
   ThreadPullRequestKey,
   ThreadPullRequestLink,
-} from "@zerux/contracts";
+} from "@zerux/contracts/threadPullRequest";
 import { canonicalRepositoryPath } from "@zerux/shared/git";
 import { visibleThreadPullRequests } from "@zerux/shared/threadPullRequests";
 

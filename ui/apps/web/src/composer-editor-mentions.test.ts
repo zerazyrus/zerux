@@ -1,5 +1,6 @@
 import { pastedSecretReference } from "@zerux/client-runtime/secret-request";
-import { EnvironmentId, MessageId, ThreadId, type AssistantCitation } from "@zerux/contracts";
+import type { AssistantCitation } from "@zerux/contracts/assistantCitations";
+import { EnvironmentId, MessageId, ThreadId } from "@zerux/contracts/baseSchemas";
 import { serializeAssistantCitation } from "@zerux/shared/assistantCitations";
 import { composerMathRanges } from "@zerux/shared/composerInlineTokens";
 import { describe, expect, it } from "vite-plus/test";

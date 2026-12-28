@@ -8,7 +8,8 @@ import {
   squashAtomCommandFailure,
 } from "@zerux/client-runtime/state/runtime";
 import type { EnvironmentProject } from "@zerux/client-runtime/state/shell";
-import type { EnvironmentId, ScopedProjectRef } from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@zerux/contracts/environment";
 import { type M, msg, useMessages } from "gt-react";
 
 import { stackedThreadToast, toastManager } from "~/components/ui/toast";

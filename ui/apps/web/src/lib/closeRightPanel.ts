@@ -1,5 +1,5 @@
-import type { ScopedThreadRef } from "@zerux/contracts";
-
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
+import { closeThreadDevTools } from "../browser/desktopTabLifetime";
 import {
   floatPanelSurfaceOnClose,
   panelSurfaceMiniPlayerSource,
@@ -8,7 +8,10 @@ import { getClientSettings } from "../hooks/useSettings";
 import { readThreadPreviewState } from "../previewStateStore";
 import { type RightPanelSurface, useRightPanelStore } from "../rightPanelStore";
 
-/** Closes the thread's panel, floating the browser that `activeSurface` shows. */
+/**
+ * Closes the thread's panel and its tabs' DevTools, floating the browser that
+ * `activeSurface` shows.
+ */
 export function closeRightPanel(
   threadRef: ScopedThreadRef,
   activeSurface: RightPanelSurface | null,
@@ -20,6 +23,7 @@ export function closeRightPanel(
       previewState: readThreadPreviewState(threadRef),
     });
   }
+  closeThreadDevTools(threadRef);
   const panels = useRightPanelStore.getState();
   panels.setMaximized(threadRef, false);
   panels.close(threadRef);

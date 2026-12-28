@@ -1,7 +1,6 @@
 import { scopeThreadRef } from "@zerux/client-runtime/environment";
-import type { ScopedThreadRef } from "@zerux/contracts";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
 import { useNavigate } from "@tanstack/react-router";
-
 import { type ThreadSurface, useRightPanelStore } from "../rightPanelStore";
 import { buildThreadRouteParams } from "../threadRoutes";
 

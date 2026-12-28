@@ -2,8 +2,8 @@ import {
   AuthOrchestrationOperateScope,
   AuthPreviewOperateScope,
   AuthTerminalOperateScope,
-  type ScopedThreadRef,
-} from "@zerux/contracts";
+} from "@zerux/contracts/auth";
+import type { ScopedThreadRef } from "@zerux/contracts/environment";
 import { scopeThreadRef } from "@zerux/client-runtime/environment";
 import { getTerminalLabel } from "@zerux/shared/terminalLabelsCopy";
 import { agentControlledBrowserCloseConfirmation } from "../components/ChatView.logic";

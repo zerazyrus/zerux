@@ -7,10 +7,12 @@ import {
   createEnvironmentPresentationAtoms,
   createEnvironmentSummaryAtoms,
 } from "@zerux/client-runtime/state/presentation";
-import type { EnvironmentId, HostPressure, ServerConfig } from "@zerux/contracts";
-import { isAgentMcpServerOff } from "@zerux/shared/agentTools";
+import { createMcpFailuresAtom } from "@zerux/client-runtime/tools-settings";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { HostPressure } from "@zerux/contracts/resourceTelemetry";
+import type { ServerConfig } from "@zerux/contracts/server";
 import * as Option from "effect/Option";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { shallow } from "zustand/shallow";
 
 import { environmentCatalog } from "../connection/catalog";
@@ -37,30 +39,10 @@ export const environmentPresentations = createEnvironmentPresentationAtoms({
   serverConfigValueAtom: presentationConfigAtom,
 });
 
-export const mcpFailuresByEnvironmentAtom = Atom.make((get) => {
-  const presentations = get(environmentPresentations.presentationsAtom);
-  return [...get(providersByEnvironmentIgnoringCheckedAtAtom)].flatMap(
-    ([environmentId, providers]) => {
-      const environment = presentations.get(environmentId);
-      if (environment?.connection.phase !== "connected") return [];
-      const settings = environment.serverConfig?.settings;
-      if (!settings) return [];
-      const failures = providers.flatMap((provider) =>
-        !provider.enabled
-          ? []
-          : (provider.mcpStartupFailures ?? [])
-              .filter(({ name }) => !isAgentMcpServerOff(settings, name))
-              .map((failure) => ({
-                ...failure,
-                instanceId: provider.instanceId,
-                provider: provider.displayName ?? provider.driver,
-              })),
-      );
-      if (!failures.length) return [];
-      return [{ environmentId, label: environment.entry.target.label, failures }];
-    },
-  );
-}).pipe(Atom.withLabel("web-mcp-startup-failures"));
+export const mcpFailuresByEnvironmentAtom = createMcpFailuresAtom({
+  presentationsAtom: environmentPresentations.presentationsAtom,
+  providersByEnvironmentAtom: providersByEnvironmentIgnoringCheckedAtAtom,
+});
 
 export const hasMcpFailuresAtom = Atom.make((get) => get(mcpFailuresByEnvironmentAtom).length > 0);
 

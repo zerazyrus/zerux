@@ -1,4 +1,4 @@
-import type { ScopedProjectRef, ScopedThreadRef } from "@zerux/contracts";
+import type { ScopedProjectRef, ScopedThreadRef } from "@zerux/contracts/environment";
 import { scopedThreadKey } from "@zerux/client-runtime/environment";
 
 import { type DraftId, useComposerDraftStore } from "../composerDraftStore";

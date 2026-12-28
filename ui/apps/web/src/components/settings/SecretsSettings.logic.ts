@@ -1,17 +1,20 @@
 import {
-  isSecretReference,
-  secretReferencesInSettings,
   type ServerSettings,
   TextGeneratorConfig,
   UsageLimitSourceConfig,
-} from "@zerux/contracts";
+} from "@zerux/contracts/settings";
+import {
+  isSecretReference,
+  secretReferencesInSettings,
+} from "@zerux/contracts/settingsSecretValue";
 import { getProviderClient } from "@zerux/client-runtime/provider-clients";
 import { sourceControlClients } from "@zerux/client-runtime/source-control-clients";
 import { mSource } from "gt-react";
-
 import type { MessageResolver } from "../../i18n/messages";
-
-import { deriveProviderSettingsFields, type SettingsFormDefinition } from "./ProviderSettingsForm";
+import {
+  deriveProviderSettingsFields,
+  type SettingsFormDefinition,
+} from "@zerux/client-runtime/provider-settings-form";
 
 type SecretUseSettings = Pick<
   ServerSettings,

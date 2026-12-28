@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { DesktopUpdateState } from "@zerux/contracts";
+import type { DesktopUpdateState } from "@zerux/contracts/ipc";
 
 import {
   getDesktopUpdateButtonTooltip,

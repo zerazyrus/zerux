@@ -1,4 +1,6 @@
-import { EnvironmentId, ProviderInstanceId, RunId, type VcsRef } from "@zerux/contracts";
+import { EnvironmentId, RunId } from "@zerux/contracts/baseSchemas";
+import type { VcsRef } from "@zerux/contracts/git";
+import { ProviderInstanceId } from "@zerux/contracts/providerInstance";
 import { describe, expect, it } from "vite-plus/test";
 import { dedupeRemoteBranchesWithLocalMatches } from "@zerux/shared/git";
 import {

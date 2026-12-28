@@ -1,5 +1,5 @@
 import { deriveProjectGroupLabel } from "@zerux/client-runtime/state/project-grouping";
-import type { ProjectIconOverride } from "@zerux/contracts";
+import type { ProjectIconOverride } from "@zerux/contracts/project";
 
 import type {
   SidebarProjectGroupMember,

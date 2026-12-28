@@ -1,10 +1,10 @@
+import type { ChatAttachment } from "@zerux/contracts/chatAttachment";
 import type {
-  ChatAttachment,
   ComposerContextId,
   EnvironmentContextRecord,
-  PreviewAnnotationPayload,
   ThreadContextRecord,
-} from "@zerux/contracts";
+} from "@zerux/contracts/composerContext";
+import type { PreviewAnnotationPayload } from "@zerux/contracts/ipc";
 import { useEffect, useState } from "react";
 
 import type { ComposerFileAttachment, ComposerImageAttachment } from "../../composerDraftStore";

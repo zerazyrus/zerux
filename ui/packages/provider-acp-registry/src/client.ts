@@ -1,4 +1,4 @@
-import { ProviderDriverKind } from "@zerux/contracts";
+import { ProviderDriverKind } from "@zerux/contracts/providerInstance";
 import { defineProviderClient } from "@zerux/provider-core/client";
 
 import { AcpRegistrySettings } from "./settings.ts";

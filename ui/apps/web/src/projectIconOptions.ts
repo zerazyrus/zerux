@@ -1,5 +1,5 @@
 import { searchIconNames } from "@zerux/client-runtime/icon-search";
-import { ProjectMonogramText } from "@zerux/contracts";
+import { ProjectMonogramText } from "@zerux/contracts/project";
 import { countProjectMonogramGraphemes } from "@zerux/shared/projectMonogram";
 import * as Schema from "effect/Schema";
 import { msg, type Msg } from "gt-react";

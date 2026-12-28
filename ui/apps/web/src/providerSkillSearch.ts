@@ -1,5 +1,5 @@
 import { formatProviderSkillDisplayName } from "@zerux/shared/inlineSkills";
-import type { ServerProviderSkill } from "@zerux/contracts";
+import type { ServerProviderSkill } from "@zerux/contracts/server";
 import {
   dedupeProviderSkillsByName,
   isProviderSkillUserInvocable,

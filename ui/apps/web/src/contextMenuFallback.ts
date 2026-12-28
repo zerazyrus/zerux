@@ -1,6 +1,5 @@
-import type { ContextMenuItem, ContextMenuSource } from "@zerux/contracts";
+import type { ContextMenuItem, ContextMenuSource } from "@zerux/contracts/ipc";
 import { type M, mSource, msg } from "gt-react";
-
 import { trackSafePolygon, type SafePolygonSide } from "./lib/safePolygon";
 import { focusedThreadPopout } from "./threadPopoutStore";
 import { hasKeyboardFocus } from "./lib/keyboardFocus";

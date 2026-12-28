@@ -11,8 +11,8 @@ import {
   forgetComposerDraftEditorState,
   getOrCreateComposerDraftPayloads,
 } from "@zerux/client-runtime/composer-editor/draft-history-cache";
-
-import { EnvironmentId, MessageId, type ServerProviderSkill, ThreadId } from "@zerux/contracts";
+import { EnvironmentId, MessageId, ThreadId } from "@zerux/contracts/baseSchemas";
+import type { ServerProviderSkill } from "@zerux/contracts/server";
 import { serializeAssistantCitation } from "@zerux/shared/assistantCitations";
 import { collectComposerContextReferences } from "@zerux/shared/composerContextReferences";
 import type { Editor } from "@tiptap/core";
@@ -21,12 +21,9 @@ import { AllSelection, TextSelection } from "@tiptap/pm/state";
 import { createElement, createRef, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { describe, expect, it, vi } from "vite-plus/test";
-import { userEvent } from "vite-plus/test/browser";
-
-import "~/index.css";
+import { page, userEvent } from "vite-plus/test/browser";
 import { OwnerWindowContext } from "~/lib/ownerWindow";
 import { act, fakeTimers, render } from "../../test/render";
-
 import { serializeEditorDoc } from "@zerux/client-runtime/composer-editor/rich-text-doc";
 import { isMacPlatform } from "~/lib/utils";
 import { registerCommands } from "~/shortcuts/dispatcher";
@@ -35,6 +32,8 @@ import {
   type ComposerPromptEditorHandle,
   type ComposerPromptEditorProps,
 } from "./ComposerPromptEditorTiptap";
+
+import "~/index.css";
 
 vi.mock(import("../state/server"), async (original) => {
   const { Atom } = await import("effect/reactivity");
@@ -1003,28 +1002,26 @@ describe("an Arabic line", () => {
   });
 });
 
-it.each([true])(
-  "restores the caret after dictation unlocks the editor (rich text: %s)",
-  async (richTextEnabled) => {
-    const ui = (disabled: boolean) => (
-      <Composer value="Draft" richTextEnabled={richTextEnabled} skills={[]} disabled={disabled} />
-    );
-    await using screen = await render(ui(false));
-    const editor = editorIn(screen.container);
-    await act(() => {
-      editor.commands.setTextSelection(3);
-      editor.view.focus();
-    });
-    await screen.rerender(ui(true));
-    await screen.rerender(ui(false));
-    await vi.waitFor(() => {
-      expect(editor.view.hasFocus()).toBe(true);
-      expect(editor.view.dom.contains(window.getSelection()?.anchorNode ?? null)).toBe(true);
-    });
-    await userEvent.keyboard("X");
-    await vi.waitFor(() => expect(editor.getText()).toBe("DrXaft"));
-  },
-);
+it("syncs the code block language picker with the composer editable state", async () => {
+  const ui = (disabled: boolean) => (
+    <Composer value={"```ts\nconst x = 1\n```"} richTextEnabled skills={[]} disabled={disabled} />
+  );
+  await using screen = await render(ui(true));
+  const editor = editorIn(screen.container);
+  const picker = screen.getByRole("combobox", { name: /Code language:/ });
+  await expect.element(picker).toBeDisabled();
+  await screen.rerender(ui(false));
+  await expect.element(picker).toBeEnabled();
+  await screen.rerender(ui(true));
+  await expect.element(picker).toBeDisabled();
+  await screen.rerender(ui(false));
+  await picker.click();
+  const python = page.getByRole("option", { name: "Python" });
+  await expect.element(python).toBeVisible();
+  await screen.rerender(ui(true));
+  await python.click();
+  expect(editor.state.doc.firstChild?.attrs.language).toBe("ts");
+});
 
 // regression: #55105 pasting lines into an empty item kept only the first pasted line in the list
 it.each([

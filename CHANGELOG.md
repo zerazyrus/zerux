@@ -10,6 +10,13 @@ The `- ` lines under a version are the notes the app shows with its update.
 - Settings > Environments lists the other computers, and adds one by its pairing link.
 - Sharing & access lists every device that has access and when each of your computers last saw it. Revoking one cuts it off at once.
 - Pages of other sites can no longer send requests to Zerux on this computer.
+- Settings > Providers is a compact list with each agent's details beside it, in the order Account, Launch settings, Appearance and Models. Removing or resetting an agent is in its … menu.
+- A file link in a chat opens in a dialog. Settings > Chat > Open file links in switches it to the side panel.
+- When the sidebar shows only some projects, their names stand above the threads; click them to show all projects again.
+- Settings > Projects removes a project straight from the list.
+- The arguments of an MCP server have a row each, so one with spaces needs no quotes.
+- When a setting differs between your computers, its layers menu shows each value and applies one to all of them.
+- Saving a file that changed on disk while you were editing asks first instead of replacing it.
 
 ## 0.4.0
 

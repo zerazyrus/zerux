@@ -1,4 +1,5 @@
-import type { EnvironmentId, OrchestrationV2ThreadTranscript } from "@zerux/contracts";
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { OrchestrationV2ThreadTranscript } from "@zerux/contracts/orchestrationV2";
 import { splitsSurrogatePair } from "@zerux/shared/assistantCitations";
 import { toKindScopedComposerContextId } from "@zerux/shared/composerContextReferences";
 import { threadTranscriptHeader } from "@zerux/shared/threadTranscript";

@@ -1,10 +1,7 @@
 import { squashAtomCommandFailure } from "@zerux/client-runtime/state/runtime";
-import {
-  findProjectByPath,
-  inferProjectTitleFromPath,
-} from "@zerux/client-runtime/state/projects";
+import { findProjectByPath, inferProjectTitleFromPath } from "@zerux/client-runtime/state/projects";
 import { useAtomValue } from "@effect/atom-react";
-import type { DesktopAppActivationRequest } from "@zerux/contracts";
+import type { DesktopAppActivationRequest } from "@zerux/contracts/desktopAppActivation";
 import { useMessages, msg } from "gt-react";
 
 import { handleDesktopAppActivationRequest } from "../desktopAppActivation";

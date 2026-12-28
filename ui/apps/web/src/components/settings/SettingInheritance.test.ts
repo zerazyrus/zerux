@@ -1,4 +1,5 @@
-import { DEFAULT_SERVER_SETTINGS, EnvironmentId, ProjectId } from "@zerux/contracts";
+import { EnvironmentId, ProjectId } from "@zerux/contracts/baseSchemas";
+import { DEFAULT_SERVER_SETTINGS } from "@zerux/contracts/settings";
 import { resolveProjectSettings } from "@zerux/shared/projectSettings";
 import { describe, expect, it } from "vite-plus/test";
 
