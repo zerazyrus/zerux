@@ -1,6 +1,6 @@
 # Releasing Zerux
 
-Everything is built, signed and published by GitHub Actions. Nothing is built on your own computer.
+Everything is built, signed and published by GitHub Actions. The last section tells how to do it on your own computers instead.
 
 ## Make a release
 
@@ -51,3 +51,5 @@ When GitHub has no free Mac for `publish`, finish the release there, in a clean 
 1. Download the run's artifacts. Put `ui` into `ui/apps/web/dist`, and the files of `build-windows` and `build-linux` into `dist/desktop/`. Unpack `macos-programs.tgz` of `build-macos` at the root, or run `scripts/release.sh compile`.
 2. Run `scripts/release.sh package`, then `scripts/release.sh notes > dist/notes.md`.
 3. Cancel the run, then run `gh release create vX.Y.Z dist/release/* --target <commit> --title "Zerux X.Y.Z" --notes-file dist/notes.md --latest`.
+
+The Windows installer can be built on a PC with Rust and the Visual Studio build tools: copy the built `ui/apps/web/dist` there, run `cargo tauri build --features custom-protocol` in `app/`, and put `target/release/bundle/nsis/*-setup.exe` into `dist/desktop/` as `Zerux-windows-x64-setup.exe`. `gh release create --target` needs the full commit hash.

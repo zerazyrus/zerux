@@ -6,15 +6,14 @@ Dùng Zerux giữa các thiết bị. Kế hoạch đầy đủ và danh sách v
 
 ## Checklist
 - [x] Phát hành 0.5.0 (Mac, Windows, Linux): đăng nhập Google, thiết bị, nhiều máy, app iPhone, soát bảo mật
-- [ ] Phát hành 0.5.1: thanh tiêu đề Windows, build trên Mac và PC của anh
+- [x] Phát hành 0.5.1: thanh tiêu đề Windows
 - [ ] 0.5.2: mục `zerux-connect` ở giai đoạn 5 của `agents/DEVICES.md` (đã đề nghị, chờ anh đồng ý)
 - [ ] Giai đoạn 2: dùng tốt trên điện thoại
 - [ ] Giai đoạn 3: thông báo đẩy
 
 ## Current
-- 0.5.1 bỏ thanh tiêu đề trên Windows, nút cửa sổ nằm trong header (`app/src/system/windows.{rs,js}`, `.wco` trong `index.css`). Đã kiểm biên dịch cho Windows và thử giao diện bằng Chrome; chưa chạy trên Windows thật (kéo, phóng to, đổi cỡ, đóng về khay).
-- 0.5.0 đã công bố, `main` đã đẩy. Test server 391 qua hết trước khi phát hành.
-- Mac của anh vẫn chạy bản thử `c35472dd` (mang số 0.4.0), PC cũng được chép bản thử đó: anh cập nhật lên 0.5.0 ngay trong app. Dữ liệu Mac trước khi đổi app: `~/.zerux-backup-20261228-1833`.
+- 0.5.1 đã công bố (`2b81820a`), `main` đã đẩy: Windows không còn thanh tiêu đề. Đã thử trên PC thật: kéo, bấm đúp, đổi cỡ cạnh trên, ba nút; chưa thử cập nhật từ bản cũ và kéo sát cạnh màn hình.
+- Mac của anh vẫn chạy bản thử `c35472dd` (mang số 0.4.0), PC cũng được chép bản thử đó: anh cập nhật lên 0.5.1 ngay trong app. Dữ liệu Mac trước khi đổi app: `~/.zerux-backup-20261228-1833`.
 - iPhone: app `net.thezera.zerux.mobile` đã cài, bản thử đã gỡ. Chữ ký hết hạn 01/01/2027, sau đó cắm cáp chạy lại `scripts/mobile.sh`.
 - Anh nói thử thấy ổn nhưng chưa nói rõ đã thử những gì (Google thật, 4G, gõ tiếng Việt, khoá màn hình, PC và Mac tự thấy nhau).
 - Bản 0.5.0 dùng chung giao thức `zerux-connect` với dịch vụ đang chạy; không phải cập nhật server cho bản này.
