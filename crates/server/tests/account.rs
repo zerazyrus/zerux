@@ -248,6 +248,7 @@ async fn a_new_computer_waits_where_the_user_wants_to_approve() {
     // Turning access off and on asks nobody again; taking the trust back does.
     mac.account.set_reachable(false).unwrap();
     assert!(access().await["clientSessions"].as_array().unwrap().iter().all(|one| one["subject"] != "cloud-connect"));
+    state(&pc, "off", |state| devices(state).iter().any(|one| one["id"] == mac_id.as_str() && one["url"].is_null())).await;
     mac.account.set_reachable(true).unwrap();
     state(&pc, "on again", |state| devices(state).iter().any(|one| one["id"] == mac_id.as_str() && one["url"].is_string())).await;
     assert_eq!(ask(false).await.await.unwrap().unwrap().status(), 200);
