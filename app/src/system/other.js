@@ -1,5 +1,6 @@
 // The part of `window.desktopBridge` for Windows and Linux; `bridge.js` calls it.
-const installPlatform = ({ invoke, emit, quitMode }) => {
+const installPlatform = ({ invoke, on, emit, quitMode }) => {
+  installWindowControls({ invoke, on });
   // --- quit ---------------------------------------------------------------------------------
   // As ⌘Q in menu.rs, which sees the keys itself.
   const HOLD_MS = 1200;

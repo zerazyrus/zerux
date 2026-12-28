@@ -191,17 +191,11 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(zerux-mo
   }
 }
 
+/* The shell draws the window's buttons over the header's right end, and sets their width. */
 .wco {
-  --native-titlebar-height: env(titlebar-area-height, 0px);
-  --workspace-topbar-height: max(40px, env(titlebar-area-height, 52px));
-  --workspace-controls-top: env(titlebar-area-y, 0px);
-  --workspace-controls-left: calc(env(titlebar-area-x, 0px) + var(--workspace-controls-left-inset));
-  --workspace-controls-right: calc(
-    100vw - env(titlebar-area-width, 100vw) - env(titlebar-area-x, 0px) + 0.75rem
-  );
-  --workspace-native-controls-inset: calc(
-    100vw - env(titlebar-area-width, 100vw) - env(titlebar-area-x, 0px) + 0.75rem
-  );
+  --native-titlebar-height: var(--workspace-topbar-height);
+  --workspace-controls-right: calc(var(--window-controls-width, 0px) + 0.75rem);
+  --workspace-native-controls-inset: calc(var(--window-controls-width, 0px) + 0.75rem);
 }
 
 /* The font tokens are declared outside the inline theme so utilities reference

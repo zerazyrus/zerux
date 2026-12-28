@@ -185,7 +185,13 @@ fn commands() -> impl Fn(Invoke) -> bool + Send + Sync + 'static {
 
 #[cfg(windows)]
 fn commands() -> impl Fn(Invoke) -> bool + Send + Sync + 'static {
-    handler![system::window_toggle_fullscreen, system::quit]
+    handler![
+        system::window_minimize,
+        system::window_maximized,
+        system::window_close,
+        system::window_toggle_fullscreen,
+        system::quit,
+    ]
 }
 
 fn main() {
@@ -193,6 +199,8 @@ fn main() {
     let mut context = tauri::generate_context!();
     updater::allow_test_feed(&mut context);
     let data_dir = std::env::var_os(DATA_DIR).map(PathBuf::from);
+    // Whether there is a title bar is `dress`'s to say, not the last run's.
+    let window_state = StateFlags::all() - StateFlags::VISIBLE - StateFlags::DECORATIONS;
     let mut builder = tauri::Builder::default();
     if data_dir.is_none() {
         builder = builder.plugin(tauri_plugin_single_instance::init(|app, args, cwd| system::started_again(app, args, Path::new(&cwd))));
@@ -200,7 +208,7 @@ fn main() {
     system::configure(builder)
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
-        .plugin(tauri_plugin_window_state::Builder::new().with_state_flags(StateFlags::all() - StateFlags::VISIBLE).build())
+        .plugin(tauri_plugin_window_state::Builder::new().with_state_flags(window_state).build())
         .manage(activation::Folders::default())
         .invoke_handler(commands())
         .setup(move |app| {

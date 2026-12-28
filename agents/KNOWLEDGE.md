@@ -71,6 +71,7 @@
 
 ## Windows và Linux
 - Dừng agent và mọi thứ nó mở: Unix dùng process group, Windows dùng Job Object (`process::Group`). Không dò theo PID trên Windows: PID được dùng lại rất nhanh, và tiến trình con giữ số của cha đã tắt, nên sẽ dừng nhầm chương trình khác.
+- Windows không có thanh tiêu đề (`dress` trong `system/windows.rs`): `windows.js` vẽ ba nút đè lên header và giả `navigator.windowControlsOverlay` để giao diện bật lớp `wco`, chừa chỗ. `window-state` không được lưu `DECORATIONS`, nếu không máy đã cài sẽ hiện lại thanh cũ. Linux giữ thanh của hệ thống.
 - Windows: file vừa ghi có thể bị trình diệt virus giữ, xoá phải thử lại (`terminal::forget`). ConPTY hỏi vị trí con trỏ trước khi chạy, server tự trả lời (`process::after_first_question`). Terminal và script dự án chạy bằng PowerShell.
 - Linux: AppImage đặt biến môi trường cho thư viện của nó; `process::own_variables` gỡ ra trước khi mở chương trình của người dùng. Build trên Ubuntu 22.04 để chạy được trên bản mới hơn.
 - Mac Intel: máy arm64 link ra file x86_64 không có chữ ký sẵn, nên `release.sh` thêm `-adhoc_codesign`, thiếu thì Tauri không ký được app.

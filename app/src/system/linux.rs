@@ -7,13 +7,15 @@ use gtk::prelude::*;
 use gtk::{gdk, gio};
 use tauri::utils::config::BundleType;
 use tauri::utils::platform::bundle_type;
-use tauri::{AppHandle, WebviewWindow};
+use tauri::{App, AppHandle, WebviewWindow, WebviewWindowBuilder, Wry};
 
 use crate::{cli, command};
 
 /// As the UI names it (`getClientPlatform`).
 pub const PLATFORM: &str = "linux";
 pub const COMMANDS: &[&str] = &include!("../../commands_linux.rs");
+/// Defines `installPlatform` for `bridge.js`. The desktop draws the title bar.
+pub const SCRIPT: &str = concat!("const installWindowControls = () => {};\n", include_str!("other.js"));
 
 /// An AppImage replaces itself; a package belongs to the package manager.
 pub static INSTALLED: LazyLock<bool> =
@@ -31,6 +33,10 @@ pub fn prepare() {
         }
         std::process::exit(command::run(&args).into());
     }
+}
+
+pub fn dress<'a>(window: WebviewWindowBuilder<'a, Wry, App>) -> WebviewWindowBuilder<'a, Wry, App> {
+    window
 }
 
 static DRAGGED: Mutex<Vec<String>> = Mutex::new(Vec::new());

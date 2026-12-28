@@ -9,14 +9,12 @@ use std::path::Path;
 
 use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
-use tauri::{App, AppHandle, Builder, Manager, RunEvent, WebviewWindow, WebviewWindowBuilder, Wry};
+use tauri::{AppHandle, Builder, Manager, RunEvent, WebviewWindow, Wry};
 use zerux_server::Server;
 
 use crate::{activation, desktop, updater};
 pub use os::*;
 
-/// Defines `installPlatform` for `bridge.js`.
-pub const SCRIPT: &str = include_str!("other.js");
 const TRAY: &str = "zerux";
 
 pub fn configure(builder: Builder<Wry>) -> Builder<Wry> {
@@ -25,10 +23,6 @@ pub fn configure(builder: Builder<Wry>) -> Builder<Wry> {
 
 /// There is no in-app browser here to give the agents.
 pub fn serve(_app: &AppHandle, _server: &Server) {}
-
-pub fn dress<'a>(window: WebviewWindowBuilder<'a, Wry, App>) -> WebviewWindowBuilder<'a, Wry, App> {
-    window
-}
 
 pub fn opened(window: &WebviewWindow) -> tauri::Result<()> {
     let app = window.app_handle();

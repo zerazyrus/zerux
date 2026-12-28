@@ -6,7 +6,7 @@ use base64::engine::general_purpose::STANDARD as BASE64;
 use tauri::image::Image;
 use tauri::utils::config::BundleType;
 use tauri::utils::platform::bundle_type;
-use tauri::{AppHandle, WebviewWindow};
+use tauri::{App, AppHandle, WebviewWindow, WebviewWindowBuilder, Wry};
 use windows::Win32::System::Com::{COINIT_APARTMENTTHREADED, COINIT_DISABLE_OLE1DDE, CoInitializeEx, CoUninitialize};
 use windows::Win32::UI::Shell::ShellExecuteW;
 use windows::Win32::UI::WindowsAndMessaging::SW_SHOWNORMAL;
@@ -15,11 +15,33 @@ use windows::core::{HSTRING, PCWSTR, w};
 /// As the UI names it (`getClientPlatform`).
 pub const PLATFORM: &str = "win32";
 pub const COMMANDS: &[&str] = &include!("../../commands_windows.rs");
+/// Defines `installPlatform` for `bridge.js`.
+pub const SCRIPT: &str = concat!(include_str!("windows.js"), include_str!("other.js"));
 
 /// Updates and notifications need what the installer sets up.
 pub static INSTALLED: LazyLock<bool> = LazyLock::new(|| matches!(bundle_type(), Some(BundleType::Nsis)));
 
 pub fn prepare() {}
+
+/// The page's header is the title bar; `windows.js` draws the buttons.
+pub fn dress<'a>(window: WebviewWindowBuilder<'a, Wry, App>) -> WebviewWindowBuilder<'a, Wry, App> {
+    window.decorations(false)
+}
+
+#[tauri::command]
+pub fn window_minimize(window: WebviewWindow) -> tauri::Result<()> {
+    window.minimize()
+}
+
+#[tauri::command]
+pub fn window_maximized(window: WebviewWindow) -> tauri::Result<bool> {
+    window.is_maximized()
+}
+
+#[tauri::command]
+pub fn window_close(window: WebviewWindow) -> tauri::Result<()> {
+    window.close()
+}
 
 pub fn watch(_window: &WebviewWindow) -> tauri::Result<()> {
     Ok(())
