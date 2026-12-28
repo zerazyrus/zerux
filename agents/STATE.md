@@ -17,9 +17,9 @@ Dùng Zerux giữa các thiết bị. Kế hoạch đầy đủ và danh sách v
 ## Current
 - Màn đăng nhập và thiết bị đã làm lại theo mẫu gốc: đăng nhập ở cuối thanh Settings, trang Environments và Sharing & access, máy cùng tài khoản tự nối, duyệt thiết bị mới là công tắc mặc định tắt. Đã đi hết luồng bằng hai server và một điện thoại giả với Google giả.
 - Giao thức dịch vụ `zerux-connect` đổi theo: dịch vụ, app Mac, bộ cài Windows và app iPhone phải cùng bản này trở đi.
-- Chưa phát hành (vẫn mang số 0.4.0). Mac của anh chạy `519cd5c`; dữ liệu trước khi đổi app: `~/.zerux-backup-20261228-1057`.
-- Bộ cài Windows cùng bản: run 52220604348, artifact `build-windows`. Test Linux của run này hỏng vì test đọc trạng thái cũ; đã sửa test, code sản phẩm không đổi.
-- Trang Sharing & access làm lại theo bản giao diện gốc mới hơn (bảng Clients ở trên, mỗi máy một cột); chưa có trong app đã cài trên Mac và bộ cài Windows ở trên.
+- Chưa phát hành (vẫn mang số 0.4.0). Mac của anh chạy `313682f`; dữ liệu trước khi đổi app: `~/.zerux-backup-20261228-1147`.
+- Bộ cài Windows cùng bản: run 52226654872, artifact `build-windows`. Build Mac của run này hỏng vì GitHub không cấp được máy, không phải lỗi code.
+- Đã so các trang còn lại với bản giao diện gốc mới hơn. Chờ anh chọn làm phần nào: trang Providers dạng danh sách bên trái và chi tiết bên phải (khác nhiều nhất), mở file trong hộp thoại, nút bỏ lọc dự án ở sidebar, xoá dự án ngay trong danh sách, tham số MCP theo từng dòng, áp một cài đặt cho mọi máy, các sửa lỗi giao diện nhỏ.
 
 ## Next
 1. Cài app iPhone khi máy mở khoá (`scripts/iphone.sh`), cài bộ Windows mới trên PC.
