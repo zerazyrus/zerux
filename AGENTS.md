@@ -43,7 +43,7 @@ Before you stop, when the user switches AI/machine, or says "handoff" / "lưu co
 - Đổi chữ tiếng Anh trên giao diện thì chạy `pnpm i18n:generate` trong `ui/apps/web` (khoá bản dịch là mã băm của câu), rồi dịch câu mới trong 10 file còn lại của `src/i18n/translations`: lệnh kiểm không báo câu chưa dịch.
 - Chạy thử không đụng dữ liệu thật: `ZERUX_DATA_DIR=/tmp/x`; thử cập nhật: `ZERUX_UPDATE_URL` (đặt app ở đường dẫn thật, `/tmp` là symlink nên bị từ chối).
 - Giao diện tự ẩn tính năng server không khai báo: làm xong thì thêm tên vào `CAPABILITIES` (`environment.rs`) hoặc `FEATURES` (`methods.rs`).
-- Phát hành: theo `RELEASING.md` (chỉ khi anh bảo): nâng số bản, ghi `CHANGELOG.md`, đẩy `main`, rồi `gh workflow run release.yml`. Build thử: thêm `-f publish=false`. Tag do workflow tạo ở bước cuối, không tự đẩy tag.
+- Phát hành: theo `RELEASING.md` (chỉ khi anh bảo): nâng số bản, ghi `CHANGELOG.md`, đẩy `main`, rồi `gh workflow run release.yml`. Build thử: thêm `-f publish=false`. Tag do workflow tạo ở bước cuối, không tự đẩy tag. GitHub hết máy Mac (`not acquired by Runner`) thì đóng gói và công bố từ Mac theo cuối `RELEASING.md`, trong worktree sạch để `.build.env` không lọt vào bản công khai.
 - Khoá ký ở environment `release` trên GitHub (chỉ nhánh `main` đọc được), chỉ job `publish` dùng; job này không được biên dịch hay cài gói của dự án.
 - Repo công khai: không ghi tên khách hàng, đồng nghiệp hay máy chủ nội bộ vào code, commit, `agents/`. Không dùng runner tự host, không thêm trigger `pull_request_target`. Chỉ đẩy `main`.
 - Test `ui/packages/*` (chạy `../../node_modules/.bin/vp test run` trong từng gói) có 9 test hỏng từ trước: shared 8, contracts 1 (client-runtime qua hết). Chỉ lo khi số này tăng.

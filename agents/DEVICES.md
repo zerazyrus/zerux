@@ -24,7 +24,7 @@ Cách dựng server ở `docs/own-server.md`, thiết kế và bẫy ở `agents
 Anh thử: iPhone 4G ghép, chat, duyệt quyền, dừng agent; tắt Wi-Fi của Mac rồi bật lại.
 
 ## App iPhone viết riêng (React Native, `ui/apps/mobile`)
-Thay hẳn khung web trước đây; `scripts/mobile.sh` build và cài.
+Thay hẳn khung web trước đây; `scripts/mobile.sh` build và cài. `devicectl` báo `unavailable` là Mac chưa thấy máy: cắm cáp dữ liệu, mở khoá cả hai rồi chờ khoảng nửa phút.
 - [x] Phần 1: đăng nhập, ghép bằng mã, danh sách thread, chat (chờ anh duyệt trên iPhone và đăng nhập Google thật)
 - [x] Phần 2: duyệt quyền, câu hỏi, diff, git, file, terminal, đính kèm, thao tác thread (đã rà trên Simulator với agent giả)
 - [x] Phần 3: Usage, Settings, nhiều máy, Sharing & access, duyệt thiết bị, tài khoản (dịch vụ thật với Google giả)
@@ -64,7 +64,7 @@ Cách dựng ở `docs/account-server.md`, thiết kế ở `agents/KNOWLEDGE.md
 - [x] Soát bảo mật phần đăng nhập và đường hầm trước 0.5.0.
 - [ ] Dịch vụ `zerux-connect` (đổi giao thức, phải cập nhật server cùng lúc với app): tên máy lấy từ một bí mật riêng của mỗi bản cài thay vì mã máy; giới hạn số luồng mở trong `crates/tunnel`; giới hạn lượt đăng nhập dở theo từng địa chỉ.
 - [ ] Đo RAM, độ trễ, dữ liệu 4G; thử Windows và Linux qua workflow `release`.
-- [ ] README, CHANGELOG, phát hành.
+- [x] README, CHANGELOG, phát hành (0.5.0).
 
 ## Không làm
 - Máy chủ tài khoản chung cho mọi người, cân bằng tải, bản đồ máy, trang thiết bị giả lập.

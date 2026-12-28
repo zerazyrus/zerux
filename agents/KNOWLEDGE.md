@@ -31,6 +31,7 @@
 - Nối máy cùng tài khoản dùng lại đường ghép máy: dịch vụ xin máy kia một mã sống một phút, gắn với thiết bị của tài khoản (`account_device`). Máy kia có duyệt hay không là do `requireConnectDeviceApproval` của nó (mặc định tắt); thiết bị đã được tin (`trusted`) không hỏi lại. Gỡ khỏi tài khoản hoặc thu hồi thì phiên mất ngay.
 - Giao diện tài khoản ở `ui/apps/web/src/connect/`: `ConnectComputersCoordinator` tự thêm máy và gỡ hết khi đăng xuất; máy người dùng đã gỡ nhớ ở `localStorage` (`zerux:connect-computers:v1`) để không tự thêm lại. Đăng nhập xong máy chưa công bố (`reachable: false`) cho tới khi người dùng bấm.
 - Thử nhiều thiết bị phải cho mỗi thiết bị một lần đăng nhập riêng: hai trang dùng chung một thiết bị sẽ đá phiên của nhau (triệu chứng: "Still connecting", `/ws` trả 401).
+- Mỗi đường vào từ xa (`Route` trong `auth.rs`) có một `CancellationToken`: tắt đường hoặc đổi tên máy thì cắt socket đã vào bằng đường đó (`way_closed`). Origin `http` của tên từ xa bị từ chối; mã ghép do thiết bị nào tạo thì mất cùng thiết bị đó khi thu hồi.
 - Các yêu cầu trên một kết nối chạy song song; riêng `terminal.write` xếp hàng theo từng terminal (`rpc.rs`), nếu không gõ nhanh thì chữ bị đảo.
 - Chứng chỉ từng tên máy lấy bằng HTTP-01, không dùng wildcard, vì wildcard cần API của nhà cung cấp DNS.
 - Hàng đợi sự kiện của đường hầm không giới hạn: có giới hạn thì khi 20 yêu cầu cùng lúc nó giữ lại câu trả lời bên kia đang chờ, và đường nối rớt.
