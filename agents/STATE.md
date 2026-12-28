@@ -17,13 +17,12 @@ Dùng Zerux giữa các thiết bị. Kế hoạch đầy đủ và danh sách v
 ## Current
 - Màn đăng nhập và thiết bị đã làm lại theo mẫu gốc: đăng nhập ở cuối thanh Settings, trang Environments và Sharing & access, máy cùng tài khoản tự nối, duyệt thiết bị mới là công tắc mặc định tắt. Đã đi hết luồng bằng hai server và một điện thoại giả với Google giả.
 - Giao thức dịch vụ `zerux-connect` đổi theo: dịch vụ, app Mac, bộ cài Windows và app iPhone phải cùng bản này trở đi.
-- Chưa phát hành (vẫn mang số 0.4.0). Mac của anh chạy `313682f`; dữ liệu trước khi đổi app: `~/.zerux-backup-20261228-1147`.
+- Chưa phát hành (vẫn mang số 0.4.0). Mac của anh chạy `0b8751f`; dữ liệu trước khi đổi app: `~/.zerux-backup-20261228-1406`. App iPhone cùng bản đã cài trên máy thật (chờ anh tin cậy nhà phát triển trong Settings), mở được đến 01/01/2027.
 - Bộ cài Windows cùng bản: run 52226654872, artifact `build-windows`. Build Mac của run này hỏng vì GitHub không cấp được máy, không phải lỗi code.
-- Đã trộn cả bản giao diện gốc mới hơn vào `ui/` (cách làm: `agents/KNOWLEDGE.md`), gồm 7 mục anh chọn: trang Providers, mở file trong hộp thoại, bỏ lọc dự án, xoá dự án trong danh sách, tham số MCP theo dòng, áp cài đặt cho mọi máy, các sửa lỗi nhỏ. Đã commit tại chỗ, chưa đẩy, chưa thay app trên Mac, bộ cài Windows chưa build lại.
+- Đã trộn cả bản giao diện gốc mới hơn vào `ui/` (cách làm: `agents/KNOWLEDGE.md`), gồm 7 mục anh chọn: trang Providers, mở file trong hộp thoại, bỏ lọc dự án, xoá dự án trong danh sách, tham số MCP theo dòng, áp cài đặt cho mọi máy, các sửa lỗi nhỏ. Đã commit tại chỗ, chưa đẩy, bộ cài Windows chưa build lại.
 
 ## Next
-0. Hỏi anh: đẩy `main`, thay app trên Mac, build lại bộ cài Windows với giao diện mới.
-1. Cài app iPhone khi máy mở khoá (`scripts/iphone.sh`), cài bộ Windows mới trên PC.
+1. Hỏi anh: đẩy `main`, rồi build lại bộ cài Windows với giao diện mới và cài trên PC.
 2. Anh đăng nhập Google thật trên Mac, PC, iPhone; thử chat, terminal, 4G, gập Mac rồi mở lại.
 3. Sửa theo kết quả thử rồi sang giai đoạn 2.
 
