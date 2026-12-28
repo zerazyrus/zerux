@@ -13,7 +13,7 @@ const ghosttyKeyboardCodes = [
   "Digit0",
   "Digit1",
   "Digit2",
-  "Digizerux",
+  "Digit3",
   "Digit4",
   "Digit5",
   "Digit6",
