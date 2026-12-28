@@ -17,6 +17,8 @@ The `- ` lines under a version are the notes the app shows with its update.
 - The arguments of an MCP server have a row each, so one with spaces needs no quotes.
 - When a setting differs between your computers, its layers menu shows each value and applies one to all of them.
 - Saving a file that changed on disk while you were editing asks first instead of replacing it.
+- Typing fast in a terminal no longer mixes up the letters.
+- The 3 key works again in terminals and shortcuts.
 
 ## 0.4.0
 
