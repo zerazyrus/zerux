@@ -8823,7 +8823,56 @@
   "10205cfa484b5416": "Sprawdź, dlaczego pasek boczny skacze przy zmianie rozmiaru okna w widoku podzielonym",
   "1b12271e05852cff": "Agenci w Zerux przestaną wczytywać ten serwer. Oryginalna konfiguracja pozostanie bez zmian. Możesz go ponownie włączyć w sekcji „Znalezione u Twoich agentów”.",
   "25364b4e13e92e7e": "Zerux wyloguje Cię, chyba że inna konfiguracja korzysta z tego logowania.",
+  "2cc08647bf57a097": [
+    [
+      "count",
+      "plural",
+      {
+        "few": [
+          [
+            "count"
+          ],
+          " środowiska"
+        ],
+        "many": [
+          [
+            "count"
+          ],
+          " środowisk"
+        ],
+        "one": [
+          [
+            "count"
+          ],
+          " środowisko"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " środowisk"
+        ]
+      }
+    ]
+  ],
+  "ba1af9a74dfa47b1": "Są we własnych konfiguracjach agentów, których Zerux nigdy nie zmienia.",
+  "169e4fc028407576": "Po wyłączeniu go w środowisku Claude, Codex i GitHub Copilot przestają go tam wczytywać. Inni agenci nadal to robią.",
+  "be76cdbc306079a9": [
+    "Brama MCP jest wyłączona w: ",
+    [
+      "environments"
+    ],
+    ". Logowania nie są tam używane."
+  ],
+  "8deba54eb5e045d1": "Nie udało się odczytać konfiguracji agentów",
+  "01d3bf21b276a7dc": "Nie udało się sprawdzić serwerów MCP",
   "96374a742e23c012": "Agenci przestają go dostawać od Zerux.",
+  "fa08b2e229482baf": [
+    "Pozostaje w: ",
+    [
+      "environments"
+    ]
+  ],
   "cbf47c59b0ae22c4": "Zalogowano",
   "a41f942a5d5544d7": "Wymagają logowania",
   "c7b3ae5f93e6f973": "Inne serwery",
@@ -11236,6 +11285,13 @@
     " dostawców…"
   ],
   "c0c720add533e30c": "Aktualizowanie…",
+  "503092fc40f40583": "W instalacji brakuje plików.",
+  "72dea87608e4858d": [
+    "Zaktualizuj do ",
+    [
+      "version"
+    ]
+  ],
   "8f1d27e2eb919df2": [
     "Aktualizowanie ",
     [
@@ -13590,6 +13646,16 @@
   "946012c2d263ccd3": "Myślenie",
   "e9425ec49c42b470": "Myśl",
   "547f96861c267f10": "Odczytano plik",
+  "7e2c9d593ebbeb07": [
+    [
+      "path"
+    ],
+    " +",
+    [
+      "count"
+    ],
+    " więcej"
+  ],
   "571efb12978c1c17": [
     "Kontekst skompaktowany po ",
     [
@@ -13598,6 +13664,7 @@
     " bezczynności"
   ],
   "c2c58c0234355f79": "Subagent",
+  "812f4df4864ba0f4": "Polecenie",
   "2f7cc468e7ae06d8": [
     "Zmieniono ",
     [
@@ -13608,15 +13675,67 @@
   "9e804a6f336ca577": "Poproszono o zatwierdzenie",
   "07f0df035a3cea89": "Poproszono o odpowiedź",
   "8ddb4a77c3d05bb4": "Zapisano checkpoint",
+  "e2927f34730718d0": "Zażądano przerwania",
   "bd4f319919f61b8c": "Uruchomienie przerwane",
+  "dd4c9171aa1932db": "Kontekst przekazany",
+  "93518930036bf744": "Wątek sforkowany",
+  "680804065f42e3a9": "Utworzono wątek",
   "499d4cb718be8538": "Osiągnięto limit użycia",
   "257edec5a125ff6e": "Błąd dostawcy",
   "26fbe11066eaab99": "Opinia dla zespołu Zerux",
+  "fd895c390f33d87d": "Przenieś ten wątek",
+  "d6ea3e6e3cae3dbb": "Link a machine",
   "3731506899160dae": "Wywołanie narzędzia",
   "16f96e4020f1904a": "Proponowany plan",
+  "91fd96002f12aebc": "Plan zaktualizowany",
   "dcd6d2153897f9d9": "Wiadomość użytkownika",
+  "f43267cdde770d6a": "Wiadomość asystenta",
+  "9e04b82c3fc2dbe5": [
+    [
+      "count",
+      "plural",
+      {
+        "few": [
+          [
+            "count"
+          ],
+          " zmienione pliki"
+        ],
+        "many": [
+          [
+            "count"
+          ],
+          " zmienionych plików"
+        ],
+        "one": [
+          [
+            "count"
+          ],
+          " zmieniony plik"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " zmienionych plików"
+        ]
+      }
+    ]
+  ],
+  "1b8bff3c6b607a41": [
+    [
+      "completed"
+    ],
+    "/",
+    [
+      "total"
+    ],
+    " ukończonych"
+  ],
   "765df8cc0e8f9ddd": "Zmiana pliku",
+  "91c3bfc16eff1f65": "Przeszukiwanie plików",
   "eb3d2650a8b6632a": "Wyszukiwanie w sieci",
+  "1f04bb13e0cc55da": "Narzędzie",
   "58f82f7100dc158f": [
     "Zatrzymałeś po ",
     [
@@ -13638,6 +13757,7 @@
     ]
   ],
   "01d648b9b0fedad7": "Kontynuował",
+  "5ede12d8455e7071": "Wcześniejsza praca",
   "01a5a4203bb508e0": [
     "Uruchamianie ",
     [
@@ -16761,6 +16881,13 @@
     "? Zostanie zamknięta i ponownie uruchomiona na tym komputerze."
   ],
   "791034d8f578b489": "Skopiuj polecenie aktualizacji",
+  "789fe2a0bc6290c7": [
+    "Uruchom je na ",
+    [
+      "environment"
+    ],
+    "."
+  ],
   "e57d9acafee56822": "Skopiuj polecenie ponownego uruchomienia",
   "bbcecf4812943489": "Zaktualizuj",
   "0f653542ff9c0cae": [
@@ -21685,6 +21812,11 @@
     ]
   ],
   "82bae19370780d87": "Sprawdź ponownie",
+  "d1e8ffb16da9dd34": "Dodaj",
+  "d75da1327d7c4b27": "Dodaj własną kopię agentów",
+  "0019e97b2f3494a0": "Włącz",
+  "d9490cd0395a943f": "Wyłącz",
+  "be53fcb88a74fd09": "Edytuj",
   "16a8dea865f34121": "Projekt docelowy",
   "0ee67c40e79362f8": "Brak folderu roboczego",
   "32cfc1bf9dd250a7": "Zmień folder projektu",
@@ -27413,6 +27545,12 @@
   "21ed11c81a6d836a": "Skopiuj link logowania",
   "6807a49afa0a3a1a": "Zaloguj się przez",
   "505a2a9deaa8fa0e": "Wyloguj się",
+  "b270daa51cf1d73d": [
+    "Usuń z ",
+    [
+      "environment"
+    ]
+  ],
   "7358fc924eb75c35": "Zarządzaj kontem",
   "31bd498e7f9f1e6a": "Zarządzaj",
   "d1ed830af3585884": "Nie udało się skopiować linku logowania.",
@@ -28075,6 +28213,9 @@
     ],
     " dla wszystkich twoich urządzeń."
   ],
+  "11935d5dd5e3ca4f": "Zainstalowana wersja ma ograniczoną obsługę.",
+  "59d84325450a746a": "Zainstalowana wersja nie jest obsługiwana.",
+  "4300ea97cdcc40f1": "Zainstalowana wersja ma znane błędy.",
   "caba0d2991f8a230": "Zaawansowane",
   "f3198ade4e95d5ae": "Ten interwał konfiguruje się tutaj, a następnie współdzielona zasada aktywności w tle decyduje, czy sondy dostawców mogą działać, gdy uruchomi się licznik. Niestandardowe interwały pojawiają się jako Zaawansowane w ustawieniach utrzymania.",
   "77332cc497e36943": "Odświeża w tle status, wersje i modele dostawców. Ustaw 0, aby wyłączyć.",
@@ -28106,6 +28247,13 @@
   ],
   "bb83d16f0aa72f6c": "Usuwanie",
   "795f6b613f378165": "Usuń",
+  "e5898d81e5421df5": "Ten serwer MCP już nie istnieje.",
+  "c372405c9b02c6d2": [
+    "Zostanie usunięty z: ",
+    [
+      "environments"
+    ]
+  ],
   "975655e836e0d160": "Wył.",
   "c5dc359ae97ce1e9": "Konfiguracja niedostępna",
   "a7480b33edca5a5a": "Konfiguracja dostawcy jest tylko do odczytu.",
@@ -31118,6 +31266,8 @@
   "1ed037385c0ab77b": "Serwery tego projektu",
   "c05d6d0dace18dc4": "Dostają je tylko agenci pracujący w tym projekcie.",
   "a9a28873cfcc18bd": "Te serwery dotyczą całego środowiska. Wybierz Wszystkie projekty, aby je zmienić.",
+  "a41fb26933aa649e": "Włącz własną kopię agentów",
+  "9a0aa0b29b94b524": "Wyłącz własną kopię agentów",
   "87fb3f6be3f8e816": [
     "Cofnij zgodę na użycie ",
     [
@@ -31224,6 +31374,38 @@
     "Nie udało się uruchomić w ",
     [
       "provider"
+    ]
+  ],
+  "4cb6713c457f6d35": [
+    "Nieosiągalny w ",
+    [
+      "environment"
+    ]
+  ],
+  "b965ada8a9c8bad5": [
+    "Nie udało się uruchomić w ",
+    [
+      "environment"
+    ]
+  ],
+  "70816a739305477f": [
+    "Nieosiągalny w ",
+    [
+      "count"
+    ],
+    " środowiskach"
+  ],
+  "9fad101f09918244": [
+    "Nie udało się uruchomić w ",
+    [
+      "count"
+    ],
+    " środowiskach"
+  ],
+  "6da62d67c035a71b": [
+    "Nie udało się sprawdzić: ",
+    [
+      "environments"
     ]
   ],
   "ed16b7112186fcee": "Znalezione u Twoich agentów",
@@ -34767,7 +34949,9 @@
     ")"
   ],
   "d01cbbcbbb3545c6": "Przenieś wyżej",
+  "c91ec63c9409a518": "Przenieś na górę",
   "020d18c320e5dd3f": "Przenieś niżej",
+  "9d72616168a15185": "Przenieś na dół",
   "f706aecb14cff5d5": [
     "Wejście: ",
     [

@@ -1,7 +1,7 @@
 {
   "customNotices": [
     {
-      "bundles": ["desktop", "web"],
+      "bundles": ["desktop", "mobile", "web"],
       "license": "MIT",
       "name": "T3 Tools Inc.",
       "noticeFile": "LICENSE"
@@ -107,7 +107,7 @@
       "generatedNotices": [
         {
           "licenseId": "Apache-2.0",
-          "copyrights": ["Copyright 2009, 2010, 2013 Andr\u00e9 Berg"]
+          "copyrights": ["Copyright 2009, 2010, 2013 André Berg"]
         }
       ]
     },
@@ -770,6 +770,33 @@
           "copyrights": ["Copyright (c) Microsoft Corporation"]
         }
       ]
+    },
+    {
+      "name": "flow-parser",
+      "version": "0.340.0",
+      "sourceUrl": "https://github.com/facebook/flow",
+      "generatedNotice": {
+        "licenseId": "MIT",
+        "copyrights": ["Copyright (c) Meta Platforms, Inc. and affiliates."]
+      }
+    },
+    {
+      "name": "flow-estree",
+      "version": "0.340.0",
+      "sourceUrl": "https://github.com/facebook/flow",
+      "generatedNotice": {
+        "licenseId": "MIT",
+        "copyrights": ["Copyright (c) Meta Platforms, Inc. and affiliates."]
+      }
+    },
+    {
+      "name": "hermes-compiler",
+      "version": "260318099.0.5",
+      "sourceUrl": "https://github.com/facebook/hermes",
+      "generatedNotice": {
+        "licenseId": "MIT",
+        "copyrights": ["Copyright (c) Meta Platforms, Inc. and affiliates."]
+      }
     }
   ]
 }

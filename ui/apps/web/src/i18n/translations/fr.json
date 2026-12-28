@@ -5323,7 +5323,44 @@
   "10205cfa484b5416": "Comprendre pourquoi la barre latérale saute quand on redimensionne la fenêtre en vue partagée",
   "1b12271e05852cff": "Les agents de Zerux ne chargeront plus ce serveur. La configuration d’origine est conservée. Vous pouvez le réactiver dans « Trouvés dans vos agents ».",
   "25364b4e13e92e7e": "Zerux vous déconnecte sauf si une autre configuration utilise cette connexion.",
+  "2cc08647bf57a097": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " environnement"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " environnements"
+        ]
+      }
+    ]
+  ],
+  "ba1af9a74dfa47b1": "Ils se trouvent dans la configuration propre aux agents, que Zerux ne modifie jamais.",
+  "169e4fc028407576": "Le désactiver pour un environnement empêche Claude, Codex et GitHub Copilot de l’y charger. Les autres agents continuent.",
+  "be76cdbc306079a9": [
+    "La passerelle MCP est désactivée sur : ",
+    [
+      "environments"
+    ],
+    ". Les connexions n’y sont pas utilisées."
+  ],
+  "8deba54eb5e045d1": "Impossible de lire les configurations de vos agents",
+  "01d3bf21b276a7dc": "Impossible de vérifier vos serveurs MCP",
   "96374a742e23c012": "Les agents ne le reçoivent plus de Zerux.",
+  "fa08b2e229482baf": [
+    "Il reste sur : ",
+    [
+      "environments"
+    ]
+  ],
   "cbf47c59b0ae22c4": "Connecté",
   "a41f942a5d5544d7": "Connexion requise",
   "c7b3ae5f93e6f973": "Autres serveurs",
@@ -7457,6 +7494,13 @@
     " fournisseurs…"
   ],
   "c0c720add533e30c": "Mise à jour…",
+  "503092fc40f40583": "Il manque des fichiers à l’installation.",
+  "72dea87608e4858d": [
+    "Mettre à jour vers ",
+    [
+      "version"
+    ]
+  ],
   "8f1d27e2eb919df2": [
     "Mise à jour de ",
     [
@@ -9690,6 +9734,16 @@
   "946012c2d263ccd3": "Réflexion",
   "e9425ec49c42b470": "Réflexion",
   "547f96861c267f10": "Fichier lu",
+  "7e2c9d593ebbeb07": [
+    [
+      "path"
+    ],
+    " et ",
+    [
+      "count"
+    ],
+    " de plus"
+  ],
   "571efb12978c1c17": [
     "Contexte compacté après ",
     [
@@ -9698,6 +9752,7 @@
     " d’inactivité"
   ],
   "c2c58c0234355f79": "Sous-agent",
+  "812f4df4864ba0f4": "Commande",
   "2f7cc468e7ae06d8": [
     [
       "fileName"
@@ -9708,15 +9763,55 @@
   "9e804a6f336ca577": "Approbation demandée",
   "07f0df035a3cea89": "Réponse demandée",
   "8ddb4a77c3d05bb4": "Point de contrôle enregistré",
+  "e2927f34730718d0": "Interruption demandée",
   "bd4f319919f61b8c": "Exécution interrompue",
+  "dd4c9171aa1932db": "Contexte transféré",
+  "93518930036bf744": "Fil dupliqué",
+  "680804065f42e3a9": "Fil créé",
   "499d4cb718be8538": "Limite d’utilisation atteinte",
   "257edec5a125ff6e": "Erreur du fournisseur",
   "26fbe11066eaab99": "Retour pour l'équipe Zerux",
+  "fd895c390f33d87d": "Déplacer ce fil",
+  "d6ea3e6e3cae3dbb": "Link a machine",
   "3731506899160dae": "Appel d’outil",
   "16f96e4020f1904a": "Plan proposé",
+  "91fd96002f12aebc": "Plan mis à jour",
   "dcd6d2153897f9d9": "Message de l’utilisateur",
+  "f43267cdde770d6a": "Message de l’assistant",
+  "9e04b82c3fc2dbe5": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " fichier modifié"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " fichiers modifiés"
+        ]
+      }
+    ]
+  ],
+  "1b8bff3c6b607a41": [
+    [
+      "completed"
+    ],
+    "/",
+    [
+      "total"
+    ],
+    " terminées"
+  ],
   "765df8cc0e8f9ddd": "Modification de fichier",
+  "91c3bfc16eff1f65": "Recherche de fichiers",
   "eb3d2650a8b6632a": "Recherche web",
+  "1f04bb13e0cc55da": "Outil",
   "58f82f7100dc158f": [
     "Vous avez arrêté après ",
     [
@@ -9738,6 +9833,7 @@
     ]
   ],
   "01d648b9b0fedad7": "A continué",
+  "5ede12d8455e7071": "Travail antérieur",
   "01a5a4203bb508e0": [
     "Exécution de ",
     [
@@ -12550,6 +12646,13 @@
     " ? Elle va se fermer et se relancer sur cette machine."
   ],
   "791034d8f578b489": "Copier la commande de mise à jour",
+  "789fe2a0bc6290c7": [
+    "Exécutez-la sur ",
+    [
+      "environment"
+    ],
+    "."
+  ],
   "e57d9acafee56822": "Copier la commande de relance",
   "bbcecf4812943489": "Mettre à jour",
   "0f653542ff9c0cae": [
@@ -16893,6 +16996,11 @@
     ]
   ],
   "82bae19370780d87": "Vérifier à nouveau",
+  "d1e8ffb16da9dd34": "Ajouter",
+  "d75da1327d7c4b27": "Ajouter la copie propre aux agents",
+  "0019e97b2f3494a0": "Activer",
+  "d9490cd0395a943f": "Désactiver",
+  "be53fcb88a74fd09": "Modifier",
   "16a8dea865f34121": "Projet de destination",
   "0ee67c40e79362f8": "Dossier de travail introuvable",
   "32cfc1bf9dd250a7": "Changer le dossier du projet",
@@ -22037,6 +22145,12 @@
   "21ed11c81a6d836a": "Copier le lien de connexion",
   "6807a49afa0a3a1a": "Se connecter avec",
   "505a2a9deaa8fa0e": "Se déconnecter",
+  "b270daa51cf1d73d": [
+    "Retirer de ",
+    [
+      "environment"
+    ]
+  ],
   "7358fc924eb75c35": "Gérer le compte",
   "31bd498e7f9f1e6a": "Gérer",
   "d1ed830af3585884": "Impossible de copier le lien de connexion.",
@@ -22620,6 +22734,9 @@
     ],
     " pour tous vos appareils."
   ],
+  "11935d5dd5e3ca4f": "La version installée est partiellement prise en charge.",
+  "59d84325450a746a": "La version installée n’est pas prise en charge.",
+  "4300ea97cdcc40f1": "La version installée est connue pour être défectueuse.",
   "caba0d2991f8a230": "Avancé",
   "f3198ade4e95d5ae": "Cet intervalle se configure ici, puis la règle commune d’activité en arrière-plan décide si les sondes du fournisseur peuvent s’exécuter quand le minuteur se déclenche. Les intervalles personnalisés apparaissent comme Avancé dans les paramètres de maintenance.",
   "77332cc497e36943": "Actualise en arrière-plan le statut, les versions et les modèles des fournisseurs. Réglez sur 0 pour désactiver.",
@@ -22651,6 +22768,13 @@
   ],
   "bb83d16f0aa72f6c": "Suppression",
   "795f6b613f378165": "Supprimer",
+  "e5898d81e5421df5": "Ce serveur MCP n’existe plus.",
+  "c372405c9b02c6d2": [
+    "Il est retiré de : ",
+    [
+      "environments"
+    ]
+  ],
   "975655e836e0d160": "Désactivé",
   "c5dc359ae97ce1e9": "Configuration indisponible",
   "a7480b33edca5a5a": "La configuration du fournisseur est en lecture seule.",
@@ -25408,6 +25532,8 @@
   "1ed037385c0ab77b": "Serveurs de ce projet",
   "c05d6d0dace18dc4": "Seuls les agents qui travaillent dans ce projet les reçoivent.",
   "a9a28873cfcc18bd": "Ces serveurs s'appliquent à tout l'environnement. Sélectionnez Tous les projets pour les modifier.",
+  "a41fb26933aa649e": "Activer la copie propre aux agents",
+  "9a0aa0b29b94b524": "Désactiver la copie propre aux agents",
   "87fb3f6be3f8e816": [
     "Révoquer l’autorisation de ",
     [
@@ -25501,6 +25627,38 @@
     "Échec du démarrage dans ",
     [
       "provider"
+    ]
+  ],
+  "4cb6713c457f6d35": [
+    "Injoignable sur ",
+    [
+      "environment"
+    ]
+  ],
+  "b965ada8a9c8bad5": [
+    "Échec du démarrage sur ",
+    [
+      "environment"
+    ]
+  ],
+  "70816a739305477f": [
+    "Injoignable sur ",
+    [
+      "count"
+    ],
+    " environnements"
+  ],
+  "9fad101f09918244": [
+    "Échec du démarrage sur ",
+    [
+      "count"
+    ],
+    " environnements"
+  ],
+  "6da62d67c035a71b": [
+    "Impossible de vérifier ",
+    [
+      "environments"
     ]
   ],
   "ed16b7112186fcee": "Trouvés dans vos agents",
@@ -28434,7 +28592,9 @@
     ")"
   ],
   "d01cbbcbbb3545c6": "Monter",
+  "c91ec63c9409a518": "Placer en haut",
   "020d18c320e5dd3f": "Descendre",
+  "9d72616168a15185": "Placer en bas",
   "f706aecb14cff5d5": [
     "Entrée : ",
     [

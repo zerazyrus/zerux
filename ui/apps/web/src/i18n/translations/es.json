@@ -5425,7 +5425,44 @@
   "10205cfa484b5416": "Averiguar por qué la barra lateral salta al cambiar el tamaño de la ventana en vista dividida",
   "1b12271e05852cff": "Los agentes de Zerux dejarán de cargar este servidor. Se conserva la configuración original. Puedes volver a activarlo en «Encontrados en tus agentes».",
   "25364b4e13e92e7e": "Zerux cierra la sesión a menos que otra configuración la use.",
+  "2cc08647bf57a097": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " entorno"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " entornos"
+        ]
+      }
+    ]
+  ],
+  "ba1af9a74dfa47b1": "Están en la configuración propia de los agentes, que Zerux nunca cambia.",
+  "169e4fc028407576": "Al desactivarlo en un entorno, Claude, Codex y GitHub Copilot dejan de cargarlo allí. Los demás agentes siguen haciéndolo.",
+  "be76cdbc306079a9": [
+    "La pasarela MCP está desactivada en: ",
+    [
+      "environments"
+    ],
+    ". Los inicios de sesión no se usan allí."
+  ],
+  "8deba54eb5e045d1": "No se pudieron leer las configuraciones de tus agentes",
+  "01d3bf21b276a7dc": "No se pudieron comprobar tus servidores MCP",
   "96374a742e23c012": "Los agentes dejan de recibirlo de Zerux.",
+  "fa08b2e229482baf": [
+    "Se mantiene en: ",
+    [
+      "environments"
+    ]
+  ],
   "cbf47c59b0ae22c4": "Sesión iniciada",
   "a41f942a5d5544d7": "Requiere inicio de sesión",
   "c7b3ae5f93e6f973": "Otros servidores",
@@ -7561,6 +7598,13 @@
     " proveedores…"
   ],
   "c0c720add533e30c": "Actualizando…",
+  "503092fc40f40583": "Faltan archivos en su instalación.",
+  "72dea87608e4858d": [
+    "Actualizar a ",
+    [
+      "version"
+    ]
+  ],
   "8f1d27e2eb919df2": [
     "Actualizando ",
     [
@@ -9803,6 +9847,16 @@
   "946012c2d263ccd3": "Pensando",
   "e9425ec49c42b470": "Razonamiento",
   "547f96861c267f10": "Archivo leído",
+  "7e2c9d593ebbeb07": [
+    [
+      "path"
+    ],
+    " y ",
+    [
+      "count"
+    ],
+    " más"
+  ],
   "571efb12978c1c17": [
     "Contexto compactado tras ",
     [
@@ -9811,6 +9865,7 @@
     " de inactividad"
   ],
   "c2c58c0234355f79": "Subagente",
+  "812f4df4864ba0f4": "Comando",
   "2f7cc468e7ae06d8": [
     "Se cambió ",
     [
@@ -9821,15 +9876,55 @@
   "9e804a6f336ca577": "Aprobación solicitada",
   "07f0df035a3cea89": "Respuesta solicitada",
   "8ddb4a77c3d05bb4": "Punto de control capturado",
+  "e2927f34730718d0": "Interrupción solicitada",
   "bd4f319919f61b8c": "Ejecución interrumpida",
+  "dd4c9171aa1932db": "Contexto traspasado",
+  "93518930036bf744": "Hilo bifurcado",
+  "680804065f42e3a9": "Hilo creado",
   "499d4cb718be8538": "Límite de uso alcanzado",
   "257edec5a125ff6e": "Error del proveedor",
   "26fbe11066eaab99": "Comentarios para el equipo de Zerux",
+  "fd895c390f33d87d": "Mover este hilo",
+  "d6ea3e6e3cae3dbb": "Link a machine",
   "3731506899160dae": "Llamada a herramienta",
   "16f96e4020f1904a": "Plan propuesto",
+  "91fd96002f12aebc": "Plan actualizado",
   "dcd6d2153897f9d9": "Mensaje del usuario",
+  "f43267cdde770d6a": "Mensaje del asistente",
+  "9e04b82c3fc2dbe5": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " archivo modificado"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " archivos modificados"
+        ]
+      }
+    ]
+  ],
+  "1b8bff3c6b607a41": [
+    [
+      "completed"
+    ],
+    "/",
+    [
+      "total"
+    ],
+    " completados"
+  ],
   "765df8cc0e8f9ddd": "Cambio de archivo",
+  "91c3bfc16eff1f65": "Búsqueda de archivos",
   "eb3d2650a8b6632a": "Búsqueda web",
+  "1f04bb13e0cc55da": "Herramienta",
   "58f82f7100dc158f": [
     "Lo detuviste tras ",
     [
@@ -9851,6 +9946,7 @@
     ]
   ],
   "01d648b9b0fedad7": "Continuó",
+  "5ede12d8455e7071": "Trabajo anterior",
   "01a5a4203bb508e0": [
     "Ejecutando ",
     [
@@ -12677,6 +12773,13 @@
     "? Se cerrará y se volverá a abrir en esa máquina."
   ],
   "791034d8f578b489": "Copiar comando de actualización",
+  "789fe2a0bc6290c7": [
+    "Ejecútalo en ",
+    [
+      "environment"
+    ],
+    "."
+  ],
   "e57d9acafee56822": "Copiar comando de reinicio",
   "bbcecf4812943489": "Actualizar",
   "0f653542ff9c0cae": [
@@ -17049,6 +17152,11 @@
     ]
   ],
   "82bae19370780d87": "Volver a comprobar",
+  "d1e8ffb16da9dd34": "Añadir",
+  "d75da1327d7c4b27": "Añadir la copia propia de los agentes",
+  "0019e97b2f3494a0": "Activar",
+  "d9490cd0395a943f": "Desactivar",
+  "be53fcb88a74fd09": "Editar",
   "16a8dea865f34121": "Proyecto de destino",
   "0ee67c40e79362f8": "Falta la carpeta de trabajo",
   "32cfc1bf9dd250a7": "Cambiar la carpeta del proyecto",
@@ -22212,6 +22320,12 @@
   "21ed11c81a6d836a": "Copiar enlace de inicio de sesión",
   "6807a49afa0a3a1a": "Iniciar sesión con",
   "505a2a9deaa8fa0e": "Cerrar sesión",
+  "b270daa51cf1d73d": [
+    "Quitar de ",
+    [
+      "environment"
+    ]
+  ],
   "7358fc924eb75c35": "Gestionar cuenta",
   "31bd498e7f9f1e6a": "Gestionar",
   "d1ed830af3585884": "No se pudo copiar el enlace de inicio de sesión.",
@@ -22794,6 +22908,9 @@
     ],
     " para todos tus dispositivos."
   ],
+  "11935d5dd5e3ca4f": "La versión instalada tiene compatibilidad limitada.",
+  "59d84325450a746a": "La versión instalada no es compatible.",
+  "4300ea97cdcc40f1": "Se sabe que la versión instalada no funciona bien.",
   "caba0d2991f8a230": "Avanzado",
   "f3198ade4e95d5ae": "Este intervalo se configura aquí y después la política compartida de actividad en segundo plano decide si las comprobaciones del proveedor pueden ejecutarse cuando vence el temporizador. Los intervalos personalizados aparecen como Avanzado en los ajustes de Mantenimiento.",
   "77332cc497e36943": "Actualiza en segundo plano el estado, las versiones y los modelos de los proveedores. Pon 0 para desactivarlo.",
@@ -22825,6 +22942,13 @@
   ],
   "bb83d16f0aa72f6c": "Quitando",
   "795f6b613f378165": "Quitar",
+  "e5898d81e5421df5": "Este servidor MCP ya no existe.",
+  "c372405c9b02c6d2": [
+    "Se quita de: ",
+    [
+      "environments"
+    ]
+  ],
   "975655e836e0d160": "Desactivado",
   "c5dc359ae97ce1e9": "Configuración no disponible",
   "a7480b33edca5a5a": "La configuración del proveedor es de solo lectura.",
@@ -25578,6 +25702,8 @@
   "1ed037385c0ab77b": "Servidores de este proyecto",
   "c05d6d0dace18dc4": "Solo los agentes que trabajan en este proyecto los reciben.",
   "a9a28873cfcc18bd": "Estos servidores se aplican a todo el entorno. Selecciona Todos los proyectos para cambiarlos.",
+  "a41fb26933aa649e": "Activar la copia propia de los agentes",
+  "9a0aa0b29b94b524": "Desactivar la copia propia de los agentes",
   "87fb3f6be3f8e816": [
     "Revocar la aprobación de ",
     [
@@ -25671,6 +25797,38 @@
     "No se pudo iniciar en ",
     [
       "provider"
+    ]
+  ],
+  "4cb6713c457f6d35": [
+    "Inaccesible en ",
+    [
+      "environment"
+    ]
+  ],
+  "b965ada8a9c8bad5": [
+    "No se pudo iniciar en ",
+    [
+      "environment"
+    ]
+  ],
+  "70816a739305477f": [
+    "Inaccesible en ",
+    [
+      "count"
+    ],
+    " entornos"
+  ],
+  "9fad101f09918244": [
+    "No se pudo iniciar en ",
+    [
+      "count"
+    ],
+    " entornos"
+  ],
+  "6da62d67c035a71b": [
+    "No se pudo comprobar ",
+    [
+      "environments"
     ]
   ],
   "ed16b7112186fcee": "Encontrados en tus agentes",
@@ -28618,7 +28776,9 @@
     ")"
   ],
   "d01cbbcbbb3545c6": "Subir",
+  "c91ec63c9409a518": "Mover al principio",
   "020d18c320e5dd3f": "Bajar",
+  "9d72616168a15185": "Mover al final",
   "f706aecb14cff5d5": [
     "Entrada: ",
     [

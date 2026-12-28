@@ -1,0 +1,23 @@
+import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { ComposerContextRecord } from "@zerux/contracts/composerContext";
+import { imageMimeType } from "@zerux/shared/image";
+import type { FilePreviewItem } from "../components/ui/FilePreviewModal.types";
+import { composerImageGallery } from "./composerImageGallery";
+import type { DraftComposerAttachment } from "./composerImages";
+import { remoteAttachmentImageSource } from "./filePreviewGallery";
+
+export function contextImageGallery(
+  records: readonly ComposerContextRecord[],
+  attachments: readonly DraftComposerAttachment[],
+  environmentId?: EnvironmentId,
+): FilePreviewItem[] {
+  return records.flatMap((record): FilePreviewItem[] => {
+    if (!("attachmentId" in record) || (record.kind !== "image" && imageMimeType(record) === null))
+      return [];
+    const local = attachments.find((item) => item.id === record.attachmentId);
+    if (local) return composerImageGallery([local]);
+    return environmentId
+      ? [remoteAttachmentImageSource(environmentId, record.attachmentId, record)]
+      : [];
+  });
+}

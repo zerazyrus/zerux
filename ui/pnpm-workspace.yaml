@@ -18,6 +18,7 @@ allowBuilds:
   # Ships prebuilds; its host-architecture probe triggers source builds during cross-packaging.
   koffi: false
   node-pty: true
+  "react-native-enriched-markdown@file:apps/mobile/deps/react-native-enriched-markdown-1.2.0-zerux.21-cc403e25.tgz": true
   # Ships N-API prebuilds; its install script only rebuilds from source.
   objc-js: false
   # Ships CPU prebuilds; its postinstall downloads CUDA providers on linux x64.
@@ -117,6 +118,7 @@ catalog:
   unified: 11.0.5
 
 overrides:
+  expo-image-manipulator: 58.0.16
   # Pin every patched package, including transitive dependencies, so lockfile-free
   # release installs cannot drift past the patch. Update these with patchedDependencies.
   react-native-image-viewing: 0.2.2
@@ -253,6 +255,26 @@ packageExtensions:
       expo-image: "*"
 
 patchedDependencies:
+  "@exodus/bytes@1.15.1": patches/@exodus__bytes@1.15.1.patch
+  "react-native-image-viewing@0.2.2": patches/react-native-image-viewing@0.2.2.patch
+  "expo-audio@58.0.12": patches/expo-audio@58.0.12.patch
+  "expo-camera@58.0.14": patches/expo-camera@58.0.14.patch
+  "expo-image-manipulator@58.0.16": patches/expo-image-manipulator@58.0.16.patch
+  "expo-video@58.0.14": patches/expo-video@58.0.14.patch
+  "expo-network@58.0.5": patches/expo-network@58.0.5.patch
+  "expo-sharing@58.0.23": patches/expo-sharing@58.0.23.patch
+  "@expo/ui@58.0.29": patches/@expo__ui@58.0.29.patch
+  "@react-native-menu/menu@2.0.0": patches/@react-native-menu__menu@2.0.0.patch
+  "@react-navigation/native-stack@7.21.0": patches/@react-navigation%2Fnative-stack@7.21.0.patch
+  "react-native-gesture-handler@3.5.0": patches/react-native-gesture-handler@3.5.0.patch
+  "react-native-reanimated@4.8.0": patches/react-native-reanimated@4.8.0.patch
+  "react-native-worklets@0.14.0": patches/react-native-worklets@0.14.0.patch
+  "react-native-keyboard-controller@1.23.0": patches/react-native-keyboard-controller@1.23.0.patch
+  "react-native-webview@14.0.1": patches/react-native-webview@14.0.1.patch
+  "expo-modules-core@58.1.0": patches/expo-modules-core@58.1.0.patch
+  "react-native-svg@15.16.1": patches/react-native-svg@15.16.1.patch
+  "react-native-pdf-jsi@6.1.0": patches/react-native-pdf-jsi@6.1.0.patch
+  "@react-native/normalize-colors@0.88.1": patches/@react-native__normalize-colors@0.88.1.patch
   mdast-util-math@3.0.0: patches/mdast-util-math@3.0.0.patch
   micromark-extension-llm-math@3.1.0: patches/micromark-extension-llm-math@3.1.0.patch
   "@legendapp/list@3.9.0": patches/@legendapp__list@3.9.0.patch

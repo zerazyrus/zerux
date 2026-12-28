@@ -1,0 +1,10 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["ZeruxTerminalModule"],
+    "podspecPath": "ZeruxTerminalNative.podspec"
+  },
+  "android": {
+    "modules": ["expo.modules.zeruxterminal.ZeruxTerminalModule"]
+  }
+}

@@ -5416,7 +5416,44 @@
   "10205cfa484b5416": "Find out why the sidebar jumps when the window is resized in split view",
   "1b12271e05852cff": "Agents in Zerux will stop loading this server. The original config stays in place. You can turn it back on under Found in your agents.",
   "25364b4e13e92e7e": "Zerux signs out unless another configuration uses this sign-in.",
+  "2cc08647bf57a097": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " environment"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " environments"
+        ]
+      }
+    ]
+  ],
+  "ba1af9a74dfa47b1": "These are in the agents' own configs, which Zerux never changes.",
+  "169e4fc028407576": "Turning it off for an environment stops Claude, Codex and GitHub Copilot from loading it there. Other agents still do.",
+  "be76cdbc306079a9": [
+    "The MCP gateway is off on ",
+    [
+      "environments"
+    ],
+    ", so sign-ins aren't used there."
+  ],
+  "8deba54eb5e045d1": "Couldn't read your agents' configs",
+  "01d3bf21b276a7dc": "Couldn't check your MCP servers",
   "96374a742e23c012": "Agents stop getting it from Zerux.",
+  "fa08b2e229482baf": [
+    "It stays on: ",
+    [
+      "environments"
+    ]
+  ],
   "cbf47c59b0ae22c4": "Signed in",
   "a41f942a5d5544d7": "Needs sign-in",
   "c7b3ae5f93e6f973": "Other servers",
@@ -7556,6 +7593,13 @@
     " providers…"
   ],
   "c0c720add533e30c": "Updating…",
+  "503092fc40f40583": "Its installation is missing files.",
+  "72dea87608e4858d": [
+    "Update to ",
+    [
+      "version"
+    ]
+  ],
   "8f1d27e2eb919df2": [
     "Updating ",
     [
@@ -9800,6 +9844,16 @@
   "946012c2d263ccd3": "Thinking",
   "e9425ec49c42b470": "Thought",
   "547f96861c267f10": "Read file",
+  "7e2c9d593ebbeb07": [
+    [
+      "path"
+    ],
+    " +",
+    [
+      "count"
+    ],
+    " more"
+  ],
   "571efb12978c1c17": [
     "Context compacted after ",
     [
@@ -9808,6 +9862,7 @@
     " idle"
   ],
   "c2c58c0234355f79": "Subagent",
+  "812f4df4864ba0f4": "Command",
   "2f7cc468e7ae06d8": [
     "Changed ",
     [
@@ -9818,15 +9873,55 @@
   "9e804a6f336ca577": "Approval requested",
   "07f0df035a3cea89": "Input requested",
   "8ddb4a77c3d05bb4": "Checkpoint captured",
+  "e2927f34730718d0": "Interrupt requested",
   "bd4f319919f61b8c": "Run interrupted",
+  "dd4c9171aa1932db": "Context handed off",
+  "93518930036bf744": "Thread forked",
+  "680804065f42e3a9": "Thread created",
   "499d4cb718be8538": "Usage limit reached",
   "257edec5a125ff6e": "Provider error",
   "26fbe11066eaab99": "Feedback for the Zerux team",
+  "fd895c390f33d87d": "Move this thread",
+  "d6ea3e6e3cae3dbb": "Link a machine",
   "3731506899160dae": "Tool call",
   "16f96e4020f1904a": "Proposed plan",
+  "91fd96002f12aebc": "Plan updated",
   "dcd6d2153897f9d9": "User message",
+  "f43267cdde770d6a": "Assistant message",
+  "9e04b82c3fc2dbe5": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " changed file"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " changed files"
+        ]
+      }
+    ]
+  ],
+  "1b8bff3c6b607a41": [
+    [
+      "completed"
+    ],
+    "/",
+    [
+      "total"
+    ],
+    " completed"
+  ],
   "765df8cc0e8f9ddd": "File change",
+  "91c3bfc16eff1f65": "File search",
   "eb3d2650a8b6632a": "Web search",
+  "1f04bb13e0cc55da": "Tool",
   "58f82f7100dc158f": [
     "You stopped after ",
     [
@@ -9848,6 +9943,7 @@
     ]
   ],
   "01d648b9b0fedad7": "Continued",
+  "5ede12d8455e7071": "Earlier work",
   "01a5a4203bb508e0": [
     "Running ",
     [
@@ -12662,6 +12758,13 @@
     "? It will close and relaunch on that machine."
   ],
   "791034d8f578b489": "Copy update command",
+  "789fe2a0bc6290c7": [
+    "Run it on ",
+    [
+      "environment"
+    ],
+    "."
+  ],
   "e57d9acafee56822": "Copy relaunch command",
   "bbcecf4812943489": "Update",
   "0f653542ff9c0cae": [
@@ -17034,6 +17137,11 @@
     ]
   ],
   "82bae19370780d87": "Check again",
+  "d1e8ffb16da9dd34": "Add",
+  "d75da1327d7c4b27": "Add the agents' own copy",
+  "0019e97b2f3494a0": "Turn on",
+  "d9490cd0395a943f": "Turn off",
+  "be53fcb88a74fd09": "Edit",
   "16a8dea865f34121": "Destination project",
   "0ee67c40e79362f8": "Workspace folder missing",
   "32cfc1bf9dd250a7": "Change project folder",
@@ -22204,6 +22312,12 @@
   "21ed11c81a6d836a": "Copy sign-in link",
   "6807a49afa0a3a1a": "Sign in with",
   "505a2a9deaa8fa0e": "Sign out",
+  "b270daa51cf1d73d": [
+    "Remove from ",
+    [
+      "environment"
+    ]
+  ],
   "7358fc924eb75c35": "Manage account",
   "31bd498e7f9f1e6a": "Manage",
   "d1ed830af3585884": "Could not copy the sign-in link.",
@@ -22780,6 +22894,9 @@
     ],
     " for all your devices."
   ],
+  "11935d5dd5e3ca4f": "The installed version has limited support.",
+  "59d84325450a746a": "The installed version isn't supported.",
+  "4300ea97cdcc40f1": "The installed version is known to be broken.",
   "caba0d2991f8a230": "Advanced",
   "f3198ade4e95d5ae": "This interval is configured here, then the shared Background activity policy decides whether provider probes may run when the timer fires. Custom intervals appear as Advanced in Maintenance settings.",
   "77332cc497e36943": "Refresh provider status, versions, and models in the background. Set to 0 to disable.",
@@ -22811,6 +22928,13 @@
   ],
   "bb83d16f0aa72f6c": "Removing",
   "795f6b613f378165": "Remove",
+  "e5898d81e5421df5": "This MCP server no longer exists.",
+  "c372405c9b02c6d2": [
+    "It's removed from: ",
+    [
+      "environments"
+    ]
+  ],
   "975655e836e0d160": "Off",
   "c5dc359ae97ce1e9": "Setup unavailable",
   "a7480b33edca5a5a": "Provider setup is read-only.",
@@ -25580,6 +25704,8 @@
   "1ed037385c0ab77b": "This project's servers",
   "c05d6d0dace18dc4": "Only agents working in this project get these.",
   "a9a28873cfcc18bd": "These servers apply to the whole environment. Select All projects to change them.",
+  "a41fb26933aa649e": "Turn on the agents' own copy",
+  "9a0aa0b29b94b524": "Turn off the agents' own copy",
   "87fb3f6be3f8e816": [
     "Revoke approval for ",
     [
@@ -25674,6 +25800,38 @@
     "Failed to start in ",
     [
       "provider"
+    ]
+  ],
+  "4cb6713c457f6d35": [
+    "Unreachable on ",
+    [
+      "environment"
+    ]
+  ],
+  "b965ada8a9c8bad5": [
+    "Failed to start on ",
+    [
+      "environment"
+    ]
+  ],
+  "70816a739305477f": [
+    "Unreachable on ",
+    [
+      "count"
+    ],
+    " environments"
+  ],
+  "9fad101f09918244": [
+    "Failed to start on ",
+    [
+      "count"
+    ],
+    " environments"
+  ],
+  "6da62d67c035a71b": [
+    "Couldn't check ",
+    [
+      "environments"
     ]
   ],
   "ed16b7112186fcee": "Found in your agents",
@@ -28608,7 +28766,9 @@
     ")"
   ],
   "d01cbbcbbb3545c6": "Move up",
+  "c91ec63c9409a518": "Move to top",
   "020d18c320e5dd3f": "Move down",
+  "9d72616168a15185": "Move to bottom",
   "f706aecb14cff5d5": [
     "Input: ",
     [

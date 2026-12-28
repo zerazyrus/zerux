@@ -5419,7 +5419,44 @@
   "10205cfa484b5416": "Ta reda på varför sidofältet hoppar när fönstret ändrar storlek i delad vy",
   "1b12271e05852cff": "Agenter i Zerux slutar läsa in den här servern. Den ursprungliga konfigurationen finns kvar. Du kan aktivera servern igen under Hittade i dina agenter.",
   "25364b4e13e92e7e": "Zerux loggar ut dig om ingen annan konfiguration använder inloggningen.",
+  "2cc08647bf57a097": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " miljö"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " miljöer"
+        ]
+      }
+    ]
+  ],
+  "ba1af9a74dfa47b1": "De finns i agenternas egna konfigurationer, som Zerux aldrig ändrar.",
+  "169e4fc028407576": "Om du stänger av den i en miljö slutar Claude, Codex och GitHub Copilot läsa in den där. Andra agenter gör det fortfarande.",
+  "be76cdbc306079a9": [
+    "MCP-gatewayen är avstängd på: ",
+    [
+      "environments"
+    ],
+    ". Inloggningar används inte där."
+  ],
+  "8deba54eb5e045d1": "Det gick inte att läsa dina agenters konfigurationer",
+  "01d3bf21b276a7dc": "Kunde inte kontrollera dina MCP-servrar",
   "96374a742e23c012": "Agenterna slutar få den från Zerux.",
+  "fa08b2e229482baf": [
+    "Den finns kvar på: ",
+    [
+      "environments"
+    ]
+  ],
   "cbf47c59b0ae22c4": "Inloggad",
   "a41f942a5d5544d7": "Kräver inloggning",
   "c7b3ae5f93e6f973": "Andra servrar",
@@ -7557,6 +7594,13 @@
     " leverantörer…"
   ],
   "c0c720add533e30c": "Uppdaterar…",
+  "503092fc40f40583": "Filer saknas i installationen.",
+  "72dea87608e4858d": [
+    "Uppdatera till ",
+    [
+      "version"
+    ]
+  ],
   "8f1d27e2eb919df2": [
     "Uppdaterar ",
     [
@@ -9799,6 +9843,16 @@
   "946012c2d263ccd3": "Tänker",
   "e9425ec49c42b470": "Tanke",
   "547f96861c267f10": "Läste fil",
+  "7e2c9d593ebbeb07": [
+    [
+      "path"
+    ],
+    " +",
+    [
+      "count"
+    ],
+    " till"
+  ],
   "571efb12978c1c17": [
     "Kontexten komprimerades efter ",
     [
@@ -9807,6 +9861,7 @@
     " inaktivitet"
   ],
   "c2c58c0234355f79": "Subagent",
+  "812f4df4864ba0f4": "Kommando",
   "2f7cc468e7ae06d8": [
     "Ändrade ",
     [
@@ -9817,15 +9872,55 @@
   "9e804a6f336ca577": "Godkännande begärt",
   "07f0df035a3cea89": "Input begärd",
   "8ddb4a77c3d05bb4": "Kontrollpunkt sparad",
+  "e2927f34730718d0": "Avbrott begärt",
   "bd4f319919f61b8c": "Körningen avbröts",
+  "dd4c9171aa1932db": "Kontext överlämnad",
+  "93518930036bf744": "Tråden forkades",
+  "680804065f42e3a9": "Tråden skapades",
   "499d4cb718be8538": "Användningsgränsen har nåtts",
   "257edec5a125ff6e": "Leverantörsfel",
   "26fbe11066eaab99": "Återkoppling till Zerux-teamet",
+  "fd895c390f33d87d": "Flytta den här tråden",
+  "d6ea3e6e3cae3dbb": "Link a machine",
   "3731506899160dae": "Verktygsanrop",
   "16f96e4020f1904a": "Föreslagen plan",
+  "91fd96002f12aebc": "Planen uppdaterades",
   "dcd6d2153897f9d9": "Användarmeddelande",
+  "f43267cdde770d6a": "Assistentmeddelande",
+  "9e04b82c3fc2dbe5": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " ändrad fil"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " ändrade filer"
+        ]
+      }
+    ]
+  ],
+  "1b8bff3c6b607a41": [
+    [
+      "completed"
+    ],
+    "/",
+    [
+      "total"
+    ],
+    " slutförda"
+  ],
   "765df8cc0e8f9ddd": "Filändring",
+  "91c3bfc16eff1f65": "Filsökning",
   "eb3d2650a8b6632a": "Webbsökning",
+  "1f04bb13e0cc55da": "Verktyg",
   "58f82f7100dc158f": [
     "Du stoppade efter ",
     [
@@ -9847,6 +9942,7 @@
     ]
   ],
   "01d648b9b0fedad7": "Fortsatte",
+  "5ede12d8455e7071": "Tidigare arbete",
   "01a5a4203bb508e0": [
     "Kör ",
     [
@@ -12661,6 +12757,13 @@
     "? Den stängs och startas om på den datorn."
   ],
   "791034d8f578b489": "Kopiera uppdateringskommando",
+  "789fe2a0bc6290c7": [
+    "Kör det på ",
+    [
+      "environment"
+    ],
+    "."
+  ],
   "e57d9acafee56822": "Kopiera omstartskommando",
   "bbcecf4812943489": "Uppdatera",
   "0f653542ff9c0cae": [
@@ -17023,6 +17126,11 @@
     ]
   ],
   "82bae19370780d87": "Kontrollera igen",
+  "d1e8ffb16da9dd34": "Lägg till",
+  "d75da1327d7c4b27": "Lägg till agenternas egen kopia",
+  "0019e97b2f3494a0": "Slå på",
+  "d9490cd0395a943f": "Stäng av",
+  "be53fcb88a74fd09": "Redigera",
   "16a8dea865f34121": "Målprojekt",
   "0ee67c40e79362f8": "Arbetsmappen saknas",
   "32cfc1bf9dd250a7": "Byt projektmapp",
@@ -22177,6 +22285,12 @@
   "21ed11c81a6d836a": "Kopiera inloggningslänk",
   "6807a49afa0a3a1a": "Logga in med",
   "505a2a9deaa8fa0e": "Logga ut",
+  "b270daa51cf1d73d": [
+    "Ta bort från ",
+    [
+      "environment"
+    ]
+  ],
   "7358fc924eb75c35": "Hantera konto",
   "31bd498e7f9f1e6a": "Hantera",
   "d1ed830af3585884": "Kunde inte kopiera inloggningslänken.",
@@ -22759,6 +22873,9 @@
     ],
     " för alla dina enheter."
   ],
+  "11935d5dd5e3ca4f": "Den installerade versionen har begränsat stöd.",
+  "59d84325450a746a": "Den installerade versionen stöds inte.",
+  "4300ea97cdcc40f1": "Den installerade versionen har kända fel.",
   "caba0d2991f8a230": "Avancerat",
   "f3198ade4e95d5ae": "Intervallet konfigureras här, och sedan avgör den gemensamma policyn för bakgrundsaktivitet om leverantörskontroller får köras när timern löser ut. Anpassade intervall visas som Avancerat i underhållsinställningarna.",
   "77332cc497e36943": "Uppdatera leverantörsstatus, versioner och modeller i bakgrunden. Ange 0 för att inaktivera.",
@@ -22790,6 +22907,13 @@
   ],
   "bb83d16f0aa72f6c": "Tar bort",
   "795f6b613f378165": "Ta bort",
+  "e5898d81e5421df5": "MCP-servern finns inte längre.",
+  "c372405c9b02c6d2": [
+    "Den tas bort från: ",
+    [
+      "environments"
+    ]
+  ],
   "975655e836e0d160": "Av",
   "c5dc359ae97ce1e9": "Konfigurationen är inte tillgänglig",
   "a7480b33edca5a5a": "Leverantörskonfigurationen är skrivskyddad.",
@@ -25541,6 +25665,8 @@
   "1ed037385c0ab77b": "Det här projektets servrar",
   "c05d6d0dace18dc4": "Bara agenter som arbetar i det här projektet får dem.",
   "a9a28873cfcc18bd": "De här servrarna gäller hela miljön. Välj Alla projekt för att ändra dem.",
+  "a41fb26933aa649e": "Slå på agenternas egen kopia",
+  "9a0aa0b29b94b524": "Stäng av agenternas egen kopia",
   "87fb3f6be3f8e816": [
     "Återkalla godkännandet för ",
     [
@@ -25635,6 +25761,38 @@
     "Kunde inte starta i ",
     [
       "provider"
+    ]
+  ],
+  "4cb6713c457f6d35": [
+    "Kan inte nås på ",
+    [
+      "environment"
+    ]
+  ],
+  "b965ada8a9c8bad5": [
+    "Kunde inte startas på ",
+    [
+      "environment"
+    ]
+  ],
+  "70816a739305477f": [
+    "Kan inte nås på ",
+    [
+      "count"
+    ],
+    " miljöer"
+  ],
+  "9fad101f09918244": [
+    "Kunde inte startas på ",
+    [
+      "count"
+    ],
+    " miljöer"
+  ],
+  "6da62d67c035a71b": [
+    "Kunde inte kontrollera ",
+    [
+      "environments"
     ]
   ],
   "ed16b7112186fcee": "Hittade i dina agenter",
@@ -28549,7 +28707,9 @@
     ")"
   ],
   "d01cbbcbbb3545c6": "Flytta upp",
+  "c91ec63c9409a518": "Flytta överst",
   "020d18c320e5dd3f": "Flytta ned",
+  "9d72616168a15185": "Flytta nederst",
   "f706aecb14cff5d5": [
     "Indata: ",
     [

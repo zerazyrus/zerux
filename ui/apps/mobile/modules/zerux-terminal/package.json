@@ -1,0 +1,17 @@
+{
+  "name": "@zerux/mobile-terminal-native",
+  "version": "0.0.0",
+  "private": true,
+  "expo-module": {
+    "ios": {
+      "modules": [
+        "ZeruxTerminalModule"
+      ]
+    },
+    "android": {
+      "modules": [
+        "expo.modules.zeruxterminal.ZeruxTerminalModule"
+      ]
+    }
+  }
+}

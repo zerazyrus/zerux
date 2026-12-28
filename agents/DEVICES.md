@@ -23,6 +23,13 @@ Cách dựng server ở `docs/own-server.md`, thiết kế và bẫy ở `agents
 - Không có thông báo hệ thống khi thiết bị chờ duyệt: mã chỉ sống khi hộp ghép đang mở, hộp đó tự hiện nút Approve.
 Anh thử: iPhone 4G ghép, chat, duyệt quyền, dừng agent; tắt Wi-Fi của Mac rồi bật lại.
 
+## App iPhone viết riêng (React Native, `ui/apps/mobile`)
+Anh chọn thay khung web `ios/` bằng app này; `scripts/mobile.sh` build và cài. `ios/` và `scripts/iphone.sh` giữ tới khi app mới thay được.
+- [x] Phần 1: đăng nhập, ghép bằng mã, danh sách thread, chat (chờ anh duyệt trên iPhone và đăng nhập Google thật)
+- [ ] Phần 2: duyệt quyền, câu hỏi, diff, file, terminal (chạy được trên Simulator, chưa rà kỹ)
+- [ ] Phần 3: Usage, Settings, gộp nhiều máy; quyết xem trước trình duyệt và trang Sharing & access; bỏ `ios/`
+Không có: thông báo đẩy, widget, chia sẻ từ app khác (Apple ID miễn phí không ký được).
+
 ## Giai đoạn 2: dùng tốt trên điện thoại
 - [ ] App iPhone: mở lại không phải ghép lại, chữ ở trang ghép dễ hiểu (hiện còn "environment", "token" và chữ "Code" cạnh logo).
 - [ ] Chat: bàn phím không che ô nhập, tai thỏ và thanh dưới, gõ tiếng Việt, đính kèm ảnh từ máy ảnh, nút bấm từ 44 px.
@@ -60,7 +67,7 @@ Cách dựng ở `docs/account-server.md`, thiết kế ở `agents/KNOWLEDGE.md
 - [ ] README, CHANGELOG, phát hành.
 
 ## Không làm
-- Máy chủ tài khoản chung cho mọi người, cân bằng tải, bản đồ máy, app native đầy đủ (app iPhone mở từng máy một), trang thiết bị giả lập.
+- Máy chủ tài khoản chung cho mọi người, cân bằng tải, bản đồ máy, trang thiết bị giả lập.
 
 ## Để sau, chỉ khi cần
 - Wi-Fi chung không qua server, cài Zerux lên máy khác bằng SSH, chuyển thread giữa hai máy, agent máy này giao việc cho máy kia, app App Store (cần tài khoản Apple Developer trả phí).

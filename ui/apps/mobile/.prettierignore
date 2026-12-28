@@ -1,0 +1,7 @@
+# Clang sources the formatter mistakes for something else
+*.inc
+Vendor/
+# Written by gt generate
+src/i18n/translations/
+# Written by metro
+uniwind-types.d.ts

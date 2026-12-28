@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["ZeruxComposerEditorModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.zeruxcomposereditor.ZeruxComposerEditorModule"]
+  }
+}

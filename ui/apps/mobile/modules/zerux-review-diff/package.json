@@ -1,0 +1,17 @@
+{
+  "name": "@zerux/mobile-review-diff-native",
+  "version": "0.0.0",
+  "private": true,
+  "expo-module": {
+    "ios": {
+      "modules": [
+        "ZeruxReviewDiffModule"
+      ]
+    },
+    "android": {
+      "modules": [
+        "expo.modules.zeruxreviewdiff.ZeruxReviewDiffModule"
+      ]
+    }
+  }
+}

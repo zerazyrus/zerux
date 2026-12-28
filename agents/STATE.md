@@ -12,9 +12,12 @@ Dùng Zerux giữa các thiết bị. Kế hoạch đầy đủ và danh sách v
 - [ ] Giai đoạn 3: thông báo đẩy
 - [ ] Giai đoạn 4: nhiều máy tính trong một cửa sổ (code xong, làm trước 2 và 3 theo ý anh; chờ thử Windows thật)
 - [ ] Đăng nhập Google để các máy tự thấy nhau (code xong cho máy tính và app iPhone, dịch vụ đã chạy trên server của anh; chờ thử với Google thật)
+- [ ] App iPhone viết riêng, 3 phần (xem `agents/DEVICES.md`): phần 1 xong, chờ anh duyệt
 - [ ] Giai đoạn 5: chạy ổn lâu dài, phát hành
 
 ## Current
+- App iPhone viết riêng nằm ở `ui/apps/mobile`, chạy trên Simulator với agent giả: ghép mã, thêm dự án, chat, duyệt quyền, terminal, diff, file, mọi trang Settings. Đăng nhập Google đã đi tới trang của Google. Bản thử trên iPhone là "Zerux N" (`net.thezera.zerux.native`), cài cạnh app cũ: `ZERUX_IOS_BUNDLE_ID=net.thezera.zerux.native ZERUX_IOS_NAME="Zerux N" scripts/mobile.sh`.
+- Tạm bỏ trên app này: xem trước trình duyệt, trang Sharing & access.
 - Màn đăng nhập và thiết bị đã làm lại theo mẫu gốc: đăng nhập ở cuối thanh Settings, trang Environments và Sharing & access, máy cùng tài khoản tự nối, duyệt thiết bị mới là công tắc mặc định tắt. Đã đi hết luồng bằng hai server và một điện thoại giả với Google giả.
 - Giao thức dịch vụ `zerux-connect` đổi theo: dịch vụ, app Mac, bộ cài Windows và app iPhone phải cùng bản này trở đi.
 - Chưa phát hành (vẫn mang số 0.4.0). Mac của anh chạy `0b8751f`; dữ liệu trước khi đổi app: `~/.zerux-backup-20261228-1406`. App iPhone cùng bản đã cài trên máy thật (chờ anh tin cậy nhà phát triển trong Settings), mở được đến 01/01/2027.
@@ -22,9 +25,10 @@ Dùng Zerux giữa các thiết bị. Kế hoạch đầy đủ và danh sách v
 - Đã trộn cả bản giao diện gốc mới hơn vào `ui/` (cách làm: `agents/KNOWLEDGE.md`), gồm 7 mục anh chọn: trang Providers, mở file trong hộp thoại, bỏ lọc dự án, xoá dự án trong danh sách, tham số MCP theo dòng, áp cài đặt cho mọi máy, các sửa lỗi nhỏ. Đã commit tại chỗ, chưa đẩy, bộ cài Windows chưa build lại.
 
 ## Next
-1. Hỏi anh: đẩy `main`, rồi build lại bộ cài Windows với giao diện mới và cài trên PC.
-2. Anh đăng nhập Google thật trên Mac, PC, iPhone; thử chat, terminal, 4G, gập Mac rồi mở lại.
-3. Sửa theo kết quả thử rồi sang giai đoạn 2.
+1. Anh xem phần 1 trên iPhone; sửa theo góp ý, rồi rà phần 2 và 3 của app iPhone.
+2. Hỏi anh: đẩy `main`, rồi build lại bộ cài Windows với giao diện mới và cài trên PC.
+3. Anh đăng nhập Google thật trên Mac, PC, iPhone; thử chat, terminal, 4G, gập Mac rồi mở lại.
+4. Sửa theo kết quả thử rồi sang giai đoạn 2.
 
 ## Blockers / open questions
 - Cần anh thử trên iPhone và PC Windows thật.

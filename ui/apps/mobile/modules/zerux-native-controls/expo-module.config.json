@@ -1,0 +1,21 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["ZeruxNativeControlsModule", "ZeruxKeyboardCommandsModule"],
+    "appDelegateSubscribers": [
+      "ZeruxWorkspaceOrientationSubscriber",
+      "ZeruxMenuDismissTouchGateSubscriber",
+      "ZeruxBackgroundGraceSubscriber"
+    ]
+  },
+  "android": {
+    "modules": [
+      "expo.modules.zeruxnativecontrols.ZeruxNativeControlsModule",
+      "expo.modules.zeruxnativecontrols.ZeruxWorkspaceNavigationModule",
+      "expo.modules.zeruxnativecontrols.ZeruxKeyboardCommandsModule",
+      "expo.modules.zeruxnativecontrols.ZeruxFoldPostureModule",
+      "expo.modules.zeruxnativecontrols.ZeruxSecretInputModule",
+      "expo.modules.zeruxnativecontrols.ZeruxStoreUpdateModule"
+    ]
+  }
+}
