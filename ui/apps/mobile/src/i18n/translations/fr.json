@@ -1,10 +1,77 @@
 {
+  "3285a72e3c54dfb1": "Appareil inconnu",
+  "327d060c2cf9c51c": "Lien d’appairage",
+  "13f1e50c1cee26df": "Maintenant",
+  "e4dd96709b8fccf9": "Peut se connecter",
+  "4e8cd5d0917d4178": "cet appareil",
   "20bcb51b72f81d18": "Charger quand même",
   "ff043b6f11a3c75e": "Ce fichier est trop volumineux pour être prévisualisé.",
   "1cddd78588e82fc5": "Discussions",
   "3230b4dad06dff84": "Utilisation",
   "1d27750e85c2b8dc": "Compte",
   "a959d634705a5dc5": "Nouvelle discussion",
+  "32a4153b1a4064a1": "N’est plus ici",
+  "02f1b423dc81179e": "Il a été utilisé, révoqué ou a expiré.",
+  "3fa165a22541689e": "N’approuvez que si l’appareil devant vous affiche ce code.",
+  "dff23614ef9faa84": "Impossible de révoquer le lien d’appairage",
+  "0e3e6ab6f8cf2ec3": "Le code n’est affiché que sur l’appareil qui l’a créé.",
+  "fe46f17e419ba4b8": "Fonctionne une fois, pour un appareil.",
+  "adfa2a45eecb0bbf": "Partager le lien",
+  "532e5cd68a9b0d41": "Révoquer le lien",
+  "e3b779ad4005fa71": "Lien d’appairage. Scannez pour l’ouvrir sur un autre appareil",
+  "b7015c38581f686e": "Impossible de révoquer l’accès du client",
+  "9cadf972da80c2d7": [
+    "Révoquer ",
+    [
+      "name"
+    ],
+    " ?"
+  ],
+  "53c5278745ebbb8a": [
+    "Il est déconnecté de ",
+    [
+      "computer"
+    ],
+    "."
+  ],
+  "195f8d7a248f1d10": "L’approbation des nouveaux appareils est désactivée : un appareil révoqué connecté à votre compte Zerux Connect peut donc se reconnecter de lui-même.",
+  "d87533e80e0ca9bd": "Révoquer et exiger une approbation",
+  "90bac2a9917fb141": [
+    "Il est déconnecté de ",
+    [
+      "computer"
+    ],
+    " et aura besoin d'un nouveau lien d'appairage pour revenir."
+  ],
+  "ab7d5903575b6096": "Vous ne pouvez pas révoquer l’appareil que vous utilisez.",
+  "fd29c36ee96a89b2": "Dernière connexion",
+  "0462710704f77d56": "Système",
+  "920451b08dbd1b9d": "Adresse IP",
+  "d6368ce1619d6d0a": "Connecté via",
+  "ea6507c226f4c8c6": "Appairé",
+  "dd52aea15db9ef48": "Appareils",
+  "f019762dfe74c117": "Autres clients",
+  "d957c0b43a644b6a": "Liens d'appairage",
+  "e00cf1007f20f198": "Créer un lien d’appairage pour",
+  "6b3d4937bd201f1a": "Aucun environnement connecté",
+  "458b872dc58e194a": "Connectez un environnement pour voir qui peut l’utiliser.",
+  "a00aa300fe737f55": "Un lien laisse entrer un appareil, une seule fois. Il peut faire tout ce que vous pouvez faire ici, terminaux compris.",
+  "5ca7f69612fe028a": "Créer un lien d’appairage",
+  "78664316c3e044ca": "Impossible de créer l’URL d’appairage",
+  "9ea7dd596f5e19a0": "Libellé du client (facultatif)",
+  "ec5e89ce54bc1048": "Créer un lien",
+  "b39664f00a36afd0": "Exiger l’approbation des nouveaux appareils Zerux Connect",
+  "bf3708331e662634": "Les appareils qui se connectent à votre compte Zerux Connect attendent qu’un appareil déjà connecté ici les approuve.",
+  "316902c450bb7c62": "Impossible de révoquer les autres clients",
+  "0e814c9db0cce5b4": "Déconnecter tous les autres clients",
+  "d8ae4caf551d0949": "Déconnecter tous les autres clients ?",
+  "85d4047a02d8767a": [
+    "Tous les appareils sauf celui-ci sont déconnectés de ",
+    [
+      "computers"
+    ],
+    ", et les liens d'appairage ouverts cessent de fonctionner."
+  ],
   "744985ab3a0d1e4e": "Annuler",
   "5c9546c1890c92e4": "Paramètres",
   "037a4916bf2b0460": [
@@ -964,6 +1031,8 @@
   "80f2e896f90df81a": "L’environnement n’est pas connecté.",
   "ea5758af01cd62b9": "Démarrez ou reconnectez un environnement avant d’ajouter un projet.",
   "5fc39e81d8249875": "Environnements",
+  "e3c934558953f8ae": "Partage et accès",
+  "5be0db0e46fe3844": "Client",
   "feb51d2aa0bc4416": "Nouveau projet",
   "cf93d7faa23297bd": "Créer un nouveau dépôt Git à partir d’un nom",
   "49d1fea9aeb4b81f": "Dossier local",
@@ -2019,6 +2088,12 @@
   "9689e15f797be904": "appairer",
   "e1bd85c4f298dc02": "ajouter un environnement",
   "b7fb5519c4fee282": "distant",
+  "6e4e11b57aae1847": "appareils",
+  "df9ddd59fe0b42f6": "clients",
+  "4cfee5601d77700d": "partager",
+  "ad9da3da3e17078d": "lien d’appairage",
+  "70d25c4705ec20bc": "révoquer",
+  "37259064f1298954": "approuver",
   "236a3358c0e50ed0": "Général",
   "b7508c3a0ad5f520": "langue",
   "5fe640082d58acf3": "paramètres régionaux",
@@ -17563,6 +17638,92 @@
   ],
   "ef49c6f22f633457": "Épinglés",
   "aeb972e11dbabcdc": "Autres environnements",
+  "f4482215b2e1d77f": "La demande n’est plus en attente",
+  "e6ba1e177afbaf94": "Elle a expiré ou a reçu une réponse ailleurs.",
+  "52820fec157bb739": "La demande est toujours en attente. Réessayez.",
+  "e65bbe9fcd576a10": "OK",
+  "c67b083a9ea9c9d8": "Approuver cet appareil ?",
+  "023f23ef861a16a4": [
+    [
+      "device"
+    ],
+    " veut se connecter à ",
+    [
+      "environment"
+    ],
+    ". N’approuvez que s’il affiche le code ",
+    [
+      "code"
+    ],
+    "."
+  ],
+  "1b724aa461039271": "Refuser",
+  "2d761e289538592f": "Impossible de refuser l’appareil",
+  "24cb27df6ff1c9fc": "Approuver",
+  "72291148e8383f9f": "Impossible d’approuver l’appareil",
+  "4e1e3ca19a39d805": [
+    "Nouvel appareil connecté à ",
+    [
+      "environmentLabel"
+    ]
+  ],
+  "eafabd7f251f7a5b": [
+    "Nouvel appareil connecté à ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " environnement"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " environnements"
+        ]
+      }
+    ]
+  ],
+  "2e884d1919abbaa9": [
+    [
+      "device"
+    ],
+    " s’est connecté via ",
+    [
+      "product"
+    ],
+    ". Ce n’était pas vous ? Vérifiez-le."
+  ],
+  "90cc5d5cf1ea1132": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " appareil s’est connecté"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " appareils se sont connectés"
+        ]
+      }
+    ],
+    " via ",
+    [
+      "product"
+    ],
+    ". Ce n’était pas vous ? Vérifiez-les."
+  ],
+  "941b1f45b9de79b4": "Vérifier",
   "58781dc210c29b9b": "Épingler",
   "7e5ae6b7615b70f6": "Les environnements épinglés apparaissent en premier dans les sélecteurs d’environnement.",
   "5ad6230195833b32": [

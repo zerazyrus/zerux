@@ -1,10 +1,77 @@
 {
+  "3285a72e3c54dfb1": "Okänd enhet",
+  "327d060c2cf9c51c": "Parkopplingslänk",
+  "13f1e50c1cee26df": "Nu",
+  "e4dd96709b8fccf9": "Kan ansluta",
+  "4e8cd5d0917d4178": "den här enheten",
   "20bcb51b72f81d18": "Läs in ändå",
   "ff043b6f11a3c75e": "Filen är för stor för att förhandsgranska.",
   "1cddd78588e82fc5": "Chattar",
   "3230b4dad06dff84": "Användning",
   "1d27750e85c2b8dc": "Konto",
   "a959d634705a5dc5": "Ny chatt",
+  "32a4153b1a4064a1": "Finns inte längre här",
+  "02f1b423dc81179e": "Den har använts, återkallats eller gått ut.",
+  "3fa165a22541689e": "Godkänn bara om enheten framför dig visar den här koden.",
+  "dff23614ef9faa84": "Kunde inte återkalla parkopplingslänken",
+  "0e3e6ab6f8cf2ec3": "Koden visas bara på enheten som skapade den.",
+  "fe46f17e419ba4b8": "Fungerar en gång, för en enhet.",
+  "adfa2a45eecb0bbf": "Dela länk",
+  "532e5cd68a9b0d41": "Återkalla länk",
+  "e3b779ad4005fa71": "Parkopplingslänk. Skanna för att öppna på en annan enhet",
+  "b7015c38581f686e": "Kunde inte återkalla klientåtkomsten",
+  "9cadf972da80c2d7": [
+    "Återkalla ",
+    [
+      "name"
+    ],
+    "?"
+  ],
+  "53c5278745ebbb8a": [
+    "Den loggas ut från ",
+    [
+      "computer"
+    ],
+    "."
+  ],
+  "195f8d7a248f1d10": "Godkännande av nya enheter är av, så en återkallad enhet som är inloggad på ditt Zerux Connect-konto kan ansluta igen av sig själv.",
+  "d87533e80e0ca9bd": "Återkalla och kräv godkännande",
+  "90bac2a9917fb141": [
+    "Den loggas ut från ",
+    [
+      "computer"
+    ],
+    " och behöver en ny parkopplingslänk för att komma tillbaka."
+  ],
+  "ab7d5903575b6096": "Du kan inte återkalla enheten du använder.",
+  "fd29c36ee96a89b2": "Senast ansluten",
+  "0462710704f77d56": "System",
+  "920451b08dbd1b9d": "IP-adress",
+  "d6368ce1619d6d0a": "Ansluten via",
+  "ea6507c226f4c8c6": "Parkopplad",
+  "dd52aea15db9ef48": "Enheter",
+  "f019762dfe74c117": "Andra klienter",
+  "d957c0b43a644b6a": "Parkopplingslänkar",
+  "e00cf1007f20f198": "Skapa en parkopplingslänk för",
+  "6b3d4937bd201f1a": "Ingen miljö ansluten",
+  "458b872dc58e194a": "Anslut en miljö för att se vem som kan använda den.",
+  "a00aa300fe737f55": "En länk släpper in en enhet, en gång. Den kan göra allt du kan göra här, även använda terminaler.",
+  "5ca7f69612fe028a": "Skapa parkopplingslänk",
+  "78664316c3e044ca": "Kunde inte skapa parkopplings-URL",
+  "9ea7dd596f5e19a0": "Klientetikett (valfritt)",
+  "ec5e89ce54bc1048": "Skapa länk",
+  "b39664f00a36afd0": "Kräv godkännande för nya Zerux Connect-enheter",
+  "bf3708331e662634": "Enheter som loggar in på ditt Zerux Connect-konto väntar tills någon som redan är ansluten här godkänner dem.",
+  "316902c450bb7c62": "Kunde inte återkalla andra klienter",
+  "0e814c9db0cce5b4": "Logga ut alla andra klienter",
+  "d8ae4caf551d0949": "Logga ut alla andra klienter?",
+  "85d4047a02d8767a": [
+    "Alla enheter utom den här loggas ut från ",
+    [
+      "computers"
+    ],
+    ", och öppna parkopplingslänkar slutar fungera."
+  ],
   "744985ab3a0d1e4e": "Avbryt",
   "5c9546c1890c92e4": "Inställningar",
   "037a4916bf2b0460": [
@@ -966,6 +1033,8 @@
   "80f2e896f90df81a": "Miljön är inte ansluten.",
   "ea5758af01cd62b9": "Starta eller återanslut en miljö innan du lägger till ett projekt.",
   "5fc39e81d8249875": "Miljöer",
+  "e3c934558953f8ae": "Delning och åtkomst",
+  "5be0db0e46fe3844": "Klient",
   "feb51d2aa0bc4416": "Nytt projekt",
   "cf93d7faa23297bd": "Starta ett nytt Git-repo från ett namn",
   "49d1fea9aeb4b81f": "Lokal mapp",
@@ -2022,6 +2091,12 @@
   "9689e15f797be904": "parkoppla",
   "e1bd85c4f298dc02": "lägg till miljö",
   "b7fb5519c4fee282": "fjärr",
+  "6e4e11b57aae1847": "enheter",
+  "df9ddd59fe0b42f6": "klienter",
+  "4cfee5601d77700d": "dela",
+  "ad9da3da3e17078d": "parkopplingslänk",
+  "70d25c4705ec20bc": "återkalla",
+  "37259064f1298954": "godkänn",
   "236a3358c0e50ed0": "Allmänt",
   "b7508c3a0ad5f520": "språk",
   "5fe640082d58acf3": "språkinställning",
@@ -17661,6 +17736,92 @@
   ],
   "ef49c6f22f633457": "Fästa",
   "aeb972e11dbabcdc": "Andra miljöer",
+  "f4482215b2e1d77f": "Begäran väntar inte längre",
+  "e6ba1e177afbaf94": "Den gick ut eller besvarades någon annanstans.",
+  "52820fec157bb739": "Begäran väntar fortfarande. Försök igen.",
+  "e65bbe9fcd576a10": "OK",
+  "c67b083a9ea9c9d8": "Godkänna den här enheten?",
+  "023f23ef861a16a4": [
+    [
+      "device"
+    ],
+    " vill ansluta till ",
+    [
+      "environment"
+    ],
+    ". Godkänn bara om den visar koden ",
+    [
+      "code"
+    ],
+    "."
+  ],
+  "1b724aa461039271": "Neka",
+  "2d761e289538592f": "Kunde inte neka enheten",
+  "24cb27df6ff1c9fc": "Godkänn",
+  "72291148e8383f9f": "Kunde inte godkänna enheten",
+  "4e1e3ca19a39d805": [
+    "Ny enhet inloggad på ",
+    [
+      "environmentLabel"
+    ]
+  ],
+  "eafabd7f251f7a5b": [
+    "Ny enhet inloggad på ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " miljö"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " miljöer"
+        ]
+      }
+    ]
+  ],
+  "2e884d1919abbaa9": [
+    [
+      "device"
+    ],
+    " anslöt via ",
+    [
+      "product"
+    ],
+    ". Inte du? Granska den."
+  ],
+  "90cc5d5cf1ea1132": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " enhet"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " enheter"
+        ]
+      }
+    ],
+    " anslöt via ",
+    [
+      "product"
+    ],
+    ". Inte du? Granska dem."
+  ],
+  "941b1f45b9de79b4": "Granska",
   "58781dc210c29b9b": "Fäst",
   "7e5ae6b7615b70f6": "Fästa miljöer visas först i miljöväljare.",
   "5ad6230195833b32": [

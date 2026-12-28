@@ -1,10 +1,77 @@
 {
+  "3285a72e3c54dfb1": "Nieznane urządzenie",
+  "327d060c2cf9c51c": "Link parowania",
+  "13f1e50c1cee26df": "Teraz",
+  "e4dd96709b8fccf9": "Może się połączyć",
+  "4e8cd5d0917d4178": "to urządzenie",
   "20bcb51b72f81d18": "Wczytaj mimo to",
   "ff043b6f11a3c75e": "Ten plik jest za duży, aby wyświetlić podgląd.",
   "1cddd78588e82fc5": "Czaty",
   "3230b4dad06dff84": "Użycie",
   "1d27750e85c2b8dc": "Konto",
   "a959d634705a5dc5": "Nowy czat",
+  "32a4153b1a4064a1": "Już niedostępne",
+  "02f1b423dc81179e": "Został użyty, unieważniony lub wygasł.",
+  "3fa165a22541689e": "Zatwierdź tylko wtedy, gdy urządzenie przed tobą pokazuje ten kod.",
+  "dff23614ef9faa84": "Nie udało się unieważnić linku parowania",
+  "0e3e6ab6f8cf2ec3": "Kod jest widoczny tylko na urządzeniu, które go utworzyło.",
+  "fe46f17e419ba4b8": "Działa raz, dla jednego urządzenia.",
+  "adfa2a45eecb0bbf": "Udostępnij link",
+  "532e5cd68a9b0d41": "Unieważnij link",
+  "e3b779ad4005fa71": "Link parowania. Zeskanuj, aby otworzyć na innym urządzeniu",
+  "b7015c38581f686e": "Nie udało się unieważnić dostępu klienta",
+  "9cadf972da80c2d7": [
+    "Unieważnić ",
+    [
+      "name"
+    ],
+    "?"
+  ],
+  "53c5278745ebbb8a": [
+    "Zostanie wylogowany z ",
+    [
+      "computer"
+    ],
+    "."
+  ],
+  "195f8d7a248f1d10": "Zatwierdzanie nowych urządzeń jest wyłączone, więc unieważnione urządzenie zalogowane na twoje konto Zerux Connect może samo połączyć się ponownie.",
+  "d87533e80e0ca9bd": "Unieważnij i wymagaj zatwierdzania",
+  "90bac2a9917fb141": [
+    "Zostanie wylogowany z ",
+    [
+      "computer"
+    ],
+    " i do powrotu będzie potrzebować nowego linku parowania."
+  ],
+  "ab7d5903575b6096": "Nie możesz unieważnić urządzenia, którego używasz.",
+  "fd29c36ee96a89b2": "Ostatnie połączenie",
+  "0462710704f77d56": "System",
+  "920451b08dbd1b9d": "Adres IP",
+  "d6368ce1619d6d0a": "Połączono przez",
+  "ea6507c226f4c8c6": "Sparowano",
+  "dd52aea15db9ef48": "Urządzenia",
+  "f019762dfe74c117": "Inni klienci",
+  "d957c0b43a644b6a": "Linki parowania",
+  "e00cf1007f20f198": "Utwórz link parowania dla",
+  "6b3d4937bd201f1a": "Brak połączonych środowisk",
+  "458b872dc58e194a": "Połącz środowisko, aby zobaczyć, kto może go używać.",
+  "a00aa300fe737f55": "Link wpuszcza jedno urządzenie, jeden raz. Może ono robić wszystko to, co ty tutaj, łącznie z terminalami.",
+  "5ca7f69612fe028a": "Utwórz link parowania",
+  "78664316c3e044ca": "Nie udało się utworzyć adresu URL parowania",
+  "9ea7dd596f5e19a0": "Etykieta klienta (opcjonalnie)",
+  "ec5e89ce54bc1048": "Utwórz link",
+  "b39664f00a36afd0": "Wymagaj zatwierdzenia nowych urządzeń Zerux Connect",
+  "bf3708331e662634": "Urządzenia, które logują się na Twoje konto Zerux Connect, czekają, aż ktoś już połączony tutaj je zatwierdzi.",
+  "316902c450bb7c62": "Nie udało się unieważnić innych klientów",
+  "0e814c9db0cce5b4": "Wyloguj wszystkich innych klientów",
+  "d8ae4caf551d0949": "Wylogować wszystkich innych klientów?",
+  "85d4047a02d8767a": [
+    "Wszystkie urządzenia oprócz tego zostaną wylogowane z ",
+    [
+      "computers"
+    ],
+    ", a otwarte linki parowania przestaną działać."
+  ],
   "744985ab3a0d1e4e": "Anuluj",
   "5c9546c1890c92e4": "Ustawienia",
   "037a4916bf2b0460": [
@@ -1202,6 +1269,8 @@
   "80f2e896f90df81a": "Środowisko nie jest połączone.",
   "ea5758af01cd62b9": "Uruchom albo połącz ponownie środowisko przed dodaniem projektu.",
   "5fc39e81d8249875": "Środowiska",
+  "e3c934558953f8ae": "Udostępnianie i dostęp",
+  "5be0db0e46fe3844": "Klient",
   "feb51d2aa0bc4416": "Nowy projekt",
   "cf93d7faa23297bd": "Utwórz nowe repozytorium Git na podstawie nazwy",
   "49d1fea9aeb4b81f": "Folder lokalny",
@@ -2322,6 +2391,12 @@
   "9689e15f797be904": "paruj",
   "e1bd85c4f298dc02": "dodaj środowisko",
   "b7fb5519c4fee282": "zdalny",
+  "6e4e11b57aae1847": "urządzenia",
+  "df9ddd59fe0b42f6": "klienci",
+  "4cfee5601d77700d": "udostępnij",
+  "ad9da3da3e17078d": "link parowania",
+  "70d25c4705ec20bc": "unieważnij",
+  "37259064f1298954": "zatwierdź",
   "236a3358c0e50ed0": "Ogólne",
   "b7508c3a0ad5f520": "język",
   "5fe640082d58acf3": "lokalizacja",
@@ -22194,6 +22269,116 @@
   ],
   "ef49c6f22f633457": "Przypięte",
   "aeb972e11dbabcdc": "Pozostałe środowiska",
+  "f4482215b2e1d77f": "Prośba już nie czeka",
+  "e6ba1e177afbaf94": "Wygasła lub odpowiedziano na nią gdzie indziej.",
+  "52820fec157bb739": "Prośba nadal czeka. Spróbuj ponownie.",
+  "e65bbe9fcd576a10": "OK",
+  "c67b083a9ea9c9d8": "Zatwierdzić to urządzenie?",
+  "023f23ef861a16a4": [
+    [
+      "device"
+    ],
+    " chce połączyć się z ",
+    [
+      "environment"
+    ],
+    ". Zatwierdź tylko wtedy, gdy pokazuje kod ",
+    [
+      "code"
+    ],
+    "."
+  ],
+  "1b724aa461039271": "Odrzuć",
+  "2d761e289538592f": "Nie udało się odrzucić urządzenia",
+  "24cb27df6ff1c9fc": "Zatwierdź",
+  "72291148e8383f9f": "Nie udało się zatwierdzić urządzenia",
+  "4e1e3ca19a39d805": [
+    "Nowe urządzenie zalogowało się do ",
+    [
+      "environmentLabel"
+    ]
+  ],
+  "eafabd7f251f7a5b": [
+    "Nowe urządzenie zalogowało się do ",
+    [
+      "count",
+      "plural",
+      {
+        "few": [
+          [
+            "count"
+          ],
+          " środowisk"
+        ],
+        "many": [
+          [
+            "count"
+          ],
+          " środowisk"
+        ],
+        "one": [
+          [
+            "count"
+          ],
+          " środowiska"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " środowiska"
+        ]
+      }
+    ]
+  ],
+  "2e884d1919abbaa9": [
+    [
+      "device"
+    ],
+    " połączyło się przez ",
+    [
+      "product"
+    ],
+    ". To nie ty? Sprawdź to."
+  ],
+  "90cc5d5cf1ea1132": [
+    [
+      "count",
+      "plural",
+      {
+        "few": [
+          [
+            "count"
+          ],
+          " urządzenia"
+        ],
+        "many": [
+          [
+            "count"
+          ],
+          " urządzeń"
+        ],
+        "one": [
+          [
+            "count"
+          ],
+          " urządzenie"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " urządzeń"
+        ]
+      }
+    ],
+    " połączyło się przez ",
+    [
+      "product"
+    ],
+    ". To nie ty? Sprawdź je."
+  ],
+  "941b1f45b9de79b4": "Sprawdź",
   "58781dc210c29b9b": "Przypnij",
   "7e5ae6b7615b70f6": "Przypięte środowiska są pierwsze w selektorach środowisk.",
   "5ad6230195833b32": [

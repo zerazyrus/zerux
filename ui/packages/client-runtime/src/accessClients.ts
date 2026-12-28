@@ -7,9 +7,9 @@ import type {
 } from "@zerux/contracts/auth";
 import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import type { EnvironmentMachineKind } from "@zerux/contracts/environment";
-import { formatRelativeTimeLabel } from "@zerux/client-runtime/relative-time";
+import { formatRelativeTimeLabel } from "./relativeTime.ts";
 import * as DateTime from "effect/DateTime";
-import { type M, msg } from "gt-react";
+import { type M, msg } from "gt-i18n";
 
 /** A connected computer, with everything it lets in. */
 export interface AccessComputer {

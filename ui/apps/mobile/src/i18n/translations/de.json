@@ -1,10 +1,76 @@
 {
+  "3285a72e3c54dfb1": "Unbekanntes Gerät",
+  "327d060c2cf9c51c": "Kopplungslink",
+  "13f1e50c1cee26df": "Jetzt",
+  "e4dd96709b8fccf9": "Kann sich verbinden",
+  "4e8cd5d0917d4178": "dieses Gerät",
   "20bcb51b72f81d18": "Trotzdem laden",
   "ff043b6f11a3c75e": "Diese Datei ist zu groß für die Vorschau.",
   "1cddd78588e82fc5": "Chats",
   "3230b4dad06dff84": "Nutzung",
   "1d27750e85c2b8dc": "Konto",
   "a959d634705a5dc5": "Neuer Chat",
+  "32a4153b1a4064a1": "Nicht mehr vorhanden",
+  "02f1b423dc81179e": "Er wurde verwendet, widerrufen oder ist abgelaufen.",
+  "3fa165a22541689e": "Genehmige nur, wenn das Gerät vor dir diesen Code anzeigt.",
+  "dff23614ef9faa84": "Kopplungslink konnte nicht widerrufen werden",
+  "0e3e6ab6f8cf2ec3": "Der Code wird nur auf dem Gerät angezeigt, das ihn erstellt hat.",
+  "fe46f17e419ba4b8": "Funktioniert einmal, für ein Gerät.",
+  "adfa2a45eecb0bbf": "Link teilen",
+  "532e5cd68a9b0d41": "Link widerrufen",
+  "e3b779ad4005fa71": "Kopplungslink. Scannen, um ihn auf einem anderen Gerät zu öffnen",
+  "b7015c38581f686e": "Client-Zugriff konnte nicht widerrufen werden",
+  "9cadf972da80c2d7": [
+    [
+      "name"
+    ],
+    " widerrufen?"
+  ],
+  "53c5278745ebbb8a": [
+    "Es wird von ",
+    [
+      "computer"
+    ],
+    " abgemeldet."
+  ],
+  "195f8d7a248f1d10": "Die Genehmigung für neue Geräte ist aus. Ein widerrufenes Gerät, das bei deinem Zerux Connect-Konto angemeldet ist, kann sich daher von selbst wieder verbinden.",
+  "d87533e80e0ca9bd": "Widerrufen und Genehmigung verlangen",
+  "90bac2a9917fb141": [
+    "Es wird von ",
+    [
+      "computer"
+    ],
+    " abgemeldet und braucht einen neuen Kopplungslink, um sich wieder zu verbinden."
+  ],
+  "ab7d5903575b6096": "Das Gerät, das du gerade verwendest, kannst du nicht widerrufen.",
+  "fd29c36ee96a89b2": "Zuletzt verbunden",
+  "0462710704f77d56": "System",
+  "920451b08dbd1b9d": "IP-Adresse",
+  "d6368ce1619d6d0a": "Verbunden über",
+  "ea6507c226f4c8c6": "Gekoppelt",
+  "dd52aea15db9ef48": "Geräte",
+  "f019762dfe74c117": "Andere Clients",
+  "d957c0b43a644b6a": "Kopplungslinks",
+  "e00cf1007f20f198": "Kopplungslink erstellen für",
+  "6b3d4937bd201f1a": "Keine Umgebung verbunden",
+  "458b872dc58e194a": "Verbinde eine Umgebung, um zu sehen, wer sie verwenden kann.",
+  "a00aa300fe737f55": "Ein Link lässt einmalig ein Gerät zu. Es kann alles, was du hier kannst, auch Terminals nutzen.",
+  "5ca7f69612fe028a": "Kopplungslink erstellen",
+  "78664316c3e044ca": "Kopplungs-URL konnte nicht erstellt werden",
+  "9ea7dd596f5e19a0": "Client-Bezeichnung (optional)",
+  "ec5e89ce54bc1048": "Link erstellen",
+  "b39664f00a36afd0": "Genehmigung für neue Zerux Connect-Geräte verlangen",
+  "bf3708331e662634": "Geräte, die sich bei deinem Zerux Connect-Konto anmelden, warten, bis jemand, der hier bereits verbunden ist, sie genehmigt.",
+  "316902c450bb7c62": "Andere Clients konnten nicht widerrufen werden",
+  "0e814c9db0cce5b4": "Alle anderen Clients abmelden",
+  "d8ae4caf551d0949": "Alle anderen Clients abmelden?",
+  "85d4047a02d8767a": [
+    "Alle Geräte außer diesem werden von ",
+    [
+      "computers"
+    ],
+    " abgemeldet, und offene Kopplungslinks funktionieren nicht mehr."
+  ],
   "744985ab3a0d1e4e": "Abbrechen",
   "5c9546c1890c92e4": "Einstellungen",
   "037a4916bf2b0460": [
@@ -963,6 +1029,8 @@
   "80f2e896f90df81a": "Die Umgebung ist nicht verbunden.",
   "ea5758af01cd62b9": "Starte eine Umgebung oder verbinde sie erneut, bevor du ein Projekt hinzufügst.",
   "5fc39e81d8249875": "Umgebungen",
+  "e3c934558953f8ae": "Freigabe & Zugriff",
+  "5be0db0e46fe3844": "Client",
   "feb51d2aa0bc4416": "Neues Projekt",
   "cf93d7faa23297bd": "Ein neues Git-Repository mit einem Namen anlegen",
   "49d1fea9aeb4b81f": "Lokaler Ordner",
@@ -2023,6 +2091,12 @@
   "9689e15f797be904": "koppeln",
   "e1bd85c4f298dc02": "umgebung hinzufügen",
   "b7fb5519c4fee282": "remote",
+  "6e4e11b57aae1847": "Geräte",
+  "df9ddd59fe0b42f6": "Clients",
+  "4cfee5601d77700d": "teilen",
+  "ad9da3da3e17078d": "Kopplungslink",
+  "70d25c4705ec20bc": "widerrufen",
+  "37259064f1298954": "genehmigen",
   "236a3358c0e50ed0": "Allgemein",
   "b7508c3a0ad5f520": "sprache",
   "5fe640082d58acf3": "gebietsschema",
@@ -17586,6 +17660,94 @@
   ],
   "ef49c6f22f633457": "Angeheftet",
   "aeb972e11dbabcdc": "Andere Umgebungen",
+  "f4482215b2e1d77f": "Anfrage wartet nicht mehr",
+  "e6ba1e177afbaf94": "Sie ist abgelaufen oder wurde anderswo beantwortet.",
+  "52820fec157bb739": "Die Anfrage wartet noch. Versuche es erneut.",
+  "e65bbe9fcd576a10": "OK",
+  "c67b083a9ea9c9d8": "Dieses Gerät genehmigen?",
+  "023f23ef861a16a4": [
+    [
+      "device"
+    ],
+    " möchte sich mit ",
+    [
+      "environment"
+    ],
+    " verbinden. Genehmige nur, wenn der Code ",
+    [
+      "code"
+    ],
+    " angezeigt wird."
+  ],
+  "1b724aa461039271": "Ablehnen",
+  "2d761e289538592f": "Das Gerät konnte nicht abgelehnt werden",
+  "24cb27df6ff1c9fc": "Genehmigen",
+  "72291148e8383f9f": "Das Gerät konnte nicht genehmigt werden",
+  "4e1e3ca19a39d805": [
+    "Neues Gerät bei ",
+    [
+      "environmentLabel"
+    ],
+    " angemeldet"
+  ],
+  "eafabd7f251f7a5b": [
+    "Neues Gerät bei ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " Umgebung"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " Umgebungen"
+        ]
+      }
+    ],
+    " angemeldet"
+  ],
+  "2e884d1919abbaa9": [
+    [
+      "device"
+    ],
+    " hat sich über ",
+    [
+      "product"
+    ],
+    " verbunden. Warst du das nicht? Prüfe es."
+  ],
+  "90cc5d5cf1ea1132": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " Gerät hat"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " Geräte haben"
+        ]
+      }
+    ],
+    " sich über ",
+    [
+      "product"
+    ],
+    " verbunden. Warst du das nicht? Prüfe sie."
+  ],
+  "941b1f45b9de79b4": "Prüfen",
   "58781dc210c29b9b": "Anheften",
   "7e5ae6b7615b70f6": "Angeheftete Umgebungen stehen in der Umgebungsauswahl oben.",
   "5ad6230195833b32": [

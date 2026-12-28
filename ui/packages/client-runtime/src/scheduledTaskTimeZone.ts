@@ -33,9 +33,16 @@ export function scheduleTimeZoneLabel(
       format = new Intl.DateTimeFormat("en-US", { timeZone, timeZoneName });
       zoneNameFormats.set(key, format);
     }
-    return format
-      .formatToParts(runAt ? DateTime.toEpochMillis(DateTime.makeUnsafe(runAt)) : undefined)
-      .find((part) => part.type === "timeZoneName")?.value;
+    const parts = format.formatToParts(
+      runAt ? DateTime.toEpochMillis(DateTime.makeUnsafe(runAt)) : undefined,
+    );
+    const zone = parts.findIndex((part) => part.type === "timeZoneName");
+    if (zone < 0) return undefined;
+    // The name comes last, and Hermes cuts "GMT+7" into "GMT" and what follows it.
+    return parts
+      .slice(zone)
+      .map((part) => part.value)
+      .join("");
   } catch {
     return undefined;
   }

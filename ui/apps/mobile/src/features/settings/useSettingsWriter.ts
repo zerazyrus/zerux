@@ -11,6 +11,7 @@ import { serverEnvironment } from "../../state/server";
 import { useAtomCommand } from "../../state/use-atom-command";
 import type { ScopedMobileSettingsTarget } from "./settings-scoped-server";
 
+/** Saves the writes, tells about those that failed, and answers whether all went through. */
 export function useSettingsWriter() {
   const gt = useGT();
   const updateSettings = useAtomCommand(serverEnvironment.updateSettings, {
@@ -43,5 +44,6 @@ export function useSettingsWriter() {
     if (failures.length > 0) {
       Dialog.alert(gt`Could not save settings`, failures.join("\n\n"));
     }
+    return failures.length === 0;
   };
 }

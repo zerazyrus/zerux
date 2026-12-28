@@ -169,11 +169,11 @@ nginx -t && systemctl reload nginx
 2. Leave **Publish this environment** on, so that your other devices can use this computer, and choose **Continue**.
 3. Do the same on the next computer. The two connect by themselves; both are under Settings > Environments.
 
-On the iPhone, `scripts/iphone.sh` installs the app (see the README). Enter the same address there, choose **Sign in**, then tap a computer to open it. To switch, open Settings > Environments in the app, or hold its icon.
+On the iPhone, `scripts/mobile.sh` installs the app (see the README). Open Settings > Account there, enter the same address and choose **Sign in with Google**. Your computers connect by themselves, and their projects and threads appear together.
 
 **Zerux Connect** in Settings > Sharing & access decides whether your other devices may use this computer. To take one out of the account, choose your picture at the bottom of the settings, then **Manage account**, and **Deregister** beside it: it is signed out and loses its access at once.
 
-To leave the address out of the sign-in, build Zerux with it: put `ZERUX_CONNECT_URL=https://connect.example.com` into `.build.env` at the root of the repository, which `scripts/release.sh local` and `scripts/iphone.sh` read.
+To leave the address out of the sign-in, build Zerux with it: put `ZERUX_CONNECT_URL=https://connect.example.com` into `.build.env` at the root of the repository, which `scripts/release.sh local` and `scripts/mobile.sh` read.
 
 ## When something does not work
 

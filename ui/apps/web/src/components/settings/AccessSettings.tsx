@@ -23,7 +23,7 @@ import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";
 import { Button } from "../ui/button";
 import { getDesktopUpdateButtonTooltip } from "../desktopUpdate.logic";
 import { Switch } from "../ui/switch";
-import type { AccessComputer } from "./accessClients";
+import type { AccessComputer } from "@zerux/client-runtime/access-clients";
 import { AccessClientsSettings } from "./AccessClientsSettings";
 import { OwnServerSettings } from "./OwnServerSettings";
 import { SettingsPageContainer, SettingsRow, SettingsSection } from "./settingsLayout";

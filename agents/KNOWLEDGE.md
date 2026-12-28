@@ -22,20 +22,21 @@
 - Ghép qua server riêng: `browser-session` giữ yêu cầu tối đa 50 giây chờ duyệt (iOS bỏ sau 60 giây). Số 4 chữ do thiết bị tự nghĩ, hiện ở hai màn hình, để người dùng trộm mã trước không được duyệt nhầm.
 - Tài khoản Google (`account.rs`, `crates/connect` là dịch vụ, `crates/tunnel` là đường nối chung): máy giữ một WebSocket ra dịch vụ, tin nhắn JSON là chữ, mỗi yêu cầu là một luồng yamux ở dạng nhị phân. Mỗi máy có tên riêng `<16 số hex>.<tên miền>`, suy từ tài khoản và environment id nên đăng nhập lại vẫn thế.
 - App iPhone đăng nhập bằng `ASWebAuthenticationSession`, dịch vụ trả về `zerux://account` khi `/signin` không có `port`; app không giữ đường hầm mà hỏi `GET /api/computers`. Mỗi lần thiết bị của tài khoản kết nối lại thì phiên cũ của nó bị bỏ (`Auth::admit`).
-- App iPhone đặt trang bắt đầu dưới thanh trạng thái (không tràn lên tai thỏ): nút `fixed` của giao diện sẽ nằm dưới đồng hồ. Server trả `index.html` kèm `no-cache`, nếu không WebKit mở trang từ bộ nhớ khi máy tính đã tắt.
+- Server trả `index.html` kèm `no-cache`, nếu không WebKit mở trang từ bộ nhớ khi máy tính đã tắt.
+- App iPhone chạy trên Hermes: thiếu `toSorted`, `Intl.Segmenter`, `Intl.ListFormat`, và `formatToParts` tách "GMT+7" thành hai phần. Code trong `client-runtime`, `shared` cũng chạy ở đó. Ký bằng Apple ID miễn phí nên 7 ngày phải cài lại và không có thông báo đẩy.
+- Thử đăng nhập tài khoản trên Simulator: chạy `zerux-connect` ở `http://localhost:<cổng>` với Google giả như `crates/server/tests/account.rs`; tên máy `<hex>.localhost` tự phân giải.
 - App iPhone (`ui/apps/mobile`): thử bằng bản Debug trên Simulator + `expo start`; bấm và gõ bằng AXe (`axe tap --label`, `axe describe-ui`), không cần XCUITest. `expo prebuild` tạo lại `ios/` nên làm Metro tải lại app giữa chừng.
 - App iPhone: `vp fmt` từng làm hỏng file `.inc` của Clang (lỗi `#endif without #if`); `.prettierignore` đã chặn, giữ nguyên các dòng đó.
 - App iPhone: bundle id mới build với `generic/platform=iOS` ra hồ sơ ký thiếu máy (`0xe8008012`); phải build với `-destination id=<iPhone>`.
-- Thử app iPhone khung web (`ios/`): `xcodebuild -downloadPlatform iOS -architectureVariant arm64` rồi XCUITest trên bản sao của `ios/` có mở HTTP cho `localhost`; Simulator chạy được cả khi Mac khoá màn hình.
 - Nối máy cùng tài khoản dùng lại đường ghép máy: dịch vụ xin máy kia một mã sống một phút, gắn với thiết bị của tài khoản (`account_device`). Máy kia có duyệt hay không là do `requireConnectDeviceApproval` của nó (mặc định tắt); thiết bị đã được tin (`trusted`) không hỏi lại. Gỡ khỏi tài khoản hoặc thu hồi thì phiên mất ngay.
 - Giao diện tài khoản ở `ui/apps/web/src/connect/`: `ConnectComputersCoordinator` tự thêm máy và gỡ hết khi đăng xuất; máy người dùng đã gỡ nhớ ở `localStorage` (`zerux:connect-computers:v1`) để không tự thêm lại. Đăng nhập xong máy chưa công bố (`reachable: false`) cho tới khi người dùng bấm.
 - Thử nhiều thiết bị phải cho mỗi thiết bị một lần đăng nhập riêng: hai trang dùng chung một thiết bị sẽ đá phiên của nhau (triệu chứng: "Still connecting", `/ws` trả 401).
+- Các yêu cầu trên một kết nối chạy song song; riêng `terminal.write` xếp hàng theo từng terminal (`rpc.rs`), nếu không gõ nhanh thì chữ bị đảo.
 - Chứng chỉ từng tên máy lấy bằng HTTP-01, không dùng wildcard, vì wildcard cần API của nhà cung cấp DNS.
 - Hàng đợi sự kiện của đường hầm không giới hạn: có giới hạn thì khi 20 yêu cầu cùng lúc nó giữ lại câu trả lời bên kia đang chờ, và đường nối rớt.
 - Thử giao diện desktop bằng trình duyệt: có `desktopBridge` thì địa chỉ là dạng hash (`/#/settings/access`), và dữ liệu trống phải đặt `onboardingCompletedAt` trong `localStorage` trước.
 - Tải thiếu một tệp giao diện thì trang tải lại; `chunkReloadGuard.ts` đợi server trả lời đã, nếu không điện thoại kẹt ở trang lỗi của nginx.
 - `guard` chặn Host lạ và Origin khác Host. Ngoại lệ `/api/hooks/`, `/api/assets/` có mã bí mật trong đường dẫn; `/mcp` chỉ cho loopback.
-- App iPhone (`ios/`) là `WKWebView` quanh giao diện web, ký bằng Apple ID miễn phí nên 7 ngày phải chạy lại `scripts/iphone.sh`, và không nhận được thông báo đẩy.
 
 ## Thread
 - Xoá thread là xoá hẳn: `checkpoints::deleted` đóng terminal và preview, bỏ ref, rồi `Threads::purge` chỉ để lại một dòng "Deleted thread" (`threads.purged = 1`). Thread phụ và subagent xoá theo. Thread nguồn giữ nội dung khi còn nhánh sống tách từ nó hoặc còn chờ gộp về; `finish_deletions` dọn nốt lúc khởi động. Phiên của CLI agent không bị đụng tới.

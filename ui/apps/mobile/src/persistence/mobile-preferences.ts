@@ -63,6 +63,7 @@ const ThreadProject = Schema.Struct({
   projectId: Schema.NonEmptyString,
 });
 const isThreadProject = Schema.is(ThreadProject);
+const isSeenThrough = Schema.is(Schema.Record(Schema.String, Schema.Number));
 
 export interface Preferences {
   readonly navigationTabOrder?: readonly string[];
@@ -121,6 +122,8 @@ export interface Preferences {
   readonly threadListFilters?: ThreadListFilters;
   readonly threadSearchHistory?: ReadonlyArray<string>;
   readonly workspaceSelections?: WorkspaceSelections;
+  /** Per environment, the time up to which devices of the account are known here. */
+  readonly accountDevicesSeenThrough?: Readonly<Record<string, number>>;
 }
 
 export class MobilePreferencesLoadError extends Schema.TaggedError<MobilePreferencesLoadError>()(
@@ -210,7 +213,12 @@ function sanitizePreferences(parsed: Preferences): Preferences {
     threadListFilters?: ThreadListFilters;
     threadSearchHistory?: ReadonlyArray<string>;
     workspaceSelections?: WorkspaceSelections;
+    accountDevicesSeenThrough?: Readonly<Record<string, number>>;
   } = {};
+
+  if (isSeenThrough(parsed.accountDevicesSeenThrough)) {
+    preferences.accountDevicesSeenThrough = parsed.accountDevicesSeenThrough;
+  }
 
   if (Array.isArray(parsed.hiddenNavigationTabs)) {
     preferences.hiddenNavigationTabs = parsed.hiddenNavigationTabs.filter(

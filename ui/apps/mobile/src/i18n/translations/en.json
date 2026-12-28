@@ -1,10 +1,77 @@
 {
+  "3285a72e3c54dfb1": "Unknown device",
+  "327d060c2cf9c51c": "Pairing link",
+  "13f1e50c1cee26df": "Now",
+  "e4dd96709b8fccf9": "Can connect",
+  "4e8cd5d0917d4178": "this device",
   "20bcb51b72f81d18": "Load anyway",
   "ff043b6f11a3c75e": "This file is too large to preview.",
   "1cddd78588e82fc5": "Chats",
   "3230b4dad06dff84": "Usage",
   "1d27750e85c2b8dc": "Account",
   "a959d634705a5dc5": "New chat",
+  "32a4153b1a4064a1": "No longer here",
+  "02f1b423dc81179e": "It was used, revoked or has expired.",
+  "3fa165a22541689e": "Approve only if the device in front of you shows this code.",
+  "dff23614ef9faa84": "Could not revoke pairing link",
+  "0e3e6ab6f8cf2ec3": "The code is only shown on the device that made it.",
+  "fe46f17e419ba4b8": "Works once, for one device.",
+  "adfa2a45eecb0bbf": "Share link",
+  "532e5cd68a9b0d41": "Revoke link",
+  "e3b779ad4005fa71": "Pairing link. Scan to open on another device",
+  "b7015c38581f686e": "Could not revoke client access",
+  "9cadf972da80c2d7": [
+    "Revoke ",
+    [
+      "name"
+    ],
+    "?"
+  ],
+  "53c5278745ebbb8a": [
+    "It is signed out of ",
+    [
+      "computer"
+    ],
+    "."
+  ],
+  "195f8d7a248f1d10": "Approval for new devices is off, so a revoked device signed in to your Zerux Connect account can connect again on its own.",
+  "d87533e80e0ca9bd": "Revoke and require approval",
+  "90bac2a9917fb141": [
+    "It is signed out of ",
+    [
+      "computer"
+    ],
+    ", and needs a new pairing link to come back."
+  ],
+  "ab7d5903575b6096": "You can't revoke the device you're using.",
+  "fd29c36ee96a89b2": "Last connected",
+  "0462710704f77d56": "System",
+  "920451b08dbd1b9d": "IP address",
+  "d6368ce1619d6d0a": "Connected through",
+  "ea6507c226f4c8c6": "Paired",
+  "dd52aea15db9ef48": "Devices",
+  "f019762dfe74c117": "Other clients",
+  "d957c0b43a644b6a": "Pairing links",
+  "e00cf1007f20f198": "Create a pairing link for",
+  "6b3d4937bd201f1a": "No environment connected",
+  "458b872dc58e194a": "Connect an environment to see who can use it.",
+  "a00aa300fe737f55": "A link lets one device in, once. It can do everything you can do here, terminals included.",
+  "5ca7f69612fe028a": "Create pairing link",
+  "78664316c3e044ca": "Could not create pairing URL",
+  "9ea7dd596f5e19a0": "Client label (optional)",
+  "ec5e89ce54bc1048": "Create link",
+  "b39664f00a36afd0": "Require approval for new Zerux Connect devices",
+  "bf3708331e662634": "Devices that sign in to your Zerux Connect account wait until someone already connected here approves them.",
+  "316902c450bb7c62": "Could not revoke other clients",
+  "0e814c9db0cce5b4": "Sign out all other clients",
+  "d8ae4caf551d0949": "Sign out all other clients?",
+  "85d4047a02d8767a": [
+    "Every device but this one is signed out of ",
+    [
+      "computers"
+    ],
+    ", and open pairing links stop working."
+  ],
   "744985ab3a0d1e4e": "Cancel",
   "5c9546c1890c92e4": "Settings",
   "037a4916bf2b0460": [
@@ -956,6 +1023,8 @@
   "80f2e896f90df81a": "The environment is not connected.",
   "ea5758af01cd62b9": "Start or reconnect an environment before adding a project.",
   "5fc39e81d8249875": "Environments",
+  "e3c934558953f8ae": "Sharing & access",
+  "5be0db0e46fe3844": "Client",
   "feb51d2aa0bc4416": "New project",
   "cf93d7faa23297bd": "Start a new Git repository from a name",
   "49d1fea9aeb4b81f": "Local folder",
@@ -2013,6 +2082,12 @@
   "9689e15f797be904": "pair",
   "e1bd85c4f298dc02": "add environment",
   "b7fb5519c4fee282": "remote",
+  "6e4e11b57aae1847": "devices",
+  "df9ddd59fe0b42f6": "clients",
+  "4cfee5601d77700d": "share",
+  "ad9da3da3e17078d": "pairing link",
+  "70d25c4705ec20bc": "revoke",
+  "37259064f1298954": "approve",
   "236a3358c0e50ed0": "General",
   "b7508c3a0ad5f520": "language",
   "5fe640082d58acf3": "locale",
@@ -17660,6 +17735,92 @@
   ],
   "ef49c6f22f633457": "Pinned",
   "aeb972e11dbabcdc": "Other environments",
+  "f4482215b2e1d77f": "Request no longer waiting",
+  "e6ba1e177afbaf94": "It expired or was answered elsewhere.",
+  "52820fec157bb739": "The request is still waiting. Try again.",
+  "e65bbe9fcd576a10": "OK",
+  "c67b083a9ea9c9d8": "Approve this device?",
+  "023f23ef861a16a4": [
+    [
+      "device"
+    ],
+    " wants to connect to ",
+    [
+      "environment"
+    ],
+    ". Approve only if it shows code ",
+    [
+      "code"
+    ],
+    "."
+  ],
+  "1b724aa461039271": "Deny",
+  "2d761e289538592f": "Could not deny the device",
+  "24cb27df6ff1c9fc": "Approve",
+  "72291148e8383f9f": "Could not approve the device",
+  "4e1e3ca19a39d805": [
+    "New device signed in to ",
+    [
+      "environmentLabel"
+    ]
+  ],
+  "eafabd7f251f7a5b": [
+    "New device signed in to ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " environment"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " environments"
+        ]
+      }
+    ]
+  ],
+  "2e884d1919abbaa9": [
+    [
+      "device"
+    ],
+    " connected through ",
+    [
+      "product"
+    ],
+    ". Not you? Review it."
+  ],
+  "90cc5d5cf1ea1132": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " device"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " devices"
+        ]
+      }
+    ],
+    " connected through ",
+    [
+      "product"
+    ],
+    ". Not you? Review them."
+  ],
+  "941b1f45b9de79b4": "Review",
   "58781dc210c29b9b": "Pin",
   "7e5ae6b7615b70f6": "Pinned environments come first in environment pickers.",
   "5ad6230195833b32": [

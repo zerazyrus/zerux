@@ -88,6 +88,8 @@ import { SettingsProviderModelsRouteScreen } from "./features/settings/SettingsP
 import { SettingsProviderRouteScreen } from "./features/settings/SettingsProviderRouteScreen";
 import { SettingsProviderSessionsRouteScreen } from "./features/settings/SettingsProviderSessionsRouteScreen";
 import { AccountRouteScreen, AccountSheetHost } from "./features/layout/account-presentation";
+import { SettingsAccessClientRouteScreen } from "./features/settings/access/SettingsAccessClientRouteScreen";
+import { SettingsAccessRouteScreen } from "./features/settings/access/SettingsAccessRouteScreen";
 import { SettingsEnvironmentDetailRouteScreen } from "./features/settings/SettingsEnvironmentDetailRouteScreen";
 import { SettingsSourceControlProviderRouteScreen } from "./features/settings/SettingsSourceControlDetailRouteScreens";
 import { SettingsEnvironmentsRouteScreen } from "./features/settings/SettingsEnvironmentsRouteScreen";
@@ -146,6 +148,8 @@ const { title: _compactBrandTitle, ...compactBrandHeaderOptions } = getCompactBr
 const ROUTE_TITLES: Readonly<Record<string, string | Msg>> = {
   Settings: msg("Settings"),
   SettingsEnvironments: msg("Environments"),
+  SettingsAccess: msg("Sharing & access"),
+  SettingsAccessClient: msg({ context: "a device or browser" })`Client`,
   SettingsEnvironmentDetail: msg("Environment"),
   SettingsEnvironmentNewThreads: msg("Threads"),
   SettingsEnvironmentSourceControl: msg("Source control"),
@@ -253,6 +257,15 @@ const SETTINGS_SCREENS = {
   SettingsEnvironmentAgentBehavior: createNativeStackScreen({
     screen: SettingsThreadsRouteScreen,
     linking: "settings/agent-behavior",
+    options: settingsPage(),
+  }),
+  SettingsAccess: createNativeStackScreen({
+    screen: SettingsAccessRouteScreen,
+    linking: "settings/access",
+    options: settingsPage(),
+  }),
+  SettingsAccessClient: createNativeStackScreen({
+    screen: SettingsAccessClientRouteScreen,
     options: settingsPage(),
   }),
   SettingsWorktrees: createNativeStackScreen({

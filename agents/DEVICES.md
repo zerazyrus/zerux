@@ -4,7 +4,7 @@ Xong khi: từ điện thoại (4G) và từ máy tính khác, anh ghép máy m�
 Mỗi giai đoạn phát hành được riêng. Hết mỗi giai đoạn dừng lại cho anh thử trên máy thật.
 
 ## Đã có (`de34e58`)
-- Đăng nhập, mã ghép một lần, danh sách và gỡ thiết bị (`auth.rs`); Tailscale (`remote.rs`); app iPhone (`ios/`).
+- Đăng nhập, mã ghép một lần, danh sách và gỡ thiết bị (`auth.rs`); Tailscale (`remote.rs`); app iPhone (`ui/apps/mobile`).
 - Giao diện còn nguyên bộ máy nhiều kết nối: `client-runtime/src/connection/` (registry, supervisor, onboarding, routes). Đã bỏ các màn thêm và quản lý máy.
 
 ## Quyết định
@@ -24,20 +24,19 @@ Cách dựng server ở `docs/own-server.md`, thiết kế và bẫy ở `agents
 Anh thử: iPhone 4G ghép, chat, duyệt quyền, dừng agent; tắt Wi-Fi của Mac rồi bật lại.
 
 ## App iPhone viết riêng (React Native, `ui/apps/mobile`)
-Anh chọn thay khung web `ios/` bằng app này; `scripts/mobile.sh` build và cài. `ios/` và `scripts/iphone.sh` giữ tới khi app mới thay được.
+Thay hẳn khung web trước đây; `scripts/mobile.sh` build và cài.
 - [x] Phần 1: đăng nhập, ghép bằng mã, danh sách thread, chat (chờ anh duyệt trên iPhone và đăng nhập Google thật)
-- [ ] Phần 2: duyệt quyền, câu hỏi, diff, file, terminal (chạy được trên Simulator, chưa rà kỹ)
-- [ ] Phần 3: Usage, Settings, gộp nhiều máy; quyết xem trước trình duyệt và trang Sharing & access; bỏ `ios/`
-Không có: thông báo đẩy, widget, chia sẻ từ app khác (Apple ID miễn phí không ký được).
+- [x] Phần 2: duyệt quyền, câu hỏi, diff, git, file, terminal, đính kèm, thao tác thread (đã rà trên Simulator với agent giả)
+- [x] Phần 3: Usage, Settings, nhiều máy, Sharing & access, duyệt thiết bị, tài khoản (dịch vụ thật với Google giả)
+Không có: xem trước trình duyệt (server không truyền trang), thông báo đẩy, widget, chia sẻ từ app khác (Apple ID miễn phí không ký được).
 
 ## Giai đoạn 2: dùng tốt trên điện thoại
-- [ ] App iPhone: mở lại không phải ghép lại, chữ ở trang ghép dễ hiểu (hiện còn "environment", "token" và chữ "Code" cạnh logo).
 - [ ] Chat: bàn phím không che ô nhập, tai thỏ và thanh dưới, gõ tiếng Việt, đính kèm ảnh từ máy ảnh, nút bấm từ 44 px.
 - [ ] Duyệt quyền và trả lời câu hỏi bằng một tay; nút dừng luôn thấy.
 - [ ] Diff và file một cột; terminal có hàng phím Esc, Tab, Ctrl, mũi tên.
 - [ ] Vào lại app sau khi khoá màn hình: nối lại dưới 3 giây, không mất chữ đang gõ.
 - [ ] Ẩn trên điện thoại những nút chỉ chạy được trên máy tính (mở Finder, trình soạn thảo).
-Làm trong `WKWebView` của app. Kiểm: chạy các luồng trên WebKit cỡ iPhone; sau đó iPhone thật.
+Kiểm trên iPhone thật.
 
 ## Giai đoạn 3: thông báo đẩy
 - [ ] Server: khoá VAPID, bảng đăng ký theo thiết bị, gửi Web Push mã hoá. Gỡ thiết bị thì xoá đăng ký.
@@ -56,7 +55,7 @@ Anh thử: từ PC Windows thêm Mac, chat, terminal, gập Mac lại rồi mở
 ## Đăng nhập Google (code xong, chờ anh thử hai máy thật)
 Cách dựng ở `docs/account-server.md`, thiết kế ở `agents/KNOWLEDGE.md`. Đã thử bằng hai server, dịch vụ thật và Google giả: đăng nhập, công bố máy, tự nối, bật duyệt rồi duyệt hoặc từ chối, Create link và mã QR, gỡ khỏi máy này, thu hồi, Deregister, đăng xuất, điện thoại.
 - [ ] Đăng nhập bằng Google thật trên Mac và PC Windows.
-- [x] App iPhone: đăng nhập Google qua trình duyệt hệ thống, danh sách máy, đổi máy trong Settings > Environments hoặc giữ biểu tượng app.
+- [x] App iPhone: đăng nhập Google qua trình duyệt hệ thống, máy cùng tài khoản tự vào danh sách.
 - [ ] Đăng nhập Google thật trên iPhone.
 
 ## Giai đoạn 5: chạy ổn lâu dài

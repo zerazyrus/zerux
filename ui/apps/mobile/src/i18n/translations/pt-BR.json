@@ -1,10 +1,77 @@
 {
+  "3285a72e3c54dfb1": "Dispositivo desconhecido",
+  "327d060c2cf9c51c": "Link de pareamento",
+  "13f1e50c1cee26df": "Agora",
+  "e4dd96709b8fccf9": "Pode se conectar",
+  "4e8cd5d0917d4178": "este dispositivo",
   "20bcb51b72f81d18": "Carregar mesmo assim",
   "ff043b6f11a3c75e": "Este arquivo é grande demais para a prévia.",
   "1cddd78588e82fc5": "Chats",
   "3230b4dad06dff84": "Uso",
   "1d27750e85c2b8dc": "Conta",
   "a959d634705a5dc5": "Novo chat",
+  "32a4153b1a4064a1": "Não está mais aqui",
+  "02f1b423dc81179e": "Foi usado, revogado ou expirou.",
+  "3fa165a22541689e": "Aprove apenas se o dispositivo à sua frente mostrar este código.",
+  "dff23614ef9faa84": "Não foi possível revogar o link de pareamento",
+  "0e3e6ab6f8cf2ec3": "O código só aparece no dispositivo que o criou.",
+  "fe46f17e419ba4b8": "Funciona uma vez, para um dispositivo.",
+  "adfa2a45eecb0bbf": "Compartilhar link",
+  "532e5cd68a9b0d41": "Revogar link",
+  "e3b779ad4005fa71": "Link de pareamento. Escaneie para abrir em outro dispositivo",
+  "b7015c38581f686e": "Não foi possível revogar o acesso do cliente",
+  "9cadf972da80c2d7": [
+    "Revogar ",
+    [
+      "name"
+    ],
+    "?"
+  ],
+  "53c5278745ebbb8a": [
+    "Ele será desconectado de ",
+    [
+      "computer"
+    ],
+    "."
+  ],
+  "195f8d7a248f1d10": "A aprovação de novos dispositivos está desativada, então um dispositivo revogado conectado à sua conta Zerux Connect pode se reconectar sozinho.",
+  "d87533e80e0ca9bd": "Revogar e exigir aprovação",
+  "90bac2a9917fb141": [
+    "Ele será desconectado de ",
+    [
+      "computer"
+    ],
+    " e precisará de um novo link de pareamento para voltar."
+  ],
+  "ab7d5903575b6096": "Não é possível revogar o dispositivo que você está usando.",
+  "fd29c36ee96a89b2": "Última conexão",
+  "0462710704f77d56": "Sistema",
+  "920451b08dbd1b9d": "Endereço IP",
+  "d6368ce1619d6d0a": "Conectado por",
+  "ea6507c226f4c8c6": "Pareado",
+  "dd52aea15db9ef48": "Dispositivos",
+  "f019762dfe74c117": "Outros clientes",
+  "d957c0b43a644b6a": "Links de pareamento",
+  "e00cf1007f20f198": "Criar um link de pareamento para",
+  "6b3d4937bd201f1a": "Nenhum ambiente conectado",
+  "458b872dc58e194a": "Conecte um ambiente para ver quem pode usá-lo.",
+  "a00aa300fe737f55": "Um link permite a entrada de um dispositivo, uma vez. Ele pode fazer tudo o que você pode fazer aqui, inclusive usar terminais.",
+  "5ca7f69612fe028a": "Criar link de pareamento",
+  "78664316c3e044ca": "Não foi possível criar a URL de pareamento",
+  "9ea7dd596f5e19a0": "Rótulo do cliente (opcional)",
+  "ec5e89ce54bc1048": "Criar link",
+  "b39664f00a36afd0": "Exigir aprovação de novos dispositivos do Zerux Connect",
+  "bf3708331e662634": "Dispositivos que entram na sua conta do Zerux Connect aguardam até que alguém já conectado aqui os aprove.",
+  "316902c450bb7c62": "Não foi possível revogar os outros clientes",
+  "0e814c9db0cce5b4": "Desconectar todos os outros clientes",
+  "d8ae4caf551d0949": "Desconectar todos os outros clientes?",
+  "85d4047a02d8767a": [
+    "Todos os dispositivos, exceto este, serão desconectados de ",
+    [
+      "computers"
+    ],
+    ", e os links de pareamento abertos deixarão de funcionar."
+  ],
   "744985ab3a0d1e4e": "Cancelar",
   "5c9546c1890c92e4": "Configurações",
   "037a4916bf2b0460": [
@@ -963,6 +1030,8 @@
   "80f2e896f90df81a": "O ambiente não está conectado.",
   "ea5758af01cd62b9": "Inicie ou reconecte um ambiente antes de adicionar um projeto.",
   "5fc39e81d8249875": "Ambientes",
+  "e3c934558953f8ae": "Compartilhamento",
+  "5be0db0e46fe3844": "Cliente",
   "feb51d2aa0bc4416": "Novo projeto",
   "cf93d7faa23297bd": "Criar um novo repositório Git a partir de um nome",
   "49d1fea9aeb4b81f": "Pasta local",
@@ -2018,6 +2087,12 @@
   "9689e15f797be904": "parear",
   "e1bd85c4f298dc02": "adicionar ambiente",
   "b7fb5519c4fee282": "remoto",
+  "6e4e11b57aae1847": "dispositivos",
+  "df9ddd59fe0b42f6": "clientes",
+  "4cfee5601d77700d": "compartilhar",
+  "ad9da3da3e17078d": "link de pareamento",
+  "70d25c4705ec20bc": "revogar",
+  "37259064f1298954": "aprovar",
   "236a3358c0e50ed0": "Geral",
   "b7508c3a0ad5f520": "idioma",
   "5fe640082d58acf3": "localidade",
@@ -17669,6 +17744,92 @@
   ],
   "ef49c6f22f633457": "Fixados",
   "aeb972e11dbabcdc": "Outros ambientes",
+  "f4482215b2e1d77f": "A solicitação não está mais aguardando",
+  "e6ba1e177afbaf94": "Ela expirou ou foi respondida em outro lugar.",
+  "52820fec157bb739": "A solicitação ainda está aguardando. Tente novamente.",
+  "e65bbe9fcd576a10": "OK",
+  "c67b083a9ea9c9d8": "Aprovar este dispositivo?",
+  "023f23ef861a16a4": [
+    [
+      "device"
+    ],
+    " quer se conectar a ",
+    [
+      "environment"
+    ],
+    ". Aprove apenas se mostrar o código ",
+    [
+      "code"
+    ],
+    "."
+  ],
+  "1b724aa461039271": "Negar",
+  "2d761e289538592f": "Não foi possível negar o dispositivo",
+  "24cb27df6ff1c9fc": "Aprovar",
+  "72291148e8383f9f": "Não foi possível aprovar o dispositivo",
+  "4e1e3ca19a39d805": [
+    "Novo dispositivo conectado a ",
+    [
+      "environmentLabel"
+    ]
+  ],
+  "eafabd7f251f7a5b": [
+    "Novo dispositivo conectado a ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " ambiente"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " ambientes"
+        ]
+      }
+    ]
+  ],
+  "2e884d1919abbaa9": [
+    [
+      "device"
+    ],
+    " se conectou pelo ",
+    [
+      "product"
+    ],
+    ". Não foi você? Revise."
+  ],
+  "90cc5d5cf1ea1132": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " dispositivo se conectou"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " dispositivos se conectaram"
+        ]
+      }
+    ],
+    " pelo ",
+    [
+      "product"
+    ],
+    ". Não foi você? Revise."
+  ],
+  "941b1f45b9de79b4": "Revisar",
   "58781dc210c29b9b": "Fixar",
   "7e5ae6b7615b70f6": "Os ambientes fixados aparecem primeiro nos seletores de ambiente.",
   "5ad6230195833b32": [

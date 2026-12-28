@@ -32,7 +32,7 @@ Before you stop, when the user switches AI/machine, or says "handoff" / "lưu co
 - Xem giao diện bằng trình duyệt: `pnpm build` trong `ui/apps/web`, rồi `cargo run -p zerux-server --example serve -- <thư mục dữ liệu>` và mở URL in ra (URL dùng một lần, mở lại phải chạy lại `serve`).
 - Thử giao diện Antigravity không cần `agy` thật: đặt `binaryPath` là `crates/server/tests/fake_acp.py` kèm các biến như test `antigravity_goes_from_one_account_to_another` (`crates/server/tests/acp.rs`).
 - Thay app trong Applications: xem Zerux có tiến trình con không (terminal, agent) và hỏi anh trước khi thoát; bản cũ chuyển vào Thùng rác.
-- App iPhone mới (`ui/apps/mobile`, React Native): `scripts/mobile.sh` build và cài; kiểm kiểu `../web/node_modules/.bin/tsc --noEmit -p .`, test `../web/node_modules/.bin/vp test run --project unit --project react` trong thư mục đó.
+- App iPhone (`ui/apps/mobile`, React Native): `scripts/mobile.sh` build và cài; kiểm kiểu `../web/node_modules/.bin/tsc --noEmit -p .`, test `../web/node_modules/.bin/vp test run --project unit --project react` trong thư mục đó.
 - Bản dịch: `node ui/scripts/i18n-check.ts` báo khi file dịch lệch với mã nguồn.
 ## Conventions
 - Repo chỉ mang tên Zerux: không nhắc tên sản phẩm gốc của code giao diện ở code, tài liệu, giao diện hay trang tải; ngoại lệ duy nhất là dòng bản quyền trong giấy phép.

@@ -292,14 +292,14 @@ export function ReviewCommentComposerSheet(props: ReviewCommentComposerSheetProp
                       return (
                         <View
                           key={line.id}
-                          className={cn("flex-row items-start", changeTone(line.change))}
+                          className={cn("flex-row items-center", changeTone(line.change))}
                           style={{ height: codeSurface.rowHeight }}
                         >
                           <ReviewChangeBar change={line.change} height={codeSurface.rowHeight} />
-                          <Text className="w-9 py-1 pr-1 text-right text-2xs font-mono text-foreground-muted">
+                          <Text className="w-9 pr-1 text-right text-2xs font-mono text-foreground-muted">
                             {lineNumber ?? ""}
                           </Text>
-                          <View className="min-w-0 flex-1 shrink-0 px-1 py-1">
+                          <View className="min-w-0 flex-1 shrink-0 px-1">
                             <DiffTokenText
                               fallback={line.content}
                               tokens={highlightedLinesById[line.id] ?? null}

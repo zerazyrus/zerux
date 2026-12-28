@@ -13,7 +13,6 @@ On Windows and Linux there is no browser inside the app yet; on Windows there is
 - `crates/protocol`: the WebSocket protocol between the UI and the server
 - `ui/`: the web UI (React), served by the server
 - `ui/apps/mobile`: the native iPhone app (React Native)
-- `ios/`: the earlier iPhone app, which shows the UI of a paired computer
 
 ## Build
 
@@ -36,7 +35,7 @@ Needs Xcode with your Apple ID added, `brew install cocoapods`, and the iPhone c
 scripts/mobile.sh
 ```
 
-With a free Apple ID the app opens for 7 days; run the script again after that. It stays paired. `scripts/iphone.sh` (needs `brew install xcodegen`) builds the earlier app instead; both use the same app id, so the last one installed replaces the other. The phone's browser works too, without the app: scan the pairing code with the camera.
+With a free Apple ID the app opens for 7 days; run the script again after that. It stays paired. The phone's browser works too, without the app: scan the pairing code with the camera.
 
 ## Tests
 

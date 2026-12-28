@@ -292,7 +292,8 @@ export function GitCommitSheet(props: GitCommitSheetProps) {
         ) : (
           allFiles.map((file) => {
             const included = !excludedFiles.has(file.path);
-            const slash = file.path.lastIndexOf("/");
+            // Git names a new folder as a whole, with a slash at its end.
+            const slash = file.path.lastIndexOf("/", file.path.length - 2);
             const name = file.path.slice(slash + 1);
             const directory = slash >= 0 ? file.path.slice(0, slash) : null;
             return (

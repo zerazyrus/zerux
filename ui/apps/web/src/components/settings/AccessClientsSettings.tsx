@@ -51,7 +51,7 @@ import {
   isOfAccount,
   placeState,
   runsOn,
-} from "./accessClients";
+} from "@zerux/client-runtime/access-clients";
 import { ITEM_ROW_CLASSNAME, ITEM_ROW_INNER_CLASSNAME } from "./itemRows";
 import { RevokeDialog, type RevokeRequest } from "./RevokeDialog";
 import { SettingsGroup } from "./SettingsGroup";

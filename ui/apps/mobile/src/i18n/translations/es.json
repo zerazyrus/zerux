@@ -1,10 +1,77 @@
 {
+  "3285a72e3c54dfb1": "Dispositivo desconocido",
+  "327d060c2cf9c51c": "Enlace de emparejamiento",
+  "13f1e50c1cee26df": "Ahora",
+  "e4dd96709b8fccf9": "Puede conectarse",
+  "4e8cd5d0917d4178": "este dispositivo",
   "20bcb51b72f81d18": "Cargar de todos modos",
   "ff043b6f11a3c75e": "Este archivo es demasiado grande para la vista previa.",
   "1cddd78588e82fc5": "Chats",
   "3230b4dad06dff84": "Uso",
   "1d27750e85c2b8dc": "Cuenta",
   "a959d634705a5dc5": "Nuevo chat",
+  "32a4153b1a4064a1": "Ya no está aquí",
+  "02f1b423dc81179e": "Se usó, se revocó o caducó.",
+  "3fa165a22541689e": "Aprueba solo si el dispositivo que tienes delante muestra este código.",
+  "dff23614ef9faa84": "No se pudo revocar el enlace de emparejamiento",
+  "0e3e6ab6f8cf2ec3": "El código solo se muestra en el dispositivo que lo creó.",
+  "fe46f17e419ba4b8": "Funciona una vez, para un dispositivo.",
+  "adfa2a45eecb0bbf": "Compartir enlace",
+  "532e5cd68a9b0d41": "Revocar enlace",
+  "e3b779ad4005fa71": "Enlace de emparejamiento. Escanéalo para abrirlo en otro dispositivo",
+  "b7015c38581f686e": "No se pudo revocar el acceso del cliente",
+  "9cadf972da80c2d7": [
+    "¿Revocar ",
+    [
+      "name"
+    ],
+    "?"
+  ],
+  "53c5278745ebbb8a": [
+    "Se cerrará su sesión en ",
+    [
+      "computer"
+    ],
+    "."
+  ],
+  "195f8d7a248f1d10": "La aprobación de dispositivos nuevos está desactivada, así que un dispositivo revocado con la sesión iniciada en tu cuenta de Zerux Connect puede volver a conectarse por sí solo.",
+  "d87533e80e0ca9bd": "Revocar y exigir aprobación",
+  "90bac2a9917fb141": [
+    "Se cerrará su sesión en ",
+    [
+      "computer"
+    ],
+    " y necesitará un nuevo enlace de emparejamiento para volver."
+  ],
+  "ab7d5903575b6096": "No puedes revocar el dispositivo que estás usando.",
+  "fd29c36ee96a89b2": "Última conexión",
+  "0462710704f77d56": "Sistema",
+  "920451b08dbd1b9d": "Dirección IP",
+  "d6368ce1619d6d0a": "Conectado mediante",
+  "ea6507c226f4c8c6": "Emparejado",
+  "dd52aea15db9ef48": "Dispositivos",
+  "f019762dfe74c117": "Otros clientes",
+  "d957c0b43a644b6a": "Enlaces de emparejamiento",
+  "e00cf1007f20f198": "Crear un enlace de emparejamiento para",
+  "6b3d4937bd201f1a": "Ningún entorno conectado",
+  "458b872dc58e194a": "Conecta un entorno para ver quién puede usarlo.",
+  "a00aa300fe737f55": "Un enlace da acceso a un dispositivo, una sola vez. Podrá hacer todo lo que tú puedes hacer aquí, incluidas las terminales.",
+  "5ca7f69612fe028a": "Crear enlace de emparejamiento",
+  "78664316c3e044ca": "No se pudo crear la URL de emparejamiento",
+  "9ea7dd596f5e19a0": "Etiqueta del cliente (opcional)",
+  "ec5e89ce54bc1048": "Crear enlace",
+  "b39664f00a36afd0": "Exigir aprobación para nuevos dispositivos de Zerux Connect",
+  "bf3708331e662634": "Los dispositivos que inician sesión en tu cuenta de Zerux Connect esperan hasta que alguien ya conectado aquí los apruebe.",
+  "316902c450bb7c62": "No se pudieron revocar los demás clientes",
+  "0e814c9db0cce5b4": "Cerrar sesión en los demás clientes",
+  "d8ae4caf551d0949": "¿Cerrar sesión en todos los demás clientes?",
+  "85d4047a02d8767a": [
+    "Se cerrará la sesión de todos los dispositivos excepto este en ",
+    [
+      "computers"
+    ],
+    ", y los enlaces de emparejamiento abiertos dejarán de funcionar."
+  ],
   "744985ab3a0d1e4e": "Cancelar",
   "5c9546c1890c92e4": "Ajustes",
   "037a4916bf2b0460": [
@@ -966,6 +1033,8 @@
   "80f2e896f90df81a": "El entorno no está conectado.",
   "ea5758af01cd62b9": "Inicia o vuelve a conectar un entorno antes de añadir un proyecto.",
   "5fc39e81d8249875": "Entornos",
+  "e3c934558953f8ae": "Compartir y acceso",
+  "5be0db0e46fe3844": "Cliente",
   "feb51d2aa0bc4416": "Nuevo proyecto",
   "cf93d7faa23297bd": "Crear un repositorio Git nuevo a partir de un nombre",
   "49d1fea9aeb4b81f": "Carpeta local",
@@ -2021,6 +2090,12 @@
   "9689e15f797be904": "emparejar",
   "e1bd85c4f298dc02": "añadir entorno",
   "b7fb5519c4fee282": "remoto",
+  "6e4e11b57aae1847": "dispositivos",
+  "df9ddd59fe0b42f6": "clientes",
+  "4cfee5601d77700d": "compartir",
+  "ad9da3da3e17078d": "enlace de emparejamiento",
+  "70d25c4705ec20bc": "revocar",
+  "37259064f1298954": "aprobar",
   "236a3358c0e50ed0": "General",
   "b7508c3a0ad5f520": "idioma",
   "5fe640082d58acf3": "configuración regional",
@@ -17684,6 +17759,92 @@
   ],
   "ef49c6f22f633457": "Fijados",
   "aeb972e11dbabcdc": "Otros entornos",
+  "f4482215b2e1d77f": "La solicitud ya no está en espera",
+  "e6ba1e177afbaf94": "Caducó o se respondió en otro lugar.",
+  "52820fec157bb739": "La solicitud sigue en espera. Inténtalo de nuevo.",
+  "e65bbe9fcd576a10": "Aceptar",
+  "c67b083a9ea9c9d8": "¿Aprobar este dispositivo?",
+  "023f23ef861a16a4": [
+    [
+      "device"
+    ],
+    " quiere conectarse a ",
+    [
+      "environment"
+    ],
+    ". Aprueba solo si muestra el código ",
+    [
+      "code"
+    ],
+    "."
+  ],
+  "1b724aa461039271": "Denegar",
+  "2d761e289538592f": "No se pudo denegar el dispositivo",
+  "24cb27df6ff1c9fc": "Aprobar",
+  "72291148e8383f9f": "No se pudo aprobar el dispositivo",
+  "4e1e3ca19a39d805": [
+    "Nuevo dispositivo conectado a ",
+    [
+      "environmentLabel"
+    ]
+  ],
+  "eafabd7f251f7a5b": [
+    "Nuevo dispositivo conectado a ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " entorno"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " entornos"
+        ]
+      }
+    ]
+  ],
+  "2e884d1919abbaa9": [
+    [
+      "device"
+    ],
+    " se conectó a través de ",
+    [
+      "product"
+    ],
+    ". ¿No fuiste tú? Revísalo."
+  ],
+  "90cc5d5cf1ea1132": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " dispositivo se conectó"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " dispositivos se conectaron"
+        ]
+      }
+    ],
+    " a través de ",
+    [
+      "product"
+    ],
+    ". ¿No fuiste tú? Revísalos."
+  ],
+  "941b1f45b9de79b4": "Revisar",
   "58781dc210c29b9b": "Fijar",
   "7e5ae6b7615b70f6": "Los entornos fijados aparecen primero en los selectores de entornos.",
   "5ad6230195833b32": [

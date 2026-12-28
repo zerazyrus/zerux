@@ -21,7 +21,7 @@ import { useEnvironmentQuery } from "../state/query";
 import { useAtomCommand } from "../state/use-atom-command";
 import { toastManager } from "../components/ui/toast";
 import { stackedThreadToast } from "../components/ui/toastHelpers";
-import { describeDevice, unseenDevices } from "./deviceText";
+import { describeDevice, unseenDevices } from "@zerux/client-runtime/account-devices";
 
 const accessChangesAtom = environmentAtomList("web-connect-device-access", (environmentId) =>
   authEnvironment.accessChanges({ environmentId, input: null }),
@@ -102,10 +102,14 @@ function NewConnectDeviceToast({ hosts }: { readonly hosts: ReadonlyArray<Manage
     const watched = hosts.flatMap((host, index) => {
       const event = AsyncResult.getOrElse(access[index]!, () => null);
       // Older servers omit the list.
-      const devices = event?.type === "snapshot" ? event.payload.connectDevices : undefined;
-      return devices === undefined
-        ? []
-        : [{ ...host, ...unseenDevices(devices, seen[host.environmentId]) }];
+      if (event?.type !== "snapshot" || event.payload.connectDevices === undefined) return [];
+      const { clientSessions, connectDevices } = event.payload;
+      return [
+        {
+          ...host,
+          ...unseenDevices({ clientSessions, connectDevices }, seen[host.environmentId]),
+        },
+      ];
     });
     const markSeen = (targets: Readonly<typeof watched>) =>
       writeLocalStorageValue(

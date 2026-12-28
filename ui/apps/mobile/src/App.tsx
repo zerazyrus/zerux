@@ -24,6 +24,7 @@ import { ProjectChipIconRasterizer } from "./native/ProjectChipIconImages";
 import { ThreadArrangementHost } from "./features/threads/ThreadArrangementSheet";
 import * as Dialog from "./components/ui/Dialog";
 import { AccountCoordinator } from "./features/account/AccountCoordinator";
+import { DeviceApprovalCoordinator } from "./features/connection/DeviceApprovalCoordinator";
 import { installAccount, useAccount } from "./features/account/account";
 import { environmentCatalog } from "./connection/catalog";
 import { AccountSheetHost } from "./features/layout/account-presentation";
@@ -310,6 +311,7 @@ function AppContent() {
     <>
       <ConnectLaunch />
       <AccountCoordinator />
+      <DeviceApprovalCoordinator />
       <GestureHandlerRootView className="flex-1">
         <KeyboardProvider statusBarTranslucent>
           <SafeAreaProvider>

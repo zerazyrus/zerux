@@ -22,6 +22,14 @@ const SETTINGS_SEARCH_TERMS = {
     msg({ context: "settings search keyword" })`remote`,
     "tailscale",
   ],
+  SettingsAccess: [
+    msg({ context: "settings search keyword" })`devices`,
+    msg({ context: "settings search keyword" })`clients`,
+    msg({ context: "settings search keyword" })`share`,
+    msg({ context: "settings search keyword" })`pairing link`,
+    msg({ context: "settings search keyword" })`revoke`,
+    msg({ context: "settings search keyword" })`approve`,
+  ],
   SettingsAppearance: [
     msg({
       context: "settings row for the typeface of code, diffs, and the terminal",

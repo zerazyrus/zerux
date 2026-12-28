@@ -128,6 +128,12 @@ function SettingsListContent() {
           onPress: openAccount,
         },
         environmentsRow(gt`Environments`, Object.keys(savedConnectionsById).length),
+        {
+          id: "SettingsAccess",
+          icon: "person.2",
+          label: gt`Sharing & access`,
+          target: "SettingsAccess",
+        },
       ]}
     />
   );

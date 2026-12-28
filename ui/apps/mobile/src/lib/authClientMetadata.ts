@@ -8,7 +8,7 @@ export function authClientMetadata(appVersion?: string): AuthClientPresentationM
 
   return {
     // oxlint-disable-next-line zerux/no-untranslated-copy -- product name
-    label: "Zerux Mobile",
+    label: deviceModel || "Zerux Mobile",
     deviceType:
       Device.deviceType === Device.DeviceType.TABLET
         ? "tablet"

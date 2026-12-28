@@ -7,7 +7,7 @@ import {
 } from "@zerux/client-runtime/state/runtime";
 import { getMessages, T, useGT, useMessages, Var } from "gt-react";
 import { useState } from "react";
-import { describeDevice } from "~/connect/deviceText";
+import { describeDevice } from "@zerux/client-runtime/account-devices";
 import { authEnvironment } from "~/state/auth";
 import { useAtomCommand } from "~/state/use-atom-command";
 import { Button } from "../ui/button";
