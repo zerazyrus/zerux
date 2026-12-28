@@ -45,3 +45,9 @@ They are secrets of the GitHub environment `release`, which only `main` can read
 ## Build on your Mac
 
 `scripts/release.sh local` builds and signs both macOS apps into `dist/release/`. It needs the certificate and the updater key on that Mac, and publishes nothing.
+
+When GitHub has no free Mac for `publish`, finish the release there, in a clean worktree of the released commit, so that your `.build.env` does not get into it:
+
+1. Download the run's artifacts. Put `ui` into `ui/apps/web/dist`, and the files of `build-windows` and `build-linux` into `dist/desktop/`. Unpack `macos-programs.tgz` of `build-macos` at the root, or run `scripts/release.sh compile`.
+2. Run `scripts/release.sh package`, then `scripts/release.sh notes > dist/notes.md`.
+3. Cancel the run, then run `gh release create vX.Y.Z dist/release/* --target <commit> --title "Zerux X.Y.Z" --notes-file dist/notes.md --latest`.
