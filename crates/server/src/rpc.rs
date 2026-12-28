@@ -17,7 +17,7 @@ use axum::response::{IntoResponse, Response};
 use futures_util::stream::SplitSink;
 use futures_util::{SinkExt, StreamExt};
 use serde_json::{Value, json};
-use tokio::sync::{Notify, mpsc};
+use tokio::sync::{Notify, mpsc, oneshot};
 use tokio::task::AbortHandle;
 use tokio::time::{Instant, sleep_until};
 use zerux_protocol::{Exit, FromClient, FromServer, Request, RequestId, frames};
@@ -134,6 +134,8 @@ async fn serve(socket: WebSocket, state: Arc<State>, session: Session, ack_windo
     let writer = tokio::spawn(write(sink, outbox, parts));
     let connection = Arc::new(Connection { out, ack_window, windows: Mutex::default() });
     let mut running: HashMap<RequestId, (AbortHandle, Arc<Reply>)> = HashMap::new();
+    // Per terminal, resolves when the last write read so far is done.
+    let mut writes: HashMap<String, oneshot::Receiver<()>> = HashMap::new();
     let _connected = state.auth.connected(&state.projects.store, &session.id);
     'read: loop {
         let frame = tokio::select! {
@@ -168,7 +170,25 @@ async fn serve(socket: WebSocket, state: Arc<State>, session: Session, ack_windo
                         continue;
                     }
                     let reply = Arc::new(start(&connection, &request));
-                    let task = tokio::spawn(run(Arc::clone(&state), session.clone(), request, Arc::clone(&reply)));
+                    // Requests run at the same time, but keys must reach a shell as they were typed.
+                    let turn = (request.tag == "terminal.write").then(|| {
+                        let (done, next) = oneshot::channel();
+                        let terminal = json!([request.payload["threadId"], request.payload["terminalId"]]).to_string();
+                        (writes.insert(terminal, next), done)
+                    });
+                    let work = run(Arc::clone(&state), session.clone(), request, Arc::clone(&reply));
+                    let task = tokio::spawn(async move {
+                        let _done = match turn {
+                            Some((before, done)) => {
+                                if let Some(before) = before {
+                                    let _ = before.await;
+                                }
+                                Some(done)
+                            }
+                            None => None,
+                        };
+                        work.await;
+                    });
                     running.insert(reply.id.clone(), (task.abort_handle(), reply));
                 }
                 FromClient::Ack { request_id } => acknowledge(&connection, &request_id),

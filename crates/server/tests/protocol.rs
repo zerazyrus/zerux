@@ -779,6 +779,18 @@ async fn a_terminal_runs_a_shell_and_keeps_its_history() {
     assert_eq!(call(&mut other, 1, "terminal.write", write).await["exit"]["_tag"], "Success");
     let items = read_terminal(&mut ui_ws, "terminal.attach", |i| i["type"] == "output" && output_of(std::slice::from_ref(i)).contains("zerux-ok-42")).await;
     assert!(output_of(&items).contains("zerux-ok-42"));
+    // Keys reach the shell in the order they were typed, though no write waits for the one before.
+    let mut typist = connect(&server, "").await;
+    let typed = "qwertyuiopasdfghjklzxcvbnm0123456789".repeat(3);
+    for (id, key) in format!("echo {typed}\r").chars().enumerate() {
+        let request = json!({ "_tag": "Request", "id": id, "tag": "terminal.write", "payload": { "threadId": "t", "terminalId": "term-1", "data": key }, "headers": [] });
+        typist.send(Message::Text(request.to_string().into())).await.unwrap();
+    }
+    let items = read_terminal(&mut ui_ws, "terminal.attach", |i| i["type"] == "output" && output_of(std::slice::from_ref(i)).contains('\n')).await;
+    let mut shown = output_of(&items);
+    while !shown.contains(&typed[..36]) {
+        shown += &output_of(&read_terminal(&mut ui_ws, "terminal.attach", |i| i["type"] == "output").await);
+    }
     let stale = call(&mut other, 2, "terminal.write", json!({ "threadId": "t", "terminalId": "term-1", "data": "x", "expectedPid": pid + 100000 })).await;
     assert_eq!(stale["exit"]["cause"][0]["error"]["_tag"], "TerminalProcessChangedError", "{stale}");
 
