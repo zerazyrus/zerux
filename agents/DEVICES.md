@@ -61,7 +61,8 @@ Cách dựng ở `docs/account-server.md`, thiết kế ở `agents/KNOWLEDGE.md
 ## Giai đoạn 5: chạy ổn lâu dài
 - [ ] Tuỳ chọn mở cùng máy và chạy khi đóng cửa sổ; tuỳ chọn giữ máy thức khi bật truy cập từ xa (hiện chỉ giữ thức khi agent đang chạy).
 - [ ] Nhật ký ghép, duyệt, gỡ thiết bị trong Settings > Sharing & access.
-- [ ] Soát bảo mật toàn phần đăng nhập và đường hầm trước khi phát hành.
+- [x] Soát bảo mật phần đăng nhập và đường hầm trước 0.5.0.
+- [ ] Dịch vụ `zerux-connect` (đổi giao thức, phải cập nhật server cùng lúc với app): tên máy lấy từ một bí mật riêng của mỗi bản cài thay vì mã máy; giới hạn số luồng mở trong `crates/tunnel`; giới hạn lượt đăng nhập dở theo từng địa chỉ.
 - [ ] Đo RAM, độ trễ, dữ liệu 4G; thử Windows và Linux qua workflow `release`.
 - [ ] README, CHANGELOG, phát hành.
 

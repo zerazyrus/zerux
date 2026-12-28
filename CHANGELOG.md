@@ -2,13 +2,15 @@
 
 The `- ` lines under a version are the notes the app shows with its update.
 
-## Unreleased
+## 0.5.0
 
-- Sign in to Zerux Connect with your Google account, at the bottom of Settings: your computers find each other and connect by themselves, and their projects, threads, files and terminals appear beside your own. The iPhone app signs in the same way. This needs a small account server of your own; the sign-in links to the setup guide. Pages on another computer's own localhost cannot be opened from here yet.
+- Sign in to Zerux Connect with your Google account, at the bottom of Settings: your computers find each other and connect by themselves, and their projects, threads, files and terminals appear beside your own. This needs a small account server of your own; the sign-in links to the setup guide. Pages on another computer's own localhost cannot be opened from here yet.
+- Zerux has an iPhone app: chat, approvals, diffs, files, terminals, usage and settings of all your computers. You build and install it yourself with Xcode; the README tells how.
 - Settings > Sharing & access decides who may use this computer. Publish it to your account, and turn on Require approval for new devices if signing in should not be enough: a new device then waits until you approve the number it shows.
 - Without an account, turn on Tailscale or your own server there, choose Create link and scan the code. With your own server there is nothing to install on the other device, and each one has to be approved.
 - Settings > Environments lists the other computers, and adds one by its pairing link.
 - Sharing & access lists every device that has access and when each of your computers last saw it. Revoking one cuts it off at once.
+- Turning off a way for other devices to reach this computer also cuts off the devices that are using it.
 - Pages of other sites can no longer send requests to Zerux on this computer.
 - Settings > Providers is a compact list with each agent's details beside it, in the order Account, Launch settings, Appearance and Models. Removing or resetting an agent is in its … menu.
 - A file link in a chat opens in a dialog. Settings > Chat > Open file links in switches it to the side panel.
