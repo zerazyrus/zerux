@@ -148,8 +148,38 @@ async fn other_addresses_and_other_pages_are_refused() {
     // The agents' tools are for this computer alone.
     let tools = away(Client::new().post(format!("http://{local}/mcp"))).json(&json!({})).send().await.unwrap();
     assert_eq!(tools.status(), 403);
+    // Anyone on a hostile network can serve a page under the plain address.
+    assert_eq!(ask(AWAY, Some(&format!("https://{AWAY}"))).await.unwrap().status(), 200);
+    assert_eq!(ask(AWAY, Some(&format!("http://{AWAY}"))).await.unwrap().status(), 403);
+    assert!(socket(&server, &cookie, AWAY, &format!("http://{AWAY}")).await.is_err());
+
+    let phone = pair(&server, &cookie).await;
+    let mut held = socket(&server, &phone, AWAY, &format!("https://{AWAY}")).await.unwrap();
+    let mut window = socket(&server, &cookie, &local, &format!("http://{local}")).await.unwrap();
     server.remote.set(false).await.unwrap();
     assert_eq!(ask(AWAY, None).await.unwrap().status(), 403);
+    let ended = tokio::time::timeout(std::time::Duration::from_secs(5), async { while let Some(Ok(_)) = held.next().await {} }).await;
+    assert!(ended.is_ok(), "a socket that is open is cut off too");
+    assert!(!devices(&mut window).await.is_empty());
+}
+
+#[tokio::test]
+async fn a_revoked_device_cannot_come_back_with_a_code_it_made() {
+    let dir = tempfile::tempdir().unwrap();
+    let server = zerux_server::start(options(dir.path())).await.unwrap();
+    server.remote.set(true).await.unwrap();
+    let window = sign_in(&server).await;
+    let phone = pair(&server, &window).await;
+    let made: Value = away(Client::new().post(format!("http://127.0.0.1:{}/api/auth/pairing-token", server.port))).header("cookie", &phone).json(&json!({})).send().await.unwrap().json().await.unwrap();
+    let others = code(&server, &window).await;
+
+    let local = format!("127.0.0.1:{}", server.port);
+    let mut ws = socket(&server, &window, &local, &format!("http://{local}")).await.unwrap();
+    let id = devices(&mut ws).await.iter().find(|device| device["current"] != true).unwrap()["sessionId"].clone();
+    let answer = Client::new().post(format!("http://{local}/api/auth/clients/revoke")).header("cookie", &window).json(&json!({ "sessionId": id })).send().await.unwrap();
+    assert_eq!(answer.json::<Value>().await.unwrap()["revoked"], true);
+    assert_eq!(trade(&server, made["credential"].as_str().unwrap()).await.status(), 401);
+    assert_eq!(trade(&server, &others).await.status(), 200);
 }
 
 #[tokio::test]
@@ -168,7 +198,9 @@ async fn a_code_works_once_and_guessing_is_stopped() {
     for _ in 0..9 {
         assert_eq!(trade(&server, "WRONG").await.status(), 401);
     }
-    assert_eq!(trade(&server, &good).await.status(), 429);
+    assert_eq!(trade(&server, "WRONG").await.status(), 429);
+    // Whoever guesses does not keep a device with a right code out.
+    assert_eq!(trade(&server, &good).await.status(), 200);
     // The window on this computer still signs in.
     sign_in(&server).await;
 }

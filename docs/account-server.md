@@ -123,6 +123,7 @@ server {
     ssl_certificate /var/lib/zerux-certificates/$ssl_server_name.pem;
     ssl_certificate_key /var/lib/zerux-certificates/$ssl_server_name.pem;
 
+    add_header Strict-Transport-Security "max-age=31536000" always;
     access_log off;
     client_max_body_size 100m;
     proxy_http_version 1.1;
@@ -180,4 +181,4 @@ To leave the address out of the sign-in, build Zerux with it: put `ZERUX_CONNECT
 - **The phone says that it cannot reach the computer**: Zerux is closed there, the computer sleeps, or it is not published. The app tries again by itself.
 - **Google says `redirect_uri_mismatch`**: the address of step 2 is not among the client's redirect URIs. A change there can take some minutes.
 - **A computer stays "Not published" although it is published**: it has no address yet. See `journalctl -u zerux-connect`. Port 80 of the computer's name has to reach the service.
-- **Every computer of the account is lost**: on the server run `DATA_DIR=/var/lib/zerux-connect runuser -u zerux-connect -- zerux-connect forget you@gmail.com`, then sign in again on each.
+- **Every computer of the account is lost**: on the server run `DATA_DIR=/var/lib/zerux-connect runuser -u zerux-connect -- zerux-connect forget you@gmail.com`, then `systemctl restart zerux-connect`, which also ends open connections. Sign in again on each.

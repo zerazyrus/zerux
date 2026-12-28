@@ -100,6 +100,8 @@ struct Pairing {
     label: Option<String>,
     /// The computer of the user's account it was made for.
     account_device: Option<String>,
+    /// The session that asked for it, which takes it along when it is revoked.
+    made_by: Option<String>,
 }
 
 /// A way other devices reach this server.
@@ -142,8 +144,9 @@ pub struct Auth {
     waiting: Mutex<HashMap<String, Waiting>>,
     /// By the id the account server knows the computer by.
     trusted: Mutex<HashMap<String, Trusted>>,
-    /// The names other devices reach this server by, while those ways are on.
-    remote_hosts: Mutex<HashMap<Route, String>>,
+    /// The names other devices reach this server by, while those ways are on, and what ends the
+    /// sockets that came by them.
+    remote_hosts: Mutex<HashMap<Route, (String, CancellationToken)>>,
     changes: watch::Sender<u64>,
 }
 
@@ -276,14 +279,30 @@ impl Auth {
 
     pub fn set_remote_host(&self, route: Route, host: Option<String>) {
         let mut hosts = lock(&self.remote_hosts);
-        match host {
-            Some(host) => hosts.insert(route, host.to_ascii_lowercase()),
+        let host = host.map(|host| host.to_ascii_lowercase());
+        if hosts.get(&route).map(|(name, _)| name) == host.as_ref() {
+            return;
+        }
+        let before = match host {
+            Some(host) => hosts.insert(route, (host, CancellationToken::new())),
             None => hosts.remove(&route),
         };
+        if let Some((_, closed)) = before {
+            closed.cancel();
+        }
+    }
+
+    /// Ends when the way a request came by is turned off. None if it already is.
+    pub fn way_closed(&self, headers: &HeaderMap) -> Option<CancellationToken> {
+        let name = host_name(host(headers));
+        if is_loopback(&name.to_ascii_lowercase()) {
+            return Some(CancellationToken::new());
+        }
+        lock(&self.remote_hosts).values().find(|(host, _)| host.eq_ignore_ascii_case(name)).map(|(_, closed)| closed.clone())
     }
 
     fn came_by(&self, route: Route, headers: &HeaderMap) -> bool {
-        lock(&self.remote_hosts).get(&route).is_some_and(|name| name.eq_ignore_ascii_case(host_name(host(headers))))
+        lock(&self.remote_hosts).get(&route).is_some_and(|(name, _)| name.eq_ignore_ascii_case(host_name(host(headers))))
     }
 
     fn is_remote(&self, headers: &HeaderMap) -> bool {
@@ -302,7 +321,7 @@ impl Auth {
         }
         let host = host(headers).to_ascii_lowercase();
         let name = host_name(&host);
-        if !is_loopback(name) && !lock(&self.remote_hosts).values().any(|host| host == name) {
+        if !is_loopback(name) && !lock(&self.remote_hosts).values().any(|(host, _)| host == name) {
             return None;
         }
         // Only the agents on this computer use the app's tools.
@@ -312,7 +331,8 @@ impl Auth {
         let Some(origin) = headers.get(ORIGIN) else { return Some(Caller::Own) };
         let origin = origin.to_str().ok()?.to_ascii_lowercase();
         let (scheme, site) = origin.split_once("://").filter(|(scheme, _)| matches!(*scheme, "http" | "https"))?;
-        if site == host {
+        // On a hostile network anyone can answer for the plain address of a remote name.
+        if site == host && (scheme == "https" || is_loopback(name) || name.ends_with(".localhost")) {
             return Some(Caller::Own);
         }
         // Zerux's window has a loopback address on every computer. Its cookie never counts here.
@@ -328,12 +348,12 @@ impl Auth {
 
     /// A code that signs the window on this computer in, once.
     pub fn mint_pairing_token(&self) -> String {
-        self.pair(None, None, None).0
+        self.pair(None, None, None, None).0
     }
 
     /// A code for another computer of the user's account.
     pub(crate) fn pair_account_device(&self, device: String, name: String) -> String {
-        self.pair(Some(name), Some(Duration::minutes(1)), Some(device)).0
+        self.pair(Some(name), Some(Duration::minutes(1)), Some(device), None).0
     }
 
     pub(crate) fn trusts(&self, device: &str) -> bool {
@@ -363,6 +383,7 @@ impl Auth {
             store.with(|conn| conn.execute("DELETE FROM account_devices WHERE device = ?1", [device]))?;
             lock(&self.trusted).remove(device);
         }
+        lock(&self.pairings).retain(|_, pairing| !pairing.account_device.as_deref().is_some_and(&which));
         self.end_account_sessions(store, which)?;
         if !gone.is_empty() {
             self.changed();
@@ -385,9 +406,9 @@ impl Auth {
         }
     }
 
-    fn pair(&self, label: Option<String>, lifetime: Option<Duration>, account_device: Option<String>) -> (String, String) {
+    fn pair(&self, label: Option<String>, lifetime: Option<Duration>, account_device: Option<String>, made_by: Option<String>) -> (String, String) {
         let (code, id, now) = (random_text(12, CODE_ALPHABET), uuid::Uuid::new_v4().to_string(), Utc::now());
-        let pairing = Pairing { id: id.clone(), expires_at: lifetime.map(|lifetime| now + lifetime), created_at: now, label, account_device };
+        let pairing = Pairing { id: id.clone(), expires_at: lifetime.map(|lifetime| now + lifetime), created_at: now, label, account_device, made_by };
         lock(&self.pairings).insert(code.clone(), pairing);
         (code, id)
     }
@@ -395,23 +416,20 @@ impl Auth {
     /// Takes the pairing a code stands for, which uses the code up.
     fn claim(&self, code: &str, headers: &HeaderMap) -> Result<Pairing, Refusal> {
         let now = Utc::now();
-        // Someone guessing from outside must not lock the window on this computer out.
-        let counted = self.is_remote(headers);
-        if counted {
+        let pairing = lock(&self.pairings).remove(code).filter(|pairing| pairing.expires_at.is_none_or(|end| end > now));
+        if let Some(pairing) = pairing {
+            return Ok(pairing);
+        }
+        // Only wrong codes are held back: someone guessing must not keep other devices out.
+        if self.is_remote(headers) {
             let mut wrong = lock(&self.wrong_codes);
             wrong.retain(|at| now - *at < Duration::minutes(1));
             if wrong.len() >= MAX_WRONG_CODES {
                 return Err(Refusal::TooMany);
             }
+            wrong.push(now);
         }
-        let pairing = lock(&self.pairings).remove(code).filter(|pairing| pairing.expires_at.is_none_or(|end| end > now));
-        let Some(pairing) = pairing else {
-            if counted {
-                lock(&self.wrong_codes).push(now);
-            }
-            return Err(Refusal::Wrong);
-        };
-        Ok(pairing)
+        Err(Refusal::Wrong)
     }
 
     /// Waits until the user lets the device in. The page is open to the internet on this way, so
@@ -588,6 +606,7 @@ impl Auth {
             }
             !ends
         });
+        lock(&self.pairings).retain(|_, pairing| !pairing.made_by.as_ref().is_some_and(|by| ids.contains(by)));
         self.changed();
         Ok(ids.len())
     }
@@ -848,16 +867,14 @@ pub async fn ticket(Extract(state): Extract<Arc<State>>, Path(purpose): Path<Str
 }
 
 pub async fn create_pairing(Extract(state): Extract<Arc<State>>, headers: HeaderMap, Json(input): Json<Value>) -> Response {
-    if state.auth.session(&headers).is_none() {
-        return Refusal::NoSession.into_response();
-    }
+    let Some(session) = state.auth.session(&headers) else { return Refusal::NoSession.into_response() };
     // Every session may do everything, so a code for less cannot be given.
     if ["scopes", "access", "purpose", "bindToSessionKey"].iter().any(|key| !input[key].is_null()) {
         return Refusal::Scopes.into_response();
     }
     let label = input["label"].as_str().map(|label| label.trim().chars().take(80).collect::<String>()).filter(|label| !label.is_empty());
     let lifetime = Duration::minutes(PAIRING_MINUTES);
-    let (code, id) = state.auth.pair(label.clone(), Some(lifetime), None);
+    let (code, id) = state.auth.pair(label.clone(), Some(lifetime), None, Some(session.id));
     state.auth.changed();
     let mut body = json!({ "id": id, "credential": code, "expiresAt": iso(Utc::now() + lifetime) });
     if let Some(label) = label {

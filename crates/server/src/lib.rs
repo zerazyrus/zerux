@@ -180,7 +180,7 @@ pub(crate) struct State {
 
 /// Binds a loopback port and serves until the runtime stops.
 pub async fn start(options: Options) -> io::Result<Server> {
-    std::fs::create_dir_all(&options.data_dir)?;
+    os::create_private_dir(&options.data_dir)?;
     let listener = bind(&options.data_dir.join("port")).await?;
     let port = listener.local_addr()?.port();
     let environment = Environment::load(&options.data_dir)?;

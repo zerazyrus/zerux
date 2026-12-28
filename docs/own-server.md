@@ -37,7 +37,7 @@ sshd -t && systemctl reload ssh
 
 ## 2. The computer's key
 
-In Zerux on the computer, open Settings > Sharing & access, choose **Copy key command** and run it on the server. Each computer has a key of its own and needs a domain of its own.
+In Zerux on the computer, open Settings > Sharing & access, choose **Copy key command** and run it on the server. Each computer has a key of its own and needs a domain of its own. Whoever holds one of the keys could take over the domains of the others on this server, so add only computers that belong to you.
 
 ## 3. HTTPS
 
@@ -57,6 +57,7 @@ server {
     ssl_certificate /etc/letsencrypt/live/zerux.example.com/fullchain.pem;
     ssl_certificate_key /etc/letsencrypt/live/zerux.example.com/privkey.pem;
 
+    add_header Strict-Transport-Security "max-age=31536000" always;
     access_log off;
     client_max_body_size 100m;
 
@@ -85,6 +86,7 @@ server {
     error_page 502 504 @away;
     location @away {
         default_type text/html;
+        add_header Strict-Transport-Security "max-age=31536000" always;
         add_header Cache-Control no-store always;
         return 502 '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta http-equiv="refresh" content="3"><title>Zerux</title><body style="font:17px system-ui;color-scheme:light dark;text-align:center;padding:30vh 24px 0"><h2>Your computer does not answer</h2><p>Check that it is awake and online and that Zerux is open there. This page tries again by itself.</p>';
     }

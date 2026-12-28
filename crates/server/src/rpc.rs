@@ -20,6 +20,7 @@ use serde_json::{Value, json};
 use tokio::sync::{Notify, mpsc, oneshot};
 use tokio::task::AbortHandle;
 use tokio::time::{Instant, sleep_until};
+use tokio_util::sync::CancellationToken;
 use zerux_protocol::{Exit, FromClient, FromServer, Request, RequestId, frames};
 
 use crate::State;
@@ -115,6 +116,9 @@ pub async fn upgrade(
     let Some(session) = session else {
         return StatusCode::UNAUTHORIZED.into_response();
     };
+    let Some(way_closed) = state.auth.way_closed(&headers) else {
+        return StatusCode::FORBIDDEN.into_response();
+    };
     let protocol = params.get("orchestrationProtocol").and_then(|v| v.parse::<u32>().ok());
     if protocol != Some(ORCHESTRATION_PROTOCOL_VERSION) {
         let body = json!({
@@ -125,10 +129,10 @@ pub async fn upgrade(
     }
     let ack_window = params.get("ackWindow").and_then(|v| v.parse::<usize>().ok()).unwrap_or(1).clamp(1, MAX_ACK_WINDOW);
     let parts = params.contains_key("frameParts");
-    ws.on_upgrade(move |socket| serve(socket, state, session, ack_window, parts))
+    ws.on_upgrade(move |socket| serve(socket, state, session, way_closed, ack_window, parts))
 }
 
-async fn serve(socket: WebSocket, state: Arc<State>, session: Session, ack_window: usize, parts: bool) {
+async fn serve(socket: WebSocket, state: Arc<State>, session: Session, way_closed: CancellationToken, ack_window: usize, parts: bool) {
     let (sink, mut incoming) = socket.split();
     let (out, outbox) = mpsc::unbounded_channel::<String>();
     let writer = tokio::spawn(write(sink, outbox, parts));
@@ -141,6 +145,10 @@ async fn serve(socket: WebSocket, state: Arc<State>, session: Session, ack_windo
         let frame = tokio::select! {
             // A device that was revoked is cut off at once, with what it had still to read.
             () = session.revoked.cancelled() => {
+                writer.abort();
+                break;
+            }
+            () = way_closed.cancelled() => {
                 writer.abort();
                 break;
             }
