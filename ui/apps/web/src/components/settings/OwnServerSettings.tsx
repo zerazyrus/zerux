@@ -71,7 +71,7 @@ export function OwnServerSettings({
 
   return (
     <SettingsRow
-      {...searchableSetting("devices-own-server")}
+      {...searchableSetting("own-server")}
       description={gt`Reach Zerux at your own domain, with nothing to install on the other device. Zerux keeps an SSH tunnel to your server open. Whoever controls that server could control this computer through it, so use only one you trust.`}
       status={
         <>

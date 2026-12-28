@@ -208,6 +208,13 @@ const MIGRATIONS: &[&str] = &[r#"
     ALTER TABLE device_sessions ADD COLUMN method TEXT NOT NULL DEFAULT 'browser-session-cookie';
 "#, r#"
     ALTER TABLE device_sessions ADD COLUMN account_device TEXT;
+"#, r#"
+    CREATE TABLE account_devices (
+        device TEXT PRIMARY KEY,
+        verification_code TEXT NOT NULL,
+        client_json TEXT NOT NULL,
+        approved_at TEXT NOT NULL
+    );
 "#];
 
 /// The migration that added `message_texts`, filled from the threads stored before it.

@@ -51,6 +51,17 @@ pub async fn own_server_set(server: tauri::State<'_, zerux_server::Server>, enab
 }
 
 /// The user's account, whose computers use each other.
+/// Tells the page of every change of the user's account.
+pub fn follow_account(app: &AppHandle, server: &zerux_server::Server) {
+    let (app, account) = (app.clone(), std::sync::Arc::clone(&server.account));
+    let mut changes = account.changes();
+    tauri::async_runtime::spawn(async move {
+        while changes.changed().await.is_ok() {
+            emit(&app, "account", account.state());
+        }
+    });
+}
+
 #[tauri::command]
 pub async fn account_state(server: tauri::State<'_, zerux_server::Server>) -> Result<serde_json::Value, String> {
     Ok(server.account.state())
@@ -85,11 +96,6 @@ pub async fn account_set_reachable(server: tauri::State<'_, zerux_server::Server
 #[tauri::command]
 pub async fn account_connect(server: tauri::State<'_, zerux_server::Server>, id: String) -> Result<serde_json::Value, String> {
     server.account.connect(&id).await
-}
-
-#[tauri::command]
-pub async fn account_approve(server: tauri::State<'_, zerux_server::Server>, id: String) -> Result<(), String> {
-    server.account.approve(&id).await
 }
 
 #[tauri::command]

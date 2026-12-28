@@ -32,7 +32,8 @@ export type SettingsPath =
   | "/settings/source-control"
   | "/settings/worktrees"
   | "/settings/secrets"
-  | "/settings/devices"
+  | "/settings/connections"
+  | "/settings/access"
   | "/settings/maintenance"
   | "/settings/labs"
   | "/settings/about"
@@ -101,7 +102,8 @@ export const SETTINGS_SECTION_LABELS: Readonly<Record<SettingsPath, string>> = {
   "/settings/source-control": msg("Source control & issues"),
   "/settings/worktrees": msg("Worktrees"),
   "/settings/secrets": msg("Secrets"),
-  "/settings/devices": msg("Devices"),
+  "/settings/connections": msg("Environments"),
+  "/settings/access": msg("Sharing & access"),
   "/settings/maintenance": msg("Maintenance"),
   "/settings/labs": msg("Labs"),
   "/settings/about": msg("About"),
@@ -149,7 +151,7 @@ const ALL_SETTINGS_NAV_GROUPS: ReadonlyArray<SettingsNavGroup> = [
   },
   {
     heading: msg("Connections"),
-    paths: ["/settings/devices", "/settings/secrets"],
+    paths: ["/settings/connections", "/settings/access", "/settings/secrets"],
   },
   {
     heading: msg("More"),
@@ -171,9 +173,13 @@ export function settingsNavGroups(
   ]!;
 }
 
-/** A desktop app without an in-app browser has nothing to set there. */
-const existsHere = (path: SettingsPath) =>
-  path !== "/settings/browser" || !isElectron || hasDesktop("preview");
+/** Pages that would be empty in this app. */
+const existsHere = (path: SettingsPath) => {
+  if (path === "/settings/browser") return !isElectron || hasDesktop("preview");
+  if (path === "/settings/connections")
+    return chooseComputer !== undefined || hasDesktop("setConnectionCatalog");
+  return true;
+};
 
 const navGroupsWithout = (hidden: ReadonlySet<string>) =>
   ALL_SETTINGS_NAV_GROUPS.map((group) => ({
@@ -1214,45 +1220,58 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("tracked folders multi repo workspace code-workspace rescan add folder")],
   },
   {
-    id: "devices-account",
-    title: msg("Your account"),
-    to: "/settings/devices",
-    searchTerms: [msg("google sign in login log out computers link sync account server")],
-    desktop: "account",
-  },
-  {
-    id: "devices-choose",
+    id: "choose-computer",
     title: msg("Choose a computer"),
-    to: "/settings/devices",
+    to: "/settings/connections",
     searchTerms: [msg("switch another computer account sign out")],
     phoneOnly: true,
   },
   {
-    id: "devices-other-computers",
-    title: msg("Computers in this window"),
-    to: "/settings/devices",
-    searchTerms: [msg("add another computer mac windows linux remote machine threads pair link")],
+    id: "remote-environments",
+    title: msg("Remote environments"),
+    to: "/settings/connections",
+    searchTerms: [msg("add another computer mac windows linux machine threads pair link devices")],
     desktop: "setConnectionCatalog",
   },
   {
-    id: "devices-tailscale",
-    title: msg("Access through Tailscale"),
-    to: "/settings/devices",
-    searchTerms: [msg("phone mobile iphone android remote access network https other computer")],
+    id: "connections-environment",
+    title: msg("This machine"),
+    to: "/settings/access",
+    searchTerms: [msg("version address server devices")],
+  },
+  {
+    id: "tailscale-https",
+    title: msg("Tailscale HTTPS"),
+    to: "/settings/access",
+    searchTerms: [msg("phone mobile iphone android remote access network other computer")],
     desktop: "setTailscaleServeEnabled",
   },
   {
-    id: "devices-own-server",
-    title: msg("Access through your own server"),
-    to: "/settings/devices",
+    id: "own-server",
+    title: msg("Your own server"),
+    to: "/settings/access",
     searchTerms: [msg("phone remote access ssh tunnel vps domain nginx reverse proxy")],
     desktop: "ownServer",
   },
   {
-    id: "devices-pair",
-    title: msg("Pair a device"),
-    to: "/settings/devices",
-    searchTerms: [msg("phone mobile qr code link connect remove revoke sign out sessions")],
+    id: "zerux-connect",
+    title: msg("Zerux Connect"),
+    to: "/settings/access",
+    searchTerms: [msg("google sign in login account computers phone cloud tunnel publish")],
+    desktop: "account",
+  },
+  {
+    id: "connect-device-approval",
+    title: msg("Require approval for new devices"),
+    to: "/settings/access",
+    searchTerms: [msg("trust account sign in security confirm")],
+    desktop: "account",
+  },
+  {
+    id: "authorized-clients",
+    title: msg("Authorized clients"),
+    to: "/settings/access",
+    searchTerms: [msg("pair a device phone mobile qr code link connect remove revoke sessions")],
   },
   {
     id: "secret-providers",
@@ -1295,7 +1314,8 @@ const SETTINGS_CATEGORY_SCOPES: Readonly<Record<SettingsPath, SettingsSearchScop
   "/settings/source-control": "environment-defaults",
   "/settings/worktrees": "project-defaults",
   "/settings/secrets": null,
-  "/settings/devices": null,
+  "/settings/connections": null,
+  "/settings/access": null,
   "/settings/scheduled-tasks": null,
   "/settings/tools": null,
   "/settings/maintenance": null,

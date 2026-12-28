@@ -29,8 +29,8 @@ pub struct Device {
     pub name: String,
     pub os: String,
     pub online: bool,
-    /// The number both screens show, while an approved computer has still to let this one in.
-    pub waiting: Option<String>,
+    /// When it signed in, in milliseconds since 1970.
+    pub linked_at: i64,
     /// Where the others open it, while it lets them.
     pub url: Option<String>,
 }
@@ -38,7 +38,7 @@ pub struct Device {
 #[derive(Debug, Deserialize, Serialize)]
 #[serde(tag = "type", rename_all = "camelCase")]
 pub enum ToDevice {
-    /// Whole again after each change. A waiting computer sees only itself.
+    /// Whole again after each change.
     State { email: String, own: String, devices: Vec<Device> },
     /// Another computer of the account wants in: answer with a code for it.
     Pair { request: u64, device: String, name: String },
@@ -49,7 +49,8 @@ pub enum ToDevice {
 pub enum ToService {
     /// Whether the other computers may use this one.
     Reachable { allowed: bool },
-    Paired { request: u64, code: String },
+    /// `approval`: the user there has still to let the other computer in.
+    Paired { request: u64, code: String, approval: bool },
 }
 
 /// What a WebSocket carries; each side's library has a type of its own for it.

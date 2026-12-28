@@ -6,8 +6,11 @@
 #
 # A free Apple ID signs an app for 7 days: run this again when it stops opening. The pairing and
 # the settings stay. TEAM picks the signing team; without it, the one signed in to Xcode is used.
+#
+# .build.env, if there is one, sets ZERUX_CONNECT_URL: the account server the app offers at once.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+[ ! -f .build.env ] || . ./.build.env
 
 die() { echo "iphone: $*" >&2; exit 1; }
 
@@ -20,7 +23,8 @@ OUT=$PWD/target/iphone
 (cd ios && xcodegen generate --quiet)
 xcodebuild -project ios/Zerux.xcodeproj -scheme Zerux -configuration Release -destination 'generic/platform=iOS' \
   -derivedDataPath "$OUT" -allowProvisioningUpdates -quiet \
-  DEVELOPMENT_TEAM="$TEAM" MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$(git rev-list --count HEAD)" build
+  DEVELOPMENT_TEAM="$TEAM" MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$(git rev-list --count HEAD)" \
+  ZERUX_CONNECT_URL="${ZERUX_CONNECT_URL:-}" build
 APP=$OUT/Build/Products/Release-iphoneos/Zerux.app
 echo "Built $APP"
 END=$(security cms -D -i "$APP/embedded.mobileprovision" 2>/dev/null | plutil -extract ExpirationDate raw -o - -)

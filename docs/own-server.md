@@ -37,7 +37,7 @@ sshd -t && systemctl reload ssh
 
 ## 2. The computer's key
 
-In Zerux on the computer, open Settings > Devices, choose **Copy key command** and run it on the server. Each computer has a key of its own and needs a domain of its own.
+In Zerux on the computer, open Settings > Sharing & access, choose **Copy key command** and run it on the server. Each computer has a key of its own and needs a domain of its own.
 
 ## 3. HTTPS
 
@@ -105,7 +105,7 @@ nginx -t && systemctl reload nginx
 
 ## 4. Turn it on
 
-In Settings > Devices enter the domain and the SSH address (`zerux@example.com`, or `zerux@example.com:2222` for another port) and turn on **Access through your own server**. When it says Connected, choose **Pair a device**, scan the code, compare the number on both screens and approve the device.
+In Settings > Sharing & access enter the domain and the SSH address (`zerux@example.com`, or `zerux@example.com:2222` for another port) and turn on **Your own server**. When it says Connected, choose **Create link**, scan the code, compare the number on both screens and approve the device.
 
 ## When it does not connect
 

@@ -5721,7 +5721,7 @@
     ". Check the address, and that Zerux is open on that computer with access from other devices turned on."
   ],
   "44f4cd9c25d4369a": "That link is for this computer. Make one on the other one.",
-  "1017c7b83b7cfb44": "The other computer did not approve this one. Make a new pairing code there.",
+  "2d799e1e045a1fe4": "The other computer did not approve this one. Try again and approve it there.",
   "b4720ddc8b679fc1": "This pairing code is wrong or was used already. Make a new one there.",
   "d6df9705e777b94f": "Only an address Zerux Connect found can be paired directly.",
   "9e0bfb0117e752dd": "The environment URL is invalid.",
@@ -13373,6 +13373,17 @@
   ],
   "536d19946cd9f550": "The current titles already fit these threads.",
   "086b6cef06dbbd41": "Those titles already fit their threads.",
+  "0f312d5f1f936a4c": [
+    "Waiting for approval. ",
+    [
+      "environment"
+    ],
+    " shows the code ",
+    [
+      "code"
+    ],
+    "."
+  ],
   "5bbacca51fb6de81": [
     "Could not prepare the SSH environment: ",
     [
@@ -16463,6 +16474,10 @@
   "0a64b8e3c2f85eed": "Next match",
   "a5c773ea160bd33a": "Close find",
   "54aa046892677e0e": "Try again",
+  "b807c0ec8ad11835": "Add",
+  "063404cd5a667474": "Profile",
+  "006d348930fdb813": "Zerux Connect",
+  "5f22769ea6e0ca23": "Mobile clients",
   "560be3ec0622a04c": "running",
   "f854bef94bef8739": "failed",
   "5eec9a47686ed263": "stopped",
@@ -17788,43 +17803,35 @@
   "9c6f5ea8d239c0b5": "The fork was created, but its thread data did not reach this client. Reconnect and try opening it from the sidebar.",
   "073385b60f0e5c2c": "Usage limits are unavailable for this provider",
   "2972f2817ea47c52": "Connecting…",
-  "fba8ee17bacc773e": "On a computer that is signed in already, open Settings > Devices and approve this one. It shows the same number.",
-  "7d8abf76f5a00790": "Let my other computers use this one",
-  "28751f67ed97b20b": "They can do everything you can do here, terminals included. Zerux has to stay open, and this computer awake.",
-  "afe42db76cb1da4e": "Getting an address for this computer…",
-  "557ddbedd27aeac7": [
-    "Could not connect to ",
-    [
-      "computer"
-    ]
-  ],
-  "80097b4e46216233": "Its version of Zerux does not match this one",
-  "1e3957ef9a583c90": "Other computers",
-  "3e86187c53cdb039": "Work with the threads of another computer in this window. On that computer, turn on one of the ways below, then choose Pair a device.",
   "b867904ae4391824": [
     "Could not change ",
     [
       "computer"
     ]
   ],
-  "c473f964f3e7b04f": [
-    "Remove ",
+  "5e0da5abb10c02b6": "Switched off",
+  "b0c86b3130480d20": [
+    "Switch off ",
     [
-      "computer"
-    ],
-    " from this computer?\nIts threads stay there. To see them here again you have to pair again."
-  ],
-  "2b2a670d42a82cb0": "Turned off",
-  "bc3c6d7e871aec97": [
-    "Use ",
-    [
-      "computer"
+      "label"
     ]
   ],
-  "4088988687df4553": "Add a computer",
-  "e81cadcb2d949262": "Paste the link that Pair a device shows on the other computer, or type its address and code.",
-  "ea87b8c466ac6fe5": "Link or address",
+  "84cc62623bcaa084": [
+    "Switch on ",
+    [
+      "label"
+    ]
+  ],
+  "9e36adf4dc5897ed": "Switch off",
+  "257f2edb4e1d924d": "Switch on",
+  "587680cf8c576047": [
+    "More actions for ",
+    [
+      "label"
+    ]
+  ],
   "7ebb23e6bf9b19e8": "Pairing code",
+  "5e11277c0af743da": "Paste a full pairing URL here to fill both fields automatically.",
   "616d605d77fb3d84": "If the other computer asks, approve there. It shows the same number:",
   "2b1b1c6741d8fcfd": "Reach Zerux at your own domain, with nothing to install on the other device. Zerux keeps an SSH tunnel to your server open. Whoever controls that server could control this computer through it, so use only one you trust.",
   "60d8d304f79c4652": "Access through your own server",
@@ -17834,6 +17841,15 @@
   "a4adf78b7f1aa5c3": "Setup guide",
   "fd76caf45ce070d4": "Run the command on the server once, so it accepts this computer.",
   "fb4516dffeebe159": "Done",
+  "9e7c48c1dfa53ccf": [
+    "Account server: ",
+    [
+      "server"
+    ]
+  ],
+  "81884894067b575c": "Use your computers from each other and from your phone.",
+  "a116a5ae932b3116": "Finish signing in in your browser",
+  "64954452ec7312dc": "Continue with Google",
   "98d972592024c01a": "Could not open the link",
   "bfe26ebd9eb97d4f": "Default",
   "4f612bf1873cfdc6": "Retrying…",
@@ -19355,6 +19371,8 @@
   ],
   "18040c4f55f3b533": "Version",
   "fd1d2853467e6195": "Copy version",
+  "20c4328b8a2ecc7e": "No environment selected",
+  "732f68fd72e6c3ad": "Connect an environment to view its settings and access.",
   "9b43664a04147b5d": "The ACP could not be prepared.",
   "c1700d02d01e7577": "Search ACP Registry",
   "63d9d513f86087ec": "Search agents…",
@@ -19413,6 +19431,9 @@
     ]
   ],
   "5ada4dd68270c9ff": "Added",
+  "d4ae9caca464f4da": "Not added · Online",
+  "11f45a14c3dece7f": "Not added · Offline",
+  "26f1c8878ff5e122": "Adding…",
   "74c9bbb10516e2f7": "Add",
   "25a62c0f3cb82bf9": "Choose an agent",
   "38c1697744ef934b": "Enter manually",
@@ -19511,6 +19532,13 @@
   "47ccc853f0820a36": "e.g. Personal or Work",
   "512373bedfc9726f": "Adding account…",
   "dcd0fc3afe1b15d5": "Finish later",
+  "3012aa4f77a3c1cb": "Environment added",
+  "7a8dae29148e27a5": "The environment is saved and will reconnect on app startup.",
+  "51b74d20061e5f02": "PAIRCODE",
+  "151bdbc3fd1566aa": "Add environment",
+  "c062521c475d6cf9": "Add environment",
+  "cf89b9b669420393": "Add Environment",
+  "8b6cb291e1c97c2a": "Pair another environment to this client. On that computer, open Settings → Sharing & access and choose Create link.",
   "e147ee6a5a38e6cd": "Host",
   "1b623443ebf74d30": "Provider",
   "f52bb55b43d2db0c": "Identity",
@@ -19724,6 +19752,97 @@
       "v": "v"
     }
   ],
+  "760cd2da38226a41": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " client"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " clients"
+        ]
+      }
+    ]
+  ],
+  "a90dd420b1880cc9": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " pairing link"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " pairing links"
+        ]
+      }
+    ]
+  ],
+  "316902c450bb7c62": "Could not revoke other clients",
+  "a353886ba6693ab7": "Authorized clients",
+  "9601411b66e0e2a4": "Revoke all other clients?",
+  "0f789aa53e979191": "Revoking…",
+  "dd875ef79956ae6a": "Revoke others",
+  "167c851c385abf32": "Pairing link created",
+  "fd1372cbe698b355": "Open it on the other device within 10 minutes. It works once.",
+  "78664316c3e044ca": "Could not create pairing URL",
+  "1eb031637fa6ddb4": "Other devices cannot reach this machine yet. Turn on one of the ways above first.",
+  "7a561a33e7334fdb": "e.g. Living room iPad",
+  "83415d81aad5dbb9": "Creating…",
+  "ec5e89ce54bc1048": "Create link",
+  "3b920b9d4a91546f": "Expired",
+  "6d29eb163aa86dc7": [
+    "Expires in ",
+    [
+      "duration"
+    ]
+  ],
+  "dff23614ef9faa84": "Could not revoke pairing link",
+  "21a479a4e2ae9e93": [
+    "Link created at ",
+    [
+      "time"
+    ]
+  ],
+  "327d060c2cf9c51c": "Pairing link",
+  "c3634a39f8c033a6": "Revoke",
+  "a04b8b310b86dada": "Copy code only",
+  "e3b779ad4005fa71": "Pairing link. Scan to open on another device",
+  "4c036a30f07c7caf": [
+    "Last connected at ",
+    [
+      "time"
+    ]
+  ],
+  "3590f38baae16865": "Not connected yet.",
+  "b7015c38581f686e": "Could not revoke client access",
+  "9cadf972da80c2d7": [
+    "Revoke ",
+    [
+      "name"
+    ],
+    "?"
+  ],
+  "fd10d26cf062a1f3": "Create link",
+  "1565dfce5dec4b82": "Create pairing link",
+  "0407cfcd2a75f85a": "Generate a one-time link that another device can use to pair with this machine as an authorized client. It can do everything you can do here, terminals included.",
+  "f9688fef8cc2ff10": "Client label (optional)",
+  "95e792b0c8b0121a": "Create a new link to share from this client.",
+  "13488d9b83ff07dc": "Share",
   "1c5879d287821457": "Set as default",
   "61918b75e76d6335": "Balanced",
   "60be730d7d5032dc": "Performance",
@@ -20136,7 +20255,6 @@
   "a6e25aea263fd7b0": "Zerux downloads and manages Codex for you.",
   "66f98835467ce801": "Finishing sign-in...",
   "ba40572040ee5f0f": "Finish signing in in your browser.",
-  "4bc7eab0ea452833": "Sign out on this computer?\nYour other computers can no longer use this one through the account.",
   "ed66a38561f3551f": "Toggle account email visibility",
   "b7dfcbdfda54b4e4": "Click to reveal email",
   "7d0ec1fcdf687fe3": "Click to hide email",
@@ -20184,6 +20302,79 @@
   "c4e68ca143d1cb28": "Change account",
   "d356add77d113720": "Disconnect",
   "ad6392ce4488c5dc": "Use existing CLI",
+  "495adccdce09ec07": "Could not revoke the device",
+  "68d9c60527d49191": "Zerux Connect devices",
+  "485d8d60c22f0aaa": [
+    "Waiting for approval ·",
+    " ",
+    {
+      "t": "span",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    }
+  ],
+  "03bb02ededb84783": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ". Approve only if the device in front of you shows this code."
+  ],
+  "7c5eb60743d53f71": "Deny",
+  "c6f25c64112cc716": [
+    "Trusted since ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "4de11659532e840c": "Failed",
+  "1bd6cbce8aeaade3": "Not checked",
+  "7c40c7c6662797ee": "Clipboard API is unavailable while copying connection diagnostics.",
+  "933e1fd1e99baa07": "Failed to copy connection diagnostics to the clipboard.",
+  "60c0e3f0470094ed": "retrying",
+  "74b46fd56ceaa769": [
+    "retrying in ",
+    [
+      "seconds"
+    ],
+    "s"
+  ],
+  "4187799b9263e070": "Could not copy diagnostics",
+  "9c298fe9d4700ca6": [
+    "attempt ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "30da3cd3e5597bc9": "What to try",
+  "988aa861f1b7241d": "More info",
+  "23f769dd2971059d": "Retry now",
+  "0d67a123a8dd869d": "Copy diagnostics",
+  "6d8afa770f773281": "Add direct route",
+  "61f6d6b3d5470ca7": "Off",
+  "7df42b68a7c35187": [
+    "Reconnecting: ",
+    [
+      "error"
+    ]
+  ],
+  "03c0131f9b8891fe": [
+    "Connection failed: ",
+    [
+      "error"
+    ]
+  ],
+  "c9fb0f938044ac99": [
+    "Could not remove ",
+    [
+      "label"
+    ]
+  ],
   "44493efcb69fb407": [
     "Update ",
     [
@@ -20193,6 +20384,13 @@
   ],
   "bc180ba81f137d59": "Update available",
   "32f50e2de26da758": "Version",
+  "b39664f00a36afd0": "Require approval for new Zerux Connect devices",
+  "55638c30ec246e3e": "Use Tailscale to reach this machine from your other devices over your private network. Both devices need Tailscale, signed in to the same account.",
+  "98d6a6eacdf5ff2b": "Enable Tailscale HTTPS",
+  "0d9dff4351bab226": "Sign in to make this environment available to your other devices through Zerux Connect.",
+  "32fcb0bff95857a2": "Zerux Connect is on, but other devices cannot reach this environment.",
+  "98c390f5dff9de36": "Enable Zerux Connect",
+  "493685e264877b13": "Showing access for",
   "e07af20313f28479": "This app",
   "5b2287f7b10cfa2f": "Offline",
   "7925ae502ce5cf55": "value",
@@ -20305,83 +20503,149 @@
     " min. Running agents stop when it restarts."
   ],
   "c56b618d212bf018": "Restart and reclaim",
-  "41833b0e77b1f5a1": "This phone",
   "98075ec3a7057b49": "Open Zerux on another of your computers, or sign out of your account.",
-  "bb82ce2668333249": "Access from other devices",
-  "47b631704243b2b0": "Use Zerux on this computer from your phone or another computer, over your private Tailscale network. Both devices need Tailscale, signed in to the same account. Zerux has to stay open, and this computer awake.",
-  "ed458542a4e951bb": "Access through Tailscale",
-  "1bacb202d38b0b04": "Turn on one of the ways above in the Zerux app on this computer first.",
-  "c3659d07e98a81eb": "Shows a code to scan. A paired device can do everything you can do here, terminals included.",
-  "970430941d52d1ea": "Could not answer the device",
-  "163ef6bd33975ed2": [
+  "3285a72e3c54dfb1": "Unknown device",
+  "4e8cd5d0917d4178": "this device",
+  "923433741e1c10a2": "Connected",
+  "b24d1c564aecea08": "Choose",
+  "903d91cbbe864b52": "No saved remote environments",
+  "816de71d10f986de": "Click “Add environment” to pair another environment, or connect one from Zerux Connect.",
+  "230e1850b16b1f7e": "Remove from this device…",
+  "897f65ef27f0411c": "Zerux Connect settings",
+  "9bcc27e193d36027": [
     "Remove ",
-    [
-      "computer"
-    ],
-    " from your account?\nIt is signed out, and can no longer use your other computers through the account."
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " from this device?"
   ],
-  "ff46e58f3a78f21e": "Could not make a pairing code",
-  "e904402d645fb1c7": "Device paired",
-  "ba030a9dc9c91072": [
-    "Approve ",
+  "e4881cc289fa945c": "This forgets its pairing, credentials, and cached threads here.",
+  "b478c64c3a0233d3": [
+    "It stays on your Zerux Connect account. To deregister it there, use",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "."
+  ],
+  "3bd17825c03a079e": "Remove from this device",
+  "ffc018889feb793d": "Account server",
+  "d113e8b3d5a40aa0": "How to set up an account server",
+  "8536c096408c9e01": "Change",
+  "415be9664d98e332": "This device",
+  "1ff145de35f3d3d2": "Deregister",
+  "af87ab9db79b6f30": "Deregister device",
+  "acc73210fba62893": [
+    "“",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "” will be removed from this account and signed out."
+  ],
+  "0eeaae2d7d19442e": "Zerux Connect access will be revoked in both directions. Connections made with a pairing link are not changed.",
+  "fe4e834cd36123fe": "No mobile clients",
+  "4aeebc312d4e454f": "Install Zerux on your phone and sign in to Zerux Connect.",
+  "315b0f6f28236a83": "Sign in to Zerux Connect",
+  "4e1e3ca19a39d805": [
+    "New device signed in to ",
+    [
+      "environmentLabel"
+    ]
+  ],
+  "eafabd7f251f7a5b": [
+    "New device signed in to ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " environment"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " environments"
+        ]
+      }
+    ]
+  ],
+  "2e884d1919abbaa9": [
     [
       "device"
     ],
-    "?"
+    " connected through ",
+    [
+      "product"
+    ],
+    ". Not you? Review it."
   ],
-  "25b93acb997e0268": "Pair a device",
-  "95762b161070e4c9": [
+  "90cc5d5cf1ea1132": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " device"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " devices"
+        ]
+      }
+    ],
+    " connected through ",
+    [
+      "product"
+    ],
+    ". Not you? Review them."
+  ],
+  "941b1f45b9de79b4": "Review",
+  "c9ae01efe6a2940b": [
+    "A device wants to connect to ",
+    [
+      "environmentLabel"
+    ]
+  ],
+  "ea9f59d3a7aa3392": [
     [
       "device"
     ],
-    " can use Zerux on this computer now."
-  ],
-  "d0e693c7212a19b7": "The device",
-  "bdb452d04ab86084": "Approve only if your device shows this number. An approved device can do everything you can do here, terminals included.",
-  "9eba9f4ca668fb91": "Scan this with the Zerux app or the camera of your phone. The code works once, for 10 minutes.",
-  "1beaf4a85c14844b": "Pairing code",
-  "b31eb702de819923": "Could not remove the devices",
-  "30bbb898c5cfde05": "Paired devices",
-  "0610d047f5e2f7c6": [
-    "Waits for your approval. Approve only if it shows the number ",
+    ". Approve only if it shows code ",
     [
       "code"
     ],
     "."
   ],
-  "3a6c5be23886a124": "In this window",
-  "b700919b0b439148": "Online",
-  "d4e6de01ff055362": "Online, but it does not let other computers use it",
-  "f6f2558f458a9e1f": "No devices yet",
-  "3d0b25ad0eae4c5e": "A device you pair is listed here. One that is not used for 30 days has to pair again.",
-  "3285a72e3c54dfb1": "Unknown device",
-  "61927273023661df": [
-    "Could not remove ",
-    [
-      "device"
-    ]
-  ],
-  "923433741e1c10a2": "Connected",
-  "1f5ff7344c9aa43e": [
-    "Last used ",
-    [
-      "time"
-    ]
-  ],
-  "b24d1c564aecea08": "Choose",
-  "6986604c28d5e38a": [
-    "Remove ",
-    [
-      "device"
-    ]
-  ],
-  "5beeeeaf6cb27bb8": "Sign in with Google",
-  "ffc018889feb793d": "Account server",
-  "34a4d531a6169028": "Refuse",
-  "772fd689e339f971": "Pair a device",
-  "be8c3a940b3fee13": "On another computer, use the link, or type this address and code:",
-  "faea8cca4b85355b": "Remove all others",
-  "415be9664d98e332": "This device",
+  "24cb27df6ff1c9fc": "Approve",
+  "72291148e8383f9f": "Could not approve the device",
+  "1b724aa461039271": "Deny",
+  "2d761e289538592f": "Could not deny the device",
+  "b3a5fbbe45a4bf16": "Publish",
+  "08f25beb431e8577": "Connect devices",
+  "5b1ef9d08ca2a7e9": "Zerux Connect enabled",
+  "e7d5f7a59d13a687": "This environment is available to your other devices through Zerux Connect.",
+  "ba7b9205c96424e6": "Set up Zerux Connect",
+  "f60a8d6d329437a6": "Publish this environment",
+  "f9399e2e485e3dc3": "Make this environment available to your other devices through Zerux Connect.",
+  "597e777d938cc3f1": "Require approval for new devices",
+  "bf3708331e662634": "Devices that sign in to your Zerux Connect account wait until someone already connected here approves them.",
+  "087be4f220cd9c0d": "Enabling…",
+  "830c0d59f168e295": "Mesh your devices together. Publish this environment and connect the rest, all in one place.",
+  "a4461ecfdea68985": "No other environments are published to your account yet. Publish one from another device and it will show up here.",
+  "caaf2ca5395728f5": "Don't show this again",
+  "21d0ab2cb7685f9c": "Not now",
   "2f712bd044f73b7d": "Checking environments…",
   "cbc8c349c33c0b8b": "More",
   "f5b66c481aa3e4df": "Edit",
@@ -21389,7 +21653,28 @@
   "2ff57f87e8109ebd": "Provider sign-in failed. Try again.",
   "445d87468187ff0e": "This sign-in link is not a web address, so it was not opened.",
   "fc4d22d805be5987": "Account",
-  "9317bbb1787044ab": "Sign in with the same Google account on each of your computers and in the iPhone app, and they find each other. A new one gets in only after you approve it on a computer that is in already.",
+  "e8bb076b8eb6e433": "Device deregistered",
+  "9047fd6d9181f8cf": "Zerux Connect access was revoked.",
+  "531460c9fe760c2d": "Could not deregister the device",
+  "94faa9bf76c95da8": [
+    "Linked ",
+    [
+      "date"
+    ]
+  ],
+  "0f5ad7a7eada5770": [
+    "Confirm deregistration of ",
+    [
+      "environment"
+    ]
+  ],
+  "531e92cd18322177": "Deregistering…",
+  "69ab232e17f6e4b2": "Deregister",
+  "e8205a3b0f0edb04": "Environments registered to your account. Connections on this device are managed in Settings.",
+  "d72c13c30407b66f": "Managed tunnel",
+  "cbb8c701aa547bcb": "Not published",
+  "d39e030af0146164": "Mobile devices that are signed in to your account.",
+  "b40217dc5989ea0e": "Manage account",
   "50528e41401a698f": "Sign-in method",
   "1327f20ad8a52cb1": "Provider default",
   "21ed11c81a6d836a": "Copy sign-in link",
@@ -21957,6 +22242,9 @@
   "5970e844f127f37f": "Remove downloaded runtime",
   "b539d9ac22f1d10e": "Retry setup status",
   "47707c446d5d4f6b": "Skip for now",
+  "7f10ee15336ca09e": "Approval for new devices is off, so a revoked device signed in to your Zerux Connect account can connect again on its own.",
+  "080160002915c666": "Require approval for new devices",
+  "73dd0f86f5363431": "The device has to be approved here before it can connect again.",
   "5316e9d9a5da0eb9": [
     [
       "value"
@@ -25010,6 +25298,7 @@
   "6d094f19f872ffda": "Tools",
   "d539069ef50b4453": "Source control & issues",
   "cb42df13dee0dc91": "Secrets",
+  "e3c934558953f8ae": "Sharing & access",
   "bc8eac5a8919c85d": "Maintenance",
   "65be55ab7a5695a0": "Labs",
   "b9048fe222bb7936": "About",
@@ -25153,15 +25442,17 @@
   "415cc4ee0699084f": "override generated commit change request pr titles descriptions branch bookmark",
   "7d9e001cc8f3d404": "commands scripts setup run dev server checkout worktree zerux.json import",
   "fa837fdbe5649031": "tracked folders multi repo workspace code-workspace rescan add folder",
-  "1f398fa1e728a9eb": "Your account",
-  "86b51bd713d523ff": "google sign in login log out computers link sync account server",
   "6d67f965a43149e6": "Choose a computer",
   "0bfa128b53fb896c": "switch another computer account sign out",
-  "7c68389f24f9cb06": "Computers in this window",
-  "89b73ef43429f139": "add another computer mac windows linux remote machine threads pair link",
-  "15ea68cbc4274a38": "phone mobile iphone android remote access network https other computer",
+  "48798169501d3ae3": "Remote environments",
+  "a142b6f4f603107d": "add another computer mac windows linux machine threads pair link devices",
+  "dce7a950165eb7a5": "version address server devices",
+  "0edd262367142100": "phone mobile iphone android remote access network other computer",
+  "6258298de3d74c05": "Your own server",
   "3e52ebcbf0ef9511": "phone remote access ssh tunnel vps domain nginx reverse proxy",
-  "a94d740d36b9d718": "phone mobile qr code link connect remove revoke sign out sessions",
+  "8c9cb89ca6c8d7ad": "google sign in login account computers phone cloud tunnel publish",
+  "fd0c5bc490e8eb0f": "trust account sign in security confirm",
+  "e45c8dd984de8ba4": "pair a device phone mobile qr code link connect remove revoke sessions",
   "f820aa6f07a35735": "Secret providers",
   "59dec694d3e79544": "1password vault credentials api key",
   "1530004d22f67c92": "Add secret provider",

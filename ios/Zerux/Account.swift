@@ -11,8 +11,6 @@ final class Account: NSObject, ASWebAuthenticationPresentationContextProviding {
         let name: String
         let os: String
         let online: Bool
-        /// The number both screens show, while this one has still to be let in.
-        let waiting: String?
         /// Where others open it, while it lets them.
         let url: URL?
 
@@ -30,8 +28,12 @@ final class Account: NSObject, ASWebAuthenticationPresentationContextProviding {
         init(_ text: String) { errorDescription = text }
     }
 
+    /// The account server this build comes with, if any.
+    private static let builtIn = Bundle.main.object(forInfoDictionaryKey: "ZeruxConnectURL") as? String ?? ""
     /// The address as typed, or as it was last used.
-    var server = UserDefaults.standard.string(forKey: "server") ?? ""
+    var server = UserDefaults.standard.string(forKey: "server") ?? builtIn
+    /// Whether the user has to type an address first.
+    let asksServer = builtIn.isEmpty
     private(set) var isSignedIn = Token.read() != nil
     private(set) var listing: Listing?
     /// Why the list may be an old one.
@@ -117,16 +119,6 @@ final class Account: NSObject, ASWebAuthenticationPresentationContextProviding {
         let way: Way = try await ask("computers/\(device.id)/connect", post: Data())
         guard let link = Computer.link(in: "\(way.url.absoluteString)/pair#token=\(way.code)") else { throw Problem.unexpected }
         return link
-    }
-
-    func approve(_ device: Device) async throws {
-        let _: Nothing = try await ask("computers/\(device.id)/approve", post: Data())
-        await refresh()
-    }
-
-    func remove(_ device: Device) async throws {
-        let _: Nothing = try await ask("computers/\(device.id)/remove", post: Data())
-        await refresh()
     }
 
     // MARK: Asking the server

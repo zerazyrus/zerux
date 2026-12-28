@@ -282,6 +282,7 @@ fn router(state: Arc<State>) -> Router {
         .route("/api/auth/pairing-token", post(auth::create_pairing))
         .route("/api/auth/pairing-links/revoke", post(auth::revoke_pairing))
         .route("/api/auth/connect-devices/approve", post(auth::approve))
+        .route("/api/auth/connect-devices/revoke", post(auth::revoke_device))
         .route("/api/auth/clients/revoke", post(auth::revoke_client))
         .route("/api/auth/clients/revoke-others", post(auth::revoke_others))
         .route("/api/account/callback", get(account::callback))

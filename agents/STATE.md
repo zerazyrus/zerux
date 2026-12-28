@@ -6,7 +6,7 @@ Dùng Zerux giữa các thiết bị. Kế hoạch đầy đủ và danh sách v
 
 ## Checklist
 - [x] Phát hành 0.4.0
-- [x] Đăng nhập an toàn, Settings > Devices, Tailscale, app iPhone (`de34e58`)
+- [x] Đăng nhập an toàn, danh sách thiết bị, Tailscale, app iPhone (`de34e58`)
 - [ ] Giai đoạn 1: đường qua server riêng (code và server xong; chờ anh thử iPhone thật)
 - [ ] Giai đoạn 2: dùng tốt trên điện thoại
 - [ ] Giai đoạn 3: thông báo đẩy
@@ -15,16 +15,17 @@ Dùng Zerux giữa các thiết bị. Kế hoạch đầy đủ và danh sách v
 - [ ] Giai đoạn 5: chạy ổn lâu dài, phát hành
 
 ## Current
-- Đã đẩy `main` tới `b9dae03`, chưa phát hành (vẫn mang số 0.4.0). Mac của anh chạy bản này; dữ liệu trước khi đổi app: `~/.zerux-backup-20261228-0937`.
-- Bộ cài Windows thử: run 52210853902, artifact `build-windows`. Run báo hỏng chỉ vì GitHub không cấp máy macOS; test và build Windows, Linux đều qua.
-- Google đã nhận redirect URI (gọi thử tới được trang đăng nhập). Chưa đăng nhập bằng tài khoản thật.
+- Màn đăng nhập và thiết bị đã làm lại theo mẫu gốc: đăng nhập ở cuối thanh Settings, trang Environments và Sharing & access, máy cùng tài khoản tự nối, duyệt thiết bị mới là công tắc mặc định tắt. Đã đi hết luồng bằng hai server và một điện thoại giả với Google giả.
+- Giao thức dịch vụ `zerux-connect` đổi theo: dịch vụ, app Mac, bộ cài Windows và app iPhone phải cùng bản này trở đi.
+- Chưa phát hành (vẫn mang số 0.4.0), commit này chưa đẩy. Mac của anh còn chạy bản `b9dae03`; dữ liệu trước khi đổi app: `~/.zerux-backup-20261228-0937`.
 
 ## Next
-1. Anh đăng nhập ở Mac rồi ở PC, duyệt trên Mac, bấm Connect; thử chat, terminal, gập Mac rồi mở lại.
-2. Cài app iPhone (`scripts/iphone.sh`), đăng nhập Google, duyệt trên Mac, thử trên 4G.
+1. Anh đồng ý thì thay app Mac bằng `dist/release/`, đẩy `main`, build bộ cài Windows (`gh workflow run release.yml -f publish=false`).
+2. Anh đăng nhập Google thật trên Mac, PC, iPhone (`scripts/iphone.sh`, máy phải mở khoá); thử chat, terminal, 4G, gập Mac rồi mở lại.
 3. Sửa theo kết quả thử rồi sang giai đoạn 2.
 
 ## Blockers / open questions
 - Cần anh thử trên iPhone và PC Windows thật.
+- Bản phát hành công khai có đóng sẵn địa chỉ máy chủ tài khoản hay không: chờ anh chọn.
 - Trước giai đoạn 3: anh chọn đường thông báo (xem `agents/DEVICES.md`).
 - Chưa có tài khoản Codex/Claude để thử.

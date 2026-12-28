@@ -1,10 +1,10 @@
 # Your computers, linked by a Google account
 
-Sign in with the same Google account in Zerux on each of your computers, and they find each other: one click opens the threads and terminals of another one in your window. No pairing link, no open port and no SSH on the computers; each keeps a connection to a small account server open. You run that server yourself, on a machine with a domain.
+Sign in with the same Google account in Zerux on each of your computers, and they find each other: the threads and terminals of the others open in your window. No pairing link, no open port and no SSH on the computers; each keeps a connection to a small account server open. You run that server yourself, on a machine with a domain.
 
 **What to know first.** HTTPS ends on the server, and the server arranges who connects to whom. Whoever has root there could use Zerux on your computers, terminals included. Use only a server you trust.
 
-The Google account alone opens nothing: after the first computer, each new one shows a number and waits until you approve it on a computer that is in already.
+Whoever gets into your Google account gets into the computers you publish. **Require approval for new devices** in Settings > Sharing & access stops that: a new device then shows a number and waits until you approve it on the computer. It is off until you turn it on, for each computer by itself.
 
 The steps are for Ubuntu or Debian with nginx. Replace `connect.example.com` with your domain. Run everything as root.
 
@@ -165,18 +165,19 @@ nginx -t && systemctl reload nginx
 
 ## 5. Sign in
 
-1. In Zerux on the first computer open Settings > Devices, enter `connect.example.com` under **Account server** and choose **Sign in with Google**.
-2. Do the same on the next computer. It shows a number.
-3. On the first computer compare the number and choose **Approve**.
-4. Choose **Connect** beside the other computer.
+1. In Zerux on the first computer open Settings and choose **Sign in to Zerux Connect** at the bottom of the sidebar. Enter `connect.example.com` and choose **Continue with Google**.
+2. Leave **Publish this environment** on, so that your other devices can use this computer, and choose **Continue**.
+3. Do the same on the next computer. The two connect by themselves; both are under Settings > Environments.
 
-On the iPhone, `scripts/iphone.sh` installs the app (see the README). Enter the same address there, choose **Sign in with Google** and approve the phone on a computer; then tap a computer to open it. To switch, open Settings > Devices in the app, or hold its icon.
+On the iPhone, `scripts/iphone.sh` installs the app (see the README). Enter the same address there, choose **Sign in**, then tap a computer to open it. To switch, open Settings > Environments in the app, or hold its icon.
 
-**Let my other computers use this one** decides whether the others may open a computer. To take one out, choose **Remove** on any other: it is signed out and loses its access at once.
+**Zerux Connect** in Settings > Sharing & access decides whether your other devices may use this computer. To take one out of the account, choose your picture at the bottom of the settings, then **Manage account**, and **Deregister** beside it: it is signed out and loses its access at once.
+
+To leave the address out of the sign-in, build Zerux with it: put `ZERUX_CONNECT_URL=https://connect.example.com` into `.build.env` at the root of the repository, which `scripts/release.sh local` and `scripts/iphone.sh` read.
 
 ## When something does not work
 
-- **The phone says that it cannot reach the computer**: Zerux is closed there, the computer sleeps, or it does not let others use it. The app tries again by itself.
+- **The phone says that it cannot reach the computer**: Zerux is closed there, the computer sleeps, or it is not published. The app tries again by itself.
 - **Google says `redirect_uri_mismatch`**: the address of step 2 is not among the client's redirect URIs. A change there can take some minutes.
-- **It stays at "Getting an address for this computer…"**: see `journalctl -u zerux-connect`. Port 80 of the computer's name has to reach the service.
-- **No computer is left to approve a new one**: on the server run `DATA_DIR=/var/lib/zerux-connect runuser -u zerux-connect -- zerux-connect forget you@gmail.com`, then sign in again on each. The first one gets in by itself.
+- **A computer stays "Not published" although it is published**: it has no address yet. See `journalctl -u zerux-connect`. Port 80 of the computer's name has to reach the service.
+- **Every computer of the account is lost**: on the server run `DATA_DIR=/var/lib/zerux-connect runuser -u zerux-connect -- zerux-connect forget you@gmail.com`, then sign in again on each.

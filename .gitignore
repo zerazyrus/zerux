@@ -4,6 +4,9 @@ dist
 .DS_Store
 /app/gen
 
+# The account server of builds made here
+/.build.env
+
 # context-handoff: share AI handoff context across machines
 !/agents/
 !/agents/*.md

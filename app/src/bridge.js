@@ -157,12 +157,12 @@
     },
     account: {
       getState: () => invoke("account_state"),
+      onState: on("account"),
       signIn: (address) => call("account_sign_in", { address }),
       cancelSignIn: () => call("account_cancel_sign_in"),
       signOut: () => call("account_sign_out"),
       setReachable: (reachable) => call("account_set_reachable", { reachable }),
       connect: (id) => call("account_connect", { id }),
-      approve: (id) => call("account_approve", { id }),
       remove: (id) => call("account_remove", { id }),
     },
     getConnectionCatalog: () => invoke("connections_get"),

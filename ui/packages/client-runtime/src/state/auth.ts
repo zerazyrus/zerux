@@ -5,6 +5,7 @@ import type {
   AuthApproveConnectDeviceInput,
   AuthCreatePairingCredentialInput,
   AuthRevokeClientSessionInput,
+  AuthRevokeConnectDeviceInput,
   AuthRevokePairingLinkInput,
 } from "@zerux/contracts";
 import { WS_METHODS } from "@zerux/contracts";
@@ -133,6 +134,17 @@ export function createAuthEnvironmentAtoms<R, E>(
           timeoutMs: ACCESS_REQUEST_TIMEOUT_MS,
           request: ({ client, headers }) => client.revokeClient({ headers, payload: input }),
         }),
+    }),
+    revokeConnectDevice: createEnvironmentCommand(runtime, {
+      label: "environment-data:server:auth-revoke-connect-device",
+      execute: (input: AuthRevokeConnectDeviceInput) =>
+        executeConnectedEnvironmentHttpRequest({
+          group: "auth",
+          method: "POST",
+          url: (urls) => urls.revokeConnectDevice(),
+          timeoutMs: ACCESS_REQUEST_TIMEOUT_MS,
+          request: ({ client, headers }) => client.revokeConnectDevice({ headers, payload: input }),
+        }).pipe(Effect.map((result) => result.revoked)),
     }),
     revokeOtherClients: createEnvironmentCommand(runtime, {
       label: "environment-data:server:auth-revoke-other-clients",

@@ -22,7 +22,7 @@ final class PairController: UIViewController, DataScannerViewControllerDelegate 
         title.text = "Pair with your computer"
         title.font = .preferredFont(forTextStyle: .title1)
         let steps = UILabel()
-        steps.text = "1. On the computer, open Zerux > Settings > Devices and turn on access, through your own server or through Tailscale. Tailscale also has to be on here, signed in to the same account.\n\n2. Choose Pair a device there and scan the code."
+        steps.text = "1. On the computer, open Zerux > Settings > Sharing & access and turn on your own server or Tailscale. Tailscale also has to be on here, signed in to the same account.\n\n2. Choose Create link there and scan the code."
         steps.textColor = .secondaryLabel
         steps.font = .preferredFont(forTextStyle: .body)
         message.textColor = .systemRed
@@ -64,7 +64,7 @@ final class PairController: UIViewController, DataScannerViewControllerDelegate 
 
     private func use(_ text: String) {
         guard let link = Computer.link(in: text) else {
-            message.text = "That is not a pairing link from Zerux. Make a new one in Settings > Devices on the computer."
+            message.text = "That is not a pairing link from Zerux. Make a new one in Settings > Sharing & access on the computer."
             return
         }
         paired(link)

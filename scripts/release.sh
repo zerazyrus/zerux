@@ -10,8 +10,12 @@
 #
 # Signing keys: UPDATER_KEY and UPDATER_KEY_PASSWORD, else ~/.config/zerux/updater.key with its
 # password in the keychain (service net.thezera.zerux.updater-key); the certificate is in the keychain.
+#
+# .build.env, if there is one, sets ZERUX_CONNECT_URL: the account server the app offers at once.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+[ ! -f .build.env ] || . ./.build.env
+export ZERUX_CONNECT_URL=${ZERUX_CONNECT_URL:-}
 
 REPO=zerazyrus/zerux
 # macOS keeps the permissions a user granted only while updates carry the same identity.

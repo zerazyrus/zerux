@@ -4,7 +4,7 @@ Xong khi: từ điện thoại (4G) và từ máy tính khác, anh ghép máy m�
 Mỗi giai đoạn phát hành được riêng. Hết mỗi giai đoạn dừng lại cho anh thử trên máy thật.
 
 ## Đã có (`de34e58`)
-- Đăng nhập, mã ghép một lần, danh sách và gỡ thiết bị (`auth.rs`); Settings > Devices; Tailscale (`remote.rs`); app iPhone (`ios/`).
+- Đăng nhập, mã ghép một lần, danh sách và gỡ thiết bị (`auth.rs`); Tailscale (`remote.rs`); app iPhone (`ios/`).
 - Giao diện còn nguyên bộ máy nhiều kết nối: `client-runtime/src/connection/` (registry, supervisor, onboarding, routes). Đã bỏ các màn thêm và quản lý máy.
 
 ## Quyết định
@@ -12,7 +12,8 @@ Mỗi giai đoạn phát hành được riêng. Hết mỗi giai đoạn dừng 
 - Server riêng chỉ chuyển tiếp: không lưu thread, không có phần mềm Zerux trên đó.
 - HTTPS giải mã ở server riêng: ai có root ở đó thì điều khiển được Zerux. Chấp nhận, có ghi rõ trong Settings. Approve không chặn được trường hợp này.
 - Đăng nhập Google để các máy tự thấy nhau (anh đổi ý ngày 27/12/2026, thay cho "không làm tài khoản"): máy chủ tài khoản `zerux-connect` chạy trên server của người dùng, không phải dịch vụ chung. SSH và Tailscale vẫn giữ.
-- Địa chỉ server do người dùng nhập, không ghi vào repo.
+- Giao diện và quy trình theo mẫu gốc của giao diện (anh chốt 28/12/2026): đăng nhập ở cuối thanh Settings, trang Environments và Sharing & access, máy cùng tài khoản tự nối. Duyệt thiết bị mới là công tắc theo từng máy, mặc định tắt.
+- Địa chỉ server do người dùng nhập, hoặc đóng sẵn lúc build bằng `ZERUX_CONNECT_URL` trong `.build.env` (git bỏ qua); không ghi vào repo.
 - Điện thoại dùng app iPhone ký lại mỗi 7 ngày (anh chốt), không thay bằng web app. Máy tính thứ hai là Windows.
 - Chưa chốt đường thông báo: app ký miễn phí không nhận được thông báo đẩy của Apple. Web Push cần thêm web app ở màn hình chính, dùng riêng để nhận thông báo; cách khác là tài khoản Apple Developer trả phí. Hỏi anh trước giai đoạn 3.
 
@@ -40,26 +41,26 @@ Kiểm: máy nhận giả lập giải mã được; iPhone thật lúc khoá m�
 
 ## Giai đoạn 4: nhiều máy tính trong một cửa sổ (code xong, chờ anh thử PC Windows)
 Thiết kế ở `agents/KNOWLEDGE.md`. Đã thử bằng hai server trên một máy: thêm bằng link hoặc địa chỉ và mã, duyệt bằng số, dự án, chat, ảnh, file, terminal, tắt máy kia giữa chừng rồi tự nối lại (khoảng 5 giây), tắt, gỡ, thu hồi, ghép lại.
-- Chỗ thêm máy nằm trong Settings > Devices, chỉ hiện trong app desktop. Không có đổi tên máy.
+- Chỗ thêm máy nằm trong Settings > Environments, chỉ hiện trong app desktop. Không có đổi tên máy.
 - [ ] Mở `localhost` của máy kia (đường hầm cho trang xem trước): hiện báo không mở được, không mở nhầm localhost của máy này.
 - [ ] Hai máy khác phiên bản: xem câu báo khi có hai bản khác nhau thật.
 Anh thử: từ PC Windows thêm Mac, chat, terminal, gập Mac lại rồi mở ra.
 
 ## Đăng nhập Google (code xong, chờ anh thử hai máy thật)
-Cách dựng ở `docs/account-server.md`, thiết kế ở `agents/KNOWLEDGE.md`. Đã thử bằng hai server, dịch vụ thật và Google giả: đăng nhập, số chờ, duyệt, Connect, chat, gỡ, đăng nhập lại, đăng xuất, dịch vụ tắt rồi chạy lại.
+Cách dựng ở `docs/account-server.md`, thiết kế ở `agents/KNOWLEDGE.md`. Đã thử bằng hai server, dịch vụ thật và Google giả: đăng nhập, công bố máy, tự nối, bật duyệt rồi duyệt hoặc từ chối, Create link và mã QR, gỡ khỏi máy này, thu hồi, Deregister, đăng xuất, điện thoại.
 - [ ] Đăng nhập bằng Google thật trên Mac và PC Windows.
-- [x] App iPhone: đăng nhập Google qua trình duyệt hệ thống, danh sách máy, duyệt máy mới, đổi máy trong Settings > Devices hoặc giữ biểu tượng app.
+- [x] App iPhone: đăng nhập Google qua trình duyệt hệ thống, danh sách máy, đổi máy trong Settings > Environments hoặc giữ biểu tượng app.
 - [ ] Đăng nhập Google thật trên iPhone.
 
 ## Giai đoạn 5: chạy ổn lâu dài
 - [ ] Tuỳ chọn mở cùng máy và chạy khi đóng cửa sổ; tuỳ chọn giữ máy thức khi bật truy cập từ xa (hiện chỉ giữ thức khi agent đang chạy).
-- [ ] Nhật ký ghép, duyệt, gỡ thiết bị trong Settings > Devices.
+- [ ] Nhật ký ghép, duyệt, gỡ thiết bị trong Settings > Sharing & access.
 - [ ] Soát bảo mật toàn phần đăng nhập và đường hầm trước khi phát hành.
 - [ ] Đo RAM, độ trễ, dữ liệu 4G; thử Windows và Linux qua workflow `release`.
 - [ ] README, CHANGELOG, phát hành.
 
 ## Không làm
-- Máy chủ tài khoản chung cho mọi người, cân bằng tải, bản đồ máy, app native đầy đủ.
+- Máy chủ tài khoản chung cho mọi người, cân bằng tải, bản đồ máy, app native đầy đủ (app iPhone mở từng máy một), trang thiết bị giả lập.
 
 ## Để sau, chỉ khi cần
 - Wi-Fi chung không qua server, cài Zerux lên máy khác bằng SSH, chuyển thread giữa hai máy, agent máy này giao việc cho máy kia, app App Store (cần tài khoản Apple Developer trả phí).

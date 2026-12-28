@@ -33,7 +33,6 @@
     "account_sign_out",
     "account_set_reachable",
     "account_connect",
-    "account_approve",
     "account_remove",
     "connections_get",
     "connections_set",

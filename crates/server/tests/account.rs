@@ -96,10 +96,15 @@ async fn computer(dir: &Path, name: &str) -> zerux_server::Server {
     zerux_server::start(options).await.unwrap()
 }
 
-/// Signs in as a browser would, and returns the last page.
+/// Signs in as a browser would, lets the others use the computer, and returns the last page.
 async fn sign_in(service: &Service, server: &zerux_server::Server) -> String {
     let page = server.account.sign_in(&service.url()).unwrap();
-    Client::new().get(page).send().await.unwrap().text().await.unwrap()
+    let last = Client::new().get(page).send().await.unwrap().text().await.unwrap();
+    if server.account.state()["status"] != "signed-out" {
+        assert_eq!(server.account.state()["reachable"], false, "signing in alone lets nobody in");
+        server.account.set_reachable(true).unwrap();
+    }
+    last
 }
 
 async fn state(server: &zerux_server::Server, what: &str, done: impl Fn(&Value) -> bool) -> Value {
@@ -127,33 +132,26 @@ fn exchange(service: &Service, url: &str, code: &str) -> RequestBuilder {
 }
 
 #[tokio::test]
-async fn a_computer_that_was_let_in_uses_another_until_it_is_removed() {
+async fn a_computer_of_the_account_uses_another_until_it_is_removed() {
     let dir = tempfile::tempdir().unwrap();
     let service = Service::start(dir.path(), &google("me@example.com").await, 0);
     let mac = computer(dir.path(), "mac").await;
     assert!(sign_in(&service, &mac).await.contains("Signed in"));
-    let first = state(&mac, "the first computer needs nobody", |state| devices(state).iter().any(|one| one["url"].is_string())).await;
-    assert_eq!((first["email"].as_str(), first["status"].as_str(), devices(&first)[0]["waiting"].is_null()), (Some("me@example.com"), Some("connected"), true));
+    let first = state(&mac, "the first gets an address", |state| devices(state).iter().any(|one| one["url"].is_string())).await;
+    assert_eq!((first["email"].as_str(), first["status"].as_str(), devices(&first)[0]["linkedAt"].as_i64().unwrap() > 1_700_000_000_000), (Some("me@example.com"), Some("connected"), true));
     let url = devices(&first)[0]["url"].as_str().unwrap().to_owned();
     let mac_id = devices(&first)[0]["id"].as_str().unwrap().to_owned();
 
-    // Knowing the Google account is not enough.
     let pc = computer(dir.path(), "pc").await;
+    let mut changes = pc.account.changes();
     sign_in(&service, &pc).await;
-    let waiting = state(&pc, "the second waits", |state| state["status"] == "connected").await;
-    assert_eq!(devices(&waiting).len(), 1, "it sees no other");
-    let pc_id = waiting["own"].as_str().unwrap().to_owned();
-    assert!(pc.account.connect(&mac_id).await.is_err());
-    assert!(pc.account.approve(&pc_id).await.is_err());
-    let asks = state(&mac, "the first is asked", |state| devices(state).len() == 2).await;
-    let asks = devices(&asks).iter().find(|one| one["id"] == pc_id.as_str()).unwrap();
-    assert_eq!(asks["waiting"], devices(&waiting)[0]["waiting"], "both show one number");
-    assert_eq!(asks["waiting"].as_str().unwrap().len(), 4);
-    mac.account.approve(&pc_id).await.unwrap();
-    state(&pc, "it is let in", |state| devices(state).len() == 2).await;
+    assert!(changes.has_changed().unwrap(), "the window is told");
+    changes.mark_unchanged();
+    let both = state(&pc, "the second sees the first", |state| devices(state).len() == 2).await;
+    let pc_id = both["own"].as_str().unwrap().to_owned();
 
     let way = pc.account.connect(&mac_id).await.unwrap();
-    assert_eq!(way["url"], url.as_str());
+    assert_eq!((way["url"].as_str(), way["approval"].as_bool()), (Some(url.as_str()), Some(false)));
     let code = way["code"].as_str().unwrap();
     let answer: Value = exchange(&service, &url, code).send().await.unwrap().json().await.unwrap();
     let token = answer["access_token"].as_str().expect("no second question").to_owned();
@@ -175,8 +173,11 @@ async fn a_computer_that_was_let_in_uses_another_until_it_is_removed() {
     }
     let mut socket = tokio_tungstenite::connect_async(request).await.unwrap().0;
     let listed = call(&mut socket, 1, "subscribeAuthAccess", json!({})).await;
-    let listed = listed["values"][0]["payload"]["clientSessions"].as_array().unwrap().clone();
-    assert!(listed.iter().any(|one| one["current"] == true && one["client"]["label"].is_string()));
+    let event = &listed["values"][0];
+    assert_eq!(zerux_protocol::schema::check("subscribeAuthAccess", zerux_protocol::schema::Part::Success, event), Vec::<String>::new());
+    let payload = &event["payload"];
+    assert!(payload["clientSessions"].as_array().unwrap().iter().any(|one| one["current"] == true && one["client"]["label"].is_string() && one["subject"] == "cloud-connect"));
+    assert_eq!((payload["connectDevices"].as_array().unwrap().len(), payload["connectDevices"][0]["proofKeyThumbprint"].as_str()), (1, Some(pc_id.as_str())));
 
     mac.account.remove(&pc_id).await.unwrap();
     let ended = tokio::time::timeout(Duration::from_secs(10), async { while let Some(Ok(_)) = socket.next().await {} }).await;
@@ -185,6 +186,82 @@ async fn a_computer_that_was_let_in_uses_another_until_it_is_removed() {
     let out = state(&pc, "it is signed out", |state| state["status"] == "signed-out").await;
     assert!(out["problem"].as_str().unwrap().contains("signed out"));
     assert_eq!(out["server"], format!("{}/", service.url()), "the address stays for the next time");
+}
+
+#[tokio::test]
+async fn a_new_computer_waits_where_the_user_wants_to_approve() {
+    let dir = tempfile::tempdir().unwrap();
+    let service = Service::start(dir.path(), &google("me@example.com").await, 0);
+    let mac = computer(dir.path(), "mac").await;
+    let mut window = connect(&mac, "").await;
+    ok(&mut window, 1, "server.updateSettings", json!({ "patch": { "requireConnectDeviceApproval": true } })).await;
+    let pc = computer(dir.path(), "pc").await;
+    for server in [&mac, &pc] {
+        sign_in(&service, server).await;
+        state(server, "ready", |state| devices(state).iter().any(|one| one["id"] == state["own"] && one["url"].is_string())).await;
+    }
+    let mac_id = mac.account.state()["own"].as_str().unwrap().to_owned();
+    let ask = |approval: bool| {
+        let (pc, mac_id, service) = (&pc, &mac_id, &service);
+        async move {
+            let way = pc.account.connect(mac_id).await.unwrap();
+            assert_eq!(way["approval"], approval);
+            let form = [
+                ("grant_type", "urn:ietf:params:oauth:grant-type:token-exchange"),
+                ("subject_token", way["code"].as_str().unwrap()),
+                ("subject_token_type", "urn:zerux:params:oauth:token-type:environment-bootstrap"),
+                ("requested_token_type", "urn:ietf:params:oauth:token-type:access_token"),
+                ("verification_code", "4821"),
+            ];
+            let call = service.at(way["url"].as_str().unwrap(), "/oauth/token", |url| Client::new().post(url)).header("origin", OTHER).form(&form);
+            tokio::spawn(call.send())
+        }
+    };
+    let cookie = common::sign_in(&mac).await;
+    let post = |path: &str, body: Value| Client::new().post(format!("http://127.0.0.1:{}/api/auth/{path}", mac.port)).header("cookie", &cookie).json(&body).send();
+    let access = || async {
+        let mut ws = connect(&mac, "").await;
+        call(&mut ws, 1, "subscribeAuthAccess", json!({})).await["values"][0]["payload"].clone()
+    };
+    let request = || async {
+        for _ in 0..200 {
+            if let Some(link) = access().await["pairingLinks"].as_array().unwrap().iter().find(|link| !link["connectDeviceRequest"].is_null()) {
+                return link.clone();
+            }
+            tokio::time::sleep(Duration::from_millis(20)).await;
+        }
+        panic!("nobody asks");
+    };
+
+    let refused = ask(true).await;
+    let link = request().await;
+    assert_eq!((link["connectDeviceRequest"]["verificationCode"].as_str(), link["subject"].as_str()), (Some("4821"), Some("cloud-connect")));
+    post("pairing-links/revoke", json!({ "id": link["id"] })).await.unwrap();
+    assert_ne!(refused.await.unwrap().unwrap().status(), 200);
+    assert!(access().await["connectDevices"].as_array().unwrap().is_empty());
+
+    let answer = ask(true).await;
+    post("connect-devices/approve", json!({ "pairingLinkId": request().await["id"] })).await.unwrap();
+    assert_eq!(answer.await.unwrap().unwrap().status(), 200);
+    assert_eq!(ask(false).await.await.unwrap().unwrap().status(), 200, "it is known now");
+
+    // Turning access off and on asks nobody again; taking the trust back does.
+    mac.account.set_reachable(false).unwrap();
+    assert!(access().await["clientSessions"].as_array().unwrap().iter().all(|one| one["subject"] != "cloud-connect"));
+    mac.account.set_reachable(true).unwrap();
+    state(&pc, "on again", |state| devices(state).iter().any(|one| one["id"] == mac_id.as_str() && one["url"].is_string())).await;
+    assert_eq!(ask(false).await.await.unwrap().unwrap().status(), 200);
+    let device = access().await["connectDevices"][0].clone();
+    assert_eq!(device["verificationCode"], "4821");
+    let body = json!({ "proofKeyThumbprint": device["proofKeyThumbprint"] });
+    let stranger = Client::new().post(format!("http://127.0.0.1:{}/api/auth/connect-devices/revoke", mac.port)).json(&body).send().await.unwrap();
+    assert_eq!(stranger.status(), 401);
+    let said: Value = post("connect-devices/revoke", body).await.unwrap().json().await.unwrap();
+    assert_eq!(said["revoked"], true);
+    let after = access().await;
+    assert!(after["connectDevices"].as_array().unwrap().is_empty());
+    assert!(after["clientSessions"].as_array().unwrap().iter().all(|one| one["subject"] != "cloud-connect"));
+    ask(true).await.abort();
 }
 
 #[tokio::test]
@@ -217,13 +294,8 @@ async fn a_phone_signs_in_and_opens_a_computer() {
     let token: Value = fetch(verifier).await.unwrap().json().await.unwrap();
     let token = token["token"].as_str().unwrap();
     let list = || async { Client::new().get(api("computers")).bearer_auth(token).send().await.unwrap() };
-    let waiting: Value = list().await.json().await.unwrap();
-    assert_eq!((devices(&waiting).len(), devices(&waiting)[0]["waiting"].is_string()), (1, true));
-    let phone = waiting["own"].as_str().unwrap();
-    state(&mac, "the computer is asked", |state| devices(state).len() == 2).await;
-    mac.account.approve(phone).await.unwrap();
-
     let listed: Value = list().await.json().await.unwrap();
+    let phone = listed["own"].as_str().unwrap();
     let other = devices(&listed).iter().find(|one| one["id"] != phone).unwrap();
     assert_eq!((other["online"].as_bool(), listed["email"].as_str()), (Some(true), Some("me@example.com")));
     let connect = || async {

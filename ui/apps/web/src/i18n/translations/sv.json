@@ -5726,7 +5726,7 @@
     ". Kontrollera adressen och att Zerux är öppet på den datorn med åtkomst från andra enheter påslagen."
   ],
   "44f4cd9c25d4369a": "Den länken gäller den här datorn. Skapa en på den andra.",
-  "1017c7b83b7cfb44": "Den andra datorn godkände inte den här. Skapa en ny parkopplingskod där.",
+  "2d799e1e045a1fe4": "Den andra datorn godkände inte den här. Försök igen och godkänn den där.",
   "b4720ddc8b679fc1": "Parkopplingskoden är fel eller har redan använts. Skapa en ny där.",
   "d6df9705e777b94f": "Bara en adress som Zerux Connect hittat kan parkopplas direkt.",
   "9e0bfb0117e752dd": "Miljöns URL är ogiltig.",
@@ -13372,6 +13372,17 @@
   ],
   "536d19946cd9f550": "De nuvarande titlarna passar redan trådarna.",
   "086b6cef06dbbd41": "De titlarna passar redan sina trådar.",
+  "0f312d5f1f936a4c": [
+    "Väntar på godkännande. ",
+    [
+      "environment"
+    ],
+    " visar koden ",
+    [
+      "code"
+    ],
+    "."
+  ],
   "5bbacca51fb6de81": [
     "Kunde inte förbereda SSH-miljön: ",
     [
@@ -16453,6 +16464,10 @@
   "0a64b8e3c2f85eed": "Nästa träff",
   "a5c773ea160bd33a": "Stäng sökningen",
   "54aa046892677e0e": "Försök igen",
+  "b807c0ec8ad11835": "Lägg till",
+  "063404cd5a667474": "Profil",
+  "006d348930fdb813": "Zerux Connect",
+  "5f22769ea6e0ca23": "Mobilklienter",
   "560be3ec0622a04c": "körs",
   "f854bef94bef8739": "misslyckad",
   "5eec9a47686ed263": "stoppad",
@@ -17775,43 +17790,35 @@
   "9c6f5ea8d239c0b5": "Forken skapades, men dess tråddata nådde inte den här klienten. Återanslut och försök öppna den från sidofältet.",
   "073385b60f0e5c2c": "Användningsgränser är inte tillgängliga för den här leverantören",
   "2972f2817ea47c52": "Ansluter…",
-  "fba8ee17bacc773e": "Öppna Inställningar > Enheter på en dator som redan är inloggad och godkänn den här. Den visar samma nummer.",
-  "7d8abf76f5a00790": "Låt mina andra datorer använda den här",
-  "28751f67ed97b20b": "De kan göra allt du kan göra här, även i terminaler. Zerux måste vara öppet och datorn vaken.",
-  "afe42db76cb1da4e": "Hämtar en adress till den här datorn…",
-  "557ddbedd27aeac7": [
-    "Det gick inte att ansluta till ",
-    [
-      "computer"
-    ]
-  ],
-  "80097b4e46216233": "Dess version av Zerux passar inte den här",
-  "1e3957ef9a583c90": "Andra datorer",
-  "3e86187c53cdb039": "Arbeta med en annan dators trådar i det här fönstret. Slå på ett av sätten nedan på den datorn och välj sedan Parkoppla en enhet.",
   "b867904ae4391824": [
     "Det gick inte att ändra ",
     [
       "computer"
     ]
   ],
-  "c473f964f3e7b04f": [
-    "Ta bort ",
+  "5e0da5abb10c02b6": "Avstängd",
+  "b0c86b3130480d20": [
+    "Stäng av ",
     [
-      "computer"
-    ],
-    " från den här datorn?\nTrådarna finns kvar där. För att se dem här igen måste du parkoppla på nytt."
-  ],
-  "2b2a670d42a82cb0": "Avstängd",
-  "bc3c6d7e871aec97": [
-    "Använd ",
-    [
-      "computer"
+      "label"
     ]
   ],
-  "4088988687df4553": "Lägg till en dator",
-  "e81cadcb2d949262": "Klistra in länken som Parkoppla en enhet visar på den andra datorn, eller skriv dess adress och kod.",
-  "ea87b8c466ac6fe5": "Länk eller adress",
+  "84cc62623bcaa084": [
+    "Slå på ",
+    [
+      "label"
+    ]
+  ],
+  "9e36adf4dc5897ed": "Stäng av",
+  "257f2edb4e1d924d": "Slå på",
+  "587680cf8c576047": [
+    "Fler åtgärder för ",
+    [
+      "label"
+    ]
+  ],
   "7ebb23e6bf9b19e8": "Parkopplingskod",
+  "5e11277c0af743da": "Klistra in en fullständig parkopplings-URL här för att fylla i båda fälten automatiskt.",
   "616d605d77fb3d84": "Om den andra datorn frågar, godkänn där. Den visar samma nummer:",
   "2b1b1c6741d8fcfd": "Nå Zerux på din egen domän utan att installera något på den andra enheten. Zerux håller en SSH-tunnel till din server öppen. Den som styr servern skulle kunna styra den här datorn genom den, så använd bara en du litar på.",
   "60d8d304f79c4652": "Åtkomst via din egen server",
@@ -17821,6 +17828,15 @@
   "a4adf78b7f1aa5c3": "Installationsguide",
   "fd76caf45ce070d4": "Kör kommandot en gång på servern så att den godtar den här datorn.",
   "fb4516dffeebe159": "Klar",
+  "9e7c48c1dfa53ccf": [
+    "Kontoserver: ",
+    [
+      "server"
+    ]
+  ],
+  "81884894067b575c": "Använd dina datorer från varandra och från telefonen.",
+  "a116a5ae932b3116": "Slutför inloggningen i webbläsaren",
+  "64954452ec7312dc": "Fortsätt med Google",
   "98d972592024c01a": "Kunde inte öppna länken",
   "bfe26ebd9eb97d4f": "Standard",
   "4f612bf1873cfdc6": "Försöker igen…",
@@ -19331,6 +19347,8 @@
   ],
   "18040c4f55f3b533": "Version",
   "fd1d2853467e6195": "Kopiera version",
+  "20c4328b8a2ecc7e": "Ingen miljö vald",
+  "732f68fd72e6c3ad": "Anslut en miljö för att visa dess inställningar och åtkomst.",
   "9b43664a04147b5d": "ACP:n kunde inte förberedas.",
   "c1700d02d01e7577": "Sök i ACP Registry",
   "63d9d513f86087ec": "Sök agenter…",
@@ -19389,6 +19407,9 @@
     ]
   ],
   "5ada4dd68270c9ff": "Tillagd",
+  "d4ae9caca464f4da": "Inte tillagd · Online",
+  "11f45a14c3dece7f": "Inte tillagd · Offline",
+  "26f1c8878ff5e122": "Lägger till…",
   "74c9bbb10516e2f7": "Lägg till",
   "25a62c0f3cb82bf9": "Välj en agent",
   "38c1697744ef934b": "Ange manuellt",
@@ -19487,6 +19508,13 @@
   "47ccc853f0820a36": "t.ex. Personligt eller Jobb",
   "512373bedfc9726f": "Lägger till konto…",
   "dcd0fc3afe1b15d5": "Slutför senare",
+  "3012aa4f77a3c1cb": "Miljön lades till",
+  "7a8dae29148e27a5": "Miljön är sparad och återansluter när appen startar.",
+  "51b74d20061e5f02": "PARKOPPLINGSKOD",
+  "151bdbc3fd1566aa": "Lägg till miljö",
+  "c062521c475d6cf9": "Lägg till miljö",
+  "cf89b9b669420393": "Lägg till miljö",
+  "8b6cb291e1c97c2a": "Parkoppla en annan miljö med den här klienten. Öppna Inställningar → Delning och åtkomst på den datorn och välj Skapa länk.",
   "e147ee6a5a38e6cd": "Värd",
   "1b623443ebf74d30": "Leverantör",
   "f52bb55b43d2db0c": "Identitet",
@@ -19700,6 +19728,97 @@
       "v": "v"
     }
   ],
+  "760cd2da38226a41": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " klient"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " klienter"
+        ]
+      }
+    ]
+  ],
+  "a90dd420b1880cc9": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " parkopplingslänk"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " parkopplingslänkar"
+        ]
+      }
+    ]
+  ],
+  "316902c450bb7c62": "Kunde inte återkalla andra klienter",
+  "a353886ba6693ab7": "Auktoriserade klienter",
+  "9601411b66e0e2a4": "Återkalla alla andra klienter?",
+  "0f789aa53e979191": "Återkallar…",
+  "dd875ef79956ae6a": "Återkalla andra",
+  "167c851c385abf32": "Parkopplingslänk skapad",
+  "fd1372cbe698b355": "Öppna den på den andra enheten inom 10 minuter. Den fungerar en gång.",
+  "78664316c3e044ca": "Kunde inte skapa parkopplings-URL",
+  "1eb031637fa6ddb4": "Andra enheter når inte den här datorn än. Slå först på något av sätten ovan.",
+  "7a561a33e7334fdb": "t.ex. iPad i vardagsrummet",
+  "83415d81aad5dbb9": "Skapar…",
+  "ec5e89ce54bc1048": "Skapa länk",
+  "3b920b9d4a91546f": "Har gått ut",
+  "6d29eb163aa86dc7": [
+    "Går ut om ",
+    [
+      "duration"
+    ]
+  ],
+  "dff23614ef9faa84": "Kunde inte återkalla parkopplingslänken",
+  "21a479a4e2ae9e93": [
+    "Länken skapades ",
+    [
+      "time"
+    ]
+  ],
+  "327d060c2cf9c51c": "Parkopplingslänk",
+  "c3634a39f8c033a6": "Återkalla",
+  "a04b8b310b86dada": "Kopiera bara koden",
+  "e3b779ad4005fa71": "Parkopplingslänk. Skanna för att öppna på en annan enhet",
+  "4c036a30f07c7caf": [
+    "Senast ansluten ",
+    [
+      "time"
+    ]
+  ],
+  "3590f38baae16865": "Inte ansluten än.",
+  "b7015c38581f686e": "Kunde inte återkalla klientåtkomsten",
+  "9cadf972da80c2d7": [
+    "Återkalla ",
+    [
+      "name"
+    ],
+    "?"
+  ],
+  "fd10d26cf062a1f3": "Skapa länk",
+  "1565dfce5dec4b82": "Skapa parkopplingslänk",
+  "0407cfcd2a75f85a": "Skapa en engångslänk som en annan enhet kan använda för att parkopplas med den här datorn som auktoriserad klient. Den kan göra allt du kan göra här, även i terminaler.",
+  "f9688fef8cc2ff10": "Klientetikett (valfritt)",
+  "95e792b0c8b0121a": "Skapa en ny länk att dela från den här klienten.",
+  "13488d9b83ff07dc": "Andel",
   "1c5879d287821457": "Ange som standard",
   "61918b75e76d6335": "Balanserad",
   "60be730d7d5032dc": "Prestanda",
@@ -20111,7 +20230,6 @@
   "a6e25aea263fd7b0": "Zerux laddar ned och hanterar Codex åt dig.",
   "66f98835467ce801": "Slutför inloggningen...",
   "ba40572040ee5f0f": "Slutför inloggningen i webbläsaren.",
-  "4bc7eab0ea452833": "Logga ut på den här datorn?\nDina andra datorer kan inte längre använda den här via kontot.",
   "ed66a38561f3551f": "Växla synlighet för kontots e-postadress",
   "b7dfcbdfda54b4e4": "Klicka för att visa e-postadressen",
   "7d0ec1fcdf687fe3": "Klicka för att dölja e-postadressen",
@@ -20159,6 +20277,79 @@
   "c4e68ca143d1cb28": "Byt konto",
   "d356add77d113720": "Koppla från",
   "ad6392ce4488c5dc": "Använd befintligt CLI",
+  "495adccdce09ec07": "Kunde inte återkalla enheten",
+  "68d9c60527d49191": "Zerux Connect-enheter",
+  "485d8d60c22f0aaa": [
+    "Väntar på godkännande ·",
+    " ",
+    {
+      "t": "span",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    }
+  ],
+  "03bb02ededb84783": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ". Godkänn bara om enheten framför dig visar den här koden."
+  ],
+  "7c5eb60743d53f71": "Neka",
+  "c6f25c64112cc716": [
+    "Betrodd sedan ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "4de11659532e840c": "Misslyckades",
+  "1bd6cbce8aeaade3": "Inte kontrollerad",
+  "7c40c7c6662797ee": "Urklipps-API:t är inte tillgängligt vid kopiering av anslutningsdiagnostiken.",
+  "933e1fd1e99baa07": "Kunde inte kopiera anslutningsdiagnostiken till urklipp.",
+  "60c0e3f0470094ed": "försöker igen",
+  "74b46fd56ceaa769": [
+    "försöker igen om ",
+    [
+      "seconds"
+    ],
+    " s"
+  ],
+  "4187799b9263e070": "Kunde inte kopiera diagnostiken",
+  "9c298fe9d4700ca6": [
+    "försök ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "30da3cd3e5597bc9": "Vad du kan prova",
+  "988aa861f1b7241d": "Mer information",
+  "23f769dd2971059d": "Försök igen nu",
+  "0d67a123a8dd869d": "Kopiera diagnostik",
+  "6d8afa770f773281": "Lägg till direkt rutt",
+  "61f6d6b3d5470ca7": "Av",
+  "7df42b68a7c35187": [
+    "Återansluter: ",
+    [
+      "error"
+    ]
+  ],
+  "03c0131f9b8891fe": [
+    "Anslutningen misslyckades: ",
+    [
+      "error"
+    ]
+  ],
+  "c9fb0f938044ac99": [
+    "Kunde inte ta bort ",
+    [
+      "label"
+    ]
+  ],
   "44493efcb69fb407": [
     "Uppdateringen ",
     [
@@ -20168,6 +20359,13 @@
   ],
   "bc180ba81f137d59": "Uppdatering tillgänglig",
   "32f50e2de26da758": "Version",
+  "b39664f00a36afd0": "Kräv godkännande för nya Zerux Connect-enheter",
+  "55638c30ec246e3e": "Använd Tailscale för att nå den här datorn från dina andra enheter via ditt privata nätverk. Båda enheterna behöver Tailscale, inloggade på samma konto.",
+  "98d6a6eacdf5ff2b": "Aktivera Tailscale HTTPS",
+  "0d9dff4351bab226": "Logga in för att göra miljön tillgänglig för dina andra enheter via Zerux Connect.",
+  "32fcb0bff95857a2": "Zerux Connect är på, men andra enheter kan inte nå den här miljön.",
+  "98c390f5dff9de36": "Aktivera Zerux Connect",
+  "493685e264877b13": "Visar åtkomst för",
   "e07af20313f28479": "Den här appen",
   "5b2287f7b10cfa2f": "Offline",
   "7925ae502ce5cf55": "värde",
@@ -20280,83 +20478,148 @@
     " min. Agenter som körs stoppas vid omstarten."
   ],
   "c56b618d212bf018": "Starta om och återta",
-  "41833b0e77b1f5a1": "Den här telefonen",
   "98075ec3a7057b49": "Öppna Zerux på en annan av dina datorer eller logga ut från ditt konto.",
-  "bb82ce2668333249": "Åtkomst från andra enheter",
-  "47b631704243b2b0": "Använd Zerux på den här datorn från din telefon eller en annan dator, via ditt privata Tailscale-nätverk. Båda enheterna behöver Tailscale, inloggat på samma konto. Zerux måste vara öppet och datorn vaken.",
-  "ed458542a4e951bb": "Åtkomst via Tailscale",
-  "1bacb202d38b0b04": "Slå först på ett av sätten ovan i Zerux-appen på den här datorn.",
-  "c3659d07e98a81eb": "Visar en kod att skanna. En parkopplad enhet kan göra allt du kan göra här, även använda terminaler.",
-  "970430941d52d1ea": "Det gick inte att svara enheten",
-  "163ef6bd33975ed2": [
+  "3285a72e3c54dfb1": "Okänd enhet",
+  "4e8cd5d0917d4178": "den här enheten",
+  "923433741e1c10a2": "Ansluten",
+  "b24d1c564aecea08": "Välj",
+  "903d91cbbe864b52": "Inga sparade fjärrmiljöer",
+  "816de71d10f986de": "Klicka på ”Lägg till miljö” för att parkoppla en annan miljö, eller anslut en från Zerux Connect.",
+  "230e1850b16b1f7e": "Ta bort från den här enheten…",
+  "897f65ef27f0411c": "Zerux Connect-inställningar",
+  "9bcc27e193d36027": [
     "Ta bort ",
-    [
-      "computer"
-    ],
-    " från ditt konto?\nDen loggas ut och kan inte längre använda dina andra datorer via kontot."
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " från den här enheten?"
   ],
-  "ff46e58f3a78f21e": "Kunde inte skapa en parkopplingskod",
-  "e904402d645fb1c7": "Enheten är parkopplad",
-  "ba030a9dc9c91072": [
-    "Godkänna ",
+  "e4881cc289fa945c": "Det här glömmer dess parkoppling, autentiseringsuppgifter och cachade trådar här.",
+  "b478c64c3a0233d3": [
+    "Den finns kvar i ditt Zerux Connect-konto. Avregistrera den där via ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "."
+  ],
+  "3bd17825c03a079e": "Ta bort från den här enheten",
+  "ffc018889feb793d": "Kontoserver",
+  "d113e8b3d5a40aa0": "Så konfigurerar du en kontoserver",
+  "8536c096408c9e01": "Ändra",
+  "415be9664d98e332": "Den här enheten",
+  "1ff145de35f3d3d2": "Avregistrera",
+  "af87ab9db79b6f30": "Avregistrera enhet",
+  "acc73210fba62893": [
+    "”",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "” tas bort från kontot och loggas ut."
+  ],
+  "0eeaae2d7d19442e": "Åtkomsten via Zerux Connect återkallas i båda riktningarna. Anslutningar via en parkopplingslänk ändras inte.",
+  "fe4e834cd36123fe": "Inga mobilklienter",
+  "4aeebc312d4e454f": "Installera Zerux på telefonen och logga in på Zerux Connect.",
+  "315b0f6f28236a83": "Logga in på Zerux Connect",
+  "4e1e3ca19a39d805": [
+    "Ny enhet inloggad på ",
+    [
+      "environmentLabel"
+    ]
+  ],
+  "eafabd7f251f7a5b": [
+    "Ny enhet inloggad på ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " miljö"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " miljöer"
+        ]
+      }
+    ]
+  ],
+  "2e884d1919abbaa9": [
     [
       "device"
     ],
-    "?"
+    " anslöt via ",
+    [
+      "product"
+    ],
+    ". Inte du? Granska den."
   ],
-  "25b93acb997e0268": "Parkoppla en enhet",
-  "95762b161070e4c9": [
+  "90cc5d5cf1ea1132": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " enhet"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " enheter"
+        ]
+      }
+    ],
+    " anslöt via ",
+    [
+      "product"
+    ],
+    ". Inte du? Granska dem."
+  ],
+  "941b1f45b9de79b4": "Granska",
+  "c9ae01efe6a2940b": [
+    "En enhet vill ansluta till ",
+    [
+      "environmentLabel"
+    ]
+  ],
+  "ea9f59d3a7aa3392": [
     [
       "device"
     ],
-    " kan nu använda Zerux på den här datorn."
-  ],
-  "d0e693c7212a19b7": "Enheten",
-  "bdb452d04ab86084": "Godkänn bara om din enhet visar det här numret. En godkänd enhet kan göra allt du kan göra här, även använda terminaler.",
-  "9eba9f4ca668fb91": "Skanna med Zerux-appen eller telefonens kamera. Koden fungerar en gång, i 10 minuter.",
-  "1beaf4a85c14844b": "Parkopplingskod",
-  "b31eb702de819923": "Kunde inte ta bort enheterna",
-  "30bbb898c5cfde05": "Parkopplade enheter",
-  "0610d047f5e2f7c6": [
-    "Väntar på ditt godkännande. Godkänn bara om den visar numret ",
+    ". Godkänn bara om den visar koden ",
     [
       "code"
     ],
     "."
   ],
-  "3a6c5be23886a124": "I det här fönstret",
-  "b700919b0b439148": "Online",
-  "d4e6de01ff055362": "Online, men låter inte andra datorer använda den",
-  "f6f2558f458a9e1f": "Inga enheter än",
-  "3d0b25ad0eae4c5e": "Enheter du parkopplar visas här. En som inte används på 30 dagar måste parkopplas igen.",
-  "3285a72e3c54dfb1": "Okänd enhet",
-  "61927273023661df": [
-    "Kunde inte ta bort ",
-    [
-      "device"
-    ]
-  ],
-  "923433741e1c10a2": "Ansluten",
-  "1f5ff7344c9aa43e": [
-    "Användes senast: ",
-    [
-      "time"
-    ]
-  ],
-  "b24d1c564aecea08": "Välj",
-  "6986604c28d5e38a": [
-    "Ta bort ",
-    [
-      "device"
-    ]
-  ],
-  "5beeeeaf6cb27bb8": "Logga in med Google",
-  "ffc018889feb793d": "Kontoserver",
-  "34a4d531a6169028": "Neka",
-  "772fd689e339f971": "Parkoppla en enhet",
-  "be8c3a940b3fee13": "På en annan dator: använd länken, eller skriv den här adressen och koden:",
-  "faea8cca4b85355b": "Ta bort alla andra",
-  "415be9664d98e332": "Den här enheten",
+  "24cb27df6ff1c9fc": "Godkänn",
+  "72291148e8383f9f": "Kunde inte godkänna enheten",
+  "1b724aa461039271": "Neka",
+  "2d761e289538592f": "Kunde inte neka enheten",
+  "b3a5fbbe45a4bf16": "Publicera",
+  "08f25beb431e8577": "Anslut enheter",
+  "5b1ef9d08ca2a7e9": "Zerux Connect är aktiverat",
+  "e7d5f7a59d13a687": "Den här miljön är tillgänglig för dina andra enheter via Zerux Connect.",
+  "ba7b9205c96424e6": "Konfigurera Zerux Connect",
+  "f60a8d6d329437a6": "Publicera den här miljön",
+  "f9399e2e485e3dc3": "Gör den här miljön tillgänglig för dina andra enheter via Zerux Connect.",
+  "597e777d938cc3f1": "Kräv godkännande för nya enheter",
+  "bf3708331e662634": "Enheter som loggar in på ditt Zerux Connect-konto väntar tills någon som redan är ansluten här godkänner dem.",
+  "087be4f220cd9c0d": "Aktiverar…",
+  "830c0d59f168e295": "Knyt ihop dina enheter. Publicera den här miljön och anslut resten, allt på ett ställe.",
+  "a4461ecfdea68985": "Inga andra miljöer är publicerade på ditt konto än. Publicera en från en annan enhet så visas den här.",
+  "caaf2ca5395728f5": "Visa inte det här igen",
+  "21d0ab2cb7685f9c": "Inte nu",
   "2f712bd044f73b7d": "Kontrollerar miljöer…",
   "cbc8c349c33c0b8b": "Mer",
   "f5b66c481aa3e4df": "Redigera",
@@ -21365,7 +21628,28 @@
   "2ff57f87e8109ebd": "Inloggningen hos leverantören misslyckades. Försök igen.",
   "445d87468187ff0e": "Inloggningslänken är inte en webbadress, så den öppnades inte.",
   "fc4d22d805be5987": "Konto",
-  "9317bbb1787044ab": "Logga in med samma Google-konto på var och en av dina datorer och i iPhone-appen så hittar de varandra. En ny enhet släpps in först när du har godkänt den på en dator som redan är med.",
+  "e8bb076b8eb6e433": "Enheten avregistrerades",
+  "9047fd6d9181f8cf": "Åtkomsten via Zerux Connect återkallades.",
+  "531460c9fe760c2d": "Kunde inte avregistrera enheten",
+  "94faa9bf76c95da8": [
+    "Länkad ",
+    [
+      "date"
+    ]
+  ],
+  "0f5ad7a7eada5770": [
+    "Bekräfta avregistrering av ",
+    [
+      "environment"
+    ]
+  ],
+  "531e92cd18322177": "Avregistrerar…",
+  "69ab232e17f6e4b2": "Avregistrera",
+  "e8205a3b0f0edb04": "Miljöer som är registrerade på ditt konto. Anslutningar på den här enheten hanteras i Inställningar.",
+  "d72c13c30407b66f": "Hanterad tunnel",
+  "cbb8c701aa547bcb": "Inte publicerad",
+  "d39e030af0146164": "Mobila enheter som är inloggade på ditt konto.",
+  "b40217dc5989ea0e": "Hantera konto",
   "50528e41401a698f": "Inloggningsmetod",
   "1327f20ad8a52cb1": "Leverantörens standard",
   "21ed11c81a6d836a": "Kopiera inloggningslänk",
@@ -21940,6 +22224,9 @@
   "5970e844f127f37f": "Ta bort nedladdad körmiljö",
   "b539d9ac22f1d10e": "Försök hämta konfigurationsstatus igen",
   "47707c446d5d4f6b": "Hoppa över nu",
+  "7f10ee15336ca09e": "Godkännande för nya enheter är avstängt, så en återkallad enhet som är inloggad på ditt Zerux Connect-konto kan ansluta igen på egen hand.",
+  "080160002915c666": "Kräv godkännande för nya enheter",
+  "73dd0f86f5363431": "Enheten måste godkännas här innan den kan ansluta igen.",
   "5316e9d9a5da0eb9": [
     [
       "value"
@@ -24982,6 +25269,7 @@
   "6d094f19f872ffda": "Verktyg",
   "d539069ef50b4453": "Versionshantering och ärenden",
   "cb42df13dee0dc91": "Hemligheter",
+  "e3c934558953f8ae": "Delning och åtkomst",
   "bc8eac5a8919c85d": "Underhåll",
   "65be55ab7a5695a0": "Labs",
   "b9048fe222bb7936": "Om",
@@ -25125,15 +25413,17 @@
   "415cc4ee0699084f": "åsidosätt genererade commit ändringsbegäran pr titlar beskrivningar gren bokmärke",
   "7d9e001cc8f3d404": "kommandon skript konfiguration kör dev-server utcheckning worktree zerux.json importera",
   "fa837fdbe5649031": "spårade mappar multi repo arbetsyta code-workspace skanna om lägg till mapp",
-  "1f398fa1e728a9eb": "Ditt konto",
-  "86b51bd713d523ff": "google logga in inloggning logga ut datorer länka synka konto server",
   "6d67f965a43149e6": "Välj en dator",
   "0bfa128b53fb896c": "byt annan dator konto logga ut",
-  "7c68389f24f9cb06": "Datorer i det här fönstret",
-  "89b73ef43429f139": "lägg till annan dator mac windows linux fjärr maskin trådar parkoppla länk",
-  "15ea68cbc4274a38": "telefon mobil iphone android fjärråtkomst nätverk https annan dator",
+  "48798169501d3ae3": "Fjärrmiljöer",
+  "a142b6f4f603107d": "lägg till en annan dator mac windows linux maskin trådar parkoppla länk enheter",
+  "dce7a950165eb7a5": "version adress server enheter",
+  "0edd262367142100": "telefon mobil iphone android fjärråtkomst nätverk annan dator",
+  "6258298de3d74c05": "Din egen server",
   "3e52ebcbf0ef9511": "telefon mobil fjärråtkomst ssh tunnel vps domän nginx omvänd proxy egen server",
-  "a94d740d36b9d718": "telefon mobil qr-kod länk anslut ta bort återkalla logga ut sessioner",
+  "8c9cb89ca6c8d7ad": "google logga in inloggning konto datorer telefon moln tunnel publicera",
+  "fd0c5bc490e8eb0f": "förtroende konto logga in säkerhet bekräfta",
+  "e45c8dd984de8ba4": "parkoppla en enhet telefon mobil qr kod länk anslut ta bort återkalla sessioner",
   "f820aa6f07a35735": "Hemlighetsleverantörer",
   "59dec694d3e79544": "1password valv autentiseringsuppgifter api-nyckel",
   "1530004d22f67c92": "Lägg till hemlighetsleverantör",

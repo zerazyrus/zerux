@@ -256,7 +256,7 @@ const preparePairingRegistration = Effect.fn(
       const refusal =
         error._tag === "EnvironmentInternalError" &&
         error.reason === "connect_device_approve_failed"
-          ? msg("The other computer did not approve this one. Make a new pairing code there.")
+          ? msg("The other computer did not approve this one. Try again and approve it there.")
           : error._tag === "EnvironmentAuthInvalidError" && error.reason === "invalid_credential"
             ? msg("This pairing code is wrong or was used already. Make a new one there.")
             : null;

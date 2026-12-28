@@ -24,10 +24,12 @@
 - App iPhone đăng nhập bằng `ASWebAuthenticationSession`, dịch vụ trả về `zerux://account` khi `/signin` không có `port`; app không giữ đường hầm mà hỏi `GET /api/computers`. Mỗi lần thiết bị của tài khoản kết nối lại thì phiên cũ của nó bị bỏ (`Auth::admit`).
 - App iPhone đặt trang bắt đầu dưới thanh trạng thái (không tràn lên tai thỏ): nút `fixed` của giao diện sẽ nằm dưới đồng hồ. Server trả `index.html` kèm `no-cache`, nếu không WebKit mở trang từ bộ nhớ khi máy tính đã tắt.
 - Thử app iPhone: `xcodebuild -downloadPlatform iOS -architectureVariant arm64` rồi XCUITest trên bản sao của `ios/` có mở HTTP cho `localhost`; Simulator chạy được cả khi Mac khoá màn hình.
-- Connect dùng lại đường ghép máy: dịch vụ xin máy kia một mã sống một phút, gắn với thiết bị của tài khoản (`account_device`) nên khỏi duyệt lần nữa. Gỡ máy khỏi tài khoản thì phiên gắn với nó mất ngay.
+- Nối máy cùng tài khoản dùng lại đường ghép máy: dịch vụ xin máy kia một mã sống một phút, gắn với thiết bị của tài khoản (`account_device`). Máy kia có duyệt hay không là do `requireConnectDeviceApproval` của nó (mặc định tắt); thiết bị đã được tin (`trusted`) không hỏi lại. Gỡ khỏi tài khoản hoặc thu hồi thì phiên mất ngay.
+- Giao diện tài khoản ở `ui/apps/web/src/connect/`: `ConnectComputersCoordinator` tự thêm máy và gỡ hết khi đăng xuất; máy người dùng đã gỡ nhớ ở `localStorage` (`zerux:connect-computers:v1`) để không tự thêm lại. Đăng nhập xong máy chưa công bố (`reachable: false`) cho tới khi người dùng bấm.
+- Thử nhiều thiết bị phải cho mỗi thiết bị một lần đăng nhập riêng: hai trang dùng chung một thiết bị sẽ đá phiên của nhau (triệu chứng: "Still connecting", `/ws` trả 401).
 - Chứng chỉ từng tên máy lấy bằng HTTP-01, không dùng wildcard, vì wildcard cần API của nhà cung cấp DNS.
 - Hàng đợi sự kiện của đường hầm không giới hạn: có giới hạn thì khi 20 yêu cầu cùng lúc nó giữ lại câu trả lời bên kia đang chờ, và đường nối rớt.
-- Thử giao diện desktop bằng trình duyệt: có `desktopBridge` thì địa chỉ là dạng hash (`/#/settings/devices`), và dữ liệu trống phải đặt `onboardingCompletedAt` trong `localStorage` trước.
+- Thử giao diện desktop bằng trình duyệt: có `desktopBridge` thì địa chỉ là dạng hash (`/#/settings/access`), và dữ liệu trống phải đặt `onboardingCompletedAt` trong `localStorage` trước.
 - Tải thiếu một tệp giao diện thì trang tải lại; `chunkReloadGuard.ts` đợi server trả lời đã, nếu không điện thoại kẹt ở trang lỗi của nginx.
 - `guard` chặn Host lạ và Origin khác Host. Ngoại lệ `/api/hooks/`, `/api/assets/` có mã bí mật trong đường dẫn; `/mcp` chỉ cho loopback.
 - App iPhone (`ios/`) là `WKWebView` quanh giao diện web, ký bằng Apple ID miễn phí nên 7 ngày phải chạy lại `scripts/iphone.sh`, và không nhận được thông báo đẩy.

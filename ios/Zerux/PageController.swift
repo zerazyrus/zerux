@@ -28,7 +28,7 @@ final class PageController: UIViewController, WKNavigationDelegate, WKUIDelegate
         let options = WKWebViewConfiguration()
         options.applicationNameForUserAgent = "Mobile/15E148 ZeruxMobile"
         options.allowsInlineMediaPlayback = true
-        // Settings > Devices of the page has a button for it.
+        // Settings > Environments of the page has a button for it.
         options.userContentController.add(Listener { [weak self] in self?.leave() }, name: "zerux")
         page = WKWebView(frame: view.bounds, configuration: options)
         page.translatesAutoresizingMaskIntoConstraints = false

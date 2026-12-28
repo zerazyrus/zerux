@@ -14,7 +14,7 @@ struct ComputersView: View {
             Group {
                 if account.isSignedIn { computers } else { signIn }
             }
-            .navigationTitle(account.isSignedIn ? "Computers" : "Zerux")
+            .navigationTitle(account.isSignedIn ? "Environments" : "")
         }
         .alert("That did not work", isPresented: Binding(get: { failure != nil }, set: { if !$0 { failure = nil } })) {} message: { Text(failure ?? "") }
     }
@@ -31,36 +31,41 @@ struct ComputersView: View {
 
     private var signIn: some View {
         @Bindable var account = account
-        return Form {
-            Section {
-                TextField("connect.example.com", text: $account.server)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    .keyboardType(.URL)
-                    .submitLabel(.go)
-                    .onSubmit(startSignIn)
-                    .accessibilityLabel("Account server")
+        return ScrollView {
+            VStack(spacing: 16) {
+                Text("Welcome to Zerux").font(.largeTitle.bold())
+                Text("Sign in once to connect to all your computers.").foregroundStyle(.secondary)
+                if account.asksServer {
+                    TextField("connect.example.com", text: $account.server)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .keyboardType(.URL)
+                        .submitLabel(.go)
+                        .onSubmit(startSignIn)
+                        .accessibilityLabel("Account server")
+                        .padding(14)
+                        .background(.quaternary.opacity(0.5), in: .rect(cornerRadius: 14))
+                        .padding(.top, 16)
+                }
+                if let problem = account.problem { Text(problem).font(.footnote).foregroundStyle(.red) }
                 Button(action: startSignIn) {
-                    HStack {
-                        Text("Sign in with Google")
-                        Spacer()
+                    ZStack {
+                        Text("Sign in").opacity(busy ? 0 : 1)
                         if busy { ProgressView() }
                     }
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
                 }
+                .buttonStyle(.borderedProminent)
+                .buttonBorderShape(.capsule)
+                .controlSize(.large)
                 .disabled(busy || account.server.trimmingCharacters(in: .whitespaces).isEmpty)
-            } header: {
-                Text("Account server")
-            } footer: {
-                VStack(alignment: .leading, spacing: 8) {
-                    if let problem = account.problem { Text(problem).foregroundStyle(.red) }
-                    Text("The same address and Google account as in Zerux on your computer, under Settings > Devices.")
-                }
+                .padding(.top, 16)
+                Button(action: pair) { Text("Pair with a code").underline() }.foregroundStyle(.secondary)
             }
-            Section {
-                Button("Pair with a code", systemImage: "qrcode.viewfinder", action: pair)
-            } footer: {
-                Text("For a computer you reach through Tailscale or your own server, without an account.")
-            }
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, 28)
+            .containerRelativeFrame(.vertical)
         }
     }
 
@@ -77,17 +82,11 @@ struct ComputersView: View {
                 Section { Label(problem, systemImage: "wifi.exclamationmark").foregroundStyle(.secondary) }
             }
             if let listing = account.listing {
-                if let number = listing.devices.first(where: { $0.id == listing.own })?.waiting {
-                    waiting(number)
-                } else {
-                    let others = listing.devices.filter { $0.id != listing.own }
-                    ForEach(others.filter { $0.waiting != nil }) { asks($0) }
-                    let usable = others.filter { $0.waiting == nil && !$0.isPhone }
-                    Section {
-                        ForEach(usable) { row($0) }
-                    } footer: {
-                        if usable.isEmpty { Text("No computer is signed in yet. In Zerux on your computer, open Settings > Devices and sign in with the same Google account.") }
-                    }
+                let computers = listing.devices.filter { $0.id != listing.own && !$0.isPhone }
+                Section {
+                    ForEach(computers) { row($0) }
+                } footer: {
+                    if computers.isEmpty { Text("No environments yet. In Zerux on your computer, open Settings and sign in to Zerux Connect with the same Google account.") }
                 }
             } else if account.problem == nil {
                 ProgressView().frame(maxWidth: .infinity).listRowBackground(Color.clear)
@@ -107,38 +106,6 @@ struct ComputersView: View {
                 await account.refresh()
                 try? await Task.sleep(for: .seconds(3))
             }
-        }
-    }
-
-    private func waiting(_ number: String) -> some View {
-        Section {
-            VStack(spacing: 12) {
-                Text(number)
-                    .font(.system(size: 48, weight: .semibold, design: .monospaced))
-                    .accessibilityLabel(number.map(String.init).joined(separator: " "))
-                Text("Waiting for approval").font(.headline)
-                Text("On a computer that is signed in already, open Settings > Devices and approve this iPhone. It shows the same number.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
-            }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 16)
-        }
-    }
-
-    private func asks(_ device: Account.Device) -> some View {
-        Section {
-            VStack(alignment: .leading, spacing: 12) {
-                Text("\(device.name) wants to join").font(.headline)
-                Text("Approve only if it shows the number \(device.waiting ?? "").").font(.subheadline).foregroundStyle(.secondary)
-                HStack {
-                    Button("Refuse") { run { try await account.remove(device) } }.buttonStyle(.bordered)
-                    Button("Approve") { run { try await account.approve(device) } }.buttonStyle(.borderedProminent)
-                }
-                .disabled(busy)
-            }
-            .padding(.vertical, 4)
         }
     }
 
@@ -168,6 +135,6 @@ struct ComputersView: View {
 
     private func status(of device: Account.Device) -> String {
         if !device.online { return "\(device.os), offline" }
-        return device.url == nil ? "\(device.os), does not let other devices use it" : "\(device.os), online"
+        return device.url == nil ? "\(device.os), not published" : "\(device.os), online"
     }
 }

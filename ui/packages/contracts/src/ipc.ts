@@ -410,8 +410,8 @@ export interface DesktopAccountDevice {
   name: string;
   os: string;
   online: boolean;
-  /** The number both screens show, while an approved computer has still to let this one in. */
-  waiting: string | null;
+  /** When it signed in, in milliseconds since 1970. */
+  linkedAt: number;
   /** Where the others open it; null while it does not let them. */
   url: string | null;
 }
@@ -1080,15 +1080,17 @@ export interface DesktopBridge {
   };
   account?: {
     getState: () => Promise<DesktopAccountState>;
+    onState: (listener: (state: DesktopAccountState) => void) => () => void;
     /** Opens the browser; the state tells when the user is back. */
     signIn: (server: string) => Promise<DesktopAccountState>;
     cancelSignIn: () => Promise<DesktopAccountState>;
     signOut: () => Promise<DesktopAccountState>;
     setReachable: (reachable: boolean) => Promise<DesktopAccountState>;
-    /** The address of another computer, and a pairing code that lets this one in. */
-    connect: (id: string) => Promise<{ readonly url: string; readonly code: string }>;
-    approve: (id: string) => Promise<void>;
-    /** Takes a computer out of the account, or turns a waiting one away. */
+    /** The address of another computer, a pairing code for it, and whether its user has to approve. */
+    connect: (
+      id: string,
+    ) => Promise<{ readonly url: string; readonly code: string; readonly approval: boolean }>;
+    /** Takes a computer out of the account. */
     remove: (id: string) => Promise<void>;
   };
   getAdvertisedEndpoints: () => Promise<readonly AdvertisedEndpoint[]>;

@@ -98,7 +98,7 @@ struct Pairing {
     expires_at: Option<DateTime<Utc>>,
     created_at: DateTime<Utc>,
     label: Option<String>,
-    /// The computer of the user's account it was made for, which was let in there already.
+    /// The computer of the user's account it was made for.
     account_device: Option<String>,
 }
 
@@ -110,8 +110,18 @@ pub enum Route {
     Account,
 }
 
+/// A computer of the user's account that has been let in here.
+struct Trusted {
+    /// The number it showed then.
+    check: String,
+    client: Value,
+    since: DateTime<Utc>,
+}
+
 /// A device with a right code that the user has still to let in.
 struct Waiting {
+    /// A computer of the user's account, not one with a code from Settings.
+    of_account: bool,
     /// Made up by the device and shown there too: whoever used the code first shows another.
     check: String,
     client: Value,
@@ -130,6 +140,8 @@ pub struct Auth {
     tickets: Mutex<HashMap<String, (String, DateTime<Utc>)>>,
     /// By the id of the pairing.
     waiting: Mutex<HashMap<String, Waiting>>,
+    /// By the id the account server knows the computer by.
+    trusted: Mutex<HashMap<String, Trusted>>,
     /// The names other devices reach this server by, while those ways are on.
     remote_hosts: Mutex<HashMap<Route, String>>,
     changes: watch::Sender<u64>,
@@ -236,6 +248,14 @@ impl Auth {
             })?;
             rows.collect()
         })?;
+        let trusted = store.with(|conn| {
+            let mut statement = conn.prepare("SELECT device, verification_code, client_json, approved_at FROM account_devices")?;
+            let rows = statement.query_map([], |row| {
+                let client = serde_json::from_str(&row.get::<_, String>(2)?).unwrap_or_else(|_| json!({ "deviceType": "unknown" }));
+                Ok((row.get(0)?, Trusted { check: row.get(1)?, client, since: time(&row.get::<_, String>(3)?).unwrap_or(now) }))
+            })?;
+            rows.collect()
+        })?;
         Ok(Auth {
             port,
             cookie_name: format!("zerux_session_{port}"),
@@ -244,6 +264,7 @@ impl Auth {
             wrong_codes: Mutex::default(),
             tickets: Mutex::default(),
             waiting: Mutex::default(),
+            trusted: Mutex::new(trusted),
             remote_hosts: Mutex::default(),
             changes: watch::Sender::new(1),
         })
@@ -315,14 +336,51 @@ impl Auth {
         self.pair(Some(name), Some(Duration::minutes(1)), Some(device)).0
     }
 
-    /// Ends the sessions of computers that are no longer in the account.
+    pub(crate) fn trusts(&self, device: &str) -> bool {
+        lock(&self.trusted).contains_key(device)
+    }
+
+    fn trust(&self, store: &Store, device: &str, check: &str, client: &Value) -> Result<(), Refusal> {
+        let now = Utc::now();
+        store
+            .with(|conn| {
+                conn.execute(
+                    "INSERT INTO account_devices (device, verification_code, client_json, approved_at) VALUES (?1, ?2, ?3, ?4) ON CONFLICT (device) DO UPDATE SET client_json = excluded.client_json",
+                    params![device, check, client.to_string(), iso(now)],
+                )
+            })
+            .map_err(|_| Refusal::Store)?;
+        let mut trusted = lock(&self.trusted);
+        let known = trusted.entry(device.to_owned()).or_insert_with(|| Trusted { check: check.to_owned(), client: Value::Null, since: now });
+        known.client = client.clone();
+        Ok(())
+    }
+
+    /// Forgets computers of the account, and ends their sessions.
+    fn distrust(&self, store: &Store, which: impl Fn(&str) -> bool) -> rusqlite::Result<bool> {
+        let gone: Vec<String> = lock(&self.trusted).keys().filter(|device| which(device)).cloned().collect();
+        for device in &gone {
+            store.with(|conn| conn.execute("DELETE FROM account_devices WHERE device = ?1", [device]))?;
+            lock(&self.trusted).remove(device);
+        }
+        self.end_account_sessions(store, which)?;
+        if !gone.is_empty() {
+            self.changed();
+        }
+        Ok(!gone.is_empty())
+    }
+
+    pub(crate) fn end_account_sessions(&self, store: &Store, which: impl Fn(&str) -> bool) -> rusqlite::Result<()> {
+        let ended: Vec<String> = lock(&self.sessions).values().filter(|entry| entry.account_device.as_deref().is_some_and(&which)).map(|entry| entry.session.id.clone()).collect();
+        if !ended.is_empty() {
+            self.revoke(store, |id| ended.iter().any(|ended| ended == id))?;
+        }
+        Ok(())
+    }
+
+    /// Forgets the computers that are no longer in the account.
     pub(crate) fn keep_account_devices(&self, store: &Store, kept: &[&str]) {
-        let gone: Vec<String> = lock(&self.sessions)
-            .values()
-            .filter(|entry| entry.account_device.as_deref().is_some_and(|device| !kept.contains(&device)))
-            .map(|entry| entry.session.id.clone())
-            .collect();
-        if !gone.is_empty() && self.revoke(store, |id| gone.iter().any(|gone| gone == id)).is_err() {
+        if self.distrust(store, |device| !kept.contains(&device)).is_err() {
             eprintln!("[account] could not end the sessions of removed computers");
         }
     }
@@ -369,7 +427,7 @@ impl Auth {
         }
         let check = check.filter(|check| (4..=8).contains(&check.len()) && check.bytes().all(|b| b.is_ascii_alphanumeric())).ok_or(Refusal::NotApproved)?;
         let (approve, answer) = oneshot::channel();
-        let waiting = Waiting { check, client, since: Utc::now(), approve };
+        let waiting = Waiting { of_account: pairing.account_device.is_some(), check, client, since: Utc::now(), approve };
         lock(&self.waiting).insert(pairing.id.clone(), waiting);
         let _leave = Leave(self, &pairing.id);
         self.changed();
@@ -380,13 +438,18 @@ impl Auth {
     }
 
     /// Trades a code for a session, once the user lets the device in where that is needed.
-    /// `describe` tells of the device, given the label the code was made for.
-    async fn enter(&self, store: &Store, headers: &HeaderMap, code: &str, check: Option<String>, method: &str, describe: impl Fn(Option<&str>) -> Value) -> Result<(String, DateTime<Utc>), Refusal> {
+    /// `describe` tells of the device, given the label the code was made for. `asks`: a new
+    /// computer of the user's account needs that too.
+    async fn enter(&self, store: &Store, asks: bool, headers: &HeaderMap, code: &str, check: Option<String>, method: &str, describe: impl Fn(Option<&str>) -> Value) -> Result<(String, DateTime<Utc>), Refusal> {
         let pairing = self.claim(&code.trim().to_ascii_uppercase(), headers)?;
         let client = describe(pairing.label.as_deref());
         let open_to_all = [Route::OwnServer, Route::Account].iter().any(|route| self.came_by(*route, headers));
-        if open_to_all && pairing.account_device.is_none() {
-            self.approved(&pairing, check, client.clone()).await?;
+        let must_ask = pairing.account_device.as_deref().map_or(open_to_all, |device| asks && !self.trusts(device));
+        if must_ask {
+            self.approved(&pairing, check.clone(), client.clone()).await?;
+        }
+        if let Some(device) = &pairing.account_device {
+            self.trust(store, device, check.as_deref().unwrap_or("0000"), &client)?;
         }
         self.admit(store, &pairing, method, client)
     }
@@ -556,7 +619,7 @@ impl Auth {
         }
         for (id, waiting) in lock(&self.waiting).iter() {
             links.push(json!({
-                "id": id, "subject": "one-time-token", "scopes": SCOPES, "permissions": PERMISSIONS,
+                "id": id, "subject": if waiting.of_account { "cloud-connect" } else { "one-time-token" }, "scopes": SCOPES, "permissions": PERMISSIONS,
                 "createdAt": iso(waiting.since), "expiresAt": iso(waiting.since + Duration::seconds(APPROVAL_SECONDS)),
                 "connectDeviceRequest": { "verificationCode": waiting.check, "client": waiting.client },
             }));
@@ -567,7 +630,7 @@ impl Auth {
             .map(|entry| {
                 let session = json!({
                     "sessionId": entry.session.id,
-                    "subject": if entry.paired { "one-time-token" } else { "desktop" },
+                    "subject": if entry.account_device.is_some() { "cloud-connect" } else if entry.paired { "one-time-token" } else { "desktop" },
                     "scopes": SCOPES,
                     "permissions": PERMISSIONS,
                     "method": entry.method,
@@ -582,7 +645,16 @@ impl Auth {
             })
             .collect();
         sessions.sort_by_key(|(issued_at, _)| *issued_at);
-        json!({ "pairingLinks": links, "clientSessions": sessions.into_iter().map(|(_, session)| session).collect::<Vec<_>>() })
+        let mut devices: Vec<(DateTime<Utc>, Value)> = lock(&self.trusted)
+            .iter()
+            .map(|(id, trusted)| (trusted.since, json!({ "proofKeyThumbprint": id, "verificationCode": trusted.check, "client": trusted.client, "approvedAt": iso(trusted.since) })))
+            .collect();
+        devices.sort_by_key(|(since, _)| *since);
+        json!({
+            "pairingLinks": links,
+            "clientSessions": sessions.into_iter().map(|(_, session)| session).collect::<Vec<_>>(),
+            "connectDevices": devices.into_iter().map(|(_, device)| device).collect::<Vec<_>>(),
+        })
     }
 
     /// The list of devices, whole again after each change.
@@ -699,7 +771,7 @@ pub struct Credential {
 
 pub async fn browser_session(Extract(state): Extract<Arc<State>>, headers: HeaderMap, Json(body): Json<Credential>) -> Response {
     let auth = &state.auth;
-    let entered = auth.enter(&state.projects.store, &headers, &body.credential, body.verification_code, COOKIE_METHOD, |label| client(&headers, label));
+    let entered = auth.enter(&state.projects.store, state.account.asks_first(), &headers, &body.credential, body.verification_code, COOKIE_METHOD, |label| client(&headers, label));
     let (secret, expires_at) = match entered.await {
         Ok(session) => session,
         Err(refusal) => return refusal.into_response(),
@@ -747,7 +819,7 @@ pub async fn token(Extract(state): Extract<Arc<State>>, headers: HeaderMap, Form
         }
         client
     };
-    match state.auth.enter(&state.projects.store, &headers, &body.subject_token, body.verification_code.clone(), TOKEN_METHOD, describe).await {
+    match state.auth.enter(&state.projects.store, state.account.asks_first(), &headers, &body.subject_token, body.verification_code.clone(), TOKEN_METHOD, describe).await {
         Ok((secret, expires_at)) => Json(json!({
             "access_token": secret,
             "issued_token_type": ACCESS_TOKEN,
@@ -838,15 +910,46 @@ pub async fn revoke_client(Extract(state): Extract<Arc<State>>, headers: HeaderM
     if current.id == input.session_id {
         return Refusal::OwnSession.into_response();
     }
+    // A computer of the account would come back by itself where new ones are not asked about.
+    let device = lock(&state.auth.sessions).values().find(|entry| entry.session.id == input.session_id).and_then(|entry| entry.account_device.clone());
+    if let Some(device) = device {
+        return revoked(state.auth.distrust(&state.projects.store, |id| id == device));
+    }
     match state.auth.revoke(&state.projects.store, |id| id == input.session_id) {
         Ok(count) => Json(json!({ "revoked": count > 0 })).into_response(),
         Err(_) => Refusal::Store.into_response(),
     }
 }
 
+fn revoked(result: rusqlite::Result<bool>) -> Response {
+    match result {
+        Ok(revoked) => Json(json!({ "revoked": revoked })).into_response(),
+        Err(_) => Refusal::Store.into_response(),
+    }
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DeviceId {
+    /// The UI's name for what stands for the device; here its id in the account.
+    proof_key_thumbprint: String,
+}
+
+/// Takes the trust in a computer of the account back.
+pub async fn revoke_device(Extract(state): Extract<Arc<State>>, headers: HeaderMap, Json(input): Json<DeviceId>) -> Response {
+    if state.auth.session(&headers).is_none() {
+        return Refusal::NoSession.into_response();
+    }
+    revoked(state.auth.distrust(&state.projects.store, |id| id == input.proof_key_thumbprint))
+}
+
 pub async fn revoke_others(Extract(state): Extract<Arc<State>>, headers: HeaderMap) -> Response {
     let Some(current) = state.auth.session(&headers) else { return Refusal::NoSession.into_response() };
     lock(&state.auth.pairings).retain(|_, pairing| pairing.expires_at.is_none());
+    let own = lock(&state.auth.sessions).values().find(|entry| entry.session.id == current.id).and_then(|entry| entry.account_device.clone());
+    if state.auth.distrust(&state.projects.store, |device| own.as_deref() != Some(device)).is_err() {
+        return Refusal::Store.into_response();
+    }
     match state.auth.revoke(&state.projects.store, |id| id != current.id) {
         Ok(count) => Json(json!({ "revokedCount": count })).into_response(),
         Err(_) => Refusal::Store.into_response(),

@@ -4,11 +4,11 @@ The `- ` lines under a version are the notes the app shows with its update.
 
 ## Unreleased
 
-- Use Zerux from your phone or another computer: turn on access through Tailscale in Settings > Devices, choose Pair a device and scan the code. Only devices in your own Tailscale network can reach it, and each one has to be paired.
-- Or reach it at your own domain, with nothing to install on the other device: Zerux keeps an SSH tunnel to a server of yours open. A device that comes this way has to be approved on the computer, by a number both screens show. Settings > Devices links to the setup guide.
-- Work with the threads of several computers in one window: in Settings > Devices, choose Add a computer and paste the pairing link of the other one. Its projects, threads, files and terminals appear beside your own. Pages on the other computer's own localhost cannot be opened from here yet.
-- Or sign in with the same Google account on each computer: they find each other, a new one waits until you approve it on one that is in, and Connect opens it without a pairing link. The iPhone app signs in the same way and lists your computers. This needs a small account server of your own; Settings > Devices links to the setup guide.
-- Settings > Devices lists the paired devices. Removing one cuts it off at once.
+- Sign in to Zerux Connect with your Google account, at the bottom of Settings: your computers find each other and connect by themselves, and their projects, threads, files and terminals appear beside your own. The iPhone app signs in the same way. This needs a small account server of your own; the sign-in links to the setup guide. Pages on another computer's own localhost cannot be opened from here yet.
+- Settings > Sharing & access decides who may use this computer. Publish it to your account, and turn on Require approval for new devices if signing in should not be enough: a new device then waits until you approve the number it shows.
+- Without an account, turn on Tailscale or your own server there, choose Create link and scan the code. With your own server there is nothing to install on the other device, and each one has to be approved.
+- Settings > Environments lists the other computers, and adds one by its pairing link.
+- Sharing & access lists every device that has access. Revoking one cuts it off at once.
 - Pages of other sites can no longer send requests to Zerux on this computer.
 
 ## 0.4.0

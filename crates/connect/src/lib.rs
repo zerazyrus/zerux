@@ -1,9 +1,9 @@
 //! Lets the computers of one Google account use each other's Zerux.
 //!
-//! Each computer signs in with Google and keeps a tunnel open to here. A new one waits until a
-//! computer of the account lets it in, so the Google account alone opens nothing. Each computer
-//! has a host name of its own, whose requests go through its tunnel. A web server in front takes
-//! HTTPS; `docs/account-server.md` tells how to set that up.
+//! Each computer signs in with Google and keeps a tunnel open to here. It has a host name of its
+//! own, whose requests go through its tunnel, and lets the others of the account in itself, after
+//! asking its user where the user wants that. A web server in front takes HTTPS;
+//! `docs/account-server.md` tells how to set that up.
 
 mod certificates;
 mod google;
@@ -98,7 +98,7 @@ struct Service {
     /// By the id of the computer.
     links: Mutex<HashMap<String, Link>>,
     /// Codes asked from a computer: whose answer it is, and who waits for it.
-    asked: Mutex<HashMap<u64, (String, oneshot::Sender<String>)>>,
+    asked: Mutex<HashMap<u64, (String, oneshot::Sender<(String, bool)>)>>,
     counter: AtomicU64,
 }
 
@@ -164,26 +164,23 @@ impl Service {
         found.filter(|computer| self.may_sign_in(&computer.email)).ok_or(Problem(StatusCode::UNAUTHORIZED, "This computer is not signed in."))
     }
 
-    /// The caller, and another computer of its account to do something with. A waiting one may do nothing.
+    /// The caller, and another computer of its account to do something with.
     fn pair(&self, headers: &HeaderMap, id: &str) -> Result<(Computer, Computer), Problem> {
         let caller = self.caller(headers)?;
-        if caller.waiting.is_some() {
-            return Err(Problem(StatusCode::FORBIDDEN, "This computer has not been let in yet."));
-        }
         let other = self.store.of_account(&caller.account)?.into_iter().find(|other| other.id == id);
         Ok((caller, other.ok_or(Problem(StatusCode::NOT_FOUND, "That computer is no longer in the account."))?))
     }
 
     fn device(&self, computer: &Computer) -> Device {
         let host = self.host(&computer.label);
-        let ready = computer.waiting.is_none() && computer.allowed && self.certificates.as_ref().is_none_or(|certificates| certificates.exists(&host));
+        let ready = computer.allowed && self.certificates.as_ref().is_none_or(|certificates| certificates.exists(&host));
         Device {
             id: computer.id.clone(),
             environment_id: computer.environment_id.clone(),
             name: computer.name.clone(),
             os: computer.os.clone(),
             online: lock(&self.links).contains_key(&computer.id),
-            waiting: computer.waiting.clone(),
+            linked_at: computer.linked_at * 1000,
             url: ready.then(|| self.address(&computer.label)),
         }
     }
@@ -198,7 +195,7 @@ impl Service {
         let links = lock(&self.links);
         for computer in &computers {
             if let Some(link) = links.get(&computer.id) {
-                link.handle.send(&ToDevice::State { email: computer.email.clone(), own: computer.id.clone(), devices: seen_by(computer, &devices) });
+                link.handle.send(&ToDevice::State { email: computer.email.clone(), own: computer.id.clone(), devices: devices.clone() });
             }
         }
     }
@@ -208,11 +205,6 @@ impl Service {
         lock(&self.links).remove(id);
         Ok(())
     }
-}
-
-/// What the computer may know of its account's: a waiting one sees only itself.
-fn seen_by(computer: &Computer, devices: &[Device]) -> Vec<Device> {
-    devices.iter().filter(|device| computer.waiting.is_none() || device.id == computer.id).cloned().collect()
 }
 
 #[derive(Deserialize)]
@@ -293,9 +285,7 @@ async fn token(State(service): State<Arc<Service>>, Json(fetch): Json<Fetch>) ->
         return Err(Problem(StatusCode::BAD_REQUEST, "This version of Zerux does not match the account server."));
     }
     let account = found.person.account;
-    let mut number = [0u8; 4];
-    getrandom::fill(&mut number).expect("system randomness");
-    let mut computer = Computer {
+    let computer = Computer {
         id: random(12),
         // The same for the same Zerux, so that what others keep of it stays right when it signs in again.
         label: hash(&format!("{account}|{}", fetch.environment_id))[..16].to_owned(),
@@ -304,11 +294,13 @@ async fn token(State(service): State<Arc<Service>>, Json(fetch): Json<Fetch>) ->
         environment_id: fetch.environment_id,
         name: short(&fetch.name),
         os: short(&fetch.os),
-        waiting: Some(format!("{:04}", u32::from_be_bytes(number) % 10_000)),
         allowed: false,
+        linked_at: now(),
     };
     let token = random(32);
-    service.store.add(&mut computer, &hash(&token), now())?;
+    for old in service.store.add(&computer, &hash(&token))? {
+        lock(&service.links).remove(&old);
+    }
     service.tell(&computer.account);
     Ok(Json(json!({ "token": token })).into_response())
 }
@@ -361,10 +353,10 @@ async fn serve(service: Arc<Service>, computer: Computer, socket: WebSocket) {
                 service.names_changed.notify_one();
                 service.tell(&computer.account);
             }
-            Ok(ToService::Paired { request, code }) => {
+            Ok(ToService::Paired { request, code, approval }) => {
                 let mut asked = lock(&service.asked);
                 if asked.get(&request).is_some_and(|(whose, _)| *whose == computer.id) {
-                    let _ = asked.remove(&request).expect("it is there").1.send(code);
+                    let _ = asked.remove(&request).expect("it is there").1.send((code, approval));
                 }
             }
             // From a newer Zerux.
@@ -390,10 +382,10 @@ async fn computers(State(service): State<Arc<Service>>, headers: HeaderMap) -> R
     let caller = service.caller(&headers)?;
     service.store.seen(&caller.id, now())?;
     let devices: Vec<Device> = service.store.of_account(&caller.account)?.iter().map(|computer| service.device(computer)).collect();
-    Ok(Json(json!({ "email": caller.email, "own": caller.id, "devices": seen_by(&caller, &devices) })).into_response())
+    Ok(Json(json!({ "email": caller.email, "own": caller.id, "devices": devices })).into_response())
 }
 
-/// Asks the other computer for a code that lets the caller in.
+/// Asks the other computer for a code that lets the caller in, and whether its user has to approve.
 async fn connect(State(service): State<Arc<Service>>, Path(id): Path<String>, headers: HeaderMap) -> Result<Response, Problem> {
     let (caller, other) = service.pair(&headers, &id)?;
     let Some(url) = service.device(&other).url else { return Err(Problem(StatusCode::CONFLICT, "That computer does not let others use it.")) };
@@ -408,23 +400,11 @@ async fn connect(State(service): State<Arc<Service>>, Path(id): Path<String>, he
     }
     let code = tokio::time::timeout(ANSWER, answer).await;
     lock(&service.asked).remove(&request);
-    let Ok(Ok(code)) = code else { return Err(Problem(StatusCode::BAD_GATEWAY, "That computer did not answer.")) };
-    Ok(Json(json!({ "url": url, "code": code })).into_response())
+    let Ok(Ok((code, approval))) = code else { return Err(Problem(StatusCode::BAD_GATEWAY, "That computer did not answer.")) };
+    Ok(Json(json!({ "url": url, "code": code, "approval": approval })).into_response())
 }
 
-async fn approve(State(service): State<Arc<Service>>, Path(id): Path<String>, headers: HeaderMap) -> Result<StatusCode, Problem> {
-    let (caller, other) = service.pair(&headers, &id)?;
-    if other.waiting.is_some() {
-        for old in service.store.approve(&other)? {
-            lock(&service.links).remove(&old);
-        }
-        service.names_changed.notify_one();
-        service.tell(&caller.account);
-    }
-    Ok(StatusCode::NO_CONTENT)
-}
-
-/// Turns a waiting computer away, or takes one out of the account.
+/// Takes one out of the account.
 async fn remove(State(service): State<Arc<Service>>, Path(id): Path<String>, headers: HeaderMap) -> Result<StatusCode, Problem> {
     let (caller, other) = service.pair(&headers, &id)?;
     service.remove(&other.id)?;
@@ -497,14 +477,13 @@ pub async fn start(options: Options) -> io::Result<SocketAddr> {
     });
     tokio::spawn(tend(Arc::clone(&service)));
     let app = Router::new()
-        .route("/", get(|| async { "This is an account server of Zerux. Enter its address in Zerux, under Settings > Devices." }))
+        .route("/", get(|| async { "This is an account server of Zerux. Enter its address in Zerux when you sign in to Zerux Connect." }))
         .route("/signin", get(start_sign_in))
         .route("/signin/google", get(finish_sign_in))
         .route("/api/token", post(token))
         .route("/api/signout", post(sign_out))
         .route("/api/computers", get(computers))
         .route("/api/computers/{id}/connect", post(connect))
-        .route("/api/computers/{id}/approve", post(approve))
         .route("/api/computers/{id}/remove", post(remove))
         .route("/tunnel", get(tunnel))
         .route("/.well-known/acme-challenge/{token}", get(challenge))
@@ -518,7 +497,7 @@ pub async fn start(options: Options) -> io::Result<SocketAddr> {
     Ok(address)
 }
 
-/// Takes all computers of a Google account out, for when none is left to let a new one in.
+/// Takes all computers of a Google account out.
 pub fn forget(data_dir: &std::path::Path, email: &str) -> rusqlite::Result<usize> {
     Store::open(&data_dir.join("connect.sqlite"))?.forget(email)
 }

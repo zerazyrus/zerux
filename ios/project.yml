@@ -15,6 +15,7 @@ targets:
         CFBundleDisplayName: Zerux
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ZeruxConnectURL: $(ZERUX_CONNECT_URL)
         LSRequiresIPhoneOS: true
         ITSAppUsesNonExemptEncryption: false
         NSCameraUsageDescription: Zerux scans the pairing code on your computer and takes photos you attach to a message.

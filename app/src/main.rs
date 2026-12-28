@@ -132,7 +132,6 @@ macro_rules! handler {
             desktop::account_sign_out,
             desktop::account_set_reachable,
             desktop::account_connect,
-            desktop::account_approve,
             desktop::account_remove,
             desktop::connections_get,
             desktop::connections_set,
@@ -217,6 +216,7 @@ fn main() {
             };
             let server = tauri::async_runtime::block_on(zerux_server::start(options))?;
             system::serve(app.handle(), &server);
+            desktop::follow_account(app.handle(), &server);
             notifications::start(app.handle());
             updater::start(app.handle());
             open_window(app, &server)?;

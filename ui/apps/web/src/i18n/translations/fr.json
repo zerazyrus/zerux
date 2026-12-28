@@ -5630,7 +5630,7 @@
     ". Vérifiez l’adresse, et que Zerux est ouvert sur cet ordinateur avec l’accès depuis d’autres appareils activé."
   ],
   "44f4cd9c25d4369a": "Ce lien est celui de cet ordinateur. Créez-en un sur l’autre.",
-  "1017c7b83b7cfb44": "L’autre ordinateur n’a pas approuvé celui-ci. Créez-y un nouveau code d’association.",
+  "2d799e1e045a1fe4": "L’autre ordinateur n’a pas approuvé celui-ci. Réessayez et approuvez-le là-bas.",
   "b4720ddc8b679fc1": "Ce code d’association est incorrect ou a déjà servi. Créez-en un nouveau là-bas.",
   "d6df9705e777b94f": "Seule une adresse trouvée par Zerux Connect peut être associée directement.",
   "9e0bfb0117e752dd": "L’URL de l’environnement n’est pas valide.",
@@ -13254,6 +13254,17 @@
   ],
   "536d19946cd9f550": "Les titres actuels conviennent déjà à ces fils.",
   "086b6cef06dbbd41": "Ces titres conviennent déjà à leurs fils.",
+  "0f312d5f1f936a4c": [
+    "En attente d’approbation. ",
+    [
+      "environment"
+    ],
+    " affiche le code ",
+    [
+      "code"
+    ],
+    "."
+  ],
   "5bbacca51fb6de81": [
     "Impossible de préparer l’environnement SSH : ",
     [
@@ -16323,6 +16334,10 @@
   "0a64b8e3c2f85eed": "Résultat suivant",
   "a5c773ea160bd33a": "Fermer la recherche",
   "54aa046892677e0e": "Réessayer",
+  "b807c0ec8ad11835": "Ajouter",
+  "063404cd5a667474": "Profil",
+  "006d348930fdb813": "Zerux Connect",
+  "5f22769ea6e0ca23": "Clients mobiles",
   "560be3ec0622a04c": "en cours",
   "f854bef94bef8739": "en échec",
   "5eec9a47686ed263": "arrêtée",
@@ -17643,43 +17658,35 @@
   "9c6f5ea8d239c0b5": "Le fork a été créé, mais les données de son fil ne sont pas parvenues à ce client. Reconnectez-vous et essayez de l’ouvrir depuis la barre latérale.",
   "073385b60f0e5c2c": "Les limites d’utilisation ne sont pas disponibles pour ce fournisseur",
   "2972f2817ea47c52": "Connexion…",
-  "fba8ee17bacc773e": "Sur un ordinateur déjà connecté, ouvrez Réglages > Appareils et approuvez celui-ci. Le même numéro y est affiché.",
-  "7d8abf76f5a00790": "Autoriser mes autres ordinateurs à utiliser celui-ci",
-  "28751f67ed97b20b": "Ils peuvent faire tout ce que vous pouvez faire ici, terminaux compris. Zerux doit rester ouvert et cet ordinateur éveillé.",
-  "afe42db76cb1da4e": "Obtention d’une adresse pour cet ordinateur…",
-  "557ddbedd27aeac7": [
-    "Impossible de se connecter à ",
-    [
-      "computer"
-    ]
-  ],
-  "80097b4e46216233": "Sa version de Zerux ne correspond pas à celle-ci",
-  "1e3957ef9a583c90": "Autres ordinateurs",
-  "3e86187c53cdb039": "Travaillez avec les fils d’un autre ordinateur dans cette fenêtre. Sur cet ordinateur, activez l’un des moyens ci-dessous, puis choisissez Associer un appareil.",
   "b867904ae4391824": [
     "Impossible de modifier ",
     [
       "computer"
     ]
   ],
-  "c473f964f3e7b04f": [
-    "Retirer ",
+  "5e0da5abb10c02b6": "Éteint",
+  "b0c86b3130480d20": [
+    "Éteindre ",
     [
-      "computer"
-    ],
-    " de cet ordinateur ?\nSes fils restent là-bas. Pour les revoir ici, il faudra l’associer à nouveau."
-  ],
-  "2b2a670d42a82cb0": "Désactivé",
-  "bc3c6d7e871aec97": [
-    "Utiliser ",
-    [
-      "computer"
+      "label"
     ]
   ],
-  "4088988687df4553": "Ajouter un ordinateur",
-  "e81cadcb2d949262": "Collez le lien affiché par Associer un appareil sur l’autre ordinateur, ou saisissez son adresse et son code.",
-  "ea87b8c466ac6fe5": "Lien ou adresse",
+  "84cc62623bcaa084": [
+    "Allumer ",
+    [
+      "label"
+    ]
+  ],
+  "9e36adf4dc5897ed": "Éteindre",
+  "257f2edb4e1d924d": "Allumer",
+  "587680cf8c576047": [
+    "Plus d’actions pour ",
+    [
+      "label"
+    ]
+  ],
   "7ebb23e6bf9b19e8": "Code d’association",
+  "5e11277c0af743da": "Collez ici une URL d’appairage complète pour remplir automatiquement les deux champs.",
   "616d605d77fb3d84": "Si l’autre ordinateur le demande, approuvez là-bas. Il affiche le même nombre :",
   "2b1b1c6741d8fcfd": "Accédez à Zerux sur votre propre domaine, sans rien installer sur l’autre appareil. Zerux garde un tunnel SSH ouvert vers votre serveur. Quiconque contrôle ce serveur pourrait contrôler cet ordinateur par son biais : n’utilisez qu’un serveur de confiance.",
   "60d8d304f79c4652": "Accès via votre propre serveur",
@@ -17689,6 +17696,15 @@
   "a4adf78b7f1aa5c3": "Guide d’installation",
   "fd76caf45ce070d4": "Exécutez la commande une fois sur le serveur pour qu’il accepte cet ordinateur.",
   "fb4516dffeebe159": "Terminé",
+  "9e7c48c1dfa53ccf": [
+    "Serveur de comptes : ",
+    [
+      "server"
+    ]
+  ],
+  "81884894067b575c": "Utilisez vos ordinateurs depuis chacun d’eux et depuis votre téléphone.",
+  "a116a5ae932b3116": "Terminez la connexion dans votre navigateur",
+  "64954452ec7312dc": "Continuer avec Google",
   "98d972592024c01a": "Impossible d’ouvrir le lien",
   "bfe26ebd9eb97d4f": "Par défaut",
   "4f612bf1873cfdc6": "Nouvelle tentative…",
@@ -19202,6 +19218,8 @@
   ],
   "18040c4f55f3b533": "Version",
   "fd1d2853467e6195": "Copier la version",
+  "20c4328b8a2ecc7e": "Aucun environnement sélectionné",
+  "732f68fd72e6c3ad": "Connectez un environnement pour voir ses paramètres et ses accès.",
   "9b43664a04147b5d": "L’ACP n’a pas pu être préparé.",
   "c1700d02d01e7577": "Rechercher dans l’ACP Registry",
   "63d9d513f86087ec": "Rechercher des agents…",
@@ -19260,6 +19278,9 @@
     ]
   ],
   "5ada4dd68270c9ff": "Ajouté",
+  "d4ae9caca464f4da": "Non ajouté · En ligne",
+  "11f45a14c3dece7f": "Non ajouté · Hors ligne",
+  "26f1c8878ff5e122": "Ajout…",
   "74c9bbb10516e2f7": "Ajouter",
   "25a62c0f3cb82bf9": "Choisir un agent",
   "38c1697744ef934b": "Saisir manuellement",
@@ -19358,6 +19379,13 @@
   "47ccc853f0820a36": "ex. Personnel ou Travail",
   "512373bedfc9726f": "Ajout du compte…",
   "dcd0fc3afe1b15d5": "Terminer plus tard",
+  "3012aa4f77a3c1cb": "Environnement ajouté",
+  "7a8dae29148e27a5": "L’environnement est enregistré et se reconnectera au démarrage de l’app.",
+  "51b74d20061e5f02": "CODEAPPAIRAGE",
+  "151bdbc3fd1566aa": "Ajouter un environnement",
+  "c062521c475d6cf9": "Ajouter un environnement",
+  "cf89b9b669420393": "Ajouter un environnement",
+  "8b6cb291e1c97c2a": "Appairez un autre environnement avec ce client. Sur cet ordinateur, ouvrez Paramètres → Partage et accès et choisissez Créer un lien.",
   "e147ee6a5a38e6cd": "Hôte",
   "1b623443ebf74d30": "Fournisseur",
   "f52bb55b43d2db0c": "Identité",
@@ -19572,6 +19600,97 @@
       "v": "v"
     }
   ],
+  "760cd2da38226a41": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " client"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " clients"
+        ]
+      }
+    ]
+  ],
+  "a90dd420b1880cc9": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " lien d’appairage"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " liens d’appairage"
+        ]
+      }
+    ]
+  ],
+  "316902c450bb7c62": "Impossible de révoquer les autres clients",
+  "a353886ba6693ab7": "Clients autorisés",
+  "9601411b66e0e2a4": "Révoquer tous les autres clients ?",
+  "0f789aa53e979191": "Révocation…",
+  "dd875ef79956ae6a": "Révoquer les autres",
+  "167c851c385abf32": "Lien d’appairage créé",
+  "fd1372cbe698b355": "Ouvrez-le sur l’autre appareil dans les 10 minutes. Il ne fonctionne qu’une fois.",
+  "78664316c3e044ca": "Impossible de créer l’URL d’appairage",
+  "1eb031637fa6ddb4": "Les autres appareils ne peuvent pas encore joindre cette machine. Activez d’abord l’un des moyens ci-dessus.",
+  "7a561a33e7334fdb": "ex. iPad du salon",
+  "83415d81aad5dbb9": "Création…",
+  "ec5e89ce54bc1048": "Créer un lien",
+  "3b920b9d4a91546f": "Expirée",
+  "6d29eb163aa86dc7": [
+    "Expire dans ",
+    [
+      "duration"
+    ]
+  ],
+  "dff23614ef9faa84": "Impossible de révoquer le lien d’appairage",
+  "21a479a4e2ae9e93": [
+    "Lien créé à ",
+    [
+      "time"
+    ]
+  ],
+  "327d060c2cf9c51c": "Lien d’appairage",
+  "c3634a39f8c033a6": "Révoquer",
+  "a04b8b310b86dada": "Copier uniquement le code",
+  "e3b779ad4005fa71": "Lien d’appairage. Scannez pour l’ouvrir sur un autre appareil",
+  "4c036a30f07c7caf": [
+    "Dernière connexion à ",
+    [
+      "time"
+    ]
+  ],
+  "3590f38baae16865": "Pas encore connecté.",
+  "b7015c38581f686e": "Impossible de révoquer l’accès du client",
+  "9cadf972da80c2d7": [
+    "Révoquer ",
+    [
+      "name"
+    ],
+    " ?"
+  ],
+  "fd10d26cf062a1f3": "Créer un lien",
+  "1565dfce5dec4b82": "Créer un lien d’appairage",
+  "0407cfcd2a75f85a": "Générez un lien à usage unique permettant à un autre appareil de s’appairer avec cette machine comme client autorisé. Il pourra faire tout ce que vous faites ici, terminaux compris.",
+  "f9688fef8cc2ff10": "Libellé du client (facultatif)",
+  "95e792b0c8b0121a": "Créez un nouveau lien à partager depuis ce client.",
+  "13488d9b83ff07dc": "Part",
   "1c5879d287821457": "Définir par défaut",
   "61918b75e76d6335": "Équilibré",
   "60be730d7d5032dc": "Performance",
@@ -19979,7 +20098,6 @@
   "a6e25aea263fd7b0": "Zerux télécharge et gère Codex pour vous.",
   "66f98835467ce801": "Finalisation de la connexion...",
   "ba40572040ee5f0f": "Terminez la connexion dans votre navigateur.",
-  "4bc7eab0ea452833": "Se déconnecter sur cet ordinateur ?\nVos autres ordinateurs ne pourront plus utiliser celui-ci via le compte.",
   "ed66a38561f3551f": "Afficher/masquer l’adresse e-mail du compte",
   "b7dfcbdfda54b4e4": "Cliquez pour afficher l’adresse e-mail",
   "7d0ec1fcdf687fe3": "Cliquez pour masquer l’adresse e-mail",
@@ -20027,6 +20145,79 @@
   "c4e68ca143d1cb28": "Changer de compte",
   "d356add77d113720": "Déconnecter",
   "ad6392ce4488c5dc": "Utiliser la CLI existante",
+  "495adccdce09ec07": "Impossible de révoquer l’appareil",
+  "68d9c60527d49191": "Appareils Zerux Connect",
+  "485d8d60c22f0aaa": [
+    "En attente d’approbation ·",
+    " ",
+    {
+      "t": "span",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    }
+  ],
+  "03bb02ededb84783": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ". N’approuvez que si l’appareil devant vous affiche ce code."
+  ],
+  "7c5eb60743d53f71": "Refuser",
+  "c6f25c64112cc716": [
+    "Approuvé depuis le ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "4de11659532e840c": "Échec",
+  "1bd6cbce8aeaade3": "Non vérifié",
+  "7c40c7c6662797ee": "L’API Presse-papiers n’est pas disponible pour copier les diagnostics de connexion.",
+  "933e1fd1e99baa07": "Impossible de copier les diagnostics de connexion dans le presse-papiers.",
+  "60c0e3f0470094ed": "nouvelle tentative",
+  "74b46fd56ceaa769": [
+    "nouvelle tentative dans ",
+    [
+      "seconds"
+    ],
+    " s"
+  ],
+  "4187799b9263e070": "Impossible de copier les diagnostics",
+  "9c298fe9d4700ca6": [
+    "tentative ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "30da3cd3e5597bc9": "À essayer",
+  "988aa861f1b7241d": "En savoir plus",
+  "23f769dd2971059d": "Réessayer maintenant",
+  "0d67a123a8dd869d": "Copier les diagnostics",
+  "6d8afa770f773281": "Ajouter une route directe",
+  "61f6d6b3d5470ca7": "Désactivé",
+  "7df42b68a7c35187": [
+    "Reconnexion : ",
+    [
+      "error"
+    ]
+  ],
+  "03c0131f9b8891fe": [
+    "Échec de la connexion : ",
+    [
+      "error"
+    ]
+  ],
+  "c9fb0f938044ac99": [
+    "Impossible de retirer ",
+    [
+      "label"
+    ]
+  ],
   "44493efcb69fb407": [
     "Mise à jour ",
     [
@@ -20036,6 +20227,13 @@
   ],
   "bc180ba81f137d59": "Mise à jour disponible",
   "32f50e2de26da758": "Version",
+  "b39664f00a36afd0": "Exiger l’approbation des nouveaux appareils Zerux Connect",
+  "55638c30ec246e3e": "Utilisez Tailscale pour joindre cette machine depuis vos autres appareils via votre réseau privé. Les deux appareils doivent avoir Tailscale, connecté au même compte.",
+  "98d6a6eacdf5ff2b": "Activer Tailscale HTTPS",
+  "0d9dff4351bab226": "Connectez-vous pour rendre cet environnement disponible sur vos autres appareils via Zerux Connect.",
+  "32fcb0bff95857a2": "Zerux Connect est activé, mais les autres appareils ne peuvent pas joindre cet environnement.",
+  "98c390f5dff9de36": "Activer Zerux Connect",
+  "493685e264877b13": "Accès affichés pour",
   "e07af20313f28479": "Cette app",
   "5b2287f7b10cfa2f": "Hors ligne",
   "7925ae502ce5cf55": "valeur",
@@ -20148,83 +20346,148 @@
     " min. Les agents en cours s’arrêtent au redémarrage."
   ],
   "c56b618d212bf018": "Redémarrer et récupérer",
-  "41833b0e77b1f5a1": "Ce téléphone",
   "98075ec3a7057b49": "Ouvrez Zerux sur un autre de vos ordinateurs ou déconnectez-vous de votre compte.",
-  "bb82ce2668333249": "Accès depuis d’autres appareils",
-  "47b631704243b2b0": "Utilisez Zerux sur cet ordinateur depuis votre téléphone ou un autre ordinateur, via votre réseau privé Tailscale. Les deux appareils doivent avoir Tailscale, connecté au même compte. Zerux doit rester ouvert et cet ordinateur en éveil.",
-  "ed458542a4e951bb": "Accès via Tailscale",
-  "1bacb202d38b0b04": "Activez d’abord l’un des accès ci-dessus dans l’app Zerux de cet ordinateur.",
-  "c3659d07e98a81eb": "Affiche un code à scanner. Un appareil associé peut faire tout ce que vous pouvez faire ici, terminaux compris.",
-  "970430941d52d1ea": "Impossible de répondre à l’appareil",
-  "163ef6bd33975ed2": [
+  "3285a72e3c54dfb1": "Appareil inconnu",
+  "4e8cd5d0917d4178": "cet appareil",
+  "923433741e1c10a2": "Connecté",
+  "b24d1c564aecea08": "Choisir",
+  "903d91cbbe864b52": "Aucun environnement distant enregistré",
+  "816de71d10f986de": "Cliquez sur « Ajouter un environnement » pour appairer un autre environnement, ou connectez-en un depuis Zerux Connect.",
+  "230e1850b16b1f7e": "Retirer de cet appareil…",
+  "897f65ef27f0411c": "Paramètres Zerux Connect",
+  "9bcc27e193d36027": [
     "Retirer ",
-    [
-      "computer"
-    ],
-    " de votre compte ?\nIl sera déconnecté et ne pourra plus utiliser vos autres ordinateurs via le compte."
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " de cet appareil ?"
   ],
-  "ff46e58f3a78f21e": "Impossible de créer un code d’association",
-  "e904402d645fb1c7": "Appareil associé",
-  "ba030a9dc9c91072": [
-    "Approuver ",
+  "e4881cc289fa945c": "Cela oublie ici son appairage, ses identifiants et ses fils en cache.",
+  "b478c64c3a0233d3": [
+    "Il reste sur votre compte Zerux Connect. Pour l’en désinscrire, utilisez ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "."
+  ],
+  "3bd17825c03a079e": "Retirer de cet appareil",
+  "ffc018889feb793d": "Serveur de compte",
+  "d113e8b3d5a40aa0": "Comment configurer un serveur de comptes",
+  "8536c096408c9e01": "Modifier",
+  "415be9664d98e332": "Cet appareil",
+  "1ff145de35f3d3d2": "Désinscrire",
+  "af87ab9db79b6f30": "Désinscrire l’appareil",
+  "acc73210fba62893": [
+    "« ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " » sera retiré de ce compte et déconnecté."
+  ],
+  "0eeaae2d7d19442e": "L’accès Zerux Connect sera révoqué dans les deux sens. Les connexions faites avec un lien d’appairage ne changent pas.",
+  "fe4e834cd36123fe": "Aucun client mobile",
+  "4aeebc312d4e454f": "Installez Zerux sur votre téléphone et connectez-vous à Zerux Connect.",
+  "315b0f6f28236a83": "Se connecter à Zerux Connect",
+  "4e1e3ca19a39d805": [
+    "Nouvel appareil connecté à ",
+    [
+      "environmentLabel"
+    ]
+  ],
+  "eafabd7f251f7a5b": [
+    "Nouvel appareil connecté à ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " environnement"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " environnements"
+        ]
+      }
+    ]
+  ],
+  "2e884d1919abbaa9": [
     [
       "device"
     ],
-    " ?"
+    " s’est connecté via ",
+    [
+      "product"
+    ],
+    ". Ce n’était pas vous ? Vérifiez-le."
   ],
-  "25b93acb997e0268": "Associer un appareil",
-  "95762b161070e4c9": [
+  "90cc5d5cf1ea1132": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " appareil s’est connecté"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " appareils se sont connectés"
+        ]
+      }
+    ],
+    " via ",
+    [
+      "product"
+    ],
+    ". Ce n’était pas vous ? Vérifiez-les."
+  ],
+  "941b1f45b9de79b4": "Vérifier",
+  "c9ae01efe6a2940b": [
+    "Un appareil veut se connecter à ",
+    [
+      "environmentLabel"
+    ]
+  ],
+  "ea9f59d3a7aa3392": [
     [
       "device"
     ],
-    " peut maintenant utiliser Zerux sur cet ordinateur."
-  ],
-  "d0e693c7212a19b7": "L’appareil",
-  "bdb452d04ab86084": "N’approuvez que si votre appareil affiche ce numéro. Un appareil approuvé peut faire tout ce que vous pouvez faire ici, terminaux compris.",
-  "9eba9f4ca668fb91": "Scannez ceci avec l’app Zerux ou l’appareil photo de votre téléphone. Le code fonctionne une seule fois, pendant 10 minutes.",
-  "1beaf4a85c14844b": "Code d’association",
-  "b31eb702de819923": "Impossible de retirer les appareils",
-  "30bbb898c5cfde05": "Appareils associés",
-  "0610d047f5e2f7c6": [
-    "Attend votre approbation. N’approuvez que s’il affiche le numéro ",
+    ". N’approuvez que s’il affiche le code ",
     [
       "code"
     ],
     "."
   ],
-  "3a6c5be23886a124": "Dans cette fenêtre",
-  "b700919b0b439148": "En ligne",
-  "d4e6de01ff055362": "En ligne, mais n’autorise pas les autres ordinateurs à l’utiliser",
-  "f6f2558f458a9e1f": "Aucun appareil pour l’instant",
-  "3d0b25ad0eae4c5e": "Les appareils associés apparaissent ici. Un appareil inutilisé pendant 30 jours doit être associé à nouveau.",
-  "3285a72e3c54dfb1": "Appareil inconnu",
-  "61927273023661df": [
-    "Impossible de retirer ",
-    [
-      "device"
-    ]
-  ],
-  "923433741e1c10a2": "Connecté",
-  "1f5ff7344c9aa43e": [
-    "Dernière utilisation : ",
-    [
-      "time"
-    ]
-  ],
-  "b24d1c564aecea08": "Choisir",
-  "6986604c28d5e38a": [
-    "Retirer ",
-    [
-      "device"
-    ]
-  ],
-  "5beeeeaf6cb27bb8": "Se connecter avec Google",
-  "ffc018889feb793d": "Serveur de compte",
-  "34a4d531a6169028": "Refuser",
-  "772fd689e339f971": "Associer un appareil",
-  "be8c3a940b3fee13": "Sur un autre ordinateur, utilisez le lien, ou saisissez cette adresse et ce code :",
-  "faea8cca4b85355b": "Retirer tous les autres",
-  "415be9664d98e332": "Cet appareil",
+  "24cb27df6ff1c9fc": "Approuver",
+  "72291148e8383f9f": "Impossible d’approuver l’appareil",
+  "1b724aa461039271": "Refuser",
+  "2d761e289538592f": "Impossible de refuser l’appareil",
+  "b3a5fbbe45a4bf16": "Publier",
+  "08f25beb431e8577": "Connecter des appareils",
+  "5b1ef9d08ca2a7e9": "Zerux Connect activé",
+  "e7d5f7a59d13a687": "Cet environnement est disponible pour vos autres appareils via Zerux Connect.",
+  "ba7b9205c96424e6": "Configurer Zerux Connect",
+  "f60a8d6d329437a6": "Publier cet environnement",
+  "f9399e2e485e3dc3": "Rendez cet environnement disponible pour vos autres appareils via Zerux Connect.",
+  "597e777d938cc3f1": "Exiger l’approbation des nouveaux appareils",
+  "bf3708331e662634": "Les appareils qui se connectent à votre compte Zerux Connect attendent qu’un appareil déjà connecté ici les approuve.",
+  "087be4f220cd9c0d": "Activation…",
+  "830c0d59f168e295": "Reliez vos appareils en réseau. Publiez cet environnement et connectez les autres, au même endroit.",
+  "a4461ecfdea68985": "Aucun autre environnement n’est encore publié sur votre compte. Publiez-en un depuis un autre appareil et il apparaîtra ici.",
+  "caaf2ca5395728f5": "Ne plus afficher",
+  "21d0ab2cb7685f9c": "Pas maintenant",
   "2f712bd044f73b7d": "Vérification des environnements…",
   "cbc8c349c33c0b8b": "Plus",
   "f5b66c481aa3e4df": "Modifier",
@@ -21226,7 +21489,28 @@
   "2ff57f87e8109ebd": "La connexion au fournisseur a échoué. Réessayez.",
   "445d87468187ff0e": "Ce lien de connexion n’est pas une adresse web, il n’a donc pas été ouvert.",
   "fc4d22d805be5987": "Compte",
-  "9317bbb1787044ab": "Connectez-vous avec le même compte Google sur chacun de vos ordinateurs et dans l’app iPhone, et ils se trouveront. Un nouvel appareil n’entre qu’après votre approbation sur un ordinateur déjà connecté.",
+  "e8bb076b8eb6e433": "Appareil désinscrit",
+  "9047fd6d9181f8cf": "L’accès Zerux Connect a été révoqué.",
+  "531460c9fe760c2d": "Impossible de désinscrire l’appareil",
+  "94faa9bf76c95da8": [
+    "Associé le ",
+    [
+      "date"
+    ]
+  ],
+  "0f5ad7a7eada5770": [
+    "Confirmer la désinscription de ",
+    [
+      "environment"
+    ]
+  ],
+  "531e92cd18322177": "Désinscription…",
+  "69ab232e17f6e4b2": "Désinscrire",
+  "e8205a3b0f0edb04": "Environnements inscrits sur votre compte. Les connexions de cet appareil se gèrent dans les Paramètres.",
+  "d72c13c30407b66f": "Tunnel géré",
+  "cbb8c701aa547bcb": "Non publié",
+  "d39e030af0146164": "Appareils mobiles connectés à votre compte.",
+  "b40217dc5989ea0e": "Gérer le compte",
   "50528e41401a698f": "Méthode de connexion",
   "1327f20ad8a52cb1": "Valeur par défaut du fournisseur",
   "21ed11c81a6d836a": "Copier le lien de connexion",
@@ -21801,6 +22085,9 @@
   "5970e844f127f37f": "Supprimer l’environnement d’exécution téléchargé",
   "b539d9ac22f1d10e": "Revérifier le statut de la configuration",
   "47707c446d5d4f6b": "Passer pour l’instant",
+  "7f10ee15336ca09e": "L’approbation des nouveaux appareils est désactivée : un appareil révoqué connecté à votre compte Zerux Connect peut donc se reconnecter de lui-même.",
+  "080160002915c666": "Exiger l’approbation des nouveaux appareils",
+  "73dd0f86f5363431": "L’appareil doit être approuvé ici avant de pouvoir se reconnecter.",
   "5316e9d9a5da0eb9": [
     [
       "value"
@@ -24840,6 +25127,7 @@
   "6d094f19f872ffda": "Outils",
   "d539069ef50b4453": "Gestion de versions et tickets",
   "cb42df13dee0dc91": "Secrets",
+  "e3c934558953f8ae": "Partage et accès",
   "bc8eac5a8919c85d": "Maintenance",
   "65be55ab7a5695a0": "Labs",
   "b9048fe222bb7936": "À propos",
@@ -24983,15 +25271,17 @@
   "415cc4ee0699084f": "remplacer commit généré demande de modification pr titres descriptions branche signet",
   "7d9e001cc8f3d404": "commandes scripts configuration exécuter serveur de dev extraction worktree zerux.json importer",
   "fa837fdbe5649031": "dossiers suivis multi dépôt espace de travail code-workspace réanalyser ajouter dossier",
-  "1f398fa1e728a9eb": "Votre compte",
-  "86b51bd713d523ff": "google connexion déconnexion ordinateurs lier synchroniser compte serveur",
   "6d67f965a43149e6": "Choisir un ordinateur",
   "0bfa128b53fb896c": "changer autre ordinateur compte déconnexion",
-  "7c68389f24f9cb06": "Ordinateurs dans cette fenêtre",
-  "89b73ef43429f139": "ajouter un autre ordinateur mac windows linux distant machine fils associer lien",
-  "15ea68cbc4274a38": "téléphone mobile iphone android accès à distance réseau https autre ordinateur",
+  "48798169501d3ae3": "Environnements distants",
+  "a142b6f4f603107d": "ajouter un autre ordinateur mac windows linux machine threads appairer lien appareils",
+  "dce7a950165eb7a5": "version adresse serveur appareils",
+  "0edd262367142100": "téléphone mobile iphone android accès distant réseau autre ordinateur",
+  "6258298de3d74c05": "Votre propre serveur",
   "3e52ebcbf0ef9511": "téléphone mobile accès distant ssh tunnel vps domaine nginx proxy inverse serveur personnel",
-  "a94d740d36b9d718": "téléphone mobile code qr lien connecter retirer révoquer déconnexion sessions",
+  "8c9cb89ca6c8d7ad": "google se connecter connexion compte ordinateurs téléphone cloud tunnel publier",
+  "fd0c5bc490e8eb0f": "confiance compte connexion sécurité confirmer",
+  "e45c8dd984de8ba4": "appairer un appareil téléphone mobile code qr lien connecter retirer révoquer sessions",
   "f820aa6f07a35735": "Fournisseurs de secrets",
   "59dec694d3e79544": "1password coffre identifiants clé d’api",
   "1530004d22f67c92": "Ajouter un fournisseur de secrets",

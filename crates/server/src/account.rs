@@ -2,7 +2,8 @@
 //!
 //! An account server of the user's own (`crates/connect`) knows the account and passes requests on.
 //! This side keeps a tunnel open to it, through which they reach this server on loopback. A
-//! computer the account let in gets a pairing code from here without another question.
+//! computer of the account gets a pairing code from here, and is let in without a question unless
+//! the user wants to be asked about new ones.
 
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, MutexGuard, OnceLock, Weak};
@@ -17,6 +18,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use tokio::net::TcpStream;
+use tokio::sync::watch;
 use tokio_tungstenite::tungstenite::client::IntoClientRequest;
 use tokio_tungstenite::tungstenite::http::HeaderValue;
 use tokio_tungstenite::tungstenite::{self, Message};
@@ -30,6 +32,11 @@ use crate::os;
 use crate::own_server::{WAITS, sleep_awake, slept};
 
 const TIMEOUT: Duration = Duration::from_secs(20);
+/// The account server of this build, for which the user types no address.
+const BUILT_IN: &str = match option_env!("ZERUX_CONNECT_URL") {
+    Some(url) => url,
+    None => "",
+};
 
 #[derive(Clone, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -38,7 +45,7 @@ struct Config {
     server: String,
     /// None once signed out; the address stays for the next time.
     token: Option<String>,
-    /// Whether the other computers may use this one.
+    /// Whether the other computers may use this one; the user turns it on after signing in.
     reachable: bool,
 }
 
@@ -71,6 +78,7 @@ pub struct Account {
     inner: Mutex<Inner>,
     /// Set once the server runs.
     state: OnceLock<Weak<State>>,
+    changes: watch::Sender<()>,
 }
 
 fn os_name() -> &'static str {
@@ -104,7 +112,7 @@ impl Account {
         let file = data_dir.join("account.json");
         let config = std::fs::read(&file).ok().and_then(|text| serde_json::from_slice(&text).ok());
         let http = reqwest::Client::builder().timeout(TIMEOUT).build().unwrap_or_default();
-        Account { auth, http, file, environment_id: environment_id.to_owned(), name: name.to_owned(), inner: Mutex::new(Inner { config, ..Inner::default() }), state: OnceLock::new() }
+        Account { auth, http, file, environment_id: environment_id.to_owned(), name: name.to_owned(), inner: Mutex::new(Inner { config, ..Inner::default() }), state: OnceLock::new(), changes: watch::Sender::new(()) }
     }
 
     fn lock(&self) -> MutexGuard<'_, Inner> {
@@ -115,7 +123,22 @@ impl Account {
         let text = serde_json::to_vec(&config).map_err(|error| error.to_string())?;
         os::write_private(&self.file, &text).map_err(|error| format!("Could not save the account: {error}"))?;
         self.lock().config = Some(config);
+        self.changed();
         Ok(())
+    }
+
+    /// Tells of every change of `state`.
+    pub fn changes(&self) -> watch::Receiver<()> {
+        self.changes.subscribe()
+    }
+
+    fn changed(&self) {
+        self.changes.send_replace(());
+    }
+
+    /// Whether the user wants to approve new computers of the account.
+    pub(crate) fn asks_first(&self) -> bool {
+        self.state.get().and_then(Weak::upgrade).is_some_and(|state| state.settings.sparse().get("requireConnectDeviceApproval") == Some(&Value::Bool(true)))
     }
 
     /// As the UI's `DesktopAccountState`.
@@ -123,11 +146,11 @@ impl Account {
         let inner = self.lock();
         let config = inner.config.as_ref();
         json!({
-            "server": config.map_or("", |config| config.server.as_str()),
+            "server": config.map_or(BUILT_IN, |config| config.server.as_str()),
             "status": if inner.connected { "connected" } else if config.is_some_and(|config| config.token.is_some()) { "connecting" } else if inner.sign_in.is_some() { "signing-in" } else { "signed-out" },
             "problem": inner.problem,
             "email": inner.email,
-            "reachable": config.is_none_or(|config| config.reachable),
+            "reachable": config.is_some_and(|config| config.reachable),
             "own": inner.own,
             "devices": inner.devices,
         })
@@ -145,11 +168,13 @@ impl Account {
         }
         inner.problem = None;
         inner.sign_in = Some(SignIn { server, verifier, mark });
+        self.changed();
         page.map(String::from).map_err(|error| error.to_string())
     }
 
     pub fn cancel_sign_in(&self) {
         self.lock().sign_in = None;
+        self.changed();
     }
 
     async fn finish(self: &Arc<Self>, back: Back) -> Result<(), String> {
@@ -163,6 +188,7 @@ impl Account {
         };
         let result = self.fetch(sign_in, back).await;
         self.lock().problem = result.clone().err();
+        self.changed();
         result?;
         self.run();
         Ok(())
@@ -179,7 +205,7 @@ impl Account {
         let body = json!({ "code": code, "verifier": sign_in.verifier, "environmentId": self.environment_id, "name": self.name, "os": os_name() });
         let answer = said(self.http.post(url).json(&body).send().await).await?;
         let token = answer["token"].as_str().ok_or("The account server gave an unexpected answer.")?.to_owned();
-        self.save(Config { server: sign_in.server.into(), token: Some(token), reachable: true })
+        self.save(Config { server: sign_in.server.into(), token: Some(token), reachable: false })
     }
 
     pub(crate) fn start(self: &Arc<Self>, state: &Arc<State>) {
@@ -218,6 +244,7 @@ impl Account {
                 (inner.connected, inner.tunnel) = (false, None);
                 inner.problem = ended.as_ref().err().cloned().flatten();
             }
+            self.changed();
             if matches!(ended, Err(None)) {
                 self.signed_out(Some("This computer was signed out of the account. Sign in again to use it.".into()));
                 return;
@@ -290,7 +317,7 @@ impl Account {
                     }
                     Ok(ToDevice::Pair { request, device, name }) => {
                         if self.lets_in(&device) {
-                            tunnel.send(&ToService::Paired { request, code: self.auth.pair_account_device(device, name) });
+                            tunnel.send(&ToService::Paired { request, approval: self.asks_first() && !self.auth.trusts(&device), code: self.auth.pair_account_device(device, name) });
                         }
                     }
                     // From a newer account server.
@@ -302,7 +329,7 @@ impl Account {
 
     fn lets_in(&self, device: &str) -> bool {
         let inner = self.lock();
-        inner.config.as_ref().is_some_and(|config| config.reachable) && inner.devices.iter().any(|one| one.id == device && one.waiting.is_none())
+        inner.config.as_ref().is_some_and(|config| config.reachable) && inner.devices.iter().any(|one| one.id == device)
     }
 
     fn follow(&self, stop: &CancellationToken, email: String, own: String, devices: Vec<Device>) {
@@ -314,11 +341,10 @@ impl Account {
         let host = here.and_then(|device| Url::parse(device.url.as_ref()?).ok()?.host_str().map(str::to_owned));
         let allowed = inner.config.as_ref().is_some_and(|config| config.reachable);
         self.auth.set_remote_host(Route::Account, host.filter(|_| allowed));
-        if here.is_some_and(|device| device.waiting.is_none()) {
-            let kept: Vec<&str> = devices.iter().filter(|device| device.waiting.is_none()).map(|device| device.id.as_str()).collect();
-            self.keep(&kept);
-        }
+        self.keep(&devices.iter().map(|device| device.id.as_str()).collect::<Vec<_>>());
         (inner.connected, inner.problem, inner.email, inner.own, inner.devices) = (true, None, Some(email), own, devices);
+        drop(inner);
+        self.changed();
     }
 
     fn keep(&self, devices: &[&str]) {
@@ -333,7 +359,10 @@ impl Account {
         self.save(Config { reachable, ..config })?;
         if !reachable {
             self.auth.set_remote_host(Route::Account, None);
-            self.keep(&[]);
+            // They stay trusted for when access comes back.
+            if let Some(state) = self.state.get().and_then(Weak::upgrade) {
+                self.auth.end_account_sessions(&state.projects.store, |_| true).map_err(|_| "Could not end the sessions of the other computers.")?;
+            }
         }
         if let Some(tunnel) = &self.lock().tunnel {
             tunnel.send(&ToService::Reachable { allowed: reachable });
@@ -347,13 +376,9 @@ impl Account {
         said(self.http.post(format!("{}api/{path}", config.server)).bearer_auth(token).send().await).await
     }
 
-    /// The address of another computer of the account, and a code that lets this one in.
+    /// The address of another computer of the account, a code for it, and whether its user has to approve.
     pub async fn connect(&self, device: &str) -> Result<Value, String> {
         self.ask(&format!("computers/{device}/connect")).await
-    }
-
-    pub async fn approve(&self, device: &str) -> Result<(), String> {
-        self.ask(&format!("computers/{device}/approve")).await.map(drop)
     }
 
     pub async fn remove(&self, device: &str) -> Result<(), String> {
@@ -380,6 +405,7 @@ impl Account {
         if let Some(Err(error)) = config.map(|config| self.save(config)) {
             self.lock().problem = Some(error);
         }
+        self.changed();
     }
 }
 

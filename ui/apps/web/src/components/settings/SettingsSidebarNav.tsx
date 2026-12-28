@@ -20,7 +20,8 @@ import {
   PaletteIcon,
   SearchIcon,
   Settings2Icon,
-  SmartphoneIcon,
+  ServerIcon,
+  ShieldCheckIcon,
   WrenchIcon,
   XIcon,
 } from "lucide-react";
@@ -29,6 +30,8 @@ import { useLocation, useNavigate } from "@tanstack/react-router";
 import { useAtomValue } from "@effect/atom-react";
 import { T, useGT, useMessages, part, plural } from "gt-react";
 
+import { ConnectSidebarFooter } from "../../connect/ConnectSidebarFooter";
+import { hasDesktop } from "../../env";
 import { mcpFailuresByEnvironmentAtom } from "../../state/presentation";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { cn } from "../../lib/utils";
@@ -37,6 +40,7 @@ import { Kbd } from "../ui/kbd";
 import { PickerRowContent } from "../ui/picker-row-content";
 import {
   SidebarContent,
+  SidebarFooter,
   SidebarGroup,
   SidebarMenu,
   SidebarMenuButton,
@@ -80,7 +84,8 @@ const SETTINGS_SECTION_ICONS: Readonly<
   "/settings/source-control": GitBranchIcon,
   "/settings/worktrees": FolderTreeIcon,
   "/settings/secrets": KeyRoundIcon,
-  "/settings/devices": SmartphoneIcon,
+  "/settings/connections": ServerIcon,
+  "/settings/access": ShieldCheckIcon,
   "/settings/maintenance": WrenchIcon,
   "/settings/labs": FlaskConicalIcon,
   "/settings/about": InfoIcon,
@@ -523,6 +528,11 @@ export function SettingsSidebarNav({ pathname }: { pathname: string }) {
           </div>
         </SidebarGroup>
       </SidebarContent>
+      {hasDesktop("account") ? (
+        <SidebarFooter className="max-md:hidden">
+          <ConnectSidebarFooter />
+        </SidebarFooter>
+      ) : null}
     </nav>
   );
 }
