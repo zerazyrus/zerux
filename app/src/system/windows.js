@@ -26,8 +26,9 @@ const installWindowControls = ({ invoke, on }) => {
   const host = document.createElement("div");
   const root = host.attachShadow({ mode: "open" });
   const style = new CSSStyleSheet();
+  // `no-drag`: the web view hands presses on the page's drag strips to the system, buttons over them too.
   style.replaceSync(`
-    :host { position: fixed; top: 0; right: 0; z-index: 2147483647; display: flex; color: var(--foreground, CanvasText); }
+    :host { -webkit-app-region: no-drag; position: fixed; top: 0; right: 0; z-index: 2147483647; display: flex; color: var(--foreground, CanvasText); }
     :host([hidden]) { display: none; }
     button { display: grid; place-items: center; width: ${BUTTON_WIDTH}px; height: ${HEIGHT}px; margin: 0; padding: 0; border: 0; background: none; color: inherit; }
     button:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
