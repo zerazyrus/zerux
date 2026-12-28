@@ -2,6 +2,10 @@
 
 The `- ` lines under a version are the notes the app shows with its update.
 
+## 0.5.1
+
+- On Windows the separate title bar is gone: the minimize, maximize and close buttons are in the header of Zerux. Drag the header to move the window, and double-click it to maximize.
+
 ## 0.5.0
 
 - Sign in to Zerux Connect with your Google account, at the bottom of Settings: your computers find each other and connect by themselves, and their projects, threads, files and terminals appear beside your own. This needs a small account server of your own; the sign-in links to the setup guide. Pages on another computer's own localhost cannot be opened from here yet.
