@@ -18,7 +18,7 @@ die() { echo "mobile: $*" >&2; exit 1; }
 command -v pod >/dev/null || die "CocoaPods is missing: brew install cocoapods"
 TEAM=${TEAM:-$(defaults read com.apple.dt.Xcode IDEProvisioningTeamByIdentifier 2>/dev/null | sed -n 's/.*teamID = "*\([A-Z0-9]*\)"*;.*/\1/p' | sed -n 1p)}
 [ -n "$TEAM" ] || die "no Apple ID in Xcode: add one in Xcode > Settings > Accounts"
-PHONE=$(xcrun devicectl list devices 2>/dev/null | awk '/iPhone/ && /physical/ && !/unavailable/' | grep -oE '[0-9A-F]{8}-[0-9A-F]{16}' | sed -n 1p)
+PHONE=$(xcrun devicectl list devices 2>/dev/null | awk '/iPhone/ && /physical/ && !/unavailable/' | sed -nE 's/.*([0-9A-F]{8}-[0-9A-F]{16}).*/\1/p' | sed -n 1p)
 # Naming the iPhone puts it in the signing profile; a profile made without it does not install.
 DEST=${PHONE:+id=$PHONE}
 DEST=${DEST:-generic/platform=iOS}

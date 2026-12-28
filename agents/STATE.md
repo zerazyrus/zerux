@@ -25,6 +25,7 @@ Dùng Zerux giữa các thiết bị. Kế hoạch đầy đủ và danh sách v
 - Đã trộn cả bản giao diện gốc mới hơn vào `ui/` (cách làm: `agents/KNOWLEDGE.md`), gồm 7 mục anh chọn: trang Providers, mở file trong hộp thoại, bỏ lọc dự án, xoá dự án trong danh sách, tham số MCP theo dòng, áp cài đặt cho mọi máy, các sửa lỗi nhỏ. Đã commit tại chỗ, chưa đẩy, bộ cài Windows chưa build lại.
 
 ## Next
+1. Nối và mở khoá iPhone, chạy `scripts/mobile.sh` (thay app khung web đang có trên máy), rồi gỡ bản thử `net.thezera.zerux.native` bằng `xcrun devicectl device uninstall app`.
 1. Anh thử app iPhone trên máy thật: đăng nhập Google, 4G, chat, terminal; sửa theo góp ý.
 2. Hỏi anh: đẩy `main`, rồi build lại bộ cài Windows với giao diện mới và cài trên PC.
 3. Anh đăng nhập Google thật trên Mac, PC, iPhone; thử chat, terminal, 4G, gập Mac rồi mở lại.
