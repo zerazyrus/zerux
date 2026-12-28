@@ -1269,7 +1269,7 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "authorized-clients",
-    title: msg("Authorized clients"),
+    title: msg("Clients"),
     to: "/settings/access",
     searchTerms: [msg("pair a device phone mobile qr code link connect remove revoke sessions")],
   },

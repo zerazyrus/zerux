@@ -17841,6 +17841,17 @@
   "bfe26ebd9eb97d4f": "Standard",
   "4f612bf1873cfdc6": "Försöker igen…",
   "dd52aea15db9ef48": "Enheter",
+  "f019762dfe74c117": "Andra klienter",
+  "d957c0b43a644b6a": "Parkopplingslänkar",
+  "c97264361b2fcd48": "Vill ha åtkomst",
+  "870561906726e7b1": "Ingen åtkomst",
+  "262df8122345f4bc": "Vad varje dator säger om den här klienten",
+  "eae1124565a84f49": [
+    "Parkopplad ",
+    [
+      "date"
+    ]
+  ],
   "fe07417ad744e88c": "Agentåtkomst",
   "bb13948928f4ce11": "Installerar…",
   "0ff2465b58b32b0c": "Inte installerad",
@@ -19347,6 +19358,15 @@
   ],
   "18040c4f55f3b533": "Version",
   "fd1d2853467e6195": "Kopiera version",
+  "d8ae4caf551d0949": "Logga ut alla andra klienter?",
+  "85d4047a02d8767a": [
+    "Alla enheter utom den här loggas ut från ",
+    [
+      "computers"
+    ],
+    ", och öppna parkopplingslänkar slutar fungera."
+  ],
+  "0e814c9db0cce5b4": "Logga ut alla andra klienter",
   "20c4328b8a2ecc7e": "Ingen miljö vald",
   "732f68fd72e6c3ad": "Anslut en miljö för att visa dess inställningar och åtkomst.",
   "9b43664a04147b5d": "ACP:n kunde inte förberedas.",
@@ -19728,55 +19748,12 @@
       "v": "v"
     }
   ],
-  "760cd2da38226a41": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          [
-            "count"
-          ],
-          " klient"
-        ],
-        "other": [
-          [
-            "count"
-          ],
-          " klienter"
-        ]
-      }
-    ]
-  ],
-  "a90dd420b1880cc9": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          [
-            "count"
-          ],
-          " parkopplingslänk"
-        ],
-        "other": [
-          [
-            "count"
-          ],
-          " parkopplingslänkar"
-        ]
-      }
-    ]
-  ],
   "316902c450bb7c62": "Kunde inte återkalla andra klienter",
-  "a353886ba6693ab7": "Auktoriserade klienter",
-  "9601411b66e0e2a4": "Återkalla alla andra klienter?",
+  "00b07ccfc441a061": "Klienter",
+  "50b153eb9b3d48a0": "Alla enheter och webbläsare som kan ansluta, och när varje dator senast såg dem.",
+  "07631e6b5c9f90ce": "Andra enheter kan inte nå den här datorn än. Slå först på något av sätten nedan.",
   "0f789aa53e979191": "Återkallar…",
-  "dd875ef79956ae6a": "Återkalla andra",
-  "167c851c385abf32": "Parkopplingslänk skapad",
-  "fd1372cbe698b355": "Öppna den på den andra enheten inom 10 minuter. Den fungerar en gång.",
   "78664316c3e044ca": "Kunde inte skapa parkopplings-URL",
-  "1eb031637fa6ddb4": "Andra enheter når inte den här datorn än. Slå först på något av sätten ovan.",
   "7a561a33e7334fdb": "t.ex. iPad i vardagsrummet",
   "83415d81aad5dbb9": "Skapar…",
   "ec5e89ce54bc1048": "Skapa länk",
@@ -19798,13 +19775,6 @@
   "c3634a39f8c033a6": "Återkalla",
   "a04b8b310b86dada": "Kopiera bara koden",
   "e3b779ad4005fa71": "Parkopplingslänk. Skanna för att öppna på en annan enhet",
-  "4c036a30f07c7caf": [
-    "Senast ansluten ",
-    [
-      "time"
-    ]
-  ],
-  "3590f38baae16865": "Inte ansluten än.",
   "b7015c38581f686e": "Kunde inte återkalla klientåtkomsten",
   "9cadf972da80c2d7": [
     "Återkalla ",
@@ -19813,7 +19783,24 @@
     ],
     "?"
   ],
+  "53c5278745ebbb8a": [
+    "Den loggas ut från ",
+    [
+      "computer"
+    ],
+    "."
+  ],
+  "90bac2a9917fb141": [
+    "Den loggas ut från ",
+    [
+      "computer"
+    ],
+    " och behöver en ny parkopplingslänk för att komma tillbaka."
+  ],
   "fd10d26cf062a1f3": "Skapa länk",
+  "3c79a04d2def5b79": "Logga ut alla andra klienter",
+  "6bd179b624dde91c": "Klient",
+  "b72c79b5b843a161": "Du kan inte återkalla enheten du använder.",
   "1565dfce5dec4b82": "Skapa parkopplingslänk",
   "0407cfcd2a75f85a": "Skapa en engångslänk som en annan enhet kan använda för att parkopplas med den här datorn som auktoriserad klient. Den kan göra allt du kan göra här, även i terminaler.",
   "f9688fef8cc2ff10": "Klientetikett (valfritt)",
@@ -20277,8 +20264,6 @@
   "c4e68ca143d1cb28": "Byt konto",
   "d356add77d113720": "Koppla från",
   "ad6392ce4488c5dc": "Använd befintligt CLI",
-  "495adccdce09ec07": "Kunde inte återkalla enheten",
-  "68d9c60527d49191": "Zerux Connect-enheter",
   "485d8d60c22f0aaa": [
     "Väntar på godkännande ·",
     " ",
@@ -20299,13 +20284,6 @@
     ". Godkänn bara om enheten framför dig visar den här koden."
   ],
   "7c5eb60743d53f71": "Neka",
-  "c6f25c64112cc716": [
-    "Betrodd sedan ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
   "4de11659532e840c": "Misslyckades",
   "1bd6cbce8aeaade3": "Inte kontrollerad",
   "7c40c7c6662797ee": "Urklipps-API:t är inte tillgängligt vid kopiering av anslutningsdiagnostiken.",
@@ -20365,7 +20343,6 @@
   "0d9dff4351bab226": "Logga in för att göra miljön tillgänglig för dina andra enheter via Zerux Connect.",
   "32fcb0bff95857a2": "Zerux Connect är på, men andra enheter kan inte nå den här miljön.",
   "98c390f5dff9de36": "Aktivera Zerux Connect",
-  "493685e264877b13": "Visar åtkomst för",
   "e07af20313f28479": "Den här appen",
   "5b2287f7b10cfa2f": "Offline",
   "7925ae502ce5cf55": "värde",
@@ -24973,6 +24950,8 @@
   "d013fecdabd3c75f": "Starta nya worktrees från fjärrgrenen som standard",
   "f679a90b37c71003": "Skapande",
   "c7dc5fc7033b8b8f": "Grenar",
+  "13f1e50c1cee26df": "Nu",
+  "e4dd96709b8fccf9": "Kan ansluta",
   "91cc78b8513ee55c": [
     [
       "domains"

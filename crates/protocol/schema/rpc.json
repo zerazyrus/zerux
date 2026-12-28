@@ -34669,6 +34669,9 @@
     "sessionId": {
      "type": "string"
     },
+    "proofKeyThumbprint": {
+     "type": "string"
+    },
     "subject": {
      "type": "string"
     },

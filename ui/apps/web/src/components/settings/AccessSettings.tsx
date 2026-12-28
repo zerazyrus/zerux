@@ -1,14 +1,13 @@
 import {
   type DesktopOwnServerState,
   type DesktopServerExposureState,
-  EnvironmentId,
   resolveEnvironmentMachineKind,
 } from "@zerux/contracts";
 import { thrownErrorMessage } from "@zerux/client-runtime/errors";
-import { EMPTY_AUTH_ACCESS_SNAPSHOT } from "@zerux/client-runtime/state/auth";
-import { useSearch } from "@tanstack/react-router";
+import { useAtomValue } from "@effect/atom-react";
+import { AsyncResult } from "effect/reactivity";
 import { T, useGT, useMessages } from "gt-react";
-import { useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 
 import { isSignedIn, ownDevice, publishAccount, useAccount } from "~/connect/account";
 import { useConnectRecord } from "~/connect/computers";
@@ -17,48 +16,47 @@ import { hasDesktop } from "~/env";
 import { isLoopbackHostname } from "~/environments/primary/target";
 import { useUpdateEnvironmentSettings } from "~/hooks/useSettings";
 import { authEnvironment } from "~/state/auth";
+import { useDesktopUpdateState } from "~/state/desktopUpdate";
+import { environmentAtomList, environmentIdsKey } from "~/state/environmentAtomList";
 import {
   type EnvironmentPresentation,
   useEnvironments,
   usePrimaryEnvironmentId,
 } from "~/state/environments";
-import { useEnvironmentQuery } from "~/state/query";
-import { textDirection } from "~/textDirection";
 import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";
 import { Button } from "../ui/button";
-import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
+import { getDesktopUpdateButtonTooltip } from "../desktopUpdate.logic";
 import { Switch } from "../ui/switch";
-import { AuthorizedClientsSettings } from "./AuthorizedClientsSettings";
-import { ConnectDevicesSettings } from "./ConnectDevicesSettings";
+import { type AccessComputer } from "./accessClients";
+import { AccessClientsSettings } from "./AccessClientsSettings";
 import { OwnServerSettings } from "./OwnServerSettings";
-import {
-  type ConnectDeviceRevokeRequest,
-  RevokeConnectDeviceDialog,
-} from "./RevokeConnectDeviceDialog";
 import { SettingsPageContainer, SettingsRow, SettingsSection } from "./settingsLayout";
 import { useSearchableSetting } from "./settingsSearch";
 
-/** Who may use a computer of this window, and how they reach it. */
+const accessChangesAtom = environmentAtomList("web-settings-access", (environmentId) =>
+  authEnvironment.accessChanges({ environmentId, input: null }),
+);
+
+/** Who may use the computers of this window, and how they reach each. */
 export function AccessSettings() {
   const gt = useGT();
   const searchableSetting = useSearchableSetting();
-  const linkedId = useSearch({
-    strict: false,
-    select: (search) =>
-      typeof search.machine === "string" ? EnvironmentId.make(search.machine) : null,
-  });
   const primaryId = usePrimaryEnvironmentId();
   const { environments } = useEnvironments();
-  const [picked, setPicked] = useState(linkedId);
-  const candidates = environments.filter(
-    (one) => one.environmentId === primaryId || one.connection.phase === "connected",
+  const account = useAccount();
+  const [exposure, setExposure] = useState<DesktopServerExposureState | null>(null);
+  const [ownServer, setOwnServer] = useState<DesktopOwnServerState | null>(null);
+  const shown = environments
+    .filter((one) => one.environmentId === primaryId || one.connection.phase === "connected")
+    .toSorted(
+      (left, right) =>
+        Number(right.environmentId === primaryId) - Number(left.environmentId === primaryId),
+    );
+  const changes = useAtomValue(
+    accessChangesAtom(environmentIdsKey(shown.map((one) => one.environmentId))),
   );
-  const environment =
-    candidates.find((one) => one.environmentId === picked) ??
-    candidates.find((one) => one.environmentId === primaryId) ??
-    candidates[0];
 
-  if (!environment)
+  if (shown.length === 0)
     return (
       <SettingsPageContainer>
         <SettingsSection {...searchableSetting("connections-environment")}>
@@ -69,47 +67,51 @@ export function AccessSettings() {
         </SettingsSection>
       </SettingsPageContainer>
     );
+
+  const published = isSignedIn(account) && account!.reachable;
+  // A browser or phone hands on the address it uses itself.
+  const primaryAddress = hasDesktop("getServerExposureState")
+    ? ownServer?.status === "connected"
+      ? `https://${ownServer.domain}`
+      : (exposure?.endpointUrl ?? (published ? (ownDevice(account)?.url ?? null) : null))
+    : isLoopbackHostname(window.location.hostname)
+      ? null
+      : window.location.origin;
+  const computers = shown.map((one, index): AccessComputer => {
+    const event = AsyncResult.getOrElse(changes[index]!, () => null);
+    return {
+      environmentId: one.environmentId,
+      label: one.label,
+      machine: resolveEnvironmentMachineKind(one.serverConfig),
+      address: one.environmentId === primaryId ? primaryAddress : one.displayUrl,
+      approvalRequired: one.serverConfig?.settings.requireConnectDeviceApproval ?? false,
+      access: event?.type === "snapshot" ? event.payload : null,
+    };
+  });
+
   return (
     <SettingsPageContainer>
-      {candidates.length > 1 ? (
-        <div className="flex min-w-0 items-center gap-1.5 px-3 text-sm text-muted-foreground sm:px-4">
-          <span className="shrink-0">
-            <T>Showing access for</T>
-          </span>
-          <Select
-            value={environment.environmentId}
-            onValueChange={(next) => (next === null ? undefined : setPicked(next))}
+      <AccessClientsSettings computers={computers} />
+      {shown.map((environment, index) => {
+        const isPrimary = environment.environmentId === primaryId;
+        return (
+          <MachineAccess
+            key={environment.environmentId}
+            environment={environment}
+            isPrimary={isPrimary}
+            // A search lands on one section only.
+            searchable={index === 0}
           >
-            <SelectTrigger size="sm" className="w-auto max-w-72" aria-label={gt`Environment`}>
-              <SelectValue>
-                <span dir={textDirection(environment.label)}>{environment.label}</span>
-              </SelectValue>
-            </SelectTrigger>
-            <SelectPopup alignItemWithTrigger={false}>
-              {candidates.map((one) => (
-                <SelectItem hideIndicator key={one.environmentId} value={one.environmentId}>
-                  <span className="flex min-w-0 items-center gap-2">
-                    <EnvironmentMachineIcon
-                      aria-hidden
-                      kind={resolveEnvironmentMachineKind(one.serverConfig)}
-                      className="size-3.5 shrink-0"
-                    />
-                    <span className="min-w-0 truncate" dir={textDirection(one.label)}>
-                      {one.label}
-                    </span>
-                  </span>
-                </SelectItem>
-              ))}
-            </SelectPopup>
-          </Select>
-        </div>
-      ) : null}
-      {/* Keyed so pairing codes and pending work never carry over to another computer. */}
-      <MachineAccess
-        key={environment.environmentId}
-        environment={environment}
-        isPrimary={environment.environmentId === primaryId}
-      />
+            {isPrimary && hasDesktop("getServerExposureState") ? (
+              <TailscaleRow exposure={exposure} onChange={setExposure} />
+            ) : null}
+            {isPrimary && hasDesktop("ownServer") ? (
+              <OwnServerSettings state={ownServer} onChange={setOwnServer} />
+            ) : null}
+            {isPrimary && hasDesktop("account") ? <ZeruxConnectRow /> : null}
+          </MachineAccess>
+        );
+      })}
     </SettingsPageContainer>
   );
 }
@@ -117,117 +119,71 @@ export function AccessSettings() {
 function MachineAccess({
   environment,
   isPrimary,
+  searchable,
+  children,
 }: {
   readonly environment: EnvironmentPresentation;
   readonly isPrimary: boolean;
+  readonly searchable: boolean;
+  readonly children: ReactNode;
 }) {
   const gt = useGT();
+  const m = useMessages();
   const searchableSetting = useSearchableSetting();
   const { environmentId, serverConfig } = environment;
-  const onHost = isPrimary && hasDesktop("getServerExposureState");
   const account = useAccount();
+  const updateState = useDesktopUpdateState();
   const throughConnect = useConnectRecord().added.includes(environmentId);
-  const [exposure, setExposure] = useState<DesktopServerExposureState | null>(null);
-  const [ownServer, setOwnServer] = useState<DesktopOwnServerState | null>(null);
-  const access = useEnvironmentQuery(authEnvironment.accessChanges({ environmentId, input: null }));
-  const { clientSessions, pairingLinks, connectDevices } =
-    access.data?.payload ?? EMPTY_AUTH_ACCESS_SNAPSHOT;
   const updateSettings = useUpdateEnvironmentSettings(environmentId);
-  const approvalRequired = serverConfig?.settings.requireConnectDeviceApproval ?? false;
-  const [pendingRevoke, setPendingRevoke] = useState<ConnectDeviceRevokeRequest | null>(null);
-
+  const approval = searchableSetting("connect-device-approval");
   const published = isPrimary && isSignedIn(account) && account!.reachable;
-  // A browser or phone hands on the address it uses itself.
-  const address = !isPrimary
-    ? environment.displayUrl
-    : onHost
-      ? ownServer?.status === "connected"
-        ? `https://${ownServer.domain}`
-        : (exposure?.endpointUrl ?? (published ? (ownDevice(account)?.url ?? null) : null))
-      : isLoopbackHostname(window.location.hostname)
-        ? null
-        : window.location.origin;
-
-  const isOfAccount = (link: { readonly subject: string }) => link.subject === "cloud-connect";
-  const requests = pairingLinks.filter(isOfAccount);
-  const devices = connectDevices ?? [];
-  // With approval off a revoked device of the account signs straight back in.
-  const requestRevoke = (title: string, ofAccount: boolean, revoke: () => Promise<void>) => {
-    if (ofAccount && serverConfig && !approvalRequired) setPendingRevoke({ title, revoke });
-    else void revoke();
-  };
 
   return (
-    <>
-      <SettingsSection
-        {...searchableSetting("connections-environment")}
-        title={environment.label}
-        icon={
-          <EnvironmentMachineIcon
-            aria-hidden
-            kind={resolveEnvironmentMachineKind(serverConfig)}
-            className="size-4"
-          />
+    <SettingsSection
+      {...(searchable ? { id: searchableSetting("connections-environment").id } : {})}
+      title={environment.label}
+      icon={
+        <EnvironmentMachineIcon
+          aria-hidden
+          kind={resolveEnvironmentMachineKind(serverConfig)}
+          className="size-4"
+        />
+      }
+    >
+      <SettingsRow
+        title={gt`Version`}
+        description={
+          [serverConfig?.environment.serverVersion, environment.displayUrl]
+            .filter(Boolean)
+            .join(" · ") || gt`Loading…`
         }
-      >
+        control={
+          isPrimary && updateState?.enabled ? (
+            <span className="text-xs text-muted-foreground">
+              {getDesktopUpdateButtonTooltip(updateState, m)}
+            </span>
+          ) : null
+        }
+      />
+      {children}
+      {published || throughConnect ? (
         <SettingsRow
-          title={gt`Version`}
-          description={
-            [serverConfig?.environment.serverVersion, environment.displayUrl]
-              .filter(Boolean)
-              .join(" · ") || gt`Loading…`
+          title={approval.title}
+          {...(searchable ? { id: approval.id } : {})}
+          description={gt`Devices that sign in to your Zerux Connect account wait until someone already connected here approves them.`}
+          control={
+            <Switch
+              aria-label={gt`Require approval for new Zerux Connect devices`}
+              checked={serverConfig?.settings.requireConnectDeviceApproval ?? false}
+              disabled={!serverConfig}
+              onCheckedChange={(enabled) =>
+                updateSettings({ requireConnectDeviceApproval: enabled })
+              }
+            />
           }
         />
-        {onHost ? <TailscaleRow exposure={exposure} onChange={setExposure} /> : null}
-        {isPrimary && hasDesktop("ownServer") ? (
-          <OwnServerSettings state={ownServer} onChange={setOwnServer} />
-        ) : null}
-        {isPrimary && hasDesktop("account") ? <ZeruxConnectRow /> : null}
-        {published || throughConnect ? (
-          <SettingsRow
-            {...searchableSetting("connect-device-approval")}
-            description={gt`Devices that sign in to your Zerux Connect account wait until someone already connected here approves them.`}
-            control={
-              <Switch
-                aria-label={gt`Require approval for new Zerux Connect devices`}
-                checked={approvalRequired}
-                disabled={!serverConfig}
-                onCheckedChange={(enabled) =>
-                  updateSettings({ requireConnectDeviceApproval: enabled })
-                }
-              />
-            }
-          />
-        ) : null}
-      </SettingsSection>
-      <AuthorizedClientsSettings
-        environmentId={environmentId}
-        address={address}
-        sessions={clientSessions}
-        links={pairingLinks.filter((link) => !isOfAccount(link))}
-        requestRevoke={requestRevoke}
-      />
-      {requests.length > 0 || devices.length > 0 ? (
-        <ConnectDevicesSettings
-          environmentId={environmentId}
-          requests={requests}
-          devices={devices}
-          requestRevoke={(title, revoke) => requestRevoke(title, true, revoke)}
-        />
       ) : null}
-      <RevokeConnectDeviceDialog
-        request={pendingRevoke}
-        onClose={() => setPendingRevoke(null)}
-        requireApproval={() =>
-          new Promise((resolve) =>
-            updateSettings(
-              { requireConnectDeviceApproval: true },
-              { onSaved: () => resolve(true), onFailed: () => resolve(false) },
-            ),
-          )
-        }
-      />
-    </>
+    </SettingsSection>
   );
 }
 

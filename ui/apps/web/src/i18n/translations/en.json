@@ -17854,6 +17854,17 @@
   "bfe26ebd9eb97d4f": "Default",
   "4f612bf1873cfdc6": "Retrying…",
   "dd52aea15db9ef48": "Devices",
+  "f019762dfe74c117": "Other clients",
+  "d957c0b43a644b6a": "Pairing links",
+  "c97264361b2fcd48": "Wants access",
+  "870561906726e7b1": "No access",
+  "262df8122345f4bc": "What each machine says about this client",
+  "eae1124565a84f49": [
+    "Paired ",
+    [
+      "date"
+    ]
+  ],
   "fe07417ad744e88c": "Agent access",
   "bb13948928f4ce11": "Installing…",
   "0ff2465b58b32b0c": "Not installed",
@@ -19371,6 +19382,15 @@
   ],
   "18040c4f55f3b533": "Version",
   "fd1d2853467e6195": "Copy version",
+  "d8ae4caf551d0949": "Sign out all other clients?",
+  "85d4047a02d8767a": [
+    "Every device but this one is signed out of ",
+    [
+      "computers"
+    ],
+    ", and open pairing links stop working."
+  ],
+  "0e814c9db0cce5b4": "Sign out all other clients",
   "20c4328b8a2ecc7e": "No environment selected",
   "732f68fd72e6c3ad": "Connect an environment to view its settings and access.",
   "9b43664a04147b5d": "The ACP could not be prepared.",
@@ -19752,55 +19772,12 @@
       "v": "v"
     }
   ],
-  "760cd2da38226a41": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          [
-            "count"
-          ],
-          " client"
-        ],
-        "other": [
-          [
-            "count"
-          ],
-          " clients"
-        ]
-      }
-    ]
-  ],
-  "a90dd420b1880cc9": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          [
-            "count"
-          ],
-          " pairing link"
-        ],
-        "other": [
-          [
-            "count"
-          ],
-          " pairing links"
-        ]
-      }
-    ]
-  ],
   "316902c450bb7c62": "Could not revoke other clients",
-  "a353886ba6693ab7": "Authorized clients",
-  "9601411b66e0e2a4": "Revoke all other clients?",
+  "00b07ccfc441a061": "Clients",
+  "50b153eb9b3d48a0": "Every device and browser that can connect, and when each machine last saw it.",
+  "07631e6b5c9f90ce": "Other devices cannot reach this machine yet. Turn on one of the ways below first.",
   "0f789aa53e979191": "Revoking…",
-  "dd875ef79956ae6a": "Revoke others",
-  "167c851c385abf32": "Pairing link created",
-  "fd1372cbe698b355": "Open it on the other device within 10 minutes. It works once.",
   "78664316c3e044ca": "Could not create pairing URL",
-  "1eb031637fa6ddb4": "Other devices cannot reach this machine yet. Turn on one of the ways above first.",
   "7a561a33e7334fdb": "e.g. Living room iPad",
   "83415d81aad5dbb9": "Creating…",
   "ec5e89ce54bc1048": "Create link",
@@ -19822,13 +19799,6 @@
   "c3634a39f8c033a6": "Revoke",
   "a04b8b310b86dada": "Copy code only",
   "e3b779ad4005fa71": "Pairing link. Scan to open on another device",
-  "4c036a30f07c7caf": [
-    "Last connected at ",
-    [
-      "time"
-    ]
-  ],
-  "3590f38baae16865": "Not connected yet.",
   "b7015c38581f686e": "Could not revoke client access",
   "9cadf972da80c2d7": [
     "Revoke ",
@@ -19837,7 +19807,24 @@
     ],
     "?"
   ],
+  "53c5278745ebbb8a": [
+    "It is signed out of ",
+    [
+      "computer"
+    ],
+    "."
+  ],
+  "90bac2a9917fb141": [
+    "It is signed out of ",
+    [
+      "computer"
+    ],
+    ", and needs a new pairing link to come back."
+  ],
   "fd10d26cf062a1f3": "Create link",
+  "3c79a04d2def5b79": "Sign out all other clients",
+  "6bd179b624dde91c": "Client",
+  "b72c79b5b843a161": "You can't revoke the device you're using.",
   "1565dfce5dec4b82": "Create pairing link",
   "0407cfcd2a75f85a": "Generate a one-time link that another device can use to pair with this machine as an authorized client. It can do everything you can do here, terminals included.",
   "f9688fef8cc2ff10": "Client label (optional)",
@@ -20302,8 +20289,6 @@
   "c4e68ca143d1cb28": "Change account",
   "d356add77d113720": "Disconnect",
   "ad6392ce4488c5dc": "Use existing CLI",
-  "495adccdce09ec07": "Could not revoke the device",
-  "68d9c60527d49191": "Zerux Connect devices",
   "485d8d60c22f0aaa": [
     "Waiting for approval ·",
     " ",
@@ -20324,13 +20309,6 @@
     ". Approve only if the device in front of you shows this code."
   ],
   "7c5eb60743d53f71": "Deny",
-  "c6f25c64112cc716": [
-    "Trusted since ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
   "4de11659532e840c": "Failed",
   "1bd6cbce8aeaade3": "Not checked",
   "7c40c7c6662797ee": "Clipboard API is unavailable while copying connection diagnostics.",
@@ -20390,7 +20368,6 @@
   "0d9dff4351bab226": "Sign in to make this environment available to your other devices through Zerux Connect.",
   "32fcb0bff95857a2": "Zerux Connect is on, but other devices cannot reach this environment.",
   "98c390f5dff9de36": "Enable Zerux Connect",
-  "493685e264877b13": "Showing access for",
   "e07af20313f28479": "This app",
   "5b2287f7b10cfa2f": "Offline",
   "7925ae502ce5cf55": "value",
@@ -25002,6 +24979,8 @@
   "d013fecdabd3c75f": "Start new worktrees from remote by default",
   "f679a90b37c71003": "Creation",
   "c7dc5fc7033b8b8f": "Branches",
+  "13f1e50c1cee26df": "Now",
+  "e4dd96709b8fccf9": "Can connect",
   "91cc78b8513ee55c": [
     [
       "domains"

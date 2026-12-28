@@ -8,7 +8,7 @@ The `- ` lines under a version are the notes the app shows with its update.
 - Settings > Sharing & access decides who may use this computer. Publish it to your account, and turn on Require approval for new devices if signing in should not be enough: a new device then waits until you approve the number it shows.
 - Without an account, turn on Tailscale or your own server there, choose Create link and scan the code. With your own server there is nothing to install on the other device, and each one has to be approved.
 - Settings > Environments lists the other computers, and adds one by its pairing link.
-- Sharing & access lists every device that has access. Revoking one cuts it off at once.
+- Sharing & access lists every device that has access and when each of your computers last saw it. Revoking one cuts it off at once.
 - Pages of other sites can no longer send requests to Zerux on this computer.
 
 ## 0.4.0

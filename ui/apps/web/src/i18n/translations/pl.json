@@ -22553,6 +22553,17 @@
   "bfe26ebd9eb97d4f": "Domyślny",
   "4f612bf1873cfdc6": "Ponawianie…",
   "dd52aea15db9ef48": "Urządzenia",
+  "f019762dfe74c117": "Inni klienci",
+  "d957c0b43a644b6a": "Linki parowania",
+  "c97264361b2fcd48": "Prosi o dostęp",
+  "870561906726e7b1": "Brak dostępu",
+  "262df8122345f4bc": "Co każdy komputer podaje o tym kliencie",
+  "eae1124565a84f49": [
+    "Sparowano: ",
+    [
+      "date"
+    ]
+  ],
   "fe07417ad744e88c": "Dostęp agenta",
   "bb13948928f4ce11": "Instalowanie…",
   "0ff2465b58b32b0c": "Nie zainstalowano",
@@ -24341,6 +24352,15 @@
   ],
   "18040c4f55f3b533": "Wersja",
   "fd1d2853467e6195": "Kopiuj wersję",
+  "d8ae4caf551d0949": "Wylogować wszystkich innych klientów?",
+  "85d4047a02d8767a": [
+    "Wszystkie urządzenia oprócz tego zostaną wylogowane z ",
+    [
+      "computers"
+    ],
+    ", a otwarte linki parowania przestaną działać."
+  ],
+  "0e814c9db0cce5b4": "Wyloguj wszystkich innych klientów",
   "20c4328b8a2ecc7e": "Nie wybrano środowiska",
   "732f68fd72e6c3ad": "Połącz środowisko, aby wyświetlić jego ustawienia i dostęp.",
   "9b43664a04147b5d": "Nie udało się przygotować ACP.",
@@ -24739,79 +24759,12 @@
       "v": "v"
     }
   ],
-  "760cd2da38226a41": [
-    [
-      "count",
-      "plural",
-      {
-        "few": [
-          [
-            "count"
-          ],
-          " klienty"
-        ],
-        "many": [
-          [
-            "count"
-          ],
-          " klientów"
-        ],
-        "one": [
-          [
-            "count"
-          ],
-          " klient"
-        ],
-        "other": [
-          [
-            "count"
-          ],
-          " klientów"
-        ]
-      }
-    ]
-  ],
-  "a90dd420b1880cc9": [
-    [
-      "count",
-      "plural",
-      {
-        "few": [
-          [
-            "count"
-          ],
-          " linki parowania"
-        ],
-        "many": [
-          [
-            "count"
-          ],
-          " linków parowania"
-        ],
-        "one": [
-          [
-            "count"
-          ],
-          " link parowania"
-        ],
-        "other": [
-          [
-            "count"
-          ],
-          " linków parowania"
-        ]
-      }
-    ]
-  ],
   "316902c450bb7c62": "Nie udało się unieważnić innych klientów",
-  "a353886ba6693ab7": "Autoryzowani klienci",
-  "9601411b66e0e2a4": "Unieważnić wszystkich innych klientów?",
+  "00b07ccfc441a061": "Klienci",
+  "50b153eb9b3d48a0": "Wszystkie urządzenia i przeglądarki, które mogą się połączyć, oraz kiedy każdy komputer widział je ostatnio.",
+  "07631e6b5c9f90ce": "Inne urządzenia nie mają jeszcze dostępu do tego komputera. Najpierw włącz jeden z poniższych sposobów.",
   "0f789aa53e979191": "Unieważnianie…",
-  "dd875ef79956ae6a": "Unieważnij pozostałe",
-  "167c851c385abf32": "Utworzono link parowania",
-  "fd1372cbe698b355": "Otwórz go na drugim urządzeniu w ciągu 10 minut. Działa raz.",
   "78664316c3e044ca": "Nie udało się utworzyć adresu URL parowania",
-  "1eb031637fa6ddb4": "Inne urządzenia nie mogą jeszcze połączyć się z tym komputerem. Najpierw włącz jeden ze sposobów powyżej.",
   "7a561a33e7334fdb": "np. iPad w salonie",
   "83415d81aad5dbb9": "Tworzenie…",
   "ec5e89ce54bc1048": "Utwórz link",
@@ -24833,13 +24786,6 @@
   "c3634a39f8c033a6": "Unieważnij",
   "a04b8b310b86dada": "Kopiuj tylko kod",
   "e3b779ad4005fa71": "Link parowania. Zeskanuj, aby otworzyć na innym urządzeniu",
-  "4c036a30f07c7caf": [
-    "Ostatnio połączono ",
-    [
-      "time"
-    ]
-  ],
-  "3590f38baae16865": "Jeszcze nie połączono.",
   "b7015c38581f686e": "Nie udało się unieważnić dostępu klienta",
   "9cadf972da80c2d7": [
     "Unieważnić ",
@@ -24848,7 +24794,24 @@
     ],
     "?"
   ],
+  "53c5278745ebbb8a": [
+    "Zostanie wylogowany z ",
+    [
+      "computer"
+    ],
+    "."
+  ],
+  "90bac2a9917fb141": [
+    "Zostanie wylogowany z ",
+    [
+      "computer"
+    ],
+    " i do powrotu będzie potrzebować nowego linku parowania."
+  ],
   "fd10d26cf062a1f3": "Utwórz link",
+  "3c79a04d2def5b79": "Wyloguj wszystkich innych klientów",
+  "6bd179b624dde91c": "Klient",
+  "b72c79b5b843a161": "Nie możesz unieważnić urządzenia, którego używasz.",
   "1565dfce5dec4b82": "Utwórz link parowania",
   "0407cfcd2a75f85a": "Wygeneruj jednorazowy link, którym inne urządzenie sparuje się z tym komputerem jako autoryzowany klient. Może robić wszystko to, co Ty tutaj, łącznie z terminalami.",
   "f9688fef8cc2ff10": "Etykieta klienta (opcjonalnie)",
@@ -25385,8 +25348,6 @@
   "c4e68ca143d1cb28": "Zmień konto",
   "d356add77d113720": "Rozłącz",
   "ad6392ce4488c5dc": "Użyj istniejącego CLI",
-  "495adccdce09ec07": "Nie udało się unieważnić urządzenia",
-  "68d9c60527d49191": "Urządzenia Zerux Connect",
   "485d8d60c22f0aaa": [
     "Oczekiwanie na zatwierdzenie ·",
     " ",
@@ -25407,13 +25368,6 @@
     ". Zatwierdź tylko wtedy, gdy urządzenie przed Tobą pokazuje ten kod."
   ],
   "7c5eb60743d53f71": "Odrzuć",
-  "c6f25c64112cc716": [
-    "Zaufane od ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
   "4de11659532e840c": "Niepowodzenie",
   "1bd6cbce8aeaade3": "Nie sprawdzono",
   "7c40c7c6662797ee": "API schowka jest niedostępne podczas kopiowania diagnostyki połączenia.",
@@ -25472,7 +25426,6 @@
   "0d9dff4351bab226": "Zaloguj się, aby to środowisko było dostępne dla Twoich innych urządzeń przez Zerux Connect.",
   "32fcb0bff95857a2": "Zerux Connect jest włączone, ale inne urządzenia nie mogą uzyskać dostępu do tego środowiska.",
   "98c390f5dff9de36": "Włącz Zerux Connect",
-  "493685e264877b13": "Pokazywanie dostępu dla",
   "e07af20313f28479": "Ta aplikacja",
   "5b2287f7b10cfa2f": "Offline",
   "7925ae502ce5cf55": "wartość",
@@ -30365,6 +30318,8 @@
   "d013fecdabd3c75f": "Domyślnie zaczynaj nowe worktree od zdalnego repo",
   "f679a90b37c71003": "Tworzenie",
   "c7dc5fc7033b8b8f": "Gałęzie",
+  "13f1e50c1cee26df": "Teraz",
+  "e4dd96709b8fccf9": "Może się połączyć",
   "91cc78b8513ee55c": [
     [
       "domains"

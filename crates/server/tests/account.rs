@@ -176,7 +176,7 @@ async fn a_computer_of_the_account_uses_another_until_it_is_removed() {
     let event = &listed["values"][0];
     assert_eq!(zerux_protocol::schema::check("subscribeAuthAccess", zerux_protocol::schema::Part::Success, event), Vec::<String>::new());
     let payload = &event["payload"];
-    assert!(payload["clientSessions"].as_array().unwrap().iter().any(|one| one["current"] == true && one["client"]["label"].is_string() && one["subject"] == "cloud-connect"));
+    assert!(payload["clientSessions"].as_array().unwrap().iter().any(|one| one["current"] == true && one["client"]["label"].is_string() && one["subject"] == "cloud-connect" && one["proofKeyThumbprint"].is_string()));
     assert_eq!((payload["connectDevices"].as_array().unwrap().len(), payload["connectDevices"][0]["proofKeyThumbprint"].as_str()), (1, Some(pc_id.as_str())));
 
     mac.account.remove(&pc_id).await.unwrap();

@@ -394,6 +394,8 @@ export type AuthConnectDevice = typeof AuthConnectDevice.Type;
 
 export const AuthClientSession = Schema.Struct({
   sessionId: AuthSessionId,
+  /** The device of the account it belongs to, which `AuthConnectDevice` names too. */
+  proofKeyThumbprint: Schema.optionalKey(TrimmedNonEmptyString),
   subject: TrimmedNonEmptyString,
   ...authScopeResponseFields,
   method: ServerAuthSessionMethod,

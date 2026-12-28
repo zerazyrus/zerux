@@ -29,7 +29,7 @@ import { Menu, MenuItem, MenuPopup, MenuTrigger } from "../ui/menu";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { Switch } from "../ui/switch";
 import { AddEnvironmentDialog } from "./AddEnvironmentDialog";
-import { reportAccessFailure } from "./ConnectDevicesSettings";
+import { reportAccessFailure } from "./WaitingDeviceRow";
 import {
   ConnectionDiagnosisPanel,
   ConnectionDiagnosisSummary,

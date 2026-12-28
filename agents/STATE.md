@@ -19,6 +19,7 @@ Dùng Zerux giữa các thiết bị. Kế hoạch đầy đủ và danh sách v
 - Giao thức dịch vụ `zerux-connect` đổi theo: dịch vụ, app Mac, bộ cài Windows và app iPhone phải cùng bản này trở đi.
 - Chưa phát hành (vẫn mang số 0.4.0). Mac của anh chạy `519cd5c`; dữ liệu trước khi đổi app: `~/.zerux-backup-20261228-1057`.
 - Bộ cài Windows cùng bản: run 52220604348, artifact `build-windows`. Test Linux của run này hỏng vì test đọc trạng thái cũ; đã sửa test, code sản phẩm không đổi.
+- Trang Sharing & access làm lại theo bản giao diện gốc mới hơn (bảng Clients ở trên, mỗi máy một cột); chưa có trong app đã cài trên Mac và bộ cài Windows ở trên.
 
 ## Next
 1. Cài app iPhone khi máy mở khoá (`scripts/iphone.sh`), cài bộ Windows mới trên PC.

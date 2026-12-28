@@ -628,7 +628,7 @@ impl Auth {
             .values()
             .filter(|entry| entry.session.expires_at > now)
             .map(|entry| {
-                let session = json!({
+                let mut session = json!({
                     "sessionId": entry.session.id,
                     "subject": if entry.account_device.is_some() { "cloud-connect" } else if entry.paired { "one-time-token" } else { "desktop" },
                     "scopes": SCOPES,
@@ -641,6 +641,9 @@ impl Auth {
                     "connected": entry.sockets > 0,
                     "current": entry.session.id == current,
                 });
+                if let Some(device) = &entry.account_device {
+                    session["proofKeyThumbprint"] = json!(device);
+                }
                 (entry.issued_at, session)
             })
             .collect();

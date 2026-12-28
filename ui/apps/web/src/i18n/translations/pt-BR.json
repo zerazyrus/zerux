@@ -17816,6 +17816,17 @@
   "bfe26ebd9eb97d4f": "Padrão",
   "4f612bf1873cfdc6": "Tentando novamente…",
   "dd52aea15db9ef48": "Dispositivos",
+  "f019762dfe74c117": "Outros clientes",
+  "d957c0b43a644b6a": "Links de pareamento",
+  "c97264361b2fcd48": "Quer acesso",
+  "870561906726e7b1": "Sem acesso",
+  "262df8122345f4bc": "O que cada máquina informa sobre este cliente",
+  "eae1124565a84f49": [
+    "Pareado em ",
+    [
+      "date"
+    ]
+  ],
   "fe07417ad744e88c": "Acesso dos agentes",
   "bb13948928f4ce11": "Instalando…",
   "0ff2465b58b32b0c": "Não instalado",
@@ -19330,6 +19341,15 @@
   ],
   "18040c4f55f3b533": "Versão",
   "fd1d2853467e6195": "Copiar versão",
+  "d8ae4caf551d0949": "Desconectar todos os outros clientes?",
+  "85d4047a02d8767a": [
+    "Todos os dispositivos, exceto este, serão desconectados de ",
+    [
+      "computers"
+    ],
+    ", e os links de pareamento abertos deixarão de funcionar."
+  ],
+  "0e814c9db0cce5b4": "Desconectar todos os outros clientes",
   "20c4328b8a2ecc7e": "Nenhum ambiente selecionado",
   "732f68fd72e6c3ad": "Conecte um ambiente para ver as configurações e o acesso dele.",
   "9b43664a04147b5d": "Não foi possível preparar o ACP.",
@@ -19712,55 +19732,12 @@
       "v": "v"
     }
   ],
-  "760cd2da38226a41": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          [
-            "count"
-          ],
-          " cliente"
-        ],
-        "other": [
-          [
-            "count"
-          ],
-          " clientes"
-        ]
-      }
-    ]
-  ],
-  "a90dd420b1880cc9": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          [
-            "count"
-          ],
-          " link de pareamento"
-        ],
-        "other": [
-          [
-            "count"
-          ],
-          " links de pareamento"
-        ]
-      }
-    ]
-  ],
   "316902c450bb7c62": "Não foi possível revogar os outros clientes",
-  "a353886ba6693ab7": "Clientes autorizados",
-  "9601411b66e0e2a4": "Revogar todos os outros clientes?",
+  "00b07ccfc441a061": "Clientes",
+  "50b153eb9b3d48a0": "Todos os dispositivos e navegadores que podem se conectar, e quando cada máquina os viu pela última vez.",
+  "07631e6b5c9f90ce": "Outros dispositivos ainda não conseguem acessar esta máquina. Ative primeiro uma das opções abaixo.",
   "0f789aa53e979191": "Revogando…",
-  "dd875ef79956ae6a": "Revogar os outros",
-  "167c851c385abf32": "Link de pareamento criado",
-  "fd1372cbe698b355": "Abra no outro dispositivo em até 10 minutos. Funciona uma vez.",
   "78664316c3e044ca": "Não foi possível criar a URL de pareamento",
-  "1eb031637fa6ddb4": "Outros dispositivos ainda não alcançam esta máquina. Ative primeiro uma das opções acima.",
   "7a561a33e7334fdb": "ex.: iPad da sala",
   "83415d81aad5dbb9": "Criando…",
   "ec5e89ce54bc1048": "Criar link",
@@ -19782,13 +19759,6 @@
   "c3634a39f8c033a6": "Revogar",
   "a04b8b310b86dada": "Copiar só o código",
   "e3b779ad4005fa71": "Link de pareamento. Escaneie para abrir em outro dispositivo",
-  "4c036a30f07c7caf": [
-    "Última conexão às ",
-    [
-      "time"
-    ]
-  ],
-  "3590f38baae16865": "Ainda não conectado.",
   "b7015c38581f686e": "Não foi possível revogar o acesso do cliente",
   "9cadf972da80c2d7": [
     "Revogar ",
@@ -19797,7 +19767,24 @@
     ],
     "?"
   ],
+  "53c5278745ebbb8a": [
+    "Ele será desconectado de ",
+    [
+      "computer"
+    ],
+    "."
+  ],
+  "90bac2a9917fb141": [
+    "Ele será desconectado de ",
+    [
+      "computer"
+    ],
+    " e precisará de um novo link de pareamento para voltar."
+  ],
   "fd10d26cf062a1f3": "Criar link",
+  "3c79a04d2def5b79": "Desconectar todos os outros clientes",
+  "6bd179b624dde91c": "Cliente",
+  "b72c79b5b843a161": "Você não pode revogar o dispositivo que está usando.",
   "1565dfce5dec4b82": "Criar link de pareamento",
   "0407cfcd2a75f85a": "Gere um link de uso único para outro dispositivo se parear com esta máquina como cliente autorizado. Ele pode fazer tudo o que você faz aqui, inclusive terminais.",
   "f9688fef8cc2ff10": "Rótulo do cliente (opcional)",
@@ -20257,8 +20244,6 @@
   "c4e68ca143d1cb28": "Trocar de conta",
   "d356add77d113720": "Desconectar",
   "ad6392ce4488c5dc": "Usar o CLI existente",
-  "495adccdce09ec07": "Não foi possível revogar o dispositivo",
-  "68d9c60527d49191": "Dispositivos do Zerux Connect",
   "485d8d60c22f0aaa": [
     "Aguardando aprovação ·",
     " ",
@@ -20279,13 +20264,6 @@
     ". Aprove apenas se o dispositivo à sua frente mostrar este código."
   ],
   "7c5eb60743d53f71": "Negar",
-  "c6f25c64112cc716": [
-    "Confiável desde ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
   "4de11659532e840c": "Falhou",
   "1bd6cbce8aeaade3": "Não verificado",
   "7c40c7c6662797ee": "A API da área de transferência não está disponível ao copiar o diagnóstico da conexão.",
@@ -20345,7 +20323,6 @@
   "0d9dff4351bab226": "Entre para disponibilizar este ambiente aos seus outros dispositivos pelo Zerux Connect.",
   "32fcb0bff95857a2": "O Zerux Connect está ativado, mas outros dispositivos não conseguem acessar este ambiente.",
   "98c390f5dff9de36": "Ativar Zerux Connect",
-  "493685e264877b13": "Mostrando o acesso de",
   "e07af20313f28479": "Este app",
   "5b2287f7b10cfa2f": "Offline",
   "7925ae502ce5cf55": "valor",
@@ -24945,6 +24922,8 @@
   "d013fecdabd3c75f": "Iniciar novos worktrees do remoto por padrão",
   "f679a90b37c71003": "Criação",
   "c7dc5fc7033b8b8f": "Branches",
+  "13f1e50c1cee26df": "Agora",
+  "e4dd96709b8fccf9": "Pode se conectar",
   "91cc78b8513ee55c": [
     [
       "domains"

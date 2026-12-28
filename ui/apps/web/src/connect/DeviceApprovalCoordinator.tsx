@@ -188,10 +188,7 @@ function NewConnectDeviceToast({ hosts }: { readonly hosts: ReadonlyArray<Manage
         onClick: () => {
           markSeen(notice.hosts);
           close();
-          void navigate({
-            to: "/settings/access",
-            search: { machine: firstHost.environmentId },
-          });
+          void navigate({ to: "/settings/access" });
         },
       },
       data: {
@@ -335,8 +332,7 @@ function ConnectDeviceRequestToasts({
               id: "review",
               props: {
                 children: m(msg({ context: "verb, opens the device in settings" })`Review`),
-                onClick: () =>
-                  void navigate({ to: "/settings/access", search: { machine: environmentId } }),
+                onClick: () => void navigate({ to: "/settings/access" }),
               },
             },
           ],
