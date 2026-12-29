@@ -6,14 +6,14 @@ Everything is built, signed and published by GitHub Actions. The last section te
 
 1. Raise the version in `Cargo.toml` and `ui/apps/web/package.json`, then run `cargo update -w --offline`.
 2. Add `## X.Y.Z` with `- ` bullets at the top of `CHANGELOG.md`. The app and the release page show these bullets.
-3. Commit as `chore(release): X.Y.Z` and push `main`.
+3. Run `cargo test --workspace`: the workflow runs no tests. Then commit as `chore(release): X.Y.Z` and push `main`.
 4. Open Actions > release > **Run workflow**, or run `gh workflow run release.yml`.
 
 The tag `vX.Y.Z` is made at the very end, together with the release. If a step fails, nothing is published: use "Re-run failed jobs", or fix the cause, push and run the workflow again.
 
 GitHub sometimes has no free Mac and cancels a job after 15 minutes of waiting. "Re-run failed jobs" is the fix; finished jobs are kept.
 
-To only try the build, untick "Publish", or run `gh workflow run release.yml -f publish=false`. The files are then in the run's artifact `release`.
+Every run publishes. To only try a build, run `scripts/release.sh local` on your Mac.
 
 ## What the workflow does
 
@@ -22,7 +22,6 @@ To only try the build, untick "Publish", or run `gh workflow run release.yml -f 
 | `prepare` | Checks the version and the changelog, builds the UI |
 | `build (macos)` | Compiles the programs for Apple Silicon and Intel |
 | `build (windows)`, `build (linux)` | Builds the installers, installs them and starts the app |
-| `test (windows)`, `test (linux)` | Runs the server's tests |
 | `publish` | Only when all of the above passed: signs everything, publishes the release |
 
 This is the only workflow, and it runs only when you start it. Pushing code starts nothing.
