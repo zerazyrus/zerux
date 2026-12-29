@@ -88,7 +88,7 @@ async fn repair_project(state: &State, thread: &Value, folder: &Path) -> Result<
     }
     let update = json!({ "type": "project.update", "commandId": format!("repair-project-directory:{}", new_id()), "projectId": project_id, "workspaceRoot": paths::text(folder) });
     let update = serde_json::from_value(update).map_err(|error| error.to_string())?;
-    let repaired = state.projects.mutate(update, &state.options.cwd).await.map_err(|error| {
+    let repaired = state.projects.mutate(state, update).await.map_err(|error| {
         let cause = &error["cause"];
         let detail = cause["message"].as_str().filter(|_| cause["_tag"] != "ProjectOperationError" || !folder.is_dir());
         detail.unwrap_or("Could not change the project folder.").to_owned()

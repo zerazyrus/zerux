@@ -11,6 +11,8 @@ The `- ` lines under a version are the notes the app shows with its update.
 - SFTP in the right panel browses a project's server, uploads, downloads and compares files, uploads on save and opens an SSH terminal. It imports the settings of the VS Code SFTP extension.
 - OMP writes thread titles, branch names, commit messages and reports, with the small model of its own settings. Settings > Text generation picks another.
 - Files of a thread that works in its own worktree open and save in the Files tab.
+- Agents can list, add, change, delete and clone your projects. They only change them in a thread with full access that is not in Plan mode, and the folder of a deleted project stays on disk.
+- ACP agents such as OMP can call Zerux's own tools from their terminal and scripts with `zerux acp-mcp-call`, without anything to set up.
 
 ## 0.5.1
 

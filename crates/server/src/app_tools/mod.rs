@@ -3,12 +3,14 @@
 //! server on this one's port, with a token that names its thread.
 //!
 //! - [`delegate`]: `delegate_task` and what follows it, `create_threads`.
+//! - [`projects`]: `zerux_project_*`.
 //! - [`schedule`]: scheduled tasks.
 //! - [`secret`]: `request_secret`.
 //! - [`browser`]: `preview_*`, done by the desktop shell.
 
 pub mod browser;
 pub mod delegate;
+mod projects;
 mod schedule;
 mod secret;
 
@@ -35,11 +37,15 @@ pub const SERVER: &str = "zerux";
 const TIMEOUT_SECS: u64 = 65 * 60;
 /// Keeps a slow call's connection from looking dead.
 const PING: Duration = Duration::from_secs(15);
+/// JSON-RPC's code for wrong parameters, which MCP answers a tool it does not know with.
+pub const UNKNOWN_TOOL: i64 = -32602;
 const VERSIONS: [&str; 4] = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 /// These only read, or ask the user themselves, so no agent needs to ask before them.
-pub const HARMLESS: [&str; 6] = ["orchestrator_capabilities", "task_status", "list_scheduled_tasks", "request_secret", "preview_status", "preview_wait_for"];
+pub const HARMLESS: [&str; 8] = [
+    "orchestrator_capabilities", "task_status", "list_scheduled_tasks", "zerux_project_list", "zerux_project_read", "request_secret", "preview_status", "preview_wait_for",
+];
 
-const INSTRUCTIONS: &str = "Tools of Zerux, the app this conversation runs in. `delegate_task` starts another agent in a thread of its own; its end wakes you. `schedule_task` runs a prompt later or repeatedly. `request_secret` asks the user for a password or key without it entering the chat. `preview_*` drive the browser the user sees in the app; use them only when the request asks for browser work.";
+const INSTRUCTIONS: &str = "Tools of Zerux, the app this conversation runs in. `delegate_task` starts another agent in a thread of its own; its end wakes you. `schedule_task` runs a prompt later or repeatedly. `request_secret` asks the user for a password or key without it entering the chat. `zerux_project_*` list, read, add, change, delete and clone the app's projects. `preview_*` drive the browser the user sees in the app; use them only when the request asks for browser work.";
 
 static DEFINITIONS: LazyLock<Vec<Value>> = LazyLock::new(|| serde_json::from_str(include_str!("tools.json")).expect("tools.json is a list"));
 
@@ -166,6 +172,12 @@ async fn run(state: &Arc<State>, thread_id: &str, name: &str, input: &Value) -> 
         "delete_scheduled_task" => schedule::delete(state, &caller, input).await.map(Output::from),
         "run_scheduled_task_now" => schedule::run_now(state, &caller, input).await.map(Output::from),
         "request_secret" => secret::request(state, &caller, input).await.map(Output::from),
+        "zerux_project_list" => projects::list(state, input).map(Output::from),
+        "zerux_project_read" => projects::read(state, input).map(Output::from),
+        "zerux_project_create" => projects::create(state, &caller, input).await.map(Output::from),
+        "zerux_project_update" => projects::update(state, &caller, input).await.map(Output::from),
+        "zerux_project_delete" => projects::delete(state, &caller, input).await.map(Output::from),
+        "zerux_project_clone" => projects::clone(state, &caller, input).await.map(Output::from),
         _ if name.starts_with("preview_") => {
             if !browser_allowed(state, caller.project_id()) {
                 return Err("The browser is off for agents here. The user can turn on \"Agent browser access\" in Settings.".to_owned());
@@ -197,6 +209,10 @@ pub async fn post(Extract(state): Extract<Arc<State>>, headers: HeaderMap, Json(
         "ping" => json!({}),
         "tools/list" => json!({ "tools": listed(&state, &thread_id) }),
         "tools/call" => {
+            let name = params["name"].as_str().unwrap_or_default();
+            if !DEFINITIONS.iter().any(|tool| tool["name"] == name) {
+                return Json(json!({ "jsonrpc": "2.0", "id": id, "error": { "code": UNKNOWN_TOOL, "message": format!("Tool '{name}' not found") } })).into_response();
+            }
             let answer = async move {
                 let input = Some(&params["arguments"]).filter(|input| input.is_object()).cloned().unwrap_or_else(|| json!({}));
                 let result = match run(&state, &thread_id, params["name"].as_str().unwrap_or_default(), &input).await {

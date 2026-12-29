@@ -11,7 +11,10 @@ use tokio_tungstenite::tungstenite::{Message, client::IntoClientRequest, http::H
 /// The program that plays an agent or tool. Windows starts it as it does those npm installs, by
 /// a `.cmd` file beside the script.
 pub fn fake(script: &str) -> String {
-    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests").join(script);
+    // The app's tests use this file too.
+    let package = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+    let server = if package.ends_with("app") { package.with_file_name("crates").join("server") } else { package.to_owned() };
+    let path = server.join("tests").join(script);
     let path = if cfg!(windows) { path.with_extension("cmd") } else { path };
     path.to_string_lossy().into_owned()
 }

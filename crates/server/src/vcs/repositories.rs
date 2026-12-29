@@ -393,6 +393,17 @@ pub async fn clone(prepared: &Prepared, report: &(dyn Fn(Progress) + Send + Sync
     }
 }
 
+/// Clones for a caller that waits, at most `limit`. Dropping the future stops git.
+pub async fn clone_repository(state: &State, input: &Value, limit: Option<Duration>) -> Result<Value, Failure> {
+    let prepared = prepare_clone(state, input).await?;
+    let cloning = clone(&prepared, &|_| {});
+    let url = match limit {
+        Some(limit) => tokio::time::timeout(limit, cloning).await.map_err(|_| prepared.failure(&format!("The clone timed out after {}m.", limit.as_secs() / 60)))??,
+        None => cloning.await?,
+    };
+    Ok(json!({ "cwd": paths::text(&prepared.destination), "remoteUrl": url, "repository": prepared.repository.as_ref().map(Repository::wire) }))
+}
+
 /// Removes what an unfinished clone left, keeping its folder. Refuses a folder with files that
 /// did not come from the clone.
 pub async fn discard_clone(destination: &Path) -> Result<(), Failure> {
@@ -562,15 +573,7 @@ pub async fn command(state: &Arc<State>, tag: &str, payload: &Value) -> Exit {
             let cwd = payload["cwd"].as_str().map_or_else(|| state.options.cwd.clone(), expand_home);
             answer(look_up(state, provider, payload["repository"].as_str().unwrap_or_default(), &cwd).await.map(|found| found.wire()))
         }
-        "sourceControl.cloneRepository" => {
-            let work = async {
-                let prepared = prepare_clone(state, payload).await?;
-                let cloned = tokio::time::timeout(CLONE_TIMEOUT, clone(&prepared, &|_| {})).await;
-                let url = cloned.map_err(|_| prepared.failure("The clone timed out after 2m."))??;
-                Ok(json!({ "cwd": paths::text(&prepared.destination), "remoteUrl": url, "repository": prepared.repository.as_ref().map(Repository::wire) }))
-            };
-            answer(work.await)
-        }
+        "sourceControl.cloneRepository" => answer(clone_repository(state, payload, Some(CLONE_TIMEOUT)).await),
         "sourceControl.publishRepository" => {
             let published = publish(state, payload).await;
             // A failed push still leaves the new remote.

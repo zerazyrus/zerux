@@ -155,3 +155,187 @@ async fn a_secret_reaches_the_agent_as_a_file_and_never_the_thread() {
     assert_eq!(card(&projection).unwrap()["secretStatus"], "saved");
     assert!(!projection.to_string().contains("hush-hush") && !given.to_string().contains("hush-hush"));
 }
+
+async fn settings_of(ws: &mut Socket, project: &str) -> Value {
+    ok(ws, 60, "server.getSettings", json!({})).await["projectSettingsOverrides"][project].clone()
+}
+
+const WRITES: [&str; 4] = ["zerux_project_create", "zerux_project_update", "zerux_project_delete", "zerux_project_clone"];
+
+#[tokio::test]
+async fn an_agent_reads_and_adds_projects() {
+    let Setup { mut ws, root, repo, _server, _dir, .. } = setup().await;
+    let agent = working(&mut ws, &root, "full-access").await;
+    let script = json!({ "id": "dev", "name": " Dev ", "command": "make dev", "icon": "play", "runOnWorktreeCreate": false });
+
+    // From a folder that is not there yet.
+    let extra = root.join("extra");
+    let input = json!({ "title": " Extra ", "workspaceRoot": extra, "scripts": [script] });
+    assert_eq!(agent.tool("zerux_project_create", input.clone()).await.unwrap_err(), "The operation could not be completed.");
+    let mut input = input;
+    input["createWorkspaceRootIfMissing"] = json!(true);
+    let made = agent.tool("zerux_project_create", input).await.unwrap();
+    assert!(extra.is_dir());
+    assert_eq!((made["title"].as_str(), made["scripts"][0]["name"].as_str()), (Some("Extra"), Some("Dev")), "{made}");
+    // New threads take the scripts from the project's settings.
+    assert_eq!(settings_of(&mut ws, made["id"].as_str().unwrap()).await["defaultProjectScripts"], made["scripts"]);
+    let twin = agent.tool("zerux_project_create", json!({ "title": "Twin", "workspaceRoot": repo })).await;
+    assert_eq!(twin.unwrap_err(), "The workspace is already registered to a project.");
+
+    // From a title alone.
+    let named = agent.tool("zerux_project_create", json!({ "title": "Fresh Start" })).await.unwrap();
+    assert!(std::path::Path::new(named["workspaceRoot"].as_str().unwrap()).join("README.md").is_file(), "{named}");
+    for more in [json!({ "scripts": [script] }), json!({ "createWorkspaceRootIfMissing": false }), json!({ "defaultModelSelection": { "instanceId": "codex", "model": "m" } })] {
+        let mut input = json!({ "title": "No" });
+        input.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
+        assert!(agent.tool("zerux_project_create", input).await.unwrap_err().contains("takes only a title"));
+    }
+    let model = json!({ "title": "No", "workspaceRoot": root.join("ui"), "defaultModelSelection": { "instanceId": "codex", "model": "m" } });
+    assert!(agent.tool("zerux_project_create", model).await.unwrap_err().contains("does not set its default model"));
+
+    // Pages, in the order the projects were added.
+    let mut seen = Vec::new();
+    let mut cursor = json!(0);
+    while !cursor.is_null() {
+        let page = agent.tool("zerux_project_list", json!({ "cursor": cursor, "limit": 2 })).await.unwrap();
+        seen.push(page["projects"].as_array().unwrap().iter().map(|project| project["title"].as_str().unwrap().to_owned()).collect::<Vec<_>>());
+        cursor = page["nextCursor"].clone();
+    }
+    assert_eq!(seen, [vec!["Demo", "Extra"], vec!["Fresh Start"]]);
+    assert_eq!(agent.tool("zerux_project_list", json!({ "limit": 1000 })).await.unwrap()["projects"].as_array().unwrap().len(), 3);
+    assert!(agent.tool("zerux_project_list", json!({ "limit": 0 })).await.is_err());
+    assert!(agent.tool("zerux_project_list", json!({ "cursor": -1 })).await.is_err());
+
+    // What the user set in Settings is what an agent reads.
+    let own = json!({ "defaultAutoPull": true, "defaultModelSelection": { "instanceId": "codex", "model": "m" }, "defaultProjectScripts": [script] });
+    ok(&mut ws, 61, "server.updateSettings", json!({ "patch": { "projectSettingsOverrides": { "p1": own } } })).await;
+    let read = agent.tool("zerux_project_read", json!({ "projectId": "p1" })).await.unwrap();
+    assert_eq!((&read["autoPull"], &read["defaultModelSelection"]["model"], &read["scripts"][0]["id"]), (&json!(true), &json!("m"), &json!("dev")), "{read}");
+    assert_eq!(agent.tool("zerux_project_read", json!({ "projectId": "none" })).await.unwrap_err(), "The project was not found.");
+
+    // A tool that is not there is an error of the call itself.
+    let body = json!({ "jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": { "name": "nothing", "arguments": {} } });
+    let reply: Value = reqwest::Client::new().post(&agent.url).header("authorization", &agent.token).json(&body).send().await.unwrap().json().await.unwrap();
+    assert_eq!(reply["error"], json!({ "code": -32602, "message": "Tool 'nothing' not found" }));
+}
+
+#[tokio::test]
+async fn an_agent_changes_a_project() {
+    let Setup { mut ws, root, _server, _dir, .. } = setup().await;
+    let agent = working(&mut ws, &root, "full-access").await;
+    let mut shell = connect(&_server, "").await;
+    call(&mut shell, 1, "orchestration.subscribeShell", json!({ "compactShell": true })).await;
+
+    let icon = json!({ "kind": "lucide", "name": "folder-git-2", "color": "teal" });
+    let model = json!({ "instanceId": "codex", "model": "m", "options": { "effort": "high" } });
+    let script = json!({ "id": "t", "name": "Test", "command": "make test", "icon": "test", "runOnWorktreeCreate": true });
+    let changed = agent.tool("zerux_project_update", json!({
+        "projectId": "p1", "title": "Renamed", "projectIcon": icon, "faviconPath": "icon.svg", "defaultThreadEnvMode": "worktree", "autoPull": true, "pinned": true,
+        "defaultModelSelection": model, "scripts": [script], "trackedFolders": [{ "path": root.join("ui"), "name": "UI" }],
+    })).await.unwrap();
+    assert_eq!((&changed["title"], &changed["projectIcon"], &changed["autoPull"]), (&json!("Renamed"), &icon, &json!(true)), "{changed}");
+    assert_eq!(changed["defaultModelSelection"]["options"], json!([{ "id": "effort", "value": "high" }]));
+    let own = settings_of(&mut ws, "p1").await;
+    assert_eq!((&own["defaultThreadEnvMode"], &own["defaultAutoPull"], &own["defaultProjectScripts"]), (&json!("worktree"), &json!(true), &json!([script])), "{own}");
+    loop {
+        let message = next_json(&mut shell).await;
+        assert_eq!(message["_tag"], "Chunk", "{message}");
+        if message["values"].as_array().unwrap().iter().any(|item| item["kind"] == "project.updated" && item["project"]["title"] == "Renamed") {
+            break;
+        }
+    }
+
+    // What is left out stays; a null clears, where there is something to clear.
+    let kept = agent.tool("zerux_project_update", json!({ "projectId": "p1", "faviconPath": null, "defaultModelSelection": null, "defaultThreadEnvMode": null, "title": null })).await.unwrap();
+    assert_eq!((&kept["title"], &kept["projectIcon"], &kept["scripts"], &kept["autoPull"]), (&json!("Renamed"), &icon, &json!([script]), &json!(true)), "{kept}");
+    assert!(kept["faviconPath"].is_null() && kept["defaultModelSelection"].is_null() && kept["defaultThreadEnvMode"].is_null() && kept["pinnedAt"].is_string(), "{kept}");
+    let own = settings_of(&mut ws, "p1").await;
+    assert!(own.get("defaultModelSelection").is_none() && own.get("defaultThreadEnvMode").is_none(), "{own}");
+
+    for (bad, reason) in [
+        (json!({ "projectIcon": { "kind": "lucide", "name": "star", "color": "mauve" } }), "projectIcon.color"),
+        (json!({ "projectIcon": { "kind": "lucide", "name": "Star Icon", "color": "red" } }), "projectIcon.name"),
+        (json!({ "projectIcon": { "kind": "monogram", "text": "ABC", "color": "red" } }), "at most two characters"),
+        (json!({ "projectIcon": { "kind": "monogram", "text": "?", "color": "red" } }), "projectIcon.text"),
+        (json!({ "projectIcon": { "kind": "picture" } }), "projectIcon.kind"),
+        (json!({ "title": "  " }), "title"),
+        (json!({ "defaultThreadEnvMode": "cloud" }), "defaultThreadEnvMode"),
+        (json!({ "scripts": [{ "id": "a", "name": "A", "command": "", "icon": "play", "runOnWorktreeCreate": false }] }), "scripts[0].command"),
+        (json!({ "autoPull": "yes" }), "autoPull"),
+    ] {
+        // Nothing of a call that is wrong in one part is done.
+        let mut input = json!({ "projectId": "p1", "title": "Half" });
+        input.as_object_mut().unwrap().extend(bad.as_object().unwrap().clone());
+        let refused = agent.tool("zerux_project_update", input).await.unwrap_err();
+        assert!(refused.contains(reason), "{bad}: {refused}");
+    }
+    assert_eq!(agent.tool("zerux_project_read", json!({ "projectId": "p1" })).await.unwrap(), kept);
+    assert_eq!(settings_of(&mut ws, "p1").await, own);
+}
+
+#[tokio::test]
+async fn an_agent_deletes_projects() {
+    let Setup { mut ws, root, repo, _server, _dir, .. } = setup().await;
+    let agent = working(&mut ws, &root, "full-access").await;
+    let empty = agent.tool("zerux_project_create", json!({ "title": "Empty", "workspaceRoot": root.join("ui") })).await.unwrap();
+    let deleted = agent.tool("zerux_project_delete", json!({ "projectId": empty["id"] })).await.unwrap();
+    assert!(deleted["deletedAt"].is_string() && root.join("ui").is_dir(), "{deleted}");
+    assert_eq!(agent.tool("zerux_project_delete", json!({ "projectId": empty["id"] })).await.unwrap_err(), "The project was not found.");
+
+    let scratch = ok(&mut ws, 62, "projects.ensureScratch", json!({})).await;
+    let refused = agent.tool("zerux_project_delete", json!({ "projectId": scratch["projectId"], "force": true })).await.unwrap_err();
+    assert!(refused.contains("cannot be deleted"), "{refused}");
+
+    // The project the agent itself works in goes with all its threads.
+    ok(&mut ws, 63, "server.updateSettings", json!({ "patch": { "projectSettingsOverrides": { "p1": { "defaultAutoPull": true } } } })).await;
+    let refused = agent.tool("zerux_project_delete", json!({ "projectId": "p1" })).await.unwrap_err();
+    assert_eq!(refused, "The project is not empty; force=true is required to delete it.");
+    agent.tool("zerux_project_delete", json!({ "projectId": "p1", "force": true })).await.unwrap();
+    let gone = ok(&mut ws, 64, "orchestration.getThreadProjection", json!({ "threadId": "parent" })).await;
+    assert!(gone["thread"]["deletedAt"].is_string() && run(&gone, 1) != "running", "{gone}");
+    assert!(settings_of(&mut ws, "p1").await.is_null() && repo.join("a.txt").is_file());
+}
+
+#[tokio::test]
+async fn an_agent_clones_a_repository() {
+    let Setup { mut ws, root, repo, _server, _dir, .. } = setup().await;
+    let agent = working(&mut ws, &root, "full-access").await;
+    let copy = root.join("copy");
+    let cloned = agent.tool("zerux_project_clone", json!({ "remoteUrl": repo, "destinationPath": copy })).await.unwrap();
+    assert!(copy.join("a.txt").is_file() && cloned["cwd"].is_string(), "{cloned}");
+    assert_eq!(agent.tool("zerux_project_list", json!({})).await.unwrap()["projects"].as_array().unwrap().len(), 1);
+    let taken = agent.tool("zerux_project_clone", json!({ "remoteUrl": repo, "destinationPath": copy })).await.unwrap_err();
+    assert!(taken.to_lowercase().contains("empty"), "{taken}");
+    assert!(agent.tool("zerux_project_clone", json!({ "remoteUrl": repo })).await.unwrap_err().contains("destinationPath"));
+}
+
+/// Each write, with input that would be fine from a thread that may.
+async fn all_refused(agent: &Agent, root: &std::path::Path) {
+    let inputs = [json!({ "title": "New" }), json!({ "projectId": "p1", "title": "New" }), json!({ "projectId": "p1", "force": true }), json!({ "remoteUrl": root.join("repo"), "destinationPath": root.join("copy") })];
+    for (tool, input) in WRITES.into_iter().zip(inputs) {
+        let refused = agent.tool(tool, input).await.unwrap_err();
+        assert!(refused.contains("full-access/default"), "{tool}: {refused}");
+    }
+    assert_eq!(agent.tool("zerux_project_read", json!({ "projectId": "p1" })).await.unwrap()["title"], "Demo");
+    assert_eq!(agent.tool("zerux_project_list", json!({})).await.unwrap()["projects"].as_array().unwrap().len(), 1);
+    assert!(!root.join("copy").exists());
+}
+
+#[tokio::test]
+async fn a_thread_without_full_access_only_reads_projects() {
+    let Setup { mut ws, root, _server, _dir, .. } = setup().await;
+    let agent = working(&mut ws, &root, "auto-accept-edits").await;
+    all_refused(&agent, &root).await;
+}
+
+#[tokio::test]
+async fn a_thread_that_plans_or_rests_only_reads_projects() {
+    let Setup { mut ws, root, _server, _dir, .. } = setup().await;
+    let agent = working(&mut ws, &root, "full-access").await;
+    ok(&mut ws, 65, "orchestration.dispatchCommand", json!({ "type": "thread.interaction-mode.set", "commandId": "plan", "threadId": "parent", "interactionMode": "plan" })).await;
+    all_refused(&agent, &root).await;
+    ok(&mut ws, 66, "orchestration.dispatchCommand", json!({ "type": "thread.interaction-mode.set", "commandId": "default", "threadId": "parent", "interactionMode": "default" })).await;
+    ok(&mut ws, 67, "orchestration.dispatchCommand", json!({ "type": "run.interrupt", "commandId": "stop", "threadId": "parent" })).await;
+    until(&mut ws, "parent", "stopped", |p| run(p, 1) == "interrupted").await;
+    all_refused(&agent, &root).await;
+}

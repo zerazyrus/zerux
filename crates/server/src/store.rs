@@ -464,7 +464,8 @@ impl Store {
     /// Ids of the threads a project still has, archived ones included.
     pub fn project_threads(&self, project_id: &str) -> rusqlite::Result<Vec<String>> {
         let conn = self.conn();
-        let mut statement = conn.prepare_cached("SELECT thread_id FROM threads WHERE project_id = ?1 AND deleted = 0")?;
+        // Newest first: a fork goes before the thread it shows the start of.
+        let mut statement = conn.prepare_cached("SELECT thread_id FROM threads WHERE project_id = ?1 AND deleted = 0 ORDER BY json_extract(shell_json, '$.createdAt') DESC")?;
         statement.query_map([project_id], |row| row.get(0))?.collect()
     }
 

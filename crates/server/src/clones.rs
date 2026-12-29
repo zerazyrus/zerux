@@ -177,7 +177,7 @@ async fn settle_project(state: &State, project_id: &str, root: &Path, subdirecto
     let folder = paths::text(&nested.unwrap_or_else(|| root.to_owned()));
     let update = json!({ "type": "project.update", "commandId": format!("project-clone-done:{project_id}:{}", now()), "projectId": project_id, "workspaceRoot": folder });
     let updated = match serde_json::from_value::<Mutation>(update) {
-        Ok(update) => state.projects.mutate(update, &state.options.cwd).await,
+        Ok(update) => state.projects.mutate(state, update).await,
         Err(error) => return eprintln!("[clone] {project_id}: {error}"),
     };
     if let Err(error) = updated {
@@ -221,6 +221,7 @@ async fn start(state: &Arc<State>, input: &Value) -> Result<Value, Value> {
     // Listed before the project exists, so no thread starts in the empty folder.
     claim(&project_id)?;
     let created = state.projects.mutate(
+        state,
         Mutation::Create {
             command_id: format!("project-clone-create:{project_id}"),
             project_id: project_id.clone(),
@@ -231,7 +232,6 @@ async fn start(state: &Arc<State>, input: &Value) -> Result<Value, Value> {
             scripts: None,
             tracked_folders: None,
         },
-        &state.options.cwd,
     );
     let project_id = match created.await {
         Ok(_) => project_id,

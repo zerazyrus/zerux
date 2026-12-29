@@ -11,6 +11,8 @@ Updated: 2026-12-29 by omp (claude-opus) on Zeras-MacBook-Pro
 - [x] PMS, `zerux pms`, Source Control, Git Graph, SFTP (29/12/2026): code xong, đã đẩy `main`, chưa phát hành
 - [x] Góp ý lần 1 của anh (29/12/2026): nút Tasks ở chân thanh trái, popup lớn, Changes mở Source Control, nhãn PMS tiếng Anh, giao diện theo phong cách Zerux
 - [x] Góp ý lần 2 (29/12/2026): Settings > Integrations theo kiểu trang gốc, form ticket chia khung, sửa được gần hết các ô
+- [x] Công cụ dự án `zerux_project_*` cho agent và `zerux acp-mcp-call` cho agent ACP (29/12/2026): code và test xong, chưa đẩy, chưa có trong bản đang cài
+- [ ] Chuyển skill `~/.agents/skills/zerux-identity` sang gọi các công cụ đó, bỏ ghép nối và `zerux.mjs`: chỉ làm sau khi cài bản Zerux có hai phần trên
 - Gác lại (29/12/2026): giai đoạn 3, thông báo đẩy, tới khi anh có tài khoản Apple Developer trả phí. Không làm Web Push thay.
 - Anh bỏ (29/12/2026): 0.5.2 (siết `zerux-connect`), `scripts/dev-app.sh`, nhập phiên cho agent OMP có sẵn. Không đề nghị lại.
 
@@ -29,8 +31,9 @@ Updated: 2026-12-29 by omp (claude-opus) on Zeras-MacBook-Pro
 
 ## Next
 1. Anh thử bản Zerux Dev; sửa theo góp ý, rồi hỏi anh trước khi phát hành.
-2. Trước 01/01/2027: anh cắm cáp iPhone, chạy `scripts/mobile.sh` để ký lại app (lặp lại mỗi 7 ngày).
-3. Còn lại: sửa theo góp ý; ngoài các việc anh yêu cầu thì giống mẫu gốc của giao diện là đủ.
+2. Hỏi anh trước khi cài bản có `zerux_project_*`, rồi sửa skill `zerux-identity` theo mẫu skill identity cùng loại (`lib.sh`: `has_zerux`, `zerux_call`, `zerux_project_id`; `apply.sh`: in `NOT APPLIED` khi không có kết nối) và chạy thử script của nó.
+3. Trước 01/01/2027: anh cắm cáp iPhone, chạy `scripts/mobile.sh` để ký lại app (lặp lại mỗi 7 ngày).
+4. Còn lại: sửa theo góp ý; ngoài các việc anh yêu cầu thì giống mẫu gốc của giao diện là đủ.
 
 ## Blockers / open questions
 - Chưa có tài khoản Codex/Claude để thử.

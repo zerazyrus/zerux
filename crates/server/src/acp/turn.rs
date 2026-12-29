@@ -19,7 +19,10 @@ use super::rpc::{Connection, Failure, Incoming, Launch, NO_METHOD};
 use super::session::{Agent, CALL_WAIT};
 use super::{ANTIGRAVITY_MODEL, Approval, accounts, antigravity, is_antigravity, is_omp, DRIVER, Question, launch, message_of, omp};
 use crate::mcp_apps::notes::Unsaid;
+use crate::acp_mcp_call::{self, redacted};
 use crate::app_tools;
+use crate::local_servers::THREAD_ENV;
+use crate::paths;
 use crate::State;
 use crate::agent::{self, Failure as RunFailure, Plan, Records};
 use crate::limit_recovery::{antigravity_limit, omp_limit};
@@ -116,6 +119,12 @@ async fn drive(state: &Arc<State>, instance: &str, thread_id: &str, run_id: &str
     if is_omp {
         launch.args.extend(omp::approval(&plan.runtime_mode, plan.plan_mode));
     }
+    // Last, over what the user set. The commands it runs in Zerux's terminals get them too.
+    let tools = state.app_tools.transport(thread_id);
+    let given = [(acp_mcp_call::ENDPOINT, &tools["url"]), (acp_mcp_call::AUTHORIZATION, &tools["headers"][0]["value"]), (THREAD_ENV, &json!(thread_id))];
+    launch.env.extend(given.map(|(name, value)| (name.to_owned(), value.as_str().unwrap_or_default().into())));
+    launch.env.extend(paths::own_cli().map(|cli| (acp_mcp_call::CLI.to_owned(), cli.into())));
+    let has_cli = launch.env.iter().any(|(name, _)| name == acp_mcp_call::CLI);
     let sign_in = |failure: Failure| if failure.needs_sign_in() { "The agent is not signed in. Sign in to it in Settings → Providers, then try again.".to_owned() } else { failure.message };
     let prepared = async {
         let mut agent = Agent::start(&launch, Path::new(&plan.cwd)).await.map_err(sign_in)?;
@@ -129,10 +138,15 @@ async fn drive(state: &Arc<State>, instance: &str, thread_id: &str, run_id: &str
         let how = if opened.resumed { Opened::Resumed } else { Opened::New };
         let content = prompt.acp(state, agent.takes_images(), |text| plan.prompt(how, text)).await?;
         let notes = Unsaid::new(state, thread_id, &opened.id, !opened.resumed, &prompt.text);
-        let content = notes.ahead_of(content);
-        Ok::<_, String>((agent, opened, how, content, notes))
+        let mut content = notes.ahead_of(content);
+        // Behind the message, which some agents name the session after. A slash command must be alone.
+        let tell = has_cli && !agent::is_slash_command(&prompt.text) && !super::lock(&state.acp.told_of_tools).contains(&opened.id);
+        if let Some(blocks) = content.as_array_mut().filter(|_| tell) {
+            blocks.push(json!({ "type": "text", "text": format!("\n\n{}", acp_mcp_call::guidance()) }));
+        }
+        Ok::<_, String>((agent, opened, how, content, notes, tell))
     };
-    let (mut agent, opened, how, content, notes) = tokio::select! {
+    let (mut agent, opened, how, content, notes, tell) = tokio::select! {
         prepared = prepared => prepared?,
         // The caller of Stop ended the run already.
         _ = async { while !*stopped.borrow() && stopped.changed().await.is_ok() {} } => return Ok(()),
@@ -157,6 +171,7 @@ async fn drive(state: &Arc<State>, instance: &str, thread_id: &str, run_id: &str
         policy: Policy { runtime_mode: plan.runtime_mode.clone(), plan_mode: plan.plan_mode, reviews_itself: opened.setup.is_auto(), cwd: cwd.clone() },
         terminals: Arc::new(Terminals::default()),
         granted: Arc::default(),
+        secret: launch.secret(),
         launch,
         cwd,
         text: None,
@@ -168,6 +183,9 @@ async fn drive(state: &Arc<State>, instance: &str, thread_id: &str, run_id: &str
     turn.records.stream_as(plan.streaming);
     let mut answer = connection.request("session/prompt", json!({ "sessionId": opened.id, "prompt": content })).await.map_err(sign_in)?;
     notes.told(state, thread_id, &opened.id);
+    if tell {
+        super::lock(&state.acp.told_of_tools).insert(opened.id.clone());
+    }
     let mut deadline: Option<Instant> = None;
     let mut tick = tokio::time::interval(TERMINAL_TICK);
     let outcome = loop {
@@ -365,6 +383,8 @@ struct Turn {
     /// Commands the user allowed that have not opened their terminal yet.
     granted: Arc<AtomicUsize>,
     launch: Launch,
+    /// [`Launch::secret`].
+    secret: String,
     cwd: PathBuf,
     /// The message or thought being written: its kind and item.
     text: Option<(&'static str, Value, String)>,
@@ -401,9 +421,11 @@ impl Turn {
         if kind == "reasoning" {
             let item = self.records.item(&id, "reasoning", json!({ "text": "", "streaming": true }));
             let whole = format!("{}{text}", item["text"].as_str().unwrap_or_default());
-            item["text"] = json!(whole);
+            item["text"] = json!(redacted(whole, &self.secret));
         } else {
-            self.records.append_assistant(&id, text);
+            let before = self.records.get(&id).and_then(|item| item["text"].as_str()).unwrap_or_default();
+            // Whole only once the parts it came in are together.
+            self.records.set_assistant_text(&id, &redacted(format!("{before}{text}"), &self.secret), false);
         }
     }
 

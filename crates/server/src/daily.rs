@@ -106,7 +106,7 @@ pub(crate) async fn call(state: &State, payload: &Value) -> Exit {
 
 /// The command agents call: `zerux` when it is on PATH and is this app's own, else its full path.
 async fn command() -> String {
-    let Some(own) = std::env::current_exe().ok().map(|exe| exe.with_file_name(format!("zerux-cli{}", std::env::consts::EXE_SUFFIX))).filter(|path| path.is_file()) else {
+    let Some(own) = crate::paths::own_cli() else {
         return "zerux".to_owned();
     };
     let path = crate::login_path().await.or_else(|| std::env::var_os("PATH")).unwrap_or_default();

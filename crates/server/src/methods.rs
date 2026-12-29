@@ -11,8 +11,7 @@ use tokio::sync::broadcast;
 
 use zerux_protocol::Exit;
 
-use crate::projects::Mutation;
-use crate::{State, assets, attachments, editors, files, force_stop, keybindings, orchestration, preview_themes, providers, scheduled, search, secret_requests, settings, text, thread_find, thread_lookup, thread_search, workspace};
+use crate::{State, assets, attachments, editors, files, force_stop, keybindings, orchestration, preview_themes, projects, providers, scheduled, search, secret_requests, settings, text, thread_find, thread_lookup, thread_search, workspace};
 use crate::auth::{Session, iso};
 use crate::rpc::Reply;
 
@@ -118,24 +117,8 @@ pub async fn dispatch(state: Arc<State>, session: Session, tag: &str, payload: V
         "orchestration.subscribePromptSuggestion" => crate::suggestions::subscribe(&state, &payload, reply).await,
         "orchestration.subscribeCommandOutput" => crate::command_output::subscribe(&state, &payload, reply).await,
         "orchestration.getNativeChildWork" | "orchestration.getWorkflowScript" | "orchestration.stopWorkflow" => crate::child_work::command(&state, tag, &payload).await,
-        "projects.mutate" => match serde_json::from_value::<Mutation>(payload.clone()) {
-            Ok(mutation) => {
-                if let Mutation::Delete { project_id, .. } = &mutation {
-                    if let Err(error) = delete_project_threads(&state, project_id, &payload).await {
-                        return Exit::fail(error);
-                    }
-                }
-                let deleted = if let Mutation::Delete { project_id, .. } = &mutation { Some(project_id.clone()) } else { None };
-                match state.projects.mutate(mutation, &state.options.cwd).await {
-                    Ok(value) => {
-                        if let Some(project_id) = deleted {
-                            crate::clones::discard(&state, &project_id).await;
-                        }
-                        Exit::Success { value }
-                    }
-                    Err(error) => Exit::fail(error),
-                }
-            }
+        "projects.mutate" => match serde_json::from_value::<projects::Mutation>(payload) {
+            Ok(mutation) => answer(projects::command(&state, mutation).await),
             Err(error) => Exit::die(format!("Invalid projects.mutate payload: {error}")),
         },
         "filesystem.browse" => match serde_json::from_value::<files::BrowseInput>(payload) {
@@ -199,31 +182,6 @@ fn answer(result: Result<Value, Value>) -> Exit {
 
 fn projection_error(thread_id: &str, message: &str) -> Value {
     json!({ "_tag": "OrchestrationV2GetThreadProjectionError", "threadId": thread_id, "message": message })
-}
-
-/// A project with threads is deleted only when the UI forces it, which deletes its threads first.
-async fn delete_project_threads(state: &State, project_id: &str, payload: &Value) -> Result<(), Value> {
-    let failed = |message: String| {
-        json!({ "_tag": "ProjectMutationError", "commandId": payload["commandId"], "message": "Failed to mutate project.", "cause": { "_tag": "ProjectOperationError", "message": message } })
-    };
-    let ids = state.projects.store.project_threads(project_id).map_err(|e| failed(format!("Project store failed: {e}")))?;
-    if ids.is_empty() {
-        return Ok(());
-    }
-    if payload["force"] != true {
-        let message = "The project still has threads.";
-        return Err(json!({
-            "_tag": "ProjectMutationError",
-            "commandId": payload["commandId"],
-            "message": message,
-            "cause": { "_tag": "ProjectNotEmptyError", "projectId": project_id, "message": message },
-        }));
-    }
-    for thread_id in ids {
-        orchestration::stop_agents(state, &thread_id);
-        state.threads.write(state, &thread_id, None, |current| orchestration::plan_delete(current, &thread_id, false)).await.map_err(failed)?;
-    }
-    Ok(())
 }
 
 /// The thread stream: the thread's snapshot, or with `afterSequence` the events the client

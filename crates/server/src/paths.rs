@@ -22,6 +22,12 @@ pub fn write_atomically(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
     result
 }
 
+/// The `zerux` command that ships beside the running app, which a server on its own lacks.
+pub fn own_cli() -> Option<PathBuf> {
+    let name = format!("zerux-cli{}", std::env::consts::EXE_SUFFIX);
+    std::env::current_exe().ok().map(|exe| exe.with_file_name(name)).filter(|path| path.is_file())
+}
+
 pub fn home() -> PathBuf {
     let name = if cfg!(windows) { "USERPROFILE" } else { "HOME" };
     std::env::var_os(name).filter(|home| !home.is_empty()).map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/"))

@@ -15,6 +15,7 @@ use tokio::io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader};
 use tokio::process::{ChildStdin, Command};
 use tokio::sync::{mpsc, oneshot, watch};
 
+use crate::acp_mcp_call::{AUTHORIZATION, redacted, token};
 use crate::process::{self, Signal};
 
 /// How long an agent told to stop gets before it is killed.
@@ -28,7 +29,7 @@ pub const NO_METHOD: i64 = -32601;
 const AUTH_REQUIRED: i64 = -32000;
 
 /// How to run one agent.
-#[derive(Clone, Debug, Default, PartialEq)]
+#[derive(Clone, Default, PartialEq)]
 pub struct Launch {
     pub binary: PathBuf,
     pub args: Vec<String>,
@@ -36,7 +37,22 @@ pub struct Launch {
     pub env: Vec<(String, OsString)>,
 }
 
+/// Without the values of the variables, some of which are keys.
+impl std::fmt::Debug for Launch {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        let env: Vec<_> = self.env.iter().map(|(name, _)| name).collect();
+        f.debug_struct("Launch").field("binary", &self.binary).field("args", &self.args).field("env", &env).finish()
+    }
+}
+
 impl Launch {
+    /// What lets the agent call the app's tools as its thread, empty without one. Nothing the
+    /// agent or its commands print may carry it further.
+    pub fn secret(&self) -> String {
+        let authorization = self.env.iter().rev().find(|(name, _)| name == AUTHORIZATION).and_then(|(_, value)| value.to_str());
+        authorization.map(token).unwrap_or_default().to_owned()
+    }
+
     pub fn command(&self, args: &[String]) -> Command {
         let mut command = process::background(&self.binary);
         command.args(args).envs(self.env.iter().map(|(name, value)| (name, value)));
@@ -90,6 +106,8 @@ pub struct Connection {
     pending: Mutex<Pending>,
     closed: AtomicBool,
     stderr: Mutex<String>,
+    /// [`Launch::secret`].
+    secret: String,
     pub pid: Option<u32>,
     _stop: watch::Sender<()>,
 }
@@ -115,17 +133,22 @@ impl Connection {
             pending: Mutex::new(HashMap::new()),
             closed: AtomicBool::new(false),
             stderr: Mutex::new(String::new()),
+            secret: launch.secret(),
             pid,
             _stop: stop,
         });
         let (sender, incoming) = mpsc::unbounded_channel();
 
         let reader = Arc::downgrade(&connection);
+        let secret = launch.secret();
         tokio::spawn(async move {
             let mut stdout = BufReader::new(stdout);
             let mut line = Vec::new();
             while matches!(stdout.read_until(b'\n', &mut line).await, Ok(read) if read > 0) {
-                let message = serde_json::from_slice::<Value>(&line);
+                let message = match std::str::from_utf8(&line) {
+                    Ok(text) if !secret.is_empty() && text.contains(&secret) => serde_json::from_str::<Value>(&text.replace(&secret, "[redacted]")),
+                    _ => serde_json::from_slice::<Value>(&line),
+                };
                 line.clear();
                 let Some(connection) = reader.upgrade() else { return };
                 // Some agents print to stdout as they start; only JSON objects are messages.
@@ -197,6 +220,7 @@ impl Connection {
     pub fn stopped(&self) -> Failure {
         let printed = lock(&self.stderr);
         let last = printed.lines().rev().map(str::trim).find(|line| !line.is_empty()).unwrap_or_default();
+        let last = redacted(last.to_owned(), &self.secret);
         Failure::local(if last.is_empty() { "The agent stopped unexpectedly.".to_owned() } else { format!("The agent stopped unexpectedly: {last}") })
     }
 

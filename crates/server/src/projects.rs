@@ -4,6 +4,7 @@
 
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
 
 use chrono::Utc;
 use serde::Deserialize;
@@ -14,6 +15,7 @@ use unicode_segmentation::UnicodeSegmentation;
 use crate::auth::iso;
 use crate::paths::{self, expand_home, resolve};
 use crate::store::{Project, Store};
+use crate::{State, clones, orchestration};
 
 pub const TRACKED_FOLDERS_MAX: usize = 128;
 const MAX_SCRIPT_ID_LENGTH: usize = 24;
@@ -60,7 +62,12 @@ pub enum Mutation {
         archived: Option<bool>,
     },
     #[serde(rename = "project.delete", rename_all = "camelCase")]
-    Delete { command_id: String, project_id: String },
+    Delete {
+        command_id: String,
+        project_id: String,
+        /// Deletes the project's threads too; without it a project with threads stays.
+        force: Option<bool>,
+    },
 }
 
 /// Keeps an explicit `null` as `Some(Null)`, unlike plain `Option<Value>`.
@@ -81,7 +88,25 @@ impl Mutation {
         match self {
             Mutation::Create { command_id, project_id, .. } => (command_id, project_id, "project.create"),
             Mutation::Update { command_id, project_id, .. } => (command_id, project_id, "project.meta.update"),
-            Mutation::Delete { command_id, project_id } => (command_id, project_id, "project.delete"),
+            Mutation::Delete { command_id, project_id, .. } => (command_id, project_id, "project.delete"),
+        }
+    }
+
+    /// What the command changes of the project's own settings, null for back to everyone's. New
+    /// threads read these, not the project's row.
+    fn settings(&self) -> Vec<(&'static str, Value)> {
+        let scripts = |scripts: &Option<Vec<Value>>| scripts.clone().map(|scripts| ("defaultProjectScripts", Value::Array(scripts)));
+        match self {
+            Mutation::Create { scripts: own, default_model_selection: model, .. } => {
+                let model = Some(("defaultModelSelection", model.clone())).filter(|(_, model)| !model.is_null());
+                scripts(own).into_iter().chain(model).collect()
+            }
+            Mutation::Update { scripts: own, default_model_selection, default_thread_env_mode, auto_pull, .. } => {
+                let model = default_model_selection.clone().map(|model| ("defaultModelSelection", model));
+                let mode = default_thread_env_mode.clone().map(|mode| ("defaultThreadEnvMode", mode));
+                scripts(own).into_iter().chain(model).chain(mode).chain(auto_pull.map(|on| ("defaultAutoPull", json!(on)))).collect()
+            }
+            Mutation::Delete { .. } => Vec::new(),
         }
     }
 }
@@ -145,6 +170,53 @@ fn normalize_root(root: &str, create: bool, server_cwd: &Path) -> Result<String,
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => Err(operation(format!("Workspace root does not exist: {text}"))),
         Err(e) => Err(operation(format!("Could not read workspace root {text}: {e}"))),
     }
+}
+
+/// Carries out a project command of the UI or of an agent. Returns the project as stored after it.
+pub async fn command(state: &Arc<State>, mutation: Mutation) -> Result<Value, Value> {
+    match mutation {
+        Mutation::Delete { command_id, project_id, force } => {
+            let (state, failed) = (Arc::clone(state), command_id.clone());
+            // An agent may delete the project it works in, which ends the call that asked for it.
+            let work = tokio::spawn(async move { delete(&state, command_id, project_id, force).await });
+            work.await.unwrap_or_else(|error| Err(mutation_error(&failed, rejection("ProjectOperationError", format!("Deleting the project failed: {error}"), json!({})))))
+        }
+        mutation => state.projects.mutate(state, mutation).await,
+    }
+}
+
+/// Deletes a project with its threads, its own settings and a clone still going on. The folder on
+/// disk stays.
+async fn delete(state: &State, command_id: String, project_id: String, force: Option<bool>) -> Result<Value, Value> {
+    let store = &state.projects.store;
+    let failed = |cause: Value| mutation_error(&command_id, cause);
+    let known = store.project(&project_id).map_err(|error| failed(store_error(error)))?;
+    // Sent again after a lost reply, the command finds the project deleted and gets its first answer.
+    let first = known.is_some_and(|project| project.deleted_at.is_none());
+    if first {
+        let threads = store.project_threads(&project_id).map_err(|error| failed(store_error(error)))?;
+        if !threads.is_empty() && force != Some(true) {
+            return Err(failed(rejection("ProjectNotEmptyError", "The project still has threads.".to_owned(), json!({ "projectId": project_id }))));
+        }
+        for id in threads {
+            orchestration::stop_agents(state, &id);
+            let deleted = state.threads.write(state, &id, None, |current| orchestration::plan_delete(current, &id, false)).await;
+            deleted.map_err(|error| failed(rejection("ProjectOperationError", error, json!({}))))?;
+        }
+    }
+    let project = state.projects.mutate(state, Mutation::Delete { command_id, project_id: project_id.clone(), force }).await?;
+    if first {
+        // How the worktrees of its deleted threads are cleaned up still counts.
+        let left = state.settings.update_project(&project_id, |own| match own.get("worktreeCleanup") {
+            Some(cleanup) => json!({ "worktreeCleanup": cleanup, "providerInstances": {} }),
+            None => Value::Null,
+        });
+        if let Err(error) = left {
+            eprintln!("[projects] settings of the deleted {project_id}: {error}");
+        }
+    }
+    clones::discard(state, &project_id).await;
+    Ok(project)
 }
 
 fn is_within(root: &Path, path: &Path) -> bool {
@@ -215,8 +287,10 @@ impl Projects {
         Projects { store, changes: broadcast::channel(256).0, lock: tokio::sync::Mutex::new(()) }
     }
 
-    /// The UI's `projects.mutate`: the project as stored after the command, or the error.
-    pub async fn mutate(&self, mutation: Mutation, server_cwd: &Path) -> Result<Value, Value> {
+    /// Commits one command: the project as stored after it, or the error. [`command`] also does
+    /// what goes with a delete.
+    pub async fn mutate(&self, state: &State, mutation: Mutation) -> Result<Value, Value> {
+        let server_cwd = &state.options.cwd;
         let _guard = self.lock.lock().await;
         let (command_id, project_id, command_type) = mutation.ids();
         let fail = |cause: Value| mutation_error(command_id, cause);
@@ -243,6 +317,21 @@ impl Projects {
                 return Err(fail(rejected));
             }
         };
+        // Before the commit, so that a command whose settings were not saved can be sent again.
+        let own = mutation.settings();
+        if !own.is_empty() {
+            let saved = state.settings.update_project(project_id, |mut entry| {
+                for (key, value) in own {
+                    if value.is_null() {
+                        entry.remove(key);
+                    } else {
+                        entry.insert(key.to_owned(), value);
+                    }
+                }
+                Value::Object(entry)
+            });
+            saved.map_err(|error| fail(rejection("ProjectOperationError", format!("The project's settings were not saved: {}", error["cause"]), json!({}))))?;
+        }
         let sequence = self.store.commit(command_id, command_type, project_id, Ok(&planned)).map_err(|e| fail(store_error(e)))?;
         if let Some(sequence) = sequence {
             let item = if planned.deleted_at.is_some() {

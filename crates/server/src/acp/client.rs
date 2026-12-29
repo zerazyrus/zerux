@@ -13,6 +13,7 @@ use tokio::sync::watch;
 
 use super::policy::is_inside;
 use super::rpc::{Failure, Launch};
+use crate::acp_mcp_call::redacted;
 use crate::process::{self, Signal};
 
 const MAX_LIVE: usize = 16;
@@ -39,6 +40,8 @@ struct Output {
     bytes: Vec<u8>,
     limit: usize,
     truncated: bool,
+    /// [`Launch::secret`].
+    secret: String,
 }
 
 impl Output {
@@ -63,7 +66,7 @@ impl Output {
 
     fn text(&mut self) -> String {
         self.trim();
-        String::from_utf8_lossy(&self.bytes).into_owned()
+        redacted(String::from_utf8_lossy(&self.bytes).into_owned(), &self.secret)
     }
 }
 
@@ -126,7 +129,8 @@ impl Terminals {
         let (exited, exit) = watch::channel(None);
         let (kill, mut killed) = watch::channel(false);
         let limit = params["outputByteLimit"].as_u64().map_or(DEFAULT_OUTPUT, |limit| (limit as usize).min(MAX_OUTPUT));
-        let terminal = Arc::new(Terminal { command: command_line(params), output: Mutex::new(Output { bytes: Vec::new(), limit, truncated: false }), exit, kill });
+        let output = Output { bytes: Vec::new(), limit, truncated: false, secret: launch.secret() };
+        let terminal = Arc::new(Terminal { command: command_line(params), output: Mutex::new(output), exit, kill });
         let id = format!("terminal-{}", self.next.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1);
         let stdout = child.stdout.take().map(|out| tokio::spawn(pump(out, Arc::clone(&terminal))));
         let stderr = child.stderr.take().map(|err| tokio::spawn(pump(err, Arc::clone(&terminal))));
@@ -252,7 +256,7 @@ mod tests {
 
     #[test]
     fn output_keeps_its_end_in_whole_characters() {
-        let mut output = Output { bytes: Vec::new(), limit: 4, truncated: false };
+        let mut output = Output { bytes: Vec::new(), limit: 4, truncated: false, secret: String::new() };
         output.add("aađđ".as_bytes());
         assert_eq!((output.text(), output.truncated), ("đđ".to_owned(), true));
         output.add("x".as_bytes());

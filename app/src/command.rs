@@ -8,6 +8,8 @@
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
+use zerux_server::acp_mcp_call::{self, VARIABLES};
+
 const HELP: &str = "Open a folder as a project in Zerux.
 
 Usage: zerux [path]
@@ -64,7 +66,11 @@ fn app() -> Result<PathBuf, String> {
 
 #[cfg(target_os = "macos")]
 fn start(folder: &Path) -> Result<(), String> {
-    let status = Command::new("/usr/bin/open").arg("-a").arg(app()?).arg(folder).status().map_err(|error| error.to_string())?;
+    let mut command = Command::new("/usr/bin/open");
+    for name in VARIABLES {
+        command.env_remove(name);
+    }
+    let status = command.arg("-a").arg(app()?).arg(folder).status().map_err(|error| error.to_string())?;
     if status.success() { Ok(()) } else { Err("Could not open Zerux.".into()) }
 }
 
@@ -80,6 +86,9 @@ fn start(folder: &Path) -> Result<(), String> {
         }
     };
     let mut command = Command::new(app);
+    for name in VARIABLES {
+        command.env_remove(name);
+    }
     command.arg(folder).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
     // Out of reach of the terminal's Ctrl+C.
     #[cfg(unix)]
@@ -107,6 +116,10 @@ fn data_dir() -> PathBuf {
 pub fn run(args: &[String]) -> u8 {
     if args.first().is_some_and(|arg| arg == "pms") {
         return zerux_pms_cli::run(args, || zerux_server::daily::pms(&data_dir()));
+    }
+    // For agents, which are told of it: people have the app itself.
+    if args.first().is_some_and(|arg| arg == "acp-mcp-call") {
+        return acp_mcp_call::run(args);
     }
     let said = parse(args).and_then(|ask| match ask {
         Ask::Help => Ok(HELP.into()),

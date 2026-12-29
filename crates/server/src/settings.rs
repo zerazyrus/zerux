@@ -70,8 +70,25 @@ impl Settings {
     /// Applies `patch`, then `mutation` of the provider instances (null for none), saves, and
     /// returns the full settings.
     pub fn update(&self, patch: &Object, mutation: &Value) -> Result<Object, Value> {
+        self.change(&mut self.sparse.lock().unwrap(), patch, mutation)
+    }
+
+    /// Changes the settings a project has of its own: `change` gets what is stored and returns
+    /// what is to be, null for none.
+    pub fn update_project(&self, project_id: &str, change: impl FnOnce(Object) -> Value) -> Result<(), Value> {
+        // Held from the read to the write, so that two changes do not undo each other.
         let mut stored = self.sparse.lock().unwrap();
-        let current = hydrate(&stored);
+        let own = stored.get("projectSettingsOverrides").and_then(|all| all[project_id].as_object()).cloned().unwrap_or_default();
+        let next = change(own.clone());
+        if next == Value::Object(own.clone()) || (next.is_null() && own.is_empty()) {
+            return Ok(());
+        }
+        let patch = Object::from_iter([("projectSettingsOverrides".to_owned(), json!({ project_id: next }))]);
+        self.change(&mut stored, &patch, &Value::Null).map(drop)
+    }
+
+    fn change(&self, stored: &mut Arc<Object>, patch: &Object, mutation: &Value) -> Result<Object, Value> {
+        let current = hydrate(stored);
         let mut next = apply_patch(&current, patch).map_err(|cause| self.error("normalize", cause))?;
         if !mutation.is_null() {
             settings_ops::mutate_instance(&mut next, mutation).map_err(|(operation, cause)| {

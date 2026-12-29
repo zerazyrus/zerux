@@ -125,7 +125,7 @@ pub async fn bootstrap(state: &State, command_id: String, title: &str, folder: &
         scripts,
         tracked_folders: None,
     };
-    match state.projects.mutate(create, &state.options.cwd).await {
+    match state.projects.mutate(state, create).await {
         Ok(_) => Ok((project_id, true)),
         Err(error) => match error["cause"]["conflictingProjectId"].as_str() {
             Some(owner) => Ok((owner.to_owned(), false)),
@@ -158,7 +158,7 @@ pub async fn ensure_scratch(state: &State) -> Result<String, Value> {
             "projectIcon": { "kind": "lucide", "name": "message-square-dashed", "color": "gray" },
         });
         let icon = serde_json::from_value(icon).map_err(|error| failed(json!(error.to_string())))?;
-        state.projects.mutate(icon, &state.options.cwd).await.map_err(failed)?;
+        state.projects.mutate(state, icon).await.map_err(failed)?;
     }
     Ok(project_id)
 }

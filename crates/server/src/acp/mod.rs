@@ -27,7 +27,7 @@ mod rpc;
 mod session;
 pub mod turn;
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
@@ -120,6 +120,8 @@ pub struct Acp {
     lanes: Mutex<HashMap<String, Arc<tokio::sync::Mutex<()>>>>,
     /// The session's modes before a thread went into plan mode, to go back to after.
     before_plan: Mutex<HashMap<String, Vec<(String, String)>>>,
+    /// The sessions told how to reach the app's tools from a terminal.
+    told_of_tools: Mutex<HashSet<String>>,
 }
 
 fn lock<T>(mutex: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {

@@ -2,14 +2,16 @@
 """A scripted ACP agent for the server's tests. Sessions are kept in the folder FAKE_ACP_HOME.
 What a prompt says picks the turn: "approve" runs a command in a terminal after asking, "form"
 asks the user a question, "propose" asks to carry out a plan as OMP does, "arguments" tells what
-it was started with, "hold" waits until it is cancelled; anything else is answered with the
-session's settings and what was sent, after a thought, a plan and a file change.
+it was started with, "script" at the start is answered in two parts with what `script.py` in that
+folder prints, "hold" waits until it is cancelled; anything else is answered with the session's
+settings and what was sent, after a thought, a plan and a file change.
 
 With FAKE_ACP_NEXT it keeps a Google sign-in in a file where `agy` does, and signs in to the one in
 that file. "whoami" tells the account it runs on, "renew" holds and then saves its sign-in again; one
 of an account whose name starts with "dead" does not work."""
 import json
 import os
+import subprocess
 import sys
 
 home = os.environ["FAKE_ACP_HOME"]
@@ -117,6 +119,12 @@ def settings(state):
 
 
 def prompt(session, state, said):
+    if said.startswith("script"):
+        # Bytes, as Windows has its own idea of the encoding.
+        printed = subprocess.run([sys.executable, os.path.join(home, "script.py"), said], stdout=subprocess.PIPE, check=True).stdout.decode()
+        middle = printed.index('"leak"') + 30
+        update(session, "agent_message_chunk", content=text(printed[:middle]))
+        return printed[middle:]
     if "approve" in said:
         call = {"toolCallId": "run", "title": "`echo hi`", "kind": "execute", "status": "pending", "rawInput": {"command": "echo hi"}}
         update(session, "tool_call", **call)

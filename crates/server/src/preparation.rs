@@ -165,7 +165,7 @@ pub fn plan_retry(projection: &Value, run_id: &str) -> Result<(Preparation, Vec<
 }
 
 /// The project's scripts as its settings have them.
-fn scripts(settings: &Object, project: &Project) -> Value {
+pub fn scripts(settings: &Object, project: &Project) -> Value {
     let null = Value::Null;
     let at = |key: &str| settings.get(key).unwrap_or(&null);
     let id = project.project_id.as_str();

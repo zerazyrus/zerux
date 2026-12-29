@@ -56,6 +56,10 @@
 - CloudGO AI Gateway (`acp/cloudgo.rs`): hỏi key, thử key, chạy ckit cài đặt rồi nạp key vào OMP; có ckit thì nút Update chạy `ckit up` thay `omp update`. Địa chỉ gateway do người dùng nhập, không ghi vào repo. Quota đọc ở `/claude/v1/quota` bằng key lấy từ `omp auth export`, đọc lại sau mỗi lượt; `providerIds` giới hạn nó vào model của gateway.
 - Thử cài ckit với `HOME` tạm vẫn đụng Homebrew thật (`brew install gh`): để `/opt/homebrew/bin` trong PATH.
 - Agent nhận công cụ của app qua máy chủ MCP `zerux` ở `/mcp`, mỗi thread một mã (`app_tools/`). Không có MCP gateway: agent tự đăng nhập máy chủ MCP của nó.
+- Công cụ `zerux_project_*` (`app_tools/projects.rs`): đọc thì không hỏi, ghi chỉ chạy khi thread `full-access`, không ở Plan mode và đang có lượt chạy. Kiểm dữ liệu nằm ở đây vì `projects.mutate` tin giao diện đã kiểm. Xoá dự án đi chung một đường `projects::command` cho cả giao diện và agent.
+- `projects.mutate` tự lưu `scripts`, model, chế độ worktree và auto pull vào `projectSettingsOverrides`: thread mới đọc ở đó, không đọc dòng dự án trong database.
+- `zerux acp-mcp-call <tool> <json>` (`acp_mcp_call.rs`): agent ACP nhận biến `ZERUX_ACP_MCP_*` và `ZERUX_THREAD_ID` theo từng thread; `ZERUX_ACP_MCP_CLI` chỉ có khi `zerux-cli` nằm cạnh app. Lời hướng dẫn gửi sau tin nhắn đầu của phiên. Mã truy cập bị thay bằng `[redacted]` trong mọi thứ agent in ra; mã đổi mỗi lần Zerux khởi động.
+- Test cần lệnh `zerux` thật nằm ở `app/tests/` (test của server không gọi được `zerux-cli`), dùng chung `crates/server/tests/common`.
 - Giá trị bí mật để ngoài `settings.json`; khoá dán vào chat cất ra file riêng, agent chỉ nhận tên và đường dẫn (`secret_requests.rs`).
 
 ## File, terminal, git

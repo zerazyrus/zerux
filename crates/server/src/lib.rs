@@ -20,6 +20,7 @@ mod workspace_folders;
 mod task_folders;
 mod worktree_setup;
 mod acp;
+pub mod acp_mcp_call;
 mod claude;
 mod codex;
 mod connections;
