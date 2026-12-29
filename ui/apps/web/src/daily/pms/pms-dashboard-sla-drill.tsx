@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { pms } from "./pms-api";
-import { Loader2 } from "lucide-react";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "../ui/overlays";
+import { Badge } from "~/components/ui/badge";
+import { Dialog, DialogPopup } from "~/components/ui/dialog";
 import { cn } from "~/lib/utils";
-import { translate } from "./pms-i18n";
+import { pmsText } from "./pms-text";
 import { ticketUrl } from "./pms-queue-row-parts";
-import { Pager } from "./pms-queue-sections";
+import { DrillFrame, FOCUS_RING, Meter } from "./pms-dashboard-report-parts";
 import { PmsStatusBadge } from "./pms-status-label";
 import { pmsErrorText, usePmsStore } from "./pms-store";
 import { slaHours, slaStepLabel, type SlaDrillRequest } from "./pms-dashboard-sla-parts";
@@ -31,21 +31,19 @@ function StepCells({ row, step }: { row: PmsDashboardSlaDrillRow; step: PmsSlaSt
   const target = steps?.target[step] ?? null;
   return (
     <>
-      <span className="w-28 shrink-0 truncate text-muted-foreground" title={row.slaCategory}>
+      <span
+        className="w-28 shrink-0 truncate text-xs text-muted-foreground"
+        title={row.slaCategory}
+      >
         {row.slaCategory}
       </span>
-      <span className="w-40 shrink-0">
+      <span className="w-40 shrink-0 text-xs">
         {steps ? (
-          <span className="flex flex-col gap-0.5">
-            <span className="h-1.5 rounded-full bg-muted/60">
-              <span
-                className={cn(
-                  "block h-1.5 rounded-full",
-                  steps.late[step] ? "bg-destructive" : "bg-callout-note",
-                )}
-                style={{ width: `${target ? Math.min(100, (used / target) * 100) : 100}%` }}
-              />
-            </span>
+          <span className="flex flex-col gap-1">
+            <Meter
+              percent={target ? (used / target) * 100 : 100}
+              color={steps.late[step] ? "bg-destructive" : "bg-info"}
+            />
             <span className="tabular-nums">
               {slaHours(used)} / {slaHours(target ?? 0)}
             </span>
@@ -54,13 +52,13 @@ function StepCells({ row, step }: { row: PmsDashboardSlaDrillRow; step: PmsSlaSt
           <span className="text-muted-foreground">-</span>
         )}
       </span>
-      <span className="w-16 shrink-0 text-right text-destructive tabular-nums">
+      <span className="w-16 shrink-0 text-right text-xs text-destructive-foreground tabular-nums">
         {steps?.past[step] ? slaHours(steps.past[step]) : ""}
       </span>
-      <span className={cn("w-10 shrink-0 text-center", row.over && "text-destructive")}>
-        {row.over
-          ? translate("dashboard.sla.overShort", "Over")
-          : translate("dashboard.sla.metShort", "Met")}
+      <span className="flex w-12 shrink-0 justify-center">
+        <Badge variant={row.over ? "error" : "success"}>
+          {row.over ? pmsText("Over") : pmsText("Met")}
+        </Badge>
       </span>
     </>
   );
@@ -96,98 +94,78 @@ function DrillContent({
   }, [request, filters, page]);
 
   return (
-    <>
-      <DialogTitle>{request.title}</DialogTitle>
-      <DialogDescription>
-        {data
-          ? translate("dashboard.drillTotal", "{{count}} tickets", {
-              count: data.total,
-            })
-          : " "}
-      </DialogDescription>
-      {error ? <p className="text-xs text-destructive">{error}</p> : null}
-      {step && data?.rows.length ? (
-        <div className="flex items-center gap-3 border-b border-border/50 px-1 pb-1.5 text-2xs text-muted-foreground">
-          <span className="min-w-0 flex-1">{translate("dashboard.sla.ticket", "Ticket")}</span>
-          <span className="w-28 shrink-0">
-            {translate("dashboard.sla.byCategory", "SLA category")}
-          </span>
-          <span className="w-40 shrink-0">
-            {translate("dashboard.sla.stepUse", "{{step}}: used / target", {
-              step: slaStepLabel(step),
-            })}
-          </span>
-          <span className="w-16 shrink-0 text-right">
-            {translate("dashboard.sla.stepLate", "Late")}
-          </span>
-          <span className="w-10 shrink-0 text-center">SLA</span>
-          <span className="w-20 shrink-0 text-right">
-            {translate("dashboard.sla.completed", "Completed")}
-          </span>
-        </div>
-      ) : null}
-      <div className="min-h-0 flex-1 divide-y divide-border/50 overflow-y-auto text-xs">
-        {data === null && !error ? (
-          <div className="flex justify-center py-4">
-            <Loader2 className="size-4 animate-spin text-muted-foreground" />
-          </div>
-        ) : null}
-        {data?.rows.map((row) => (
-          <button
-            key={row.id}
-            type="button"
-            className="flex w-full items-center gap-3 px-1 py-2 text-left hover:bg-muted/40"
-            onClick={() => {
-              onClose();
-              onOpen({
-                kind: "ticket",
-                id: row.id,
-                number: row.number,
-                title: row.title,
-                status: row.status,
-                priority: "",
-                projectId: null,
-                projectLabel: row.project || null,
-                hours: 0,
-                url: ticketUrl(baseUrl, row.id),
-              });
-            }}
-          >
-            <div className="min-w-0 flex-1">
-              <div className="truncate text-2xs text-muted-foreground">
-                {[
-                  row.number,
-                  [row.project || translate("dashboard.noProject", "No project"), row.company]
-                    .filter(Boolean)
-                    .join(" - "),
-                  row.category,
-                ]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </div>
-              <div className="truncate">{row.title}</div>
+    <DrillFrame
+      title={request.title}
+      summary={pmsText("{{count}} tickets", { count: data?.total ?? 0 })}
+      error={error}
+      data={data}
+      onPage={setPage}
+    >
+      {data ? (
+        <div className={cn(step && "min-w-3xl")}>
+          {step && data.rows.length ? (
+            <div className="sticky top-0 z-10 flex items-center gap-3 border-b border-border bg-popover px-2 py-2 text-xs text-muted-foreground">
+              <span className="min-w-0 flex-1">{pmsText("Ticket")}</span>
+              <span className="w-28 shrink-0">{pmsText("SLA category")}</span>
+              <span className="w-40 shrink-0">
+                {pmsText("{{step}}: used / target", {
+                  step: slaStepLabel(step),
+                })}
+              </span>
+              <span className="w-16 shrink-0 text-right">{pmsText("Late")}</span>
+              <span className="w-12 shrink-0 text-center">SLA</span>
+              <span className="w-24 shrink-0 text-right">{pmsText("Completed")}</span>
             </div>
-            {step ? (
-              <StepCells row={row} step={step} />
-            ) : (
-              <PmsStatusBadge status={row.status} options={statusOptions} />
-            )}
-            <span className="w-20 shrink-0 text-right text-muted-foreground tabular-nums">
-              {doneAt(row.completed)}
-            </span>
-          </button>
-        ))}
-      </div>
-      {data && data.total > data.pageSize ? (
-        <div className="flex justify-end">
-          <Pager
-            page={data.page}
-            pageCount={Math.ceil(data.total / data.pageSize)}
-            onPage={setPage}
-          />
+          ) : null}
+          {data.rows.map((row) => (
+            <button
+              key={row.id}
+              type="button"
+              className={cn(
+                "flex w-full cursor-pointer items-center gap-3 border-b border-border/50 px-2 py-2 text-left text-sm transition-colors last:border-b-0 hover:bg-accent/50",
+                FOCUS_RING,
+              )}
+              onClick={() => {
+                onClose();
+                onOpen({
+                  kind: "ticket",
+                  id: row.id,
+                  number: row.number,
+                  title: row.title,
+                  status: row.status,
+                  priority: "",
+                  projectId: null,
+                  projectLabel: row.project || null,
+                  hours: 0,
+                  url: ticketUrl(baseUrl, row.id),
+                });
+              }}
+            >
+              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <span className="truncate text-foreground">{row.title}</span>
+                <span className="truncate text-xs text-muted-foreground">
+                  {[
+                    row.number,
+                    [row.project || pmsText("No project"), row.company].filter(Boolean).join(" - "),
+                    row.category,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </span>
+              </span>
+              {step ? (
+                <StepCells row={row} step={step} />
+              ) : (
+                <PmsStatusBadge status={row.status} options={statusOptions} />
+              )}
+              <span className="w-24 shrink-0 text-right text-xs text-muted-foreground tabular-nums">
+                {doneAt(row.completed)}
+              </span>
+            </button>
+          ))}
         </div>
       ) : null}
-    </>
+    </DrillFrame>
   );
 }
 
@@ -205,12 +183,7 @@ export function SlaDrillDialog({
 }) {
   return (
     <Dialog open={request !== null} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent
-        className={cn(
-          "flex max-h-[calc(100vh-6rem)] flex-col",
-          request?.step ? "sm:max-w-4xl" : "sm:max-w-2xl",
-        )}
-      >
+      <DialogPopup className={request?.step ? "max-w-5xl" : "max-w-3xl"}>
         {/* A new count starts again at page 1. */}
         {request ? (
           <DrillContent
@@ -221,7 +194,7 @@ export function SlaDrillDialog({
             onOpen={onOpen}
           />
         ) : null}
-      </DialogContent>
+      </DialogPopup>
     </Dialog>
   );
 }

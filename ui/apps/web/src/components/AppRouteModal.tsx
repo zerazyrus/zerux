@@ -21,7 +21,7 @@ import { closeOpenPopups } from "./ui/open-popups";
 import { SharedTooltipTrigger } from "./ui/shared-tooltip";
 
 /**
- * Large modal for the Settings and Usage routes. Esc, the close button, or a press on the
+ * Large modal for the Settings, Usage and Tasks routes. Esc, the close button, or a press on the
  * backdrop returns to the page that opened it. Keyboard guards that skip dialogs exempt
  * `[data-app-modal]`, because these pages own their shortcuts.
  */

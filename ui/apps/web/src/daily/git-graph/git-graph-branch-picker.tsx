@@ -1,10 +1,18 @@
+import { CheckIcon, GitBranchIcon } from "lucide-react";
 import { useGT } from "gt-react";
 import { useState } from "react";
-import { Check, ChevronsUpDown } from "lucide-react";
-import { cn } from "~/lib/utils";
-import { Button } from "../ui/button";
-import { Popover, PopoverContent, PopoverTrigger } from "../ui/overlays";
-import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "../ui/command";
+
+import { Button } from "~/components/ui/button";
+import {
+  Combobox,
+  ComboboxEmpty,
+  ComboboxItem,
+  ComboboxList,
+  ComboboxPopup,
+  ComboboxSearchInput,
+  ComboboxTrigger,
+} from "~/components/ui/combobox";
+import { SelectButton } from "~/components/ui/select";
 import type { GitGraphBranch } from "./git-graph-types";
 
 const MAX_LISTED_BRANCHES = 300;
@@ -21,9 +29,7 @@ export function GitGraphBranchPicker({
   onChange: (refs: string[] | null) => void;
 }) {
   const gt = useGT();
-  const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const selected = new Set(selectedRefs ?? []);
   const needle = query.trim().toLowerCase();
   const visible = branches
     .filter(
@@ -31,85 +37,64 @@ export function GitGraphBranchPicker({
         (showRemoteBranches || !branch.remote) &&
         (!needle || branch.name.toLowerCase().includes(needle)),
     )
-    .slice(0, MAX_LISTED_BRANCHES);
-
-  const toggle = (fullName: string): void => {
-    const next = new Set(selected);
-    if (next.has(fullName)) {
-      next.delete(fullName);
-    } else {
-      next.add(fullName);
-    }
-    onChange(next.size > 0 ? [...next] : null);
-  };
-
+    .slice(0, MAX_LISTED_BRANCHES)
+    .map((branch) => branch.fullName);
+  const nameOf = (fullName: string) =>
+    branches.find((branch) => branch.fullName === fullName)?.name ?? fullName;
+  const selected = selectedRefs ?? [];
   const label =
-    selectedRefs === null
-      ? gt`Show all`
-      : selectedRefs.length === 1
-        ? (branches.find((branch) => branch.fullName === selectedRefs[0])?.name ?? selectedRefs[0])
-        : gt`${{ count: selectedRefs.length }} branches`;
+    selected.length === 0
+      ? gt`All branches`
+      : selected.length === 1
+        ? nameOf(selected[0] ?? "")
+        : gt`${{ count: selected.length }} branches`;
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger asChild>
-        <Button
-          type="button"
-          variant="outline"
-          size="xs"
-          aria-expanded={open}
-          className="w-48 min-w-24 shrink justify-between font-normal"
-        >
-          <span className="truncate">{label}</span>
-          <ChevronsUpDown className="size-3.5 opacity-50" />
-        </Button>
-      </PopoverTrigger>
-      <PopoverContent align="start" className="w-72 p-0">
-        <Command>
-          <CommandInput
-            autoFocus
-            placeholder={gt`Search branches...`}
-            value={query}
-            onValueChange={setQuery}
-            className="text-xs"
-          />
-          <div className="border-b border-border">
-            <button
-              type="button"
+    <Combobox
+      multiple
+      items={visible}
+      filteredItems={visible}
+      value={selected}
+      onValueChange={(next) => onChange(next.length > 0 ? next : null)}
+      onOpenChange={(open) => open && setQuery("")}
+      itemToStringLabel={nameOf}
+    >
+      <ComboboxTrigger
+        className="w-44 min-w-24 shrink"
+        aria-label={gt`Branches shown in the graph`}
+        render={<SelectButton size="sm" />}
+      >
+        {label}
+      </ComboboxTrigger>
+      <ComboboxPopup className="w-72">
+        <ComboboxSearchInput
+          placeholder={gt`Search branches...`}
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+        <ComboboxEmpty>{gt`No branches match.`}</ComboboxEmpty>
+        <ComboboxList>
+          {visible.map((fullName) => (
+            <ComboboxItem key={fullName} value={fullName}>
+              <GitBranchIcon className="size-3.5" />
+              <span className="min-w-0 flex-1 truncate">{nameOf(fullName)}</span>
+              {selected.includes(fullName) ? <CheckIcon className="size-3.5" /> : null}
+            </ComboboxItem>
+          ))}
+        </ComboboxList>
+        {selected.length > 0 ? (
+          <div className="border-t border-border/60 p-1">
+            <Button
+              variant="ghost-muted"
+              size="sm"
+              className="w-full justify-start"
               onClick={() => onChange(null)}
-              onMouseDown={(event) => event.preventDefault()}
-              className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-xs hover:bg-accent hover:text-accent-foreground"
             >
-              <Check
-                className={cn(
-                  "size-3 text-muted-foreground",
-                  selectedRefs === null ? "opacity-70" : "opacity-0",
-                )}
-              />
               {gt`Show all`}
-            </button>
+            </Button>
           </div>
-          <CommandList>
-            <CommandEmpty>{gt`No branches match.`}</CommandEmpty>
-            {visible.map((branch) => (
-              <CommandItem
-                key={branch.fullName}
-                value={branch.fullName}
-                onSelect={() => toggle(branch.fullName)}
-                className="items-center gap-2 px-3 py-1.5 text-xs"
-              >
-                <Check
-                  className={cn(
-                    "size-3 text-muted-foreground",
-                    selected.has(branch.fullName) ? "opacity-70" : "opacity-0",
-                  )}
-                />
-                <span className="truncate">{branch.name}</span>
-              </CommandItem>
-            ))}
-          </CommandList>
-        </Command>
-      </PopoverContent>
-    </Popover>
+        ) : null}
+      </ComboboxPopup>
+    </Combobox>
   );
 }

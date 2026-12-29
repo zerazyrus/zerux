@@ -1,7 +1,7 @@
 import type { DailyPanelProps } from "../panel";
-import { PmsItemBody } from "./pms-item-drawer";
+import { PmsItemBody } from "./pms-item-body";
 import { usePmsThreadLink } from "./pms-task-links";
-import { translate } from "./pms-i18n";
+import { pmsText } from "./pms-text";
 
 /** The ticket or task the thread was started from. */
 export function TaskPanel({ threadRef }: DailyPanelProps) {
@@ -9,7 +9,7 @@ export function TaskPanel({ threadRef }: DailyPanelProps) {
   if (item === null) {
     return (
       <p className="flex h-full items-center justify-center p-6 text-center text-sm text-muted-foreground">
-        {translate("noThreadItem", "This thread was not started from a ticket or task.")}
+        {pmsText("This thread was not started from a ticket or task.")}
       </p>
     );
   }

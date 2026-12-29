@@ -1,9 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
-import { ToggleGroup, ToggleGroupItem } from "../ui/controls";
-import { cn } from "~/lib/utils";
-import { translate } from "./pms-i18n";
+import { pmsText } from "./pms-text";
 import { PmsPicker } from "./pms-picker";
-import { bucketLabel, periodLabel } from "./pms-dashboard-report-parts";
+import { bucketLabel, periodLabel, ReportTabs } from "./pms-dashboard-report-parts";
 import { PmsDashboardKpiReport } from "./pms-dashboard-kpi-report";
 import { PmsDashboardSlaReport } from "./pms-dashboard-sla-report";
 import { PmsDashboardVolumeReport } from "./pms-dashboard-volume-report";
@@ -26,11 +24,11 @@ const PERIODS: PmsDashboardPeriod[] = ["week", "month", "quarter", "year"];
 function viewLabel(view: ReportView): string {
   switch (view) {
     case "volume":
-      return translate("dashboard.viewVolume", "Intake & completion");
+      return pmsText("Intake & completion");
     case "sla":
-      return translate("dashboard.viewSla", "SLA compliance");
+      return pmsText("SLA compliance");
     case "kpi":
-      return translate("dashboard.viewKpi", "Ticket KPI ranking");
+      return pmsText("Ticket KPI ranking");
   }
 }
 
@@ -81,28 +79,29 @@ export function PmsDashboardReportView({
 
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
-      <div className="flex flex-wrap items-center gap-2 px-4 pt-3">
-        <ToggleGroup
-          type="single"
-          value={period}
-          onValueChange={(value) => {
-            const next = PERIODS.find((entry) => entry === value);
-            if (next) {
-              localStorage.setItem(PERIOD_KEY, next);
-              setPeriod(next);
-              setPicked("");
-            }
+      <div className="flex flex-wrap items-center gap-2 px-5 pt-4 sm:px-6">
+        <ReportTabs
+          value={view}
+          options={PMS_DASHBOARD_REPORT_VIEWS.map((entry) => ({
+            value: entry,
+            label: viewLabel(entry),
+          }))}
+          onChange={(next) => {
+            localStorage.setItem(VIEW_KEY, next);
+            setView(next);
           }}
-          aria-label={translate("period.label", "Period")}
-          variant="outline"
-          size="sm"
-        >
-          {PERIODS.map((entry) => (
-            <ToggleGroupItem key={entry} value={entry}>
-              {periodLabel(entry)}
-            </ToggleGroupItem>
-          ))}
-        </ToggleGroup>
+          ariaLabel={pmsText("Report view")}
+        />
+        <ReportTabs
+          value={period}
+          options={PERIODS.map((entry) => ({ value: entry, label: periodLabel(entry) }))}
+          onChange={(next) => {
+            localStorage.setItem(PERIOD_KEY, next);
+            setPeriod(next);
+            setPicked("");
+          }}
+          ariaLabel={pmsText("Period")}
+        />
         {shownFrame ? (
           <>
             <PmsPicker
@@ -112,47 +111,21 @@ export function PmsDashboardReportView({
                 .toReversed()
                 .map((bucket) => ({ value: bucket, label: bucketLabel(bucket) }))}
               ariaLabel={periodLabel(period)}
-              className="w-32 text-xs"
+              className="w-36"
             />
             <span className="text-xs text-muted-foreground">
               {shownFrame.cutoff
-                ? translate("dashReport.compare", "{{picked}} vs the same span of {{previous}}", {
+                ? pmsText("{{picked}} vs the same span of {{previous}}", {
                     picked: bucketLabel(shownFrame.picked),
                     previous: bucketLabel(shownFrame.previous),
                   })
-                : translate("dashboard.compareWhole", "{{picked}} vs {{previous}}", {
+                : pmsText("{{picked}} vs {{previous}}", {
                     picked: bucketLabel(shownFrame.picked),
                     previous: bucketLabel(shownFrame.previous),
                   })}
             </span>
           </>
         ) : null}
-      </div>
-      <div
-        role="tablist"
-        aria-label={translate("dashboard.reportViews", "Report view")}
-        className="mx-4 mt-3 flex items-center gap-4 border-b border-border/50 text-xs"
-      >
-        {PMS_DASHBOARD_REPORT_VIEWS.map((entry) => (
-          <button
-            key={entry}
-            type="button"
-            role="tab"
-            aria-selected={entry === view}
-            onClick={() => {
-              localStorage.setItem(VIEW_KEY, entry);
-              setView(entry);
-            }}
-            className={cn(
-              "-mb-px border-b-2 py-2 transition",
-              entry === view
-                ? "border-foreground font-medium text-foreground"
-                : "border-transparent text-muted-foreground hover:text-foreground",
-            )}
-          >
-            {viewLabel(entry)}
-          </button>
-        ))}
       </div>
       {view === "volume" ? (
         <PmsDashboardVolumeReport {...viewProps} />

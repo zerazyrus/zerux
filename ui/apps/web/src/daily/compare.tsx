@@ -8,8 +8,9 @@ import { useTheme } from "~/hooks/useTheme";
 import { resolveDiffThemeName } from "~/lib/diffRendering";
 import { PREFERRED_HIGHLIGHTER } from "~/lib/syntaxHighlighting";
 import { failureText } from "./call";
-import { Button } from "./ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "./ui/overlays";
+import { Button } from "~/components/ui/button";
+import { Dialog, DialogPopup, DialogDescription, DialogTitle } from "~/components/ui/dialog";
+import { Spinner } from "~/components/ui/spinner";
 
 /** Two versions of a file; null where the file does not exist. */
 export interface CompareVersions {
@@ -57,12 +58,12 @@ export function CompareView({
     };
   }, [key]);
 
-  const note = (text: string) => (
-    <p className="flex h-full items-center justify-center p-6 text-center text-sm text-muted-foreground">
-      {text}
-    </p>
+  const note = (content: ReactNode) => (
+    <div className="flex h-full items-center justify-center p-6 text-center text-sm wrap-anywhere text-muted-foreground">
+      {content}
+    </div>
   );
-  if (loaded?.key !== key) return note(gt`Loading…`);
+  if (loaded?.key !== key) return note(<Spinner size="md" tone="muted" />);
   if ("error" in loaded) return note(loaded.error);
   const { before, after } = loaded.versions;
   if (before === after) return note(gt`No changes.`);
@@ -106,16 +107,17 @@ export function CompareDialog({
   const label = next === "split" ? gt`Side by side` : gt`One column`;
   return (
     <Dialog open={target !== null} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="flex h-[calc(100vh-4rem)] flex-col gap-0 overflow-hidden p-0 sm:max-w-[min(96vw,1600px)]">
-        <div className="flex items-center gap-3 border-b border-border py-2 pr-12 pl-4">
-          <DialogTitle className="min-w-0 truncate font-mono text-xs font-medium">
-            {target?.path}
-          </DialogTitle>
+      <DialogPopup
+        closeButtonSize="icon-sm"
+        className="h-[calc(100dvh-4rem)] max-w-[min(96vw,1600px)] overflow-hidden"
+      >
+        <div className="flex min-h-11 shrink-0 items-center gap-3 border-b border-border/60 pr-11 pl-4">
+          <DialogTitle className="min-w-0 truncate text-sm font-medium">{target?.path}</DialogTitle>
           <DialogDescription className="shrink-0 text-xs">{target?.sides}</DialogDescription>
-          <div className="ml-auto flex items-center gap-1">
+          <div className="ml-auto flex shrink-0 items-center gap-1">
             {target?.actions}
             <Button
-              variant="ghost"
+              variant="ghost-muted"
               size="icon-sm"
               aria-label={label}
               title={label}
@@ -131,7 +133,7 @@ export function CompareDialog({
         <div className="flex min-h-0 flex-1 flex-col">
           {target ? <CompareView target={target} layout={layout} /> : null}
         </div>
-      </DialogContent>
+      </DialogPopup>
     </Dialog>
   );
 }

@@ -4,22 +4,25 @@ import { Download, MoreHorizontal, Pencil, Plus, ServerCog, Trash2 } from "lucid
 import { useEffect, useState } from "react";
 
 import { toast } from "../toast";
-import { Button } from "../ui/button";
+import { Button } from "~/components/ui/button";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "../ui/menus";
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "~/components/ui/empty";
+import { Menu, MenuPopup, MenuItem, MenuSeparator, MenuTrigger } from "~/components/ui/menu";
 import {
   Dialog,
-  DialogContent,
+  DialogPopup,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "../ui/overlays";
+} from "~/components/ui/dialog";
+
 import { sftpErrorText } from "./sftp-actions";
 import { SftpConnectionDialog } from "./sftp-connection-dialog";
 import {
@@ -53,18 +56,17 @@ function ConfirmDialog({
   const gt = useGT();
   return (
     <Dialog open={confirmation !== null} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-sm" showCloseButton={false}>
+      <DialogPopup className="max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-base">{confirmation?.title}</DialogTitle>
+          <DialogTitle>{confirmation?.title}</DialogTitle>
           <DialogDescription>{confirmation?.description}</DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <Button type="button" variant="outline" size="sm" onClick={onClose}>
+          <Button type="button" variant="outline" onClick={onClose}>
             {gt`Cancel`}
           </Button>
           <Button
             type="button"
-            size="sm"
             variant={confirmation?.destructive ? "destructive" : "default"}
             onClick={() => {
               onClose();
@@ -74,7 +76,7 @@ function ConfirmDialog({
             {confirmation?.action}
           </Button>
         </DialogFooter>
-      </DialogContent>
+      </DialogPopup>
     </Dialog>
   );
 }
@@ -110,33 +112,40 @@ export function SftpEmptyState({
   const importButton = (label: string, run: (workspace: SftpWorkspace) => Promise<void>) => (
     <Button
       type="button"
-      size="xs"
+      size="sm"
       variant="outline"
-      className="gap-1"
       disabled={importing}
       onClick={() => {
         setImporting(true);
         void run(workspace).finally(() => setImporting(false));
       }}
     >
-      <Download className="size-3" />
+      <Download />
       {label}
     </Button>
   );
   return (
-    <div className="flex h-full flex-col items-center justify-center gap-3 px-4 text-center text-muted-foreground">
-      <ServerCog className="size-8 opacity-50" />
-      <p className="text-xs">
-        {gt`Connect this workspace to a server folder to browse, upload, download and diff files over SFTP.`}
-      </p>
-      <div className="flex flex-wrap justify-center gap-2">
-        <Button type="button" size="xs" className="gap-1" onClick={() => setAdding(true)}>
-          <Plus className="size-3" />
-          {gt`Add connection`}
-        </Button>
-        {hasVsCodeConfig && importButton(gt`Import from VS Code`, importSftpFromVsCode)}
-        {canImport && importButton(gt`Import from another app on this computer`, importSftpFromApp)}
-      </div>
+    <div className="flex h-full min-h-0 flex-col overflow-y-auto">
+      <Empty size="compact">
+        <EmptyMedia variant="icon">
+          <ServerCog />
+        </EmptyMedia>
+        <EmptyHeader>
+          <EmptyTitle>SFTP</EmptyTitle>
+          <EmptyDescription>
+            {gt`Connect this workspace to a server folder to browse, upload, download and diff files over SFTP.`}
+          </EmptyDescription>
+        </EmptyHeader>
+        <EmptyContent className="flex-row flex-wrap justify-center gap-2">
+          <Button type="button" size="sm" onClick={() => setAdding(true)}>
+            <Plus />
+            {gt`Add connection`}
+          </Button>
+          {hasVsCodeConfig && importButton(gt`Import from VS Code`, importSftpFromVsCode)}
+          {canImport &&
+            importButton(gt`Import from another app on this computer`, importSftpFromApp)}
+        </EmptyContent>
+      </Empty>
       <SftpConnectionDialog
         open={adding}
         onClose={() => setAdding(false)}
@@ -178,30 +187,31 @@ export function SftpProfileMenu({
 
   return (
     <>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon-xs"
-            className="text-muted-foreground hover:text-foreground"
-            aria-label={gt`Manage profiles`}
-          >
-            <MoreHorizontal className="size-3" />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuItem onSelect={() => setEditing({ profile: null })}>
+      <Menu>
+        <MenuTrigger
+          render={
+            <Button
+              type="button"
+              variant="ghost-muted"
+              size="icon-xs"
+              aria-label={gt`Manage profiles`}
+            />
+          }
+        >
+          <MoreHorizontal />
+        </MenuTrigger>
+        <MenuPopup align="end">
+          <MenuItem onClick={() => setEditing({ profile: null })}>
             <Plus />
             {gt`Add profile`}
-          </DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => setEditing({ profile: active })}>
+          </MenuItem>
+          <MenuItem onClick={() => setEditing({ profile: active })}>
             <Pencil />
             {gt`Edit profile "${{ name }}"`}
-          </DropdownMenuItem>
-          <DropdownMenuItem
+          </MenuItem>
+          <MenuItem
             variant="destructive"
-            onSelect={() =>
+            onClick={() =>
               setConfirmation({
                 title: gt`Delete profile "${{ name }}"?`,
                 description: gt`Only the Zerux profile is removed; files and the SSH host stay.`,
@@ -213,11 +223,11 @@ export function SftpProfileMenu({
           >
             <Trash2 />
             {gt`Delete profile`}
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
+          </MenuItem>
+          <MenuSeparator />
           {hasVsCodeConfig && (
-            <DropdownMenuItem
-              onSelect={() =>
+            <MenuItem
+              onClick={() =>
                 setConfirmation({
                   title: gt`Import again from VS Code?`,
                   description: gt`This replaces all of this workspace's SFTP profiles with the ones in .vscode/sftp.json.`,
@@ -229,20 +239,20 @@ export function SftpProfileMenu({
             >
               <Download />
               {gt`Import from VS Code`}
-            </DropdownMenuItem>
+            </MenuItem>
           )}
-          <DropdownMenuItem onSelect={() => void importAllSftpFromVsCode(workspace)}>
+          <MenuItem onClick={() => void importAllSftpFromVsCode(workspace)}>
             <Download />
             {gt`Import all projects from VS Code`}
-          </DropdownMenuItem>
+          </MenuItem>
           {canImport && (
-            <DropdownMenuItem onSelect={() => void importSftpFromApp(workspace)}>
+            <MenuItem onClick={() => void importSftpFromApp(workspace)}>
               <Download />
               {gt`Import from another app on this computer`}
-            </DropdownMenuItem>
+            </MenuItem>
           )}
-        </DropdownMenuContent>
-      </DropdownMenu>
+        </MenuPopup>
+      </Menu>
       <SftpConnectionDialog
         open={editing !== null}
         onClose={() => setEditing(null)}

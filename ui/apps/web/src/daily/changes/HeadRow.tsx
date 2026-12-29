@@ -1,21 +1,23 @@
 import { useGT } from "gt-react";
-import { GitCommitHorizontal, TriangleAlert } from "lucide-react";
-import type { ReactNode } from "react";
+import { GitBranch, GitCommitHorizontal, TriangleAlert } from "lucide-react";
+import type { ReactElement } from "react";
 
-import { Button } from "../ui/button";
-import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/overlays";
+import { Button } from "~/components/ui/button";
+import { Tooltip, TooltipPopup, TooltipTrigger } from "~/components/ui/tooltip";
+
 import type { ChangesStatus } from "./change-entries";
 import { DiffLineCounts } from "./DiffLineCounts";
 
-const FOCUS_CLASS = "rounded-sm outline-none focus-visible:ring-1 focus-visible:ring-ring";
+const FOCUS_CLASS =
+  "rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring";
 
-function Hint({ text, children }: { text: string; children: ReactNode }) {
+function Hint({ text, children }: { text: string; children: ReactElement }) {
   return (
     <Tooltip>
-      <TooltipTrigger asChild>{children}</TooltipTrigger>
-      <TooltipContent side="bottom" sideOffset={6} className="max-w-72 break-words">
+      <TooltipTrigger render={children} />
+      <TooltipPopup side="bottom" className="max-w-72 break-words">
         {text}
-      </TooltipContent>
+      </TooltipPopup>
     </Tooltip>
   );
 }
@@ -28,10 +30,10 @@ function HeadIdentity({ status }: { status: ChangesStatus }) {
     return (
       <Hint text={gt`Detached HEAD at ${{ commit }}. New commits belong to no branch.`}>
         <span
-          className={`flex max-w-full min-w-0 items-center gap-1 text-3xs leading-none font-medium text-[color:var(--git-decoration-modified)] ${FOCUS_CLASS}`}
+          className={`flex min-w-0 items-center gap-1.5 font-medium text-warning-foreground ${FOCUS_CLASS}`}
           tabIndex={0}
         >
-          <GitCommitHorizontal className="size-2.5 shrink-0" aria-hidden="true" />
+          <GitCommitHorizontal className="size-3.5 shrink-0" aria-hidden="true" />
           <span className="min-w-0 truncate">{gt`Detached HEAD at ${{ commit }}`}</span>
         </span>
       </Hint>
@@ -40,11 +42,12 @@ function HeadIdentity({ status }: { status: ChangesStatus }) {
   return (
     <Hint text={branch}>
       <span
-        className={`block max-w-full min-w-0 truncate font-mono text-[10.5px] font-medium text-foreground/90 ${FOCUS_CLASS}`}
+        className={`flex min-w-0 items-center gap-1.5 font-medium text-foreground ${FOCUS_CLASS}`}
         tabIndex={0}
         aria-label={gt`Current branch: ${{ branch }}`}
       >
-        {branch}
+        <GitBranch className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+        <span className="min-w-0 truncate">{branch}</span>
       </span>
     </Hint>
   );
@@ -77,24 +80,10 @@ function PausedOperation({
     revert: gt`Reverting`,
   }[operation];
   return (
-    <div
-      role="status"
-      className="-mx-2 flex min-h-7 min-w-0 items-center gap-1.5 rounded-md bg-status-warning/12 px-2 py-1.5 dark:bg-status-warning/15"
-    >
-      <span className="flex min-w-0 flex-1 flex-col">
-        <span className="flex min-w-0 items-center gap-1.5">
-          <TriangleAlert
-            className="size-3.5 shrink-0 text-status-warning-text"
-            aria-hidden="true"
-          />
-          <span className="truncate text-xs leading-4 font-medium text-status-warning-text">
-            {verb}
-          </span>
-        </span>
-        {branch ? (
-          <span className="truncate text-2xs leading-3.5 text-muted-foreground">{branch}</span>
-        ) : null}
-      </span>
+    <div role="status" className="flex min-w-0 flex-1 items-center gap-1.5">
+      <TriangleAlert className="size-3.5 shrink-0 text-warning-foreground" aria-hidden="true" />
+      <span className="shrink-0 font-medium text-warning-foreground">{verb}</span>
+      <span className="min-w-0 flex-1 truncate text-muted-foreground">{branch}</span>
       <Button variant="ghost" size="xs" disabled={busy} onClick={onAbort}>
         {gt({ context: "git, stop a merge or rebase and undo it" })`Abort`}
       </Button>
@@ -115,51 +104,37 @@ export function HeadRow({ status, ...finish }: { status: ChangesStatus } & Finis
     added += entry.added ?? 0;
     removed += entry.removed ?? 0;
   }
-  const hasStatusLine = ahead > 0 || behind > 0 || added > 0 || removed > 0;
   return (
-    <div className="flex flex-col px-3 py-1">
-      <div className="flex min-w-0 flex-col text-[11px] text-muted-foreground">
-        {status.operation ? (
-          <PausedOperation
-            operation={status.operation}
-            branch={status.branch}
-            ready={!status.entries.some(({ area }) => area === "conflicted")}
-            {...finish}
-          />
-        ) : (
-          <>
-            <div className="flex min-h-7 min-w-0 items-center gap-2">
-              <span className="flex min-w-0 flex-1 items-center">
-                <HeadIdentity status={status} />
+    <div className="flex min-h-10 shrink-0 items-center gap-2 border-b border-border/60 px-3 text-xs text-muted-foreground">
+      {status.operation ? (
+        <PausedOperation
+          operation={status.operation}
+          branch={status.branch}
+          ready={!status.entries.some(({ area }) => area === "conflicted")}
+          {...finish}
+        />
+      ) : (
+        <>
+          <HeadIdentity status={status} />
+          {ahead > 0 ? (
+            <Hint text={gt`Commits not on ${{ upstream }} yet: ${{ ahead }}`}>
+              <span className={`shrink-0 tabular-nums ${FOCUS_CLASS}`} tabIndex={0}>
+                ↑{ahead}
               </span>
-            </div>
-            {hasStatusLine ? (
-              <div className="flex h-5 min-w-0 items-center gap-1.5">
-                {ahead > 0 ? (
-                  <Hint text={gt`Commits not on ${{ upstream }} yet: ${{ ahead }}`}>
-                    <span className={`shrink-0 tabular-nums ${FOCUS_CLASS}`} tabIndex={0}>
-                      ↑{ahead}
-                    </span>
-                  </Hint>
-                ) : null}
-                {behind > 0 ? (
-                  <Hint text={gt`Commits to pull from ${{ upstream }}: ${{ behind }}`}>
-                    <span className={`shrink-0 tabular-nums ${FOCUS_CLASS}`} tabIndex={0}>
-                      ↓{behind}
-                    </span>
-                  </Hint>
-                ) : null}
-                <span className="min-w-0 flex-1" aria-hidden="true" />
-                <DiffLineCounts
-                  added={added}
-                  removed={removed}
-                  className="inline-flex shrink-0 items-center tabular-nums"
-                />
-              </div>
-            ) : null}
-          </>
-        )}
-      </div>
+            </Hint>
+          ) : null}
+          {behind > 0 ? (
+            <Hint text={gt`Commits to pull from ${{ upstream }}: ${{ behind }}`}>
+              <span className={`shrink-0 tabular-nums ${FOCUS_CLASS}`} tabIndex={0}>
+                ↓{behind}
+              </span>
+            </Hint>
+          ) : null}
+          <span className="ml-auto flex shrink-0">
+            <DiffLineCounts added={added} removed={removed} />
+          </span>
+        </>
+      )}
     </div>
   );
 }

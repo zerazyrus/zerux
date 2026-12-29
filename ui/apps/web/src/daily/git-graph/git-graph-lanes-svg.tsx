@@ -48,7 +48,7 @@ export function GitGraphRowSvg({
         cx={cx}
         cy={cy}
         r={NODE_RADIUS}
-        fill={node === "filled" ? row.color : "var(--editor-surface)"}
+        fill={node === "filled" ? row.color : "var(--background)"}
         stroke={row.color}
         strokeWidth={node === "filled" ? 1 : STROKE_WIDTH}
       />

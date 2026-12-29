@@ -52,30 +52,30 @@ pub static FORM_FIELD_RULES: LazyLock<Vec<FieldRule>> = LazyLock::new(|| {
     let bug = || vec![("ticketcategories", strings(&["Bug"]))];
     let rule = |field, label, kind, show, require| FieldRule { field, label, kind, show, require };
     vec![
-        rule("description", "Mô tả", "textarea", vec![], bug()),
-        rule("related_project", "Dự án", "reference", vec![], vec![("ticketcategories", strings(&["Bug", "Improve"]))]),
-        rule("related_cpinstance", "Link cài đặt", "reference", vec![], vec![("ticketcategories", strings(&["Bug", "Improve"]))]),
-        rule("ticketseverities", "Mức độ nghiêm trọng", "picklist", bug(), bug()),
-        rule("helpdesk_bug_type", "Phân loại lỗi", "picklist", bug(), bug()),
-        rule("steps_to_reproduce", "Các bước lặp case", "textarea", bug(), bug()),
-        rule("expected_result", "Kết quả mong đợi", "textarea", bug(), bug()),
-        rule("actual_result", "Kết quả thực tế", "textarea", bug(), bug()),
-        rule("expected_date", "Ngày mong muốn hoàn thành", "date", vec![], vec![("ticketpriorities", strings(&["High", "Urgent"]))]),
-        rule("helpdesk_detection_phase", "Giai đoạn phát hiện", "picklist", issue(), issue()),
-        rule("helpdesk_error_cause", "Nguyên nhân vấn đề", "picklist", issue(), {
+        rule("description", "Description", "textarea", vec![], bug()),
+        rule("related_project", "Project", "reference", vec![], vec![("ticketcategories", strings(&["Bug", "Improve"]))]),
+        rule("related_cpinstance", "Install link", "reference", vec![], vec![("ticketcategories", strings(&["Bug", "Improve"]))]),
+        rule("ticketseverities", "Severity", "picklist", bug(), bug()),
+        rule("helpdesk_bug_type", "Bug type", "picklist", bug(), bug()),
+        rule("steps_to_reproduce", "Steps to reproduce", "textarea", bug(), bug()),
+        rule("expected_result", "Expected result", "textarea", bug(), bug()),
+        rule("actual_result", "Actual result", "textarea", bug(), bug()),
+        rule("expected_date", "Wanted by", "date", vec![], vec![("ticketpriorities", strings(&["High", "Urgent"]))]),
+        rule("helpdesk_detection_phase", "Found in phase", "picklist", issue(), issue()),
+        rule("helpdesk_error_cause", "Cause of the problem", "picklist", issue(), {
             let mut c = issue();
             c.push(("ticketstatus", statuses_from("Wait For Verifying")));
             c
         }),
-        rule("helpdesk_error_note", "Ghi chú nguyên nhân vấn đề", "textarea", issue(), {
+        rule("helpdesk_error_note", "Note on the cause", "textarea", issue(), {
             let mut c = issue();
             c.push(("helpdesk_error_cause", strings(&["ec_other"])));
             c
         }),
-        rule("verification_user_id", "Người xác minh", "user", vec![], vec![("ticketstatus", statuses_from("Wait For Verifying"))]),
-        rule("processing_user_id", "Người xử lý", "user", vec![], vec![("ticketstatus", statuses_from("Assigned"))]),
-        rule("expected_doneline", "Ngày dự kiến hoàn thành", "date", vec![], vec![("ticketstatus", statuses_from("In Progress"))]),
-        rule("cancel_reason", "Lý do hủy", "textarea", vec![], vec![("ticketstatus", strings(&TERMINATED_STATUSES))]),
+        rule("verification_user_id", "Verified by", "user", vec![], vec![("ticketstatus", statuses_from("Wait For Verifying"))]),
+        rule("processing_user_id", "Handled by", "user", vec![], vec![("ticketstatus", statuses_from("Assigned"))]),
+        rule("expected_doneline", "Planned done date", "date", vec![], vec![("ticketstatus", statuses_from("In Progress"))]),
+        rule("cancel_reason", "Reason for cancelling", "textarea", vec![], vec![("ticketstatus", strings(&TERMINATED_STATUSES))]),
     ]
 });
 

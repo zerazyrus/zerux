@@ -1,7 +1,7 @@
 import { useGT } from "gt-react";
-import { Check } from "lucide-react";
 import { useState, type PointerEvent, type ReactNode } from "react";
 
+import { MenuCheckboxItem } from "~/components/ui/menu";
 import { cn } from "~/lib/utils";
 import {
   ContextMenu,
@@ -9,17 +9,13 @@ import {
   ContextMenuItem,
   ContextMenuSeparator,
   ContextMenuTrigger,
-} from "../ui/menus";
+} from "../context-menu";
 import { GIT_GRAPH_COLUMNS, type GitGraphColumn, type GitGraphColumns } from "./git-graph-columns";
 
 const KEY_STEP = 16;
 
 function HeaderCell({ children }: { children: ReactNode }) {
-  return (
-    <span className="relative flex h-full min-w-0 items-center justify-center border-l border-border px-1 first:border-l-0">
-      {children}
-    </span>
-  );
+  return <span className="relative flex h-full min-w-0 items-center first:pl-3">{children}</span>;
 }
 
 /** Drags the left edge of a column, which grows to the left at the description's cost. */
@@ -47,7 +43,8 @@ function ResizeHandle({
       aria-label={label}
       aria-valuenow={width}
       className={cn(
-        "absolute inset-y-0 -left-[5px] z-10 w-[9px] cursor-col-resize touch-none outline-none after:absolute after:inset-y-0 after:left-1 after:w-px hover:after:bg-ring focus-visible:after:bg-ring",
+        // Fills the gap between two columns, with a line in its middle.
+        "absolute inset-y-0 -left-2 z-10 w-2 cursor-col-resize touch-none outline-none after:absolute after:inset-y-2 after:left-1 after:w-px after:bg-border/60 hover:after:bg-ring focus-visible:after:bg-ring",
         drag && "after:bg-ring",
       )}
       onPointerDown={onPointerDown}
@@ -72,41 +69,46 @@ export function GitGraphHeader({ columns }: { columns: GitGraphColumns }) {
   };
   return (
     <ContextMenu>
-      <ContextMenuTrigger asChild>
-        <div
-          className="grid h-8 shrink-0 items-center gap-x-2 border-b border-border pr-2 text-[12px] font-medium text-muted-foreground"
-          style={{ gridTemplateColumns: "var(--git-graph-columns)" }}
-        >
-          <HeaderCell>
-            <span className="truncate">{gt({
-              context: "column with the commit graph",
-            })`Graph`}</span>
+      <ContextMenuTrigger
+        render={
+          <div
+            className="grid h-8 shrink-0 items-center gap-x-2 border-b border-border/60 pr-2 text-xs text-muted-foreground"
+            style={{ gridTemplateColumns: "var(--git-graph-columns)" }}
+          />
+        }
+      >
+        <HeaderCell>
+          <span className="truncate">{gt({
+            context: "column with the commit graph",
+          })`Graph`}</span>
+        </HeaderCell>
+        <HeaderCell>
+          <span className="truncate">{gt`Description`}</span>
+        </HeaderCell>
+        {columns.visible.map((column) => (
+          <HeaderCell key={column}>
+            <ResizeHandle
+              label={gt`Resize the ${{ column: labels[column] }} column`}
+              width={columns.widthOf(column)}
+              onResize={(width) => columns.setWidth(column, width)}
+            />
+            <span className="truncate">{labels[column]}</span>
           </HeaderCell>
-          <HeaderCell>
-            <span className="truncate">{gt`Description`}</span>
-          </HeaderCell>
-          {columns.visible.map((column) => (
-            <HeaderCell key={column}>
-              <ResizeHandle
-                label={gt`Resize the ${{ column: labels[column] }} column`}
-                width={columns.widthOf(column)}
-                onResize={(width) => columns.setWidth(column, width)}
-              />
-              <span className="truncate">{labels[column]}</span>
-            </HeaderCell>
-          ))}
-        </div>
+        ))}
       </ContextMenuTrigger>
       <ContextMenuContent className="w-48">
         {GIT_GRAPH_COLUMNS.map((column) => (
-          <ContextMenuItem key={column} onSelect={() => columns.toggle(column)}>
-            <Check className={cn("size-3.5", !columns.visible.includes(column) && "invisible")} />
+          <MenuCheckboxItem
+            key={column}
+            closeOnClick
+            checked={columns.visible.includes(column)}
+            onCheckedChange={() => columns.toggle(column)}
+          >
             {labels[column]}
-          </ContextMenuItem>
+          </MenuCheckboxItem>
         ))}
         <ContextMenuSeparator />
-        <ContextMenuItem onSelect={columns.reset}>
-          <span className="size-3.5" />
+        <ContextMenuItem inset onClick={columns.reset}>
           {gt`Reset columns`}
         </ContextMenuItem>
       </ContextMenuContent>

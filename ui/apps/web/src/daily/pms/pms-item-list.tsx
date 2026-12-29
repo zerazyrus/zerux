@@ -1,23 +1,15 @@
-import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
-import { pms } from "./pms-api";
-import { Loader2, Search } from "lucide-react";
-import { translate } from "./pms-i18n";
-import { Button } from "../ui/button";
-import { Input } from "../ui/field";
-import { PmsPicker, pmsStatusPicks } from "./pms-picker";
-import { cn } from "~/lib/utils";
-import type { PmsItem, PmsItemKind } from "./pms-types";
-import { PmsDashboardView } from "./pms-dashboard-view";
-import { PmsReportView } from "./pms-report-view";
-import { PmsStatusBadge } from "./pms-status-label";
-import {
-  PMS_ALL_EMPLOYEES,
-  pmsErrorText,
-  usePmsStore,
-  type PmsListView as ListView,
-} from "./pms-store";
+import { SearchIcon } from "lucide-react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 
-const VIEW_KEY = "zerux:pms:listView";
+import { Button } from "~/components/ui/button";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "~/components/ui/input-group";
+import { Spinner } from "~/components/ui/spinner";
+import { pms } from "./pms-api";
+import { PmsPicker, pmsStatusPicks } from "./pms-picker";
+import { PmsStatusBadge } from "./pms-status-label";
+import { pmsErrorText, usePmsStore } from "./pms-store";
+import { pmsText } from "./pms-text";
+import type { PmsItem, PmsItemKind } from "./pms-types";
 
 const ALL_STATUSES = "__all__";
 /** The daily views of the `/pms` skill: what is waiting for me, what I am on. */
@@ -28,119 +20,22 @@ function PmsItemRow({ item, onOpen }: { item: PmsItem; onOpen: (item: PmsItem) =
   return (
     <button
       type="button"
-      className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition hover:bg-accent focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none"
+      className="flex w-full cursor-pointer items-center gap-3 px-4 py-2.5 text-left outline-none hover:bg-accent/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
       onClick={() => onOpen(item)}
     >
       <span className="min-w-0 flex-1">
-        <span className="flex min-w-0 items-center gap-1.5 text-2xs text-muted-foreground">
-          {item.number ? <span className="shrink-0 font-mono">{item.number}</span> : null}
-          {item.number && item.projectLabel ? <span aria-hidden>·</span> : null}
-          {item.projectLabel ? <span className="truncate">{item.projectLabel}</span> : null}
-        </span>
-        <span className="mt-0.5 line-clamp-2 text-[13px] leading-snug font-medium text-foreground">
-          {item.title}
+        <span className="line-clamp-2 text-sm font-medium text-foreground">{item.title}</span>
+        <span className="mt-0.5 block truncate text-xs text-muted-foreground">
+          {[item.number, item.projectLabel].filter(Boolean).join(" · ")}
         </span>
       </span>
-      <PmsStatusBadge status={item.status} options={options} className="shrink-0" />
+      <PmsStatusBadge status={item.status} options={options} />
     </button>
   );
 }
 
-/** "My work" is the dashboard queue; Tickets/Tasks search every record the user owns. */
-export function PmsItemList({
-  onOpen,
-  reloadKey,
-  trailing,
-}: {
-  onOpen: (item: PmsItem) => void;
-  reloadKey: number;
-  trailing: ReactNode;
-}) {
-  const [view, setView] = useState<ListView>(
-    () => (localStorage.getItem(VIEW_KEY) as ListView | null) ?? "queue",
-  );
-  const requestedView = usePmsStore((s) => s.openRequest?.view);
-  useEffect(() => {
-    if (requestedView) {
-      localStorage.setItem(VIEW_KEY, requestedView);
-      setView(requestedView);
-    }
-  }, [requestedView]);
-  const viewOthers = usePmsStore((s) => s.viewOthers);
-  const users = usePmsStore((s) => s.users);
-  const loadUsers = usePmsStore((s) => s.loadUsers);
-  const viewAs = usePmsStore((s) => s.viewAs);
-  const setViewAs = usePmsStore((s) => s.setViewAs);
-  const status = usePmsStore((s) => s.status);
-  const me = status?.state === "connected" ? { id: status.userId, name: status.userName } : null;
-  useEffect(() => {
-    if (viewOthers) {
-      void loadUsers().catch(() => undefined);
-    }
-  }, [viewOthers, loadUsers]);
-  return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex h-11 min-h-11 items-center gap-1 border-b border-border/50 px-4">
-        {(["queue", "ticket", "task", "report"] as const).map((entry) => (
-          <button
-            key={entry}
-            type="button"
-            aria-pressed={entry === view}
-            onClick={() => {
-              localStorage.setItem(VIEW_KEY, entry);
-              setView(entry);
-            }}
-            className={cn(
-              "relative h-11 px-2.5 text-sm transition-colors",
-              entry === view
-                ? "font-medium text-foreground after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:rounded-full after:bg-foreground"
-                : "text-muted-foreground hover:text-foreground",
-            )}
-          >
-            {entry === "queue"
-              ? translate("myQueue", "My work")
-              : entry === "ticket"
-                ? translate("tickets", "Tickets")
-                : entry === "task"
-                  ? translate("tasks", "Tasks")
-                  : translate("reports", "Reports")}
-          </button>
-        ))}
-        <div className="ml-auto flex shrink-0 items-center gap-2">
-          {/* Reports are always the user's own timesheets. */}
-          {viewOthers && me && view !== "report" ? (
-            <PmsPicker
-              value={viewAs || me.id}
-              onChange={(value) => setViewAs(value === me.id ? "" : value)}
-              options={[
-                { value: me.id, label: me.name },
-                {
-                  value: PMS_ALL_EMPLOYEES,
-                  label: translate("allEmployees", "All employees"),
-                },
-                ...(users ?? [])
-                  .filter((user) => user.id !== me.id)
-                  .map((user) => ({ value: user.id, label: user.name })),
-              ]}
-              ariaLabel={translate("viewAs", "Employee")}
-              className="w-48 text-xs"
-            />
-          ) : null}
-          {trailing}
-        </div>
-      </div>
-      {view === "queue" ? (
-        <PmsDashboardView onOpen={onOpen} reloadKey={reloadKey} />
-      ) : view === "report" ? (
-        <PmsReportView />
-      ) : (
-        <PmsRecordList key={view} kind={view} onOpen={onOpen} reloadKey={reloadKey} />
-      )}
-    </div>
-  );
-}
-
-function PmsRecordList({
+/** Every ticket or task the user owns, searched and filtered by status. */
+export function PmsRecordList({
   kind,
   onOpen,
   reloadKey,
@@ -213,60 +108,60 @@ function PmsRecordList({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex items-center gap-2 border-b border-border/50 px-4 py-3">
-        <div className="relative min-w-0 flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
-          <Input
+      <div className="flex shrink-0 items-center gap-2 px-5 pt-4 sm:px-6">
+        <InputGroup className="min-w-0 flex-1">
+          <InputGroupAddon>
+            <SearchIcon />
+          </InputGroupAddon>
+          <InputGroupInput
+            size="sm"
+            type="search"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder={
-              kind === "ticket"
-                ? translate("searchTickets", "Search title or #number")
-                : translate("searchTasks", "Search title")
+              kind === "ticket" ? pmsText("Search title or #number") : pmsText("Search title")
             }
-            className="h-8 rounded-md border-border/50 bg-background pl-8 text-xs"
           />
-        </div>
+        </InputGroup>
         <PmsPicker
           value={status[kind]}
           onChange={(value) => setStatus((current) => ({ ...current, [kind]: value }))}
           options={[
-            { value: ALL_STATUSES, label: translate("allStatuses", "All statuses") },
+            { value: ALL_STATUSES, label: pmsText("All statuses") },
             ...pmsStatusPicks(
               options?.map((option) => option.value) ?? [DEFAULT_STATUS[kind]],
               options,
             ),
           ]}
-          className="w-44 shrink-0 text-xs"
+          className="w-44 shrink-0"
         />
       </div>
-      <div className="min-h-0 flex-1 divide-y divide-border/50 overflow-y-auto">
-        {items.map((item) => (
-          <PmsItemRow key={`${item.kind}-${item.id}`} item={item} onOpen={onOpen} />
-        ))}
-        {error ? <p className="px-4 py-3 text-xs break-words text-destructive">{error}</p> : null}
+      <div className="min-h-0 flex-1 overflow-y-auto px-5 pt-3 pb-8 sm:px-6">
+        {items.length > 0 ? (
+          <div className="overflow-hidden rounded-xl border border-border/60 bg-card/40 *:not-first:border-t *:not-first:border-border/50">
+            {items.map((item) => (
+              <PmsItemRow key={`${item.kind}-${item.id}`} item={item} onOpen={onOpen} />
+            ))}
+          </div>
+        ) : null}
+        {error ? (
+          <p className="py-3 text-xs break-words text-destructive-foreground">{error}</p>
+        ) : null}
         {!loading && !error && items.length === 0 ? (
-          <p className="px-4 py-8 text-center text-sm text-muted-foreground">
-            {translate("empty", "Nothing here.")}
+          <p className="py-12 text-center text-sm text-muted-foreground">
+            {pmsText("Nothing here.")}
           </p>
         ) : null}
         {loading ? (
-          <div className="flex justify-center py-3">
-            <Loader2 className="size-4 animate-spin text-muted-foreground" />
+          <div className="flex justify-center py-6">
+            <Spinner size="md" tone="muted" />
           </div>
         ) : nextOffset !== null ? (
-          <Button
-            type="button"
-            variant="ghost"
-            size="xs"
-            className="my-1 w-full text-muted-foreground"
-            onClick={() => void load(nextOffset)}
-          >
-            {translate("loadMore", "Load more ({{shown}} of {{total}})", {
-              shown: items.length,
-              total,
-            })}
-          </Button>
+          <div className="flex justify-center pt-3">
+            <Button variant="ghost-muted" size="sm" onClick={() => void load(nextOffset)}>
+              {pmsText("Load more ({{shown}} of {{total}})", { shown: items.length, total })}
+            </Button>
+          </div>
         ) : null}
       </div>
     </div>

@@ -11500,6 +11500,7 @@
   "a98430e73239726f": "Lägg till projekt",
   "5e80a98bcdfca4b7": "Öppna WSL-mapp",
   "cb786d50180baabf": "Öppna användning",
+  "9b6757613d3372b3": "Öppna uppgifter",
   "43bf8f748f083289": "Fokusera nästa område i arbetsytan",
   "b67bb846c01caafa": "Fokusera föregående område i arbetsytan",
   "534ca1f3a56c84db": "Öppna inställningar",
@@ -28576,12 +28577,14 @@
   ],
   "787fb99d707d9aae": "Läs in fler commits",
   "0d57b651d5ba45a7": "Inga commits än.",
+  "6acb5afcb710edda": "Alla grenar",
   "746955d367123b6d": [
     [
       "count"
     ],
     " grenar"
   ],
+  "59da894b34954a5f": "Grenar som visas i grafen",
   "bf6f19082451b53e": "Sök grenar...",
   "1f06095963bf9fa5": "Inga grenar matchar.",
   "ed33aad08c44de5b": "Föräldrar",

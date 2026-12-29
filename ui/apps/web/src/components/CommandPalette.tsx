@@ -72,6 +72,7 @@ import {
   FolderPlusIcon,
   MessageSquareDashedIcon,
   LinkIcon,
+  ListTodoIcon,
   PaletteIcon,
   RotateCcwIcon,
   SettingsIcon,
@@ -115,6 +116,7 @@ import {
   copyPromptLink,
   promptLinkRepositoryOf,
 } from "./promptLinks/copyPromptLink";
+import { useDailyTools } from "../daily/use-daily-tools";
 import { updateClientSettings, useClientSettings } from "../hooks/useSettings";
 import { useStableCallback } from "../hooks/useStableCallback";
 import { readLocalApi } from "../localApi";
@@ -538,6 +540,7 @@ function OpenCommandPaletteDialog(props: {
   });
   const desktopLocalBootstraps = useDesktopLocalBootstraps();
   const primaryEnvironmentId = usePrimaryEnvironmentId();
+  const hasTasks = useDailyTools();
   const settingsSearchItems = useCommandPaletteSettingsItems(deferredQuery.trim().length > 0);
   const { activeDraftThread, activeThread, defaultProjectRef, handleNewThread } =
     useHandleNewThread();
@@ -1914,6 +1917,19 @@ function OpenCommandPaletteDialog(props: {
       await navigate({ to: "/usage" });
     },
   });
+
+  if (hasTasks) {
+    actionItems.push({
+      kind: "action",
+      value: "action:tasks",
+      searchTerms: ["tasks", "tickets", "pms", "cloudgo", "time"],
+      title: gt`Open tasks`,
+      icon: <ListTodoIcon className={ITEM_ICON_CLASS} />,
+      run: async () => {
+        await navigate({ to: "/tasks" });
+      },
+    });
+  }
 
   for (const direction of [1, -1] as const) {
     const title =

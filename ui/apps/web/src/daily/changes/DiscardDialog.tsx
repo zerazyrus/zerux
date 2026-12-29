@@ -1,15 +1,17 @@
 import { part, plural, useGT } from "gt-react";
 import { Trash, Undo2 } from "lucide-react";
 
-import { Button } from "../ui/button";
+import { Button } from "~/components/ui/button";
 import {
   Dialog,
-  DialogContent,
+  DialogPopup,
   DialogDescription,
   DialogFooter,
   DialogHeader,
+  DialogPanel,
   DialogTitle,
-} from "../ui/overlays";
+} from "~/components/ui/dialog";
+
 import { discardDeletes, fileName, type ChangeEntry } from "./change-entries";
 
 /** Changes waiting for the user to confirm that they may be lost; all of one section. */
@@ -104,34 +106,36 @@ export function DiscardDialog({
   const Icon = copy?.deletes ? Trash : Undo2;
   return (
     <Dialog open={pending !== null} onOpenChange={(open) => !open && onCancel()}>
-      <DialogContent className="max-w-md sm:max-w-md">
+      <DialogPopup className="max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-sm">{copy?.title}</DialogTitle>
-          <DialogDescription className="text-xs">{copy?.description}</DialogDescription>
+          <DialogTitle>{copy?.title}</DialogTitle>
+          <DialogDescription>{copy?.description}</DialogDescription>
         </DialogHeader>
-        {pending?.many ? (
-          <div className="rounded-md border border-border/70 bg-muted/35 px-3 py-2 text-xs text-muted-foreground">
-            {gt`${plural(
-              { count },
-              { one: part`${{ count }} file`, other: part`${{ count }} files` },
-            )}`}
-          </div>
-        ) : (
-          <div className="rounded-md border border-border/70 bg-muted/35 px-3 py-2 text-xs">
-            <div className="font-medium break-all text-foreground">{pending?.entries[0]?.path}</div>
-          </div>
-        )}
+        <DialogPanel>
+          {pending?.many ? (
+            <p className="text-sm text-foreground tabular-nums">
+              {gt`${plural(
+                { count },
+                { one: part`${{ count }} file`, other: part`${{ count }} files` },
+              )}`}
+            </p>
+          ) : (
+            <p className="font-mono text-xs break-all text-foreground">
+              {pending?.entries[0]?.path}
+            </p>
+          )}
+        </DialogPanel>
         <DialogFooter>
           <Button variant="outline" onClick={onCancel}>
             {gt`Cancel`}
           </Button>
           {/* oxlint-disable-next-line jsx-a11y/no-autofocus -- Enter confirms what was just asked for */}
           <Button variant="destructive" autoFocus onClick={onConfirm}>
-            <Icon className="size-4" />
+            <Icon />
             {copy?.confirm}
           </Button>
         </DialogFooter>
-      </DialogContent>
+      </DialogPopup>
     </Dialog>
   );
 }

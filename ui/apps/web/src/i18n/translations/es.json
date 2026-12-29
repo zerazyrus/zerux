@@ -11509,6 +11509,7 @@
   "a98430e73239726f": "Añadir proyecto",
   "5e80a98bcdfca4b7": "Abrir carpeta de WSL",
   "cb786d50180baabf": "Abrir uso",
+  "9b6757613d3372b3": "Abrir tareas",
   "43bf8f748f083289": "Enfocar la siguiente área de trabajo",
   "b67bb846c01caafa": "Enfocar el área de trabajo anterior",
   "534ca1f3a56c84db": "Abrir ajustes",
@@ -28645,12 +28646,14 @@
   ],
   "787fb99d707d9aae": "Cargar más commits",
   "0d57b651d5ba45a7": "Aún no hay commits.",
+  "6acb5afcb710edda": "Todas las ramas",
   "746955d367123b6d": [
     [
       "count"
     ],
     " ramas"
   ],
+  "59da894b34954a5f": "Ramas que se muestran en el grafo",
   "bf6f19082451b53e": "Buscar ramas...",
   "1f06095963bf9fa5": "Ninguna rama coincide.",
   "ed33aad08c44de5b": "Padres",

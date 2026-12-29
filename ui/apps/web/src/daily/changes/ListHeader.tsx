@@ -1,41 +1,35 @@
 import type { ScopedThreadRef } from "@zerux/contracts/environment";
 import { useGT } from "gt-react";
-import { List, ListTree, RefreshCw, Search, X, type LucideIcon } from "lucide-react";
+import { List, ListTree, Search, X } from "lucide-react";
+import type { ReactNode } from "react";
 
-import { cn } from "~/lib/utils";
 import { OpenGitGraphButton } from "../git-graph/open-git-graph-button";
-import { Button } from "../ui/button";
-import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/overlays";
+import { Button } from "~/components/ui/button";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "~/components/ui/input-group";
+import { RefreshIcon } from "~/components/ui/refresh-icon";
+import { Tooltip, TooltipPopup, TooltipTrigger } from "~/components/ui/tooltip";
 
 export type ChangesView = "list" | "tree";
 
 function HeaderButton({
-  icon: Icon,
   label,
   onClick,
-  spinning = false,
+  children,
 }: {
-  icon: LucideIcon;
   label: string;
   onClick: () => void;
-  spinning?: boolean;
+  children: ReactNode;
 }) {
   return (
     <Tooltip>
-      <TooltipTrigger asChild>
-        <Button
-          variant="ghost"
-          size="icon-xs"
-          className="size-5 text-muted-foreground"
-          aria-label={label}
-          onClick={onClick}
-        >
-          <Icon className={cn("size-3.5", spinning && "animate-spin")} />
-        </Button>
+      <TooltipTrigger
+        render={
+          <Button variant="ghost-muted" size="icon-xs" aria-label={label} onClick={onClick} />
+        }
+      >
+        {children}
       </TooltipTrigger>
-      <TooltipContent side="bottom" sideOffset={6}>
-        {label}
-      </TooltipContent>
+      <TooltipPopup side="bottom">{label}</TooltipPopup>
     </Tooltip>
   );
 }
@@ -53,12 +47,12 @@ function FilterRow({
   const placeholder = gt`Filter files…`;
   const clearLabel = gt`Clear and close filter`;
   return (
-    <div className="flex h-7 min-w-0 flex-1 items-center gap-1.5 rounded-md border border-border bg-background pr-1 pl-2 transition-[border-color,background-color] hover:border-muted-foreground/35 focus-within:border-muted-foreground/60 dark:border-input/70 dark:bg-input/30 dark:hover:border-input dark:focus-within:border-muted-foreground/60">
-      <Search className="size-3 shrink-0 text-muted-foreground/80" />
-      <input
+    <InputGroup>
+      <InputGroupInput
         // oxlint-disable-next-line jsx-a11y/no-autofocus -- the row appears because the user asked to type in it
         autoFocus
         type="text"
+        size="sm"
         value={filter}
         onFocus={(event) => event.currentTarget.select()}
         onChange={(event) => onFilterChange(event.target.value)}
@@ -70,22 +64,25 @@ function FilterRow({
         }}
         placeholder={placeholder}
         aria-label={placeholder}
-        className="min-w-0 flex-1 bg-transparent text-xs text-foreground outline-none placeholder:text-muted-foreground/75"
       />
-      <Button
-        variant="ghost"
-        size="icon-xs"
-        className="size-5 shrink-0 text-muted-foreground"
-        aria-label={clearLabel}
-        title={clearLabel}
-        onClick={() => {
-          onFilterChange("");
-          onClose();
-        }}
-      >
-        <X className="size-3" />
-      </Button>
-    </div>
+      <InputGroupAddon>
+        <Search />
+      </InputGroupAddon>
+      <InputGroupAddon align="inline-end">
+        <Button
+          variant="ghost-muted"
+          size="icon-xs"
+          aria-label={clearLabel}
+          title={clearLabel}
+          onClick={() => {
+            onFilterChange("");
+            onClose();
+          }}
+        >
+          <X />
+        </Button>
+      </InputGroupAddon>
+    </InputGroup>
   );
 }
 
@@ -115,49 +112,49 @@ export function ListHeader({
 }) {
   const gt = useGT();
   return (
-    <div className="sticky -top-1 z-10 bg-background">
-      <div className="flex h-[34px] shrink-0 items-center px-3">
-        {filtering ? (
-          <FilterRow
-            filter={filter}
-            onFilterChange={onFilterChange}
-            onClose={() => onFilteringChange(false)}
-          />
-        ) : (
-          <>
-            <span className="min-w-0 truncate text-xs font-medium text-foreground">
-              {gt`Uncommitted`}
-              {count > 0 ? (
-                <span className="ml-0.5 text-2xs text-muted-foreground tabular-nums"> {count}</span>
+    <div className="sticky top-0 z-10 flex min-h-10 shrink-0 items-center bg-background px-2">
+      {filtering ? (
+        <FilterRow
+          filter={filter}
+          onFilterChange={onFilterChange}
+          onClose={() => onFilteringChange(false)}
+        />
+      ) : (
+        <>
+          <span className="min-w-0 truncate pl-1 text-sm font-medium text-foreground">
+            {gt`Uncommitted`}
+            {count > 0 ? (
+              <span className="text-xs font-normal text-muted-foreground tabular-nums">
+                {" "}
+                {count}
+              </span>
+            ) : null}
+          </span>
+          <div className="ml-auto flex shrink-0 items-center gap-0.5">
+            <span className="relative inline-flex">
+              <HeaderButton
+                label={filter.trim() ? gt`Filter: ${{ filter }}` : gt`Filter files by name`}
+                onClick={() => onFilteringChange(true)}
+              >
+                <Search />
+              </HeaderButton>
+              {filter.trim() ? (
+                <span className="pointer-events-none absolute top-0.5 right-0.5 size-1.5 rounded-full bg-primary" />
               ) : null}
             </span>
-            <div className="ml-auto flex shrink-0 items-center gap-0.5">
-              <span className="relative inline-flex">
-                <HeaderButton
-                  icon={Search}
-                  label={filter.trim() ? gt`Filter: ${{ filter }}` : gt`Filter files by name`}
-                  onClick={() => onFilteringChange(true)}
-                />
-                {filter.trim() ? (
-                  <span className="pointer-events-none absolute top-0.5 right-0.5 size-1.5 rounded-full bg-foreground" />
-                ) : null}
-              </span>
-              <OpenGitGraphButton threadRef={threadRef} className="size-5 text-muted-foreground" />
-              <HeaderButton
-                icon={RefreshCw}
-                label={gt`Refresh`}
-                spinning={refreshing}
-                onClick={onRefresh}
-              />
-              <HeaderButton
-                icon={view === "tree" ? List : ListTree}
-                label={view === "tree" ? gt`View as list` : gt`View as tree`}
-                onClick={() => onViewChange(view === "tree" ? "list" : "tree")}
-              />
-            </div>
-          </>
-        )}
-      </div>
+            <OpenGitGraphButton threadRef={threadRef} />
+            <HeaderButton label={gt`Refresh`} onClick={onRefresh}>
+              <RefreshIcon refreshing={refreshing} />
+            </HeaderButton>
+            <HeaderButton
+              label={view === "tree" ? gt`View as list` : gt`View as tree`}
+              onClick={() => onViewChange(view === "tree" ? "list" : "tree")}
+            >
+              {view === "tree" ? <List /> : <ListTree />}
+            </HeaderButton>
+          </div>
+        </>
+      )}
     </div>
   );
 }

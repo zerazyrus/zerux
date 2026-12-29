@@ -49,6 +49,8 @@ interface RightPanelActionsInput {
   readonly embedded: boolean;
   /** The thread has a diff to show: a Git folder, or turns that changed tracked repositories. */
   readonly diffAvailable: boolean;
+  /** Where the server has it, the uncommitted changes open in Source Control. */
+  readonly sourceControlAvailable: boolean;
   readonly browserAvailable: boolean;
   readonly canOperatePreview: boolean;
   readonly diffOpen: boolean;
@@ -76,6 +78,7 @@ export function useRightPanelActions(input: RightPanelActionsInput) {
     isServerThread,
     embedded,
     diffAvailable,
+    sourceControlAvailable,
     browserAvailable,
     canOperatePreview,
     diffOpen,
@@ -142,10 +145,6 @@ export function useRightPanelActions(input: RightPanelActionsInput) {
     onDiffPanelOpen?.();
   };
   const addDiffSurfaceStable = useStableCallback(addDiffSurface);
-  const openChangesFromThreadPanel = () => {
-    addDiffSurface();
-  };
-  const openChangesFromThreadPanelStable = useStableCallback(openChangesFromThreadPanel);
   const addFilesSurface = () => {
     if (!activeThreadRef || !activeProject) return;
     useRightPanelStore.getState().open(activeThreadRef, "files");
@@ -155,6 +154,11 @@ export function useRightPanelActions(input: RightPanelActionsInput) {
     if (activeThreadRef) useRightPanelStore.getState().open(activeThreadRef, kind);
   };
   const addToolSurfaceStable = useStableCallback(addToolSurface);
+  const openChangesFromThreadPanel = () => {
+    if (sourceControlAvailable) addToolSurface("changes");
+    else addDiffSurface();
+  };
+  const openChangesFromThreadPanelStable = useStableCallback(openChangesFromThreadPanel);
   const addSubagentsSurface = () => {
     if (!activeThreadRef || !subagentsSurfaceAvailable) return;
     useRightPanelStore.getState().open(activeThreadRef, "subagents");

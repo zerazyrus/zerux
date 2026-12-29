@@ -11391,6 +11391,7 @@
   "a98430e73239726f": "Ajouter un projet",
   "5e80a98bcdfca4b7": "Ouvrir un dossier WSL",
   "cb786d50180baabf": "Ouvrir l’utilisation",
+  "9b6757613d3372b3": "Ouvrir les tâches",
   "43bf8f748f083289": "Activer la zone de travail suivante",
   "b67bb846c01caafa": "Activer la zone de travail précédente",
   "534ca1f3a56c84db": "Ouvrir les paramètres",
@@ -28461,12 +28462,14 @@
   ],
   "787fb99d707d9aae": "Charger plus de commits",
   "0d57b651d5ba45a7": "Aucun commit pour l’instant.",
+  "6acb5afcb710edda": "Toutes les branches",
   "746955d367123b6d": [
     [
       "count"
     ],
     " branches"
   ],
+  "59da894b34954a5f": "Branches affichées dans le graphe",
   "bf6f19082451b53e": "Rechercher des branches...",
   "1f06095963bf9fa5": "Aucune branche correspondante.",
   "ed33aad08c44de5b": "Parents",

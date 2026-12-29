@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { pms } from "./pms-api";
-import { FolderKanban, Grid2x2, List, Loader2, Search } from "lucide-react";
-import { translate } from "./pms-i18n";
-import { Input } from "../ui/field";
+import { SearchIcon } from "lucide-react";
+import { pmsText } from "./pms-text";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "~/components/ui/input-group";
+import { ToggleGroup, Toggle } from "~/components/ui/toggle-group";
+import { Spinner } from "~/components/ui/spinner";
 import { PmsPicker, pmsStatusPicks } from "./pms-picker";
-import { ToggleGroup, ToggleGroupItem } from "../ui/controls";
+
 import type { PmsItem } from "./pms-types";
 import {
   PMS_DASHBOARD_DEFAULT_PAGE_SIZE,
@@ -18,7 +20,14 @@ import {
 } from "./pms-dashboard-types";
 import { pmsErrorText, storedChoice, usePmsStore } from "./pms-store";
 import { toItem } from "./pms-queue-row-parts";
-import { ListRow, ListHeader, Pager, Quadrant, ProjectGroup } from "./pms-queue-sections";
+import {
+  QUEUE_GROUP_CLASS,
+  ListRow,
+  ListHeader,
+  Pager,
+  Quadrant,
+  ProjectGroup,
+} from "./pms-queue-sections";
 
 const LAYOUT_KEY = "zerux:pms:queueLayout";
 const PAGE_SIZE_KEY = "zerux:pms:queuePageSize";
@@ -117,24 +126,27 @@ export function PmsQueueView({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex items-center gap-2 border-b border-border/50 px-4 py-2.5">
-        <div className="relative min-w-0 flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
-          <Input
+      <div className="flex shrink-0 flex-wrap items-center gap-2 px-5 pt-3 sm:px-6">
+        <InputGroup className="min-w-48 flex-1">
+          <InputGroupAddon>
+            <SearchIcon />
+          </InputGroupAddon>
+          <InputGroupInput
+            size="sm"
+            type="search"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder={translate("searchTickets", "Search title or #number")}
-            className="h-8 rounded-md border-border/50 bg-background pl-8 text-xs"
+            placeholder={pmsText("Search title or #number")}
           />
-        </div>
+        </InputGroup>
         <PmsPicker
           value={statusFilter}
           onChange={setStatusFilter}
           options={[
-            { value: ALL_STATUSES, label: translate("allStatuses", "All statuses") },
+            { value: ALL_STATUSES, label: pmsText("All statuses") },
             ...pmsStatusPicks(queue?.statuses ?? [], options),
           ]}
-          className="w-44 shrink-0 text-xs"
+          className="w-40 shrink-0"
         />
         <PmsPicker
           value={String(pageSize)}
@@ -144,46 +156,34 @@ export function PmsQueueView({
           }}
           options={PAGE_SIZE_CHOICES.map((size) => ({
             value: size,
-            label: translate("dashboard.perPage", "{{count}} / page", {
+            label: pmsText("{{count}} / page", {
               count: Number(size),
             }),
           }))}
-          ariaLabel={translate("dashboard.rowsPerPage", "Rows per page")}
-          className="w-28 shrink-0 text-xs"
+          ariaLabel={pmsText("Rows per page")}
+          className="w-28 shrink-0"
         />
         {drill ? null : (
           <ToggleGroup
-            type="single"
-            value={layout}
-            onValueChange={(value) => {
+            value={[layout]}
+            onValueChange={([value]) => {
               if (value === "list" || value === "project" || value === "eisenhower") {
                 localStorage.setItem(LAYOUT_KEY, value);
                 setLayout(value);
               }
             }}
-            aria-label={translate("layout.label", "Queue layout")}
-            variant="outline"
-            size="sm"
+            aria-label={pmsText("Queue layout")}
             className="shrink-0"
           >
-            <ToggleGroupItem value="list">
-              <List />
-              {translate("layout.list", "List")}
-            </ToggleGroupItem>
-            <ToggleGroupItem value="project">
-              <FolderKanban />
-              {translate("layout.project", "By project")}
-            </ToggleGroupItem>
-            <ToggleGroupItem value="eisenhower">
-              <Grid2x2 />
-              {translate("layout.eisenhower", "Eisenhower")}
-            </ToggleGroupItem>
+            <Toggle value="list">{pmsText("List")}</Toggle>
+            <Toggle value="project">{pmsText("By project")}</Toggle>
+            <Toggle value="eisenhower">{pmsText("Eisenhower")}</Toggle>
           </ToggleGroup>
         )}
       </div>
-      <div className="@container min-h-0 flex-1 overflow-y-auto">
+      <div className="@container min-h-0 flex-1 overflow-y-auto px-5 py-4 sm:px-6">
         {shown?.layout === "eisenhower" ? (
-          <div className="grid gap-4 p-4 @3xl:grid-cols-2">
+          <div className="grid gap-x-6 gap-y-8 @3xl:grid-cols-2">
             {shown.buckets.map((bucket) => (
               <Quadrant
                 key={bucket.key}
@@ -206,7 +206,7 @@ export function PmsQueueView({
                 <ProjectGroup key={bucket.key} bucket={bucket} baseUrl={baseUrl} onOpen={onOpen} />
               ))
             ) : (
-              <div className="divide-y divide-border/50">
+              <div className={QUEUE_GROUP_CLASS}>
                 {shown.buckets.flatMap((bucket) =>
                   bucket.rows.map((row) => (
                     <ListRow
@@ -221,20 +221,22 @@ export function PmsQueueView({
             )}
           </>
         ) : null}
-        {error ? <p className="px-4 py-3 text-xs break-words text-destructive">{error}</p> : null}
+        {error ? (
+          <p className="py-3 text-xs break-words text-destructive-foreground">{error}</p>
+        ) : null}
         {!loading && !error && shown && shown.layout !== "eisenhower" && shown.total === 0 ? (
-          <p className="px-4 py-8 text-center text-sm text-muted-foreground">
-            {translate("empty", "Nothing here.")}
+          <p className="py-12 text-center text-sm text-muted-foreground">
+            {pmsText("Nothing here.")}
           </p>
         ) : null}
         {loading ? (
           <div className="flex justify-center py-4">
-            <Loader2 className="size-4 animate-spin text-muted-foreground" />
+            <Spinner size="md" tone="muted" />
           </div>
         ) : null}
       </div>
       {shown && shown.layout !== "eisenhower" && shown.pageCount > 1 ? (
-        <div className="flex h-9 items-center justify-end border-t border-border/50 px-4 text-muted-foreground">
+        <div className="flex h-10 shrink-0 items-center justify-end border-t px-5 text-muted-foreground sm:px-6">
           <Pager page={shown.page} pageCount={shown.pageCount} onPage={setPage} />
         </div>
       ) : null}

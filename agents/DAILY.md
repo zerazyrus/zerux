@@ -1,11 +1,14 @@
 # PMS, git, SFTP trong Zerux
 
-Đem từ Codezera sang (29/12/2026), dùng y như bên đó. Lõi Rust ở `crates/{pms,git-graph,sftp}`, CLI ở `crates/pms-cli`, giao diện ở `ui/apps/web/src/daily/{pms,changes,git-graph,sftp}`.
+Đem từ Codezera sang (29/12/2026): chức năng như bên đó, giao diện theo phong cách sẵn có của Zerux. Lõi Rust ở `crates/{pms,git-graph,sftp}`, CLI ở `crates/pms-cli`, giao diện ở `ui/apps/web/src/daily/{pms,changes,git-graph,sftp}`.
 
 ## Cách nối
 - Một RPC `daily.call` (`crates/server/src/daily.rs`): `{tool, action, args}`; thao tác git của Source Control ở `crates/server/src/vcs/changes.rs`. Không có luồng sự kiện: giao diện đọc lại sau mỗi thao tác.
 - Source Control, Git Graph, SFTP, Task là tab ở khung phải (`rightPanelStore.ts`). Diff giữ nguyên, là thay đổi theo lượt của agent.
-- Tasks: dòng ở thanh trái, trang `/tasks`; tài khoản ở Settings > Integrations. Phần PMS luôn tiếng Việt (`daily/pms/vi.json`), không qua gt-react.
+- Hàng Changes ở bảng chi tiết thread mở Source Control (server không có thì mở Diff). Số dòng ở hàng đó tính so với nhánh gốc khi có, còn Source Control chỉ liệt kê thay đổi chưa commit.
+- Tasks: nút ở chân thanh trái cạnh Settings và Usage, mở `/tasks` dạng cửa sổ nổi; bấm một dòng mở popup lớn (`pms-item-dialog.tsx`). Tài khoản ở Settings > Integrations.
+- Nhãn PMS luôn tiếng Anh ở mọi ngôn ngữ của app, qua `pmsText` (`daily/pms/pms-text.ts`), không qua gt-react; dữ liệu ticket giữ nguyên như PMS trả về. Prompt quy trình cho agent (`pms-workflow.ts`) và nội dung báo cáo vẫn tiếng Việt.
+- Giao diện chỉ dùng `~/components/ui/*` và token màu của app, không có bộ thành phần riêng cho `daily/`.
 - Thread nào mở từ task nào: lưu ở localStorage (`zerux:pms:links`), nên máy khác không thấy tab Task.
 - `zerux pms` chạy thẳng trong tiến trình CLI, không cần app đang mở; tài khoản PMS nằm trong kho khoá của hệ điều hành. `zerux pms guide` in hướng dẫn cho agent; nút cài skill ghi `~/.agents/skills/zerux-pms`.
 - SFTP: cấu hình theo dự án, mọi worktree dùng chung (`sftp-connections.json`, `ssh-targets.json` trong thư mục dữ liệu). Nhập từ Codezera chỉ đọc file bên đó.

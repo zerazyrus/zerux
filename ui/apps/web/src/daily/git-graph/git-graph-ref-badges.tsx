@@ -1,5 +1,8 @@
 import { useGT } from "gt-react";
 import { Archive, Cloud, GitBranch, Tag } from "lucide-react";
+import type { CSSProperties } from "react";
+
+import { Badge } from "~/components/ui/badge";
 import { cn } from "~/lib/utils";
 import {
   ContextMenu,
@@ -7,7 +10,7 @@ import {
   ContextMenuItem,
   ContextMenuSeparator,
   ContextMenuTrigger,
-} from "../ui/menus";
+} from "../context-menu";
 import { splitRemoteBranchName, type GitHistoryItemRef } from "./git-history-types";
 import type { GitGraphRequest } from "./git-graph-request";
 import { GitGraphStashMenuContent } from "./git-graph-stash-menu";
@@ -15,7 +18,7 @@ import { GIT_GRAPH_STASH_REF_PREFIX } from "./git-graph-types";
 
 type BadgeGroup = {
   ref: GitHistoryItemRef;
-  /** Remotes whose same-named branch sits on this commit, shown inside the local pill. */
+  /** Remotes whose same-named branch sits on this commit, shown inside the local badge. */
   remotes: string[];
 };
 
@@ -73,7 +76,7 @@ function BadgeMenu({
       <ContextMenuContent className="w-60">
         {split ? (
           <ContextMenuItem
-            onSelect={() =>
+            onClick={() =>
               onRequest({
                 kind: "run",
                 action: {
@@ -88,7 +91,7 @@ function BadgeMenu({
           </ContextMenuItem>
         ) : null}
         <ContextMenuItem
-          onSelect={() =>
+          onClick={() =>
             onRequest({
               kind: "confirm",
               title: gt`Merge branch`,
@@ -106,7 +109,7 @@ function BadgeMenu({
     return (
       <ContextMenuContent className="w-60">
         <ContextMenuItem
-          onSelect={() =>
+          onClick={() =>
             onRequest({
               kind: "run",
               action: { kind: "checkout", ref: ref.name },
@@ -122,7 +125,7 @@ function BadgeMenu({
     <ContextMenuContent className="w-60">
       <ContextMenuItem
         disabled={isCurrent}
-        onSelect={() =>
+        onClick={() =>
           onRequest({
             kind: "run",
             action: { kind: "checkout", ref: ref.name },
@@ -133,7 +136,7 @@ function BadgeMenu({
       </ContextMenuItem>
       <ContextMenuItem
         disabled={isCurrent}
-        onSelect={() =>
+        onClick={() =>
           onRequest({
             kind: "confirm",
             title: gt`Merge branch`,
@@ -148,7 +151,7 @@ function BadgeMenu({
       <ContextMenuItem
         disabled={isCurrent}
         variant="destructive"
-        onSelect={() =>
+        onClick={() =>
           onRequest({
             kind: "confirm",
             title: gt`Delete branch`,
@@ -182,7 +185,10 @@ export function GitGraphRefBadges({
   }
   return (
     // Menu items render in a portal but still bubble through React to the row's toggle.
-    <span className="flex shrink-0 items-center gap-1" onClick={(event) => event.stopPropagation()}>
+    <span
+      className="flex max-w-3/5 shrink-0 items-center gap-1 overflow-hidden"
+      onClick={(event) => event.stopPropagation()}
+    >
       {groupRefs(refs).map((group) => {
         const { ref } = group;
         const Icon = ref.id.startsWith(GIT_GRAPH_STASH_REF_PREFIX)
@@ -216,43 +222,29 @@ export function GitGraphRefBadges({
               : undefined;
         return (
           <ContextMenu key={ref.id}>
-            <ContextMenuTrigger asChild>
-              <span
-                data-testid="git-graph-ref"
-                className={cn(
-                  "inline-flex h-[18px] max-w-[18rem] items-stretch overflow-hidden rounded-[3px] border leading-4",
-                  checkoutOnDoubleClick && "cursor-pointer",
-                )}
-                title={checkoutOnDoubleClick ? gt`Double-click to checkout` : undefined}
-                onDoubleClick={checkoutOnDoubleClick}
-                style={{ borderColor: color }}
-              >
-                {isCurrent ? (
-                  <span className="flex items-center pl-1" aria-hidden="true">
-                    <span className="size-2 rounded-full border-2" style={{ borderColor: color }} />
-                  </span>
-                ) : null}
-                <span className="flex items-center px-[3px]" style={{ backgroundColor: color }}>
-                  <Icon className="size-3 shrink-0 text-white" />
-                </span>
-                <span
+            <ContextMenuTrigger
+              render={
+                <Badge
+                  variant="label"
+                  data-testid="git-graph-ref"
                   className={cn(
-                    "flex items-center truncate px-1.5 text-foreground",
-                    isCurrent && "font-semibold",
+                    "max-w-72 shrink justify-start",
+                    isCurrent && "border-(--label)",
+                    checkoutOnDoubleClick && "cursor-pointer",
                   )}
-                >
-                  {ref.name}
+                  title={checkoutOnDoubleClick ? gt`Double-click to checkout` : undefined}
+                  onDoubleClick={checkoutOnDoubleClick}
+                  style={{ "--label": color } as CSSProperties}
+                />
+              }
+            >
+              <Icon />
+              <span className="min-w-0 truncate">{ref.name}</span>
+              {group.remotes.map((remote) => (
+                <span key={remote} className="min-w-0 truncate font-normal opacity-70">
+                  {remote}
                 </span>
-                {group.remotes.map((remote) => (
-                  <span
-                    key={remote}
-                    className="flex items-center border-l px-1.5 italic text-muted-foreground"
-                    style={{ borderColor: color }}
-                  >
-                    {remote}
-                  </span>
-                ))}
-              </span>
+              ))}
             </ContextMenuTrigger>
             <BadgeMenu group={group} currentBranch={currentBranch} onRequest={onRequest} />
           </ContextMenu>

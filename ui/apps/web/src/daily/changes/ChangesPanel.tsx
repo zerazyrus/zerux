@@ -1,5 +1,5 @@
 import { useGT } from "gt-react";
-import { Loader2, Minus, Plus } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 import { useRef, useState } from "react";
 
 import { useFileContextMenu } from "~/fileContextMenu";
@@ -9,7 +9,8 @@ import { callDaily, failureText } from "../call";
 import { CompareDialog, type CompareTarget, type CompareVersions } from "../compare";
 import type { DailyPanelProps } from "../panel";
 import { toast } from "../toast";
-import { Button } from "../ui/button";
+import { Button } from "~/components/ui/button";
+import { Spinner } from "~/components/ui/spinner";
 import { BulkActionBar } from "./BulkActionBar";
 import {
   changeSections,
@@ -339,12 +340,12 @@ export function ChangesPanel({
   if (!status) {
     return error === null ? (
       <div className="flex h-full items-center justify-center">
-        <Loader2 className="size-4 animate-spin text-muted-foreground" />
+        <Spinner size="md" tone="muted" />
       </div>
     ) : (
-      <div className="flex flex-col items-start gap-2 px-4 py-6">
-        <p className="text-xs wrap-anywhere text-muted-foreground">{error}</p>
-        <Button variant="outline" size="xs" onClick={() => void refresh()}>
+      <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
+        <p className="text-sm wrap-anywhere text-muted-foreground">{error}</p>
+        <Button variant="outline" size="sm" onClick={() => void refresh()}>
           {gt`Try again`}
         </Button>
       </div>
@@ -359,7 +360,7 @@ export function ChangesPanel({
         onContinue={() => void move(() => call("continue"), gt`Could not continue`)}
         onAbort={() => void move(() => call("abort"), gt`Could not abort`)}
       />
-      <div className="relative flex flex-1 flex-col overflow-auto pt-1">
+      <div className="relative flex min-h-0 flex-1 flex-col overflow-auto pb-2">
         <CommitArea
           message={message}
           context={{ status, hasMessage: message.trim() !== "", running }}
@@ -387,10 +388,10 @@ export function ChangesPanel({
           onRefresh={() => void refreshNow()}
         />
         {error !== null ? (
-          <p className="px-4 py-2 text-xs wrap-anywhere text-destructive">{error}</p>
+          <p className="px-3 pb-2 text-xs wrap-anywhere text-destructive-foreground">{error}</p>
         ) : null}
         {sections.map((section) => (
-          <div key={section.area}>
+          <div key={section.area} className="pb-2">
             <SectionHeader
               label={sectionLabels[section.area]}
               count={section.entries.length}
@@ -438,9 +439,9 @@ export function ChangesPanel({
               ),
             )}
             {section.hidden > 0 ? (
-              <div className="flex justify-center py-2">
+              <div className="flex justify-center py-1">
                 <Button
-                  variant="outline"
+                  variant="ghost-muted"
                   size="xs"
                   onClick={() => setUncut((previous) => toggled(previous, section.area))}
                 >
@@ -451,9 +452,9 @@ export function ChangesPanel({
           </div>
         ))}
         {sections.length === 0 ? (
-          <div className="px-4 py-3 text-xs text-muted-foreground">
+          <p className="px-3 py-8 text-center text-sm text-muted-foreground">
             {entries.length > 0 ? gt`No files match the filter.` : gt`No uncommitted changes.`}
-          </div>
+          </p>
         ) : null}
       </div>
       {selection.selected.length > 0 ? (

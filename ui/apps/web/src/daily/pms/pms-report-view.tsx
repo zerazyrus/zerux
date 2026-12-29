@@ -1,13 +1,24 @@
 import { openUrl } from "../open-url";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { pms } from "./pms-api";
-import { ChevronLeft, ChevronRight, ExternalLink, Loader2, Sparkles, X } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Sparkles,
+  TriangleAlertIcon,
+  X,
+} from "lucide-react";
 import { toast } from "../toast";
-import { translate } from "./pms-i18n";
-import { Button } from "../ui/button";
-import { Input } from "../ui/field";
-import { Textarea } from "../ui/field";
-import { ToggleGroup, ToggleGroupItem } from "../ui/controls";
+import { pmsText } from "./pms-text";
+import { Alert, AlertAction, AlertDescription } from "~/components/ui/alert";
+import { Badge } from "~/components/ui/badge";
+import { Button } from "~/components/ui/button";
+import { Input } from "~/components/ui/input";
+import { Textarea } from "~/components/ui/textarea";
+import { ToggleGroup, Toggle } from "~/components/ui/toggle-group";
+import { Spinner } from "~/components/ui/spinner";
+
 import { PmsPicker } from "./pms-picker";
 import type { PmsReportPreview, PmsReportType } from "./pms-types";
 import { PMS_DAY_HOURS, PmsReportSummary } from "./pms-report-summary";
@@ -128,13 +139,11 @@ export function PmsReportView() {
           draft,
         });
         toast.success(
-          draft
-            ? translate("report.drafted", "Report saved as draft")
-            : translate("report.submitted", "Report submitted"),
+          draft ? pmsText("Report saved as draft") : pmsText("Report submitted"),
           result.url
             ? {
                 action: {
-                  label: translate("openInPms", "Open in PMS"),
+                  label: pmsText("Open in PMS"),
                   onClick: () => openUrl(result.url ?? ""),
                 },
               }
@@ -165,7 +174,7 @@ export function PmsReportView() {
   const period = preview
     ? preview.type === "day"
       ? preview.start.split("-").toReversed().join("/")
-      : translate("report.weekLabel", "Week {{week}} · {{start}} – {{end}}", {
+      : pmsText("Week {{week}} · {{start}} – {{end}}", {
           week: preview.week,
           start: preview.start.split("-").toReversed().slice(0, 2).join("/"),
           end: preview.end.split("-").toReversed().slice(0, 2).join("/"),
@@ -174,222 +183,205 @@ export function PmsReportView() {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex flex-wrap items-center gap-2 border-b border-border/50 px-4 py-2">
+      <div className="flex flex-wrap items-center gap-2 border-b border-border/60 px-5 py-2.5 sm:px-6">
         <ToggleGroup
-          type="single"
-          variant="outline"
-          size="sm"
-          value={type}
-          onValueChange={(next) => next && setType(next as PmsReportType)}
+          value={[type]}
+          onValueChange={([next]) => next && setType(next as PmsReportType)}
         >
-          <ToggleGroupItem value="day" className="px-3 text-[13px]">
-            {translate("report.daily", "Daily")}
-          </ToggleGroupItem>
-          <ToggleGroupItem value="week" className="px-3 text-[13px]">
-            {translate("report.weekly", "Weekly")}
-          </ToggleGroupItem>
+          <Toggle value="day">{pmsText("Daily")}</Toggle>
+          <Toggle value="week">{pmsText("Weekly")}</Toggle>
         </ToggleGroup>
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          aria-label={translate("report.previous", "Previous period")}
-          onClick={() => setDate(shiftDate(date, type === "day" ? -1 : -7))}
-        >
-          <ChevronLeft className="size-4" />
-        </Button>
-        <Input
-          type="date"
-          value={date}
-          onChange={(event) => event.target.value && setDate(event.target.value)}
-          className="h-8 w-36 text-[13px]"
-          aria-label={translate("date", "Date")}
-        />
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          aria-label={translate("report.next", "Next period")}
-          onClick={() => setDate(shiftDate(date, type === "day" ? 1 : 7))}
-        >
-          <ChevronRight className="size-4" />
-        </Button>
-        <span className="text-[13px] text-muted-foreground">{period}</span>
-        {preview ? (
-          <span
-            className={
-              short
-                ? "ml-auto text-[13px] font-medium text-amber-600 tabular-nums dark:text-amber-400"
-                : "ml-auto text-[13px] font-medium tabular-nums"
-            }
+        <div className="flex items-center gap-1">
+          <Button
+            variant="ghost-muted"
+            size="icon-sm"
+            aria-label={pmsText("Previous period")}
+            onClick={() => setDate(shiftDate(date, type === "day" ? -1 : -7))}
           >
-            {translate("report.total", "Logged {{hours}}", {
+            <ChevronLeft />
+          </Button>
+          <Input
+            type="date"
+            size="sm"
+            value={date}
+            onChange={(event) => event.target.value && setDate(event.target.value)}
+            className="w-36"
+            aria-label={pmsText("Date")}
+          />
+          <Button
+            variant="ghost-muted"
+            size="icon-sm"
+            aria-label={pmsText("Next period")}
+            onClick={() => setDate(shiftDate(date, type === "day" ? 1 : 7))}
+          >
+            <ChevronRight />
+          </Button>
+        </div>
+        <span className="text-xs text-muted-foreground tabular-nums">{period}</span>
+        {preview ? (
+          <Badge
+            size="lg"
+            variant={short ? "warning" : "secondary"}
+            className="ml-auto tabular-nums"
+          >
+            {pmsText("Logged {{hours}}", {
               hours: pmsFormatHours(preview.totalHours),
             })}
-          </span>
+          </Badge>
         ) : null}
       </div>
       {loading && !preview ? (
         <div className="flex flex-1 items-center justify-center">
-          <Loader2 className="size-4 animate-spin text-muted-foreground" />
+          <Spinner size="md" tone="muted" />
         </div>
       ) : error ? (
-        <p className="p-4 text-sm break-words text-destructive">{error}</p>
+        <p className="px-5 py-4 text-sm break-words text-destructive-foreground sm:px-6">{error}</p>
       ) : preview && preview.entries.length === 0 ? (
-        <p className="p-6 text-center text-sm text-muted-foreground">
-          {translate("report.empty", "No time logged in this period.")}
+        <p className="flex flex-1 items-center justify-center p-6 text-center text-sm text-muted-foreground">
+          {pmsText("No time logged in this period.")}
         </p>
       ) : preview ? (
         <div className="grid min-h-0 flex-1 grid-cols-1 overflow-y-auto lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:overflow-hidden">
-          <div className="min-h-0 overflow-y-auto border-border/50 p-4 lg:border-r">
+          <div className="border-border/60 px-5 py-5 sm:px-6 lg:min-h-0 lg:overflow-y-auto lg:border-r">
             <PmsReportSummary preview={preview} />
           </div>
-          <div className="flex min-h-0 flex-col gap-3 overflow-y-auto p-4">
-            {preview.existing.map((report) => (
-              <div
-                key={report.id}
-                className="flex items-center gap-2 rounded-md border border-border/60 bg-muted/40 px-3 py-2 text-[13px]"
-              >
-                <span className="min-w-0 flex-1">
-                  {translate("report.alreadyFiled", "Already filed: {{number}} ({{status}})", {
-                    number: report.number,
-                    status: report.status,
-                  })}
-                </span>
-                <Button variant="ghost" size="sm" onClick={() => openUrl(report.url)}>
-                  <ExternalLink className="size-3.5" />
-                  {translate("openInPms", "Open in PMS")}
-                </Button>
-              </div>
-            ))}
-            {short ? (
-              <p className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-[13px] text-amber-700 dark:text-amber-300">
-                {translate(
-                  "report.shortDay",
-                  "{{missing}} short of 7h30. Log the missing time first, or submit anyway.",
-                  { missing: pmsFormatHours(PMS_DAY_HOURS - preview.totalHours) },
-                )}
-              </p>
-            ) : null}
-            <label className="flex flex-col gap-1 text-xs text-muted-foreground">
-              {translate("report.name", "Title")}
-              <Input
-                value={name}
-                onChange={(event) => setName(event.target.value)}
-                className="h-8 text-[13px] text-foreground"
-              />
-            </label>
-            <div className="flex flex-col gap-1">
-              <span className="text-xs text-muted-foreground">
-                {translate("report.description", "Description")}
-              </span>
-              <Textarea
-                value={description}
-                onChange={(event) => setDescription(event.target.value)}
-                disabled={writing}
-                className="min-h-64 font-mono text-[12.5px] leading-relaxed"
-              />
-              <div className="flex items-center gap-1.5">
-                <Input
-                  value={notes}
-                  onChange={(event) => setNotes(event.target.value)}
-                  placeholder={translate(
-                    "report.aiNotes",
-                    "Notes for AI (optional), e.g. next week: finish the Kova import",
-                  )}
-                  className="h-8 min-w-0 flex-1 text-[13px]"
-                  disabled={writing}
-                />
-                {writing ? (
-                  <Button variant="outline" size="sm" onClick={() => void pms.cancelWriteReport()}>
-                    <Loader2 className="size-3.5 animate-spin" />
-                    {translate("cancel", "Cancel")}
-                  </Button>
-                ) : (
-                  <Button variant="outline" size="sm" onClick={() => void write()}>
-                    <Sparkles className="size-3.5" />
-                    {translate("report.writeWithAi", "Rewrite with AI")}
-                  </Button>
-                )}
-              </div>
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <span className="text-xs text-muted-foreground">
-                {translate("report.recipients", "Recipients (besides you)")}
-              </span>
-              <div className="flex flex-wrap items-center gap-1.5">
-                {activeManagers.map((id) => (
-                  <span
-                    key={id}
-                    title={translate(
-                      "report.managerHint",
-                      "Your manager in PMS, added to every report by default",
+          <div className="flex flex-col lg:min-h-0">
+            <div className="flex flex-1 flex-col gap-5 px-5 py-5 sm:px-6 lg:min-h-0 lg:overflow-y-auto">
+              {preview.existing.map((report) => (
+                <Alert key={report.id} size="compact" role="note">
+                  <AlertDescription>
+                    {pmsText("Already filed: {{number}} ({{status}})", {
+                      number: report.number,
+                      status: report.status,
+                    })}
+                  </AlertDescription>
+                  <AlertAction>
+                    <Button variant="ghost" size="xs" onClick={() => openUrl(report.url)}>
+                      <ExternalLink />
+                      {pmsText("Open in PMS")}
+                    </Button>
+                  </AlertAction>
+                </Alert>
+              ))}
+              {short ? (
+                <Alert variant="warning" size="compact" role="note">
+                  <TriangleAlertIcon />
+                  <AlertDescription>
+                    {pmsText(
+                      "{{missing}} short of 7h30. Log the missing time first, or submit anyway.",
+                      { missing: pmsFormatHours(PMS_DAY_HOURS - preview.totalHours) },
                     )}
-                    className="flex items-center gap-1.5 rounded-full border border-border/60 bg-muted/40 py-0.5 pr-1 pl-2.5 text-[13px]"
-                  >
-                    {users?.find((user) => user.id === id)?.name ?? `#${id}`}
-                    <span className="text-[11px] text-muted-foreground">
-                      {translate("report.manager", "Manager")}
-                    </span>
-                    <button
-                      type="button"
-                      className="rounded-full p-0.5 text-muted-foreground hover:bg-accent hover:text-foreground"
-                      aria-label={translate("report.removeRecipient", "Remove")}
-                      onClick={() => saveExcludedManagers([...excludedManagers, id])}
-                    >
-                      <X className="size-3" />
-                    </button>
+                  </AlertDescription>
+                </Alert>
+              ) : null}
+              <label className="flex flex-col gap-1.5">
+                <span className="text-sm font-medium text-foreground">{pmsText("Title")}</span>
+                <Input value={name} onChange={(event) => setName(event.target.value)} />
+              </label>
+              <div className="flex flex-col gap-2">
+                <label className="flex flex-col gap-1.5">
+                  <span className="text-sm font-medium text-foreground">
+                    {pmsText("Description")}
                   </span>
-                ))}
-                {extraRecipients.map((id) => (
-                  <span
-                    key={id}
-                    className="flex items-center gap-1 rounded-full border border-border/60 bg-muted/40 py-0.5 pr-1 pl-2.5 text-[13px]"
-                  >
-                    {users?.find((user) => user.id === id)?.name ?? `#${id}`}
-                    <button
-                      type="button"
-                      className="rounded-full p-0.5 text-muted-foreground hover:bg-accent hover:text-foreground"
-                      aria-label={translate("report.removeRecipient", "Remove")}
-                      onClick={() => saveRecipients(recipients.filter((entry) => entry !== id))}
+                  <Textarea
+                    value={description}
+                    onChange={(event) => setDescription(event.target.value)}
+                    disabled={writing}
+                    rows={14}
+                    className="font-mono"
+                  />
+                </label>
+                <div className="flex items-center gap-2">
+                  <Input
+                    value={notes}
+                    onChange={(event) => setNotes(event.target.value)}
+                    placeholder={pmsText(
+                      "Notes for AI (optional), e.g. next week: finish the Kova import",
+                    )}
+                    className="min-w-0 flex-1"
+                    disabled={writing}
+                  />
+                  {writing ? (
+                    <Button variant="outline" onClick={() => void pms.cancelWriteReport()}>
+                      <Spinner />
+                      {pmsText("Cancel")}
+                    </Button>
+                  ) : (
+                    <Button variant="outline" onClick={() => void write()}>
+                      <Sparkles />
+                      {pmsText("Rewrite with AI")}
+                    </Button>
+                  )}
+                </div>
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <span className="text-sm font-medium text-foreground">
+                  {pmsText("Recipients (besides you)")}
+                </span>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {activeManagers.map((id) => (
+                    <Badge
+                      key={id}
+                      size="lg"
+                      variant="secondary"
+                      title={pmsText("Your manager in PMS, added to every report by default")}
                     >
-                      <X className="size-3" />
-                    </button>
-                  </span>
-                ))}
-                <PmsPicker
-                  value=""
-                  onChange={(id) =>
-                    preview.managerIds.includes(id)
-                      ? saveExcludedManagers(excludedManagers.filter((entry) => entry !== id))
-                      : saveRecipients([...recipients, id])
-                  }
-                  disabled={!users}
-                  placeholder={translate("report.addRecipient", "Add recipient")}
-                  className="h-7 w-44"
-                  options={(users ?? [])
-                    .filter(
-                      (user) =>
-                        user.id !== myId &&
-                        !recipients.includes(user.id) &&
-                        !activeManagers.includes(user.id),
-                    )
-                    .map((user) => ({ value: user.id, label: user.name }))}
-                />
+                      {users?.find((user) => user.id === id)?.name ?? `#${id}`}
+                      <span className="text-xs font-normal text-muted-foreground">
+                        {pmsText("Manager")}
+                      </span>
+                      <Button
+                        variant="ghost-muted"
+                        size="icon-tiny"
+                        aria-label={pmsText("Remove")}
+                        onClick={() => saveExcludedManagers([...excludedManagers, id])}
+                      >
+                        <X />
+                      </Button>
+                    </Badge>
+                  ))}
+                  {extraRecipients.map((id) => (
+                    <Badge key={id} size="lg" variant="secondary">
+                      {users?.find((user) => user.id === id)?.name ?? `#${id}`}
+                      <Button
+                        variant="ghost-muted"
+                        size="icon-tiny"
+                        aria-label={pmsText("Remove")}
+                        onClick={() => saveRecipients(recipients.filter((entry) => entry !== id))}
+                      >
+                        <X />
+                      </Button>
+                    </Badge>
+                  ))}
+                  <PmsPicker
+                    value=""
+                    onChange={(id) =>
+                      preview.managerIds.includes(id)
+                        ? saveExcludedManagers(excludedManagers.filter((entry) => entry !== id))
+                        : saveRecipients([...recipients, id])
+                    }
+                    disabled={!users}
+                    placeholder={pmsText("Add recipient")}
+                    className="w-44"
+                    options={(users ?? [])
+                      .filter(
+                        (user) =>
+                          user.id !== myId &&
+                          !recipients.includes(user.id) &&
+                          !activeManagers.includes(user.id),
+                      )
+                      .map((user) => ({ value: user.id, label: user.name }))}
+                  />
+                </div>
               </div>
             </div>
-            <div className="mt-auto flex justify-end gap-1.5 pt-2">
-              <Button
-                variant="outline"
-                size="sm"
-                disabled={!canSubmit}
-                onClick={() => void submit(true)}
-              >
-                {translate("report.saveDraft", "Save draft")}
+            <div className="flex shrink-0 justify-end gap-2 border-t border-border/60 px-5 py-3 sm:px-6">
+              <Button variant="outline" disabled={!canSubmit} onClick={() => void submit(true)}>
+                {pmsText("Save draft")}
               </Button>
-              <Button size="sm" disabled={!canSubmit} onClick={() => void submit(false)}>
-                {submitting ? <Loader2 className="size-3.5 animate-spin" /> : null}
-                {short
-                  ? translate("report.submitShort", "Submit anyway")
-                  : translate("report.submit", "Submit report")}
+              <Button disabled={!canSubmit} onClick={() => void submit(false)}>
+                {submitting ? <Spinner /> : null}
+                {short ? pmsText("Submit anyway") : pmsText("Submit report")}
               </Button>
             </div>
           </div>

@@ -2,19 +2,22 @@ import { useGT } from "gt-react";
 import type { ReactNode } from "react";
 import { useEffect, useEffectEvent, useState } from "react";
 import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
-import { Loader2 } from "lucide-react";
+import { SettingsGroup } from "~/components/settings/SettingsGroup";
 import { toast } from "../toast";
 import { callDaily, failureText } from "../call";
-import { Button } from "../ui/button";
-import { Checkbox } from "../ui/controls";
-import { Label } from "../ui/field";
+import { Button } from "~/components/ui/button";
+import { Checkbox } from "~/components/ui/checkbox";
+import { Label } from "~/components/ui/label";
 import {
   Dialog,
-  DialogContent,
+  DialogPopup,
   DialogDescription,
   DialogHeader,
+  DialogPanel,
   DialogTitle,
-} from "../ui/overlays";
+} from "~/components/ui/dialog";
+import { Spinner } from "~/components/ui/spinner";
+
 import type {
   GitGraphAction,
   GitGraphBranch,
@@ -31,8 +34,8 @@ import {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-2">
-      <h3 className="border-b border-border pb-1 text-sm font-bold">{title}</h3>
-      {children}
+      <h3 className="text-sm font-medium text-foreground">{title}</h3>
+      <SettingsGroup>{children}</SettingsGroup>
     </section>
   );
 }
@@ -47,7 +50,7 @@ function OptionCheckbox({
   onChange: (checked: boolean) => void;
 }) {
   return (
-    <Label className="flex items-center gap-2 text-[13px] font-normal">
+    <Label className="flex px-4 py-3 font-normal">
       <Checkbox checked={checked} onCheckedChange={(value) => onChange(value === true)} />
       {label}
     </Label>
@@ -122,18 +125,15 @@ export function GitGraphRepoSettingsDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent
-        className="max-h-[85vh] overflow-y-auto text-[13px] sm:max-w-3xl"
-        data-testid="git-graph-settings"
-      >
+      <DialogPopup className="max-w-2xl" data-testid="git-graph-settings">
         <DialogHeader>
           <DialogTitle>{gt`Repository Settings`}</DialogTitle>
           <DialogDescription className="flex items-center gap-2">
             {repoId.split(/[\\/]/).findLast(Boolean)}
-            {busy ? <Loader2 className="size-3.5 animate-spin" /> : null}
+            {busy ? <Spinner size="sm" /> : null}
           </DialogDescription>
         </DialogHeader>
-        <div className="flex flex-col gap-5">
+        <DialogPanel className="space-y-6">
           <Section title={gt`User Details`}>
             <GitGraphUserSection info={info} busy={busy} onRun={run} />
           </Section>
@@ -160,8 +160,11 @@ export function GitGraphRepoSettingsDialog({
             />
           </Section>
           <Section title={gt`Branches shown when opened`}>
-            <div className="flex items-center gap-3">
-              <span className="min-w-0 flex-1 truncate" data-testid="git-graph-settings-initial">
+            <div className="flex items-center gap-2 px-4 py-3">
+              <span
+                className="min-w-0 flex-1 truncate text-sm"
+                data-testid="git-graph-settings-initial"
+              >
                 {settings.initialBranches
                   ? settings.initialBranches
                       .map((ref) => branches.find((branch) => branch.fullName === ref)?.name ?? ref)
@@ -169,7 +172,6 @@ export function GitGraphRepoSettingsDialog({
                   : gt`Show All`}
               </span>
               <Button
-                type="button"
                 variant="outline"
                 size="xs"
                 disabled={!selectedRefs}
@@ -178,8 +180,7 @@ export function GitGraphRepoSettingsDialog({
                 {gt`Use current selection`}
               </Button>
               <Button
-                type="button"
-                variant="ghost"
+                variant="ghost-muted"
                 size="xs"
                 disabled={!settings.initialBranches}
                 onClick={() => update({ initialBranches: null })}
@@ -206,8 +207,8 @@ export function GitGraphRepoSettingsDialog({
           <Section title={gt`Issue Linking`}>
             <GitGraphIssueLinkingSection settings={settings} onSave={update} />
           </Section>
-        </div>
-      </DialogContent>
+        </DialogPanel>
+      </DialogPopup>
     </Dialog>
   );
 }

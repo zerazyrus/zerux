@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { pms } from "./pms-api";
-import { Loader2 } from "lucide-react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "../ui/overlays";
+import { Badge } from "~/components/ui/badge";
+import { InlineButton } from "~/components/ui/button";
+import { Dialog, DialogPopup, DialogHeader, DialogTitle } from "~/components/ui/dialog";
+import { Spinner } from "~/components/ui/spinner";
 import { cn } from "~/lib/utils";
-import { translate } from "./pms-i18n";
+import { pmsText } from "./pms-text";
+import { Metric, ReportError, ReportHeading, ReportSection } from "./pms-dashboard-report-parts";
 import { pmsProjectLabel } from "./pms-queue-row-parts";
 import { PmsQueueView } from "./pms-queue-view";
 import { pmsErrorText } from "./pms-store";
@@ -24,32 +27,32 @@ const SHOWN_CHIPS = 3;
 function metricLabel(metric: PmsDashboardMetric): string {
   switch (metric) {
     case "late":
-      return translate("metric.late", "Overdue");
+      return pmsText("Overdue");
     case "soon":
-      return translate("metric.soon", "Due soon");
+      return pmsText("Due soon");
     case "sla_over":
-      return translate("metric.slaOver", "Past SLA");
+      return pmsText("Past SLA");
     case "sla_soon":
-      return translate("metric.slaSoon", "Near SLA");
+      return pmsText("Near SLA");
     case "stale":
-      return translate("metric.stale", "Idle too long");
+      return pmsText("Idle too long");
     case "missing":
-      return translate("metric.missing", "Missing info");
+      return pmsText("Missing info");
     case "waitcus":
-      return translate("metric.waitcus", "Waiting for customer");
+      return pmsText("Waiting for customer");
     case "parked":
-      return translate("metric.parked", "On hold / Follow up");
+      return pmsText("On hold / Follow up");
     case "all":
-      return translate("metric.all", "To do");
+      return pmsText("To do");
   }
 }
 
 const METRIC_TONE: Partial<Record<PmsDashboardMetric, string>> = {
-  late: "text-destructive",
-  sla_over: "text-destructive",
-  soon: "text-status-warning-text",
-  sla_soon: "text-status-warning-text",
-  stale: "text-status-warning-text",
+  late: "text-destructive-foreground",
+  sla_over: "text-destructive-foreground",
+  soon: "text-warning-foreground",
+  sla_soon: "text-warning-foreground",
+  stale: "text-warning-foreground",
 };
 
 type Drill = { drill: PmsDashboardOverviewDrill; title: string };
@@ -63,16 +66,15 @@ type GroupRow = {
 function ProjectChips({ row, onDrill }: { row: GroupRow; onDrill: (drill: Drill) => void }) {
   const chips = row.chips ?? [];
   const rest = chips.slice(SHOWN_CHIPS);
-  const chip =
-    "shrink-0 rounded-md border border-border/50 px-1.5 py-0.5 text-2xs hover:bg-accent max-w-40 truncate";
   const restLabel = `+${rest.length}`;
   return (
     <span className="flex min-w-0 flex-wrap gap-1">
       {chips.slice(0, SHOWN_CHIPS).map((entry) => (
-        <button
+        <Badge
           key={entry.project}
-          type="button"
-          className={chip}
+          render={<button type="button" />}
+          variant="outline"
+          className="max-w-40"
           title={pmsProjectLabel(entry.project)}
           onClick={(event) => {
             event.stopPropagation();
@@ -88,13 +90,14 @@ function ProjectChips({ row, onDrill }: { row: GroupRow; onDrill: (drill: Drill)
             });
           }}
         >
-          {pmsProjectLabel(entry.project)} <span className="tabular-nums">{entry.count}</span>
-        </button>
+          <span className="truncate">{pmsProjectLabel(entry.project)}</span>{" "}
+          <span className="text-muted-foreground tabular-nums">{entry.count}</span>
+        </Badge>
       ))}
       {rest.length > 0 ? (
-        <button
-          type="button"
-          className={chip}
+        <Badge
+          render={<button type="button" />}
+          variant="outline"
           title={rest
             .map((entry) => `${pmsProjectLabel(entry.project)} (${entry.count})`)
             .join("\n")}
@@ -113,7 +116,7 @@ function ProjectChips({ row, onDrill }: { row: GroupRow; onDrill: (drill: Drill)
           }}
         >
           {restLabel}
-        </button>
+        </Badge>
       ) : null}
     </span>
   );
@@ -136,38 +139,41 @@ function GroupTable({
     return null;
   }
   return (
-    <section className="rounded-lg border border-border/50">
+    <ReportSection head={<ReportHeading>{title}</ReportHeading>}>
       <div className="overflow-x-auto">
-        <table className="w-full text-xs">
-          <thead className="text-muted-foreground">
-            <tr className="border-b border-border/50">
-              <th className="px-3 py-2 text-left font-medium">{title}</th>
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="border-b border-border text-xs text-muted-foreground">
+              <th className="py-2 pr-3 pl-2 text-left font-normal">{title}</th>
               {kind === "user" ? (
-                <th className="px-3 py-2 text-left font-medium">
-                  {translate("dashboard.byProject", "Project")}
-                </th>
+                <th className="px-3 py-2 text-left font-normal">{pmsText("Project")}</th>
               ) : null}
               {PMS_DASHBOARD_METRICS.map((metric) => (
-                <th key={metric} className="px-3 py-2 text-right font-medium whitespace-nowrap">
+                <th
+                  key={metric}
+                  className="py-2 pl-4 text-right font-normal whitespace-nowrap last:pr-2"
+                >
                   {metricLabel(metric)}
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-border/50">
+          <tbody>
             {rows.map((row) => (
-              <tr key={row.key} className="hover:bg-muted/40">
-                <td className="max-w-64 truncate px-3 py-2">
-                  <button
-                    type="button"
-                    className="max-w-full truncate text-left hover:underline"
-                    title={translate("dashboard.filterTo", "Show only {{label}}", {
+              <tr
+                key={row.key}
+                className="border-b border-border/50 transition-colors hover:bg-accent/50"
+              >
+                <td className="max-w-64 py-2 pr-3 pl-2">
+                  <InlineButton
+                    className="max-w-full font-normal"
+                    title={pmsText("Show only {{label}}", {
                       label: row.label,
                     })}
                     onClick={() => onPick(row.key)}
                   >
-                    {row.label}
-                  </button>
+                    <span className="truncate">{row.label}</span>
+                  </InlineButton>
                 </td>
                 {kind === "user" ? (
                   <td className="px-3 py-2">
@@ -175,16 +181,12 @@ function GroupTable({
                   </td>
                 ) : null}
                 {PMS_DASHBOARD_METRICS.map((metric) => (
-                  <td key={metric} className="px-1 py-1 text-right tabular-nums">
+                  <td key={metric} className="py-2 pl-4 text-right tabular-nums last:pr-2">
                     {row.counts[metric] === 0 ? (
-                      <span className="px-2 text-muted-foreground/50">0</span>
+                      <span className="text-muted-foreground/50">0</span>
                     ) : (
-                      <button
-                        type="button"
-                        className={cn(
-                          "rounded px-2 py-1 tabular-nums hover:bg-accent",
-                          METRIC_TONE[metric],
-                        )}
+                      <InlineButton
+                        className={cn("font-normal", METRIC_TONE[metric])}
                         onClick={() =>
                           onDrill({
                             drill: { type: "g", kind, value: row.key, metric },
@@ -193,7 +195,7 @@ function GroupTable({
                         }
                       >
                         {row.counts[metric]}
-                      </button>
+                      </InlineButton>
                     )}
                   </td>
                 ))}
@@ -202,7 +204,7 @@ function GroupTable({
           </tbody>
         </table>
       </div>
-    </section>
+    </ReportSection>
   );
 }
 
@@ -246,46 +248,51 @@ export function PmsDashboardOverviewView({
 
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
-      {error ? <p className="px-4 py-3 text-xs break-words text-destructive">{error}</p> : null}
+      {error ? (
+        <div className="px-5 pt-4 sm:px-6">
+          <ReportError text={error} />
+        </div>
+      ) : null}
       {loading && !data ? (
-        <div className="flex justify-center py-6">
-          <Loader2 className="size-4 animate-spin text-muted-foreground" />
+        <div className="flex justify-center py-8">
+          <Spinner size="md" tone="muted" />
         </div>
       ) : null}
       {data ? (
-        <div className={cn("flex flex-col gap-4 p-4", loading && "opacity-60")}>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-9">
+        <div
+          className={cn(
+            "flex flex-col gap-6 px-5 py-5 transition-opacity sm:px-6",
+            loading && "opacity-60",
+          )}
+        >
+          <div className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-9">
             {PMS_DASHBOARD_METRICS.map((metric) => (
-              <button
+              <Metric
                 key={metric}
-                type="button"
-                disabled={data.kpis[metric] === 0}
-                onClick={() =>
-                  setDrill({ drill: { type: "k", value: metric }, title: metricLabel(metric) })
+                title={metricLabel(metric)}
+                value={data.kpis[metric]}
+                tone={data.kpis[metric] > 0 ? METRIC_TONE[metric] : "text-muted-foreground"}
+                onClick={
+                  data.kpis[metric] > 0
+                    ? () =>
+                        setDrill({
+                          drill: { type: "k", value: metric },
+                          title: metricLabel(metric),
+                        })
+                    : undefined
                 }
-                className="rounded-lg border border-border/50 px-3 py-2.5 text-left transition enabled:hover:bg-accent disabled:cursor-default"
-              >
-                <div className="truncate text-xs text-muted-foreground">{metricLabel(metric)}</div>
-                <div
-                  className={cn(
-                    "mt-1 text-2xl font-semibold tabular-nums",
-                    data.kpis[metric] > 0 && METRIC_TONE[metric],
-                  )}
-                >
-                  {data.kpis[metric]}
-                </div>
-              </button>
+              />
             ))}
           </div>
           <GroupTable
-            title={translate("dashboard.byEmployee", "Employee")}
+            title={pmsText("Employee")}
             kind="user"
             rows={data.byUser}
             onPick={onPickUser}
             onDrill={setDrill}
           />
           <GroupTable
-            title={translate("dashboard.byProject", "Project")}
+            title={pmsText("Project")}
             kind="project"
             rows={data.byProject.map((row) => ({ ...row, label: pmsProjectLabel(row.key) }))}
             onPick={onPickProject}
@@ -294,9 +301,10 @@ export function PmsDashboardOverviewView({
         </div>
       ) : null}
       <Dialog open={drill !== null} onOpenChange={(open) => !open && setDrill(null)}>
-        <DialogContent className="flex h-[calc(100vh-6rem)] flex-col gap-0 p-0 sm:max-w-5xl">
-          <DialogHeader className="border-b border-border/50 px-4 py-3">
-            <DialogTitle className="text-sm">{drill?.title}</DialogTitle>
+        {/* The queue scrolls itself, so the popup keeps one height while pages load. */}
+        <DialogPopup className="h-[calc(100dvh-6rem)] max-w-5xl">
+          <DialogHeader className="pb-3">
+            <DialogTitle>{drill?.title}</DialogTitle>
           </DialogHeader>
           {drill ? (
             <PmsQueueView
@@ -310,7 +318,7 @@ export function PmsDashboardOverviewView({
               drill={drill.drill}
             />
           ) : null}
-        </DialogContent>
+        </DialogPopup>
       </Dialog>
     </div>
   );

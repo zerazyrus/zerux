@@ -2,7 +2,8 @@ import { useGT } from "gt-react";
 import type { KeyboardEvent, ReactNode } from "react";
 import { CaseSensitive, ChevronDown, ChevronUp, Regex, X } from "lucide-react";
 import { cn } from "~/lib/utils";
-import { Button } from "../ui/button";
+import { Button } from "~/components/ui/button";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "~/components/ui/input-group";
 import type { GitGraphFindOptions } from "./git-graph-find";
 
 function FindIconButton({
@@ -20,15 +21,14 @@ function FindIconButton({
 }) {
   return (
     <Button
-      type="button"
       variant="ghost"
       size="icon-xs"
       aria-label={label}
       aria-pressed={pressed}
+      data-pressed={pressed ? "" : undefined}
       title={label}
       disabled={disabled}
       onClick={onClick}
-      className={cn("shrink-0 text-muted-foreground", pressed && "bg-accent text-foreground")}
     >
       {children}
     </Button>
@@ -93,58 +93,64 @@ export function GitGraphFindBar({
   return (
     <div
       data-testid="git-graph-find"
-      className="absolute top-11 right-2 z-20 flex w-[380px] max-w-[calc(100%-1rem)] items-center gap-0.5 rounded-md border border-border bg-popover px-2 py-1 shadow-md"
+      className="absolute top-12 right-2 z-20 w-[min(26rem,calc(100%-1rem))]"
       onKeyDown={handleKeyDown}
     >
-      <input
-        key={focusToken}
-        ref={focusInput}
-        type="text"
-        value={query}
-        onChange={(event) => onQueryChange(event.target.value)}
-        placeholder={gt`Find commit message, hash, author, branch or tag`}
-        className={cn(
-          "min-w-0 flex-1 border-none bg-transparent text-[13px] outline-none placeholder:text-muted-foreground",
-          invalid && "text-destructive",
-        )}
-      />
-      {query ? (
-        <span
-          className={cn(
-            "shrink-0 px-1 text-xs tabular-nums text-muted-foreground",
-            invalid && "text-destructive",
-          )}
-        >
-          {status}
-        </span>
-      ) : null}
-      <FindIconButton
-        label={gt`Match Case`}
-        pressed={options.caseSensitive}
-        onClick={() => onOptionsChange({ ...options, caseSensitive: !options.caseSensitive })}
-      >
-        <CaseSensitive />
-      </FindIconButton>
-      <FindIconButton
-        label={gt`Use Regular Expression`}
-        pressed={options.regex}
-        onClick={() => onOptionsChange({ ...options, regex: !options.regex })}
-      >
-        <Regex />
-      </FindIconButton>
-      <FindIconButton
-        label={gt`Previous match (Shift+Enter)`}
-        disabled={matchCount === 0}
-        onClick={onPrevious}
-      >
-        <ChevronUp />
-      </FindIconButton>
-      <FindIconButton label={gt`Next match (Enter)`} disabled={matchCount === 0} onClick={onNext}>
-        <ChevronDown />
-      </FindIconButton>
-      <FindIconButton label={gt`Close (Escape)`} onClick={onClose}>
-        <X />
-      </FindIconButton>
+      <InputGroup variant="popover" size="lg">
+        <InputGroupInput
+          key={focusToken}
+          ref={focusInput}
+          type="text"
+          size="sm"
+          value={query}
+          aria-invalid={invalid}
+          onChange={(event) => onQueryChange(event.target.value)}
+          placeholder={gt`Find commit message, hash, author, branch or tag`}
+        />
+        <InputGroupAddon align="inline-end" inset="pill">
+          {query ? (
+            <span
+              className={cn(
+                "px-1 text-xs whitespace-nowrap tabular-nums",
+                invalid ? "text-destructive-foreground" : "text-muted-foreground",
+              )}
+            >
+              {status}
+            </span>
+          ) : null}
+          <FindIconButton
+            label={gt`Match Case`}
+            pressed={options.caseSensitive}
+            onClick={() => onOptionsChange({ ...options, caseSensitive: !options.caseSensitive })}
+          >
+            <CaseSensitive />
+          </FindIconButton>
+          <FindIconButton
+            label={gt`Use Regular Expression`}
+            pressed={options.regex}
+            onClick={() => onOptionsChange({ ...options, regex: !options.regex })}
+          >
+            <Regex />
+          </FindIconButton>
+          <FindIconButton
+            label={gt`Previous match (Shift+Enter)`}
+            disabled={matchCount === 0}
+            onClick={onPrevious}
+          >
+            <ChevronUp />
+          </FindIconButton>
+          <FindIconButton
+            label={gt`Next match (Enter)`}
+            disabled={matchCount === 0}
+            onClick={onNext}
+          >
+            <ChevronDown />
+          </FindIconButton>
+          <FindIconButton label={gt`Close (Escape)`} onClick={onClose}>
+            <X />
+          </FindIconButton>
+        </InputGroupAddon>
+      </InputGroup>
     </div>
   );
 }

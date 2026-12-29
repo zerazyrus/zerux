@@ -11398,6 +11398,7 @@
   "a98430e73239726f": "Projekt hinzufügen",
   "5e80a98bcdfca4b7": "WSL-Ordner öffnen",
   "cb786d50180baabf": "Nutzung öffnen",
+  "9b6757613d3372b3": "Aufgaben öffnen",
   "43bf8f748f083289": "Nächsten Arbeitsbereich fokussieren",
   "b67bb846c01caafa": "Vorherigen Arbeitsbereich fokussieren",
   "534ca1f3a56c84db": "Einstellungen öffnen",
@@ -28504,12 +28505,14 @@
   ],
   "787fb99d707d9aae": "Mehr Commits laden",
   "0d57b651d5ba45a7": "Noch keine Commits.",
+  "6acb5afcb710edda": "Alle Branches",
   "746955d367123b6d": [
     [
       "count"
     ],
     " Branches"
   ],
+  "59da894b34954a5f": "Im Graph angezeigte Branches",
   "bf6f19082451b53e": "Branches suchen...",
   "1f06095963bf9fa5": "Keine passenden Branches.",
   "ed33aad08c44de5b": "Eltern",

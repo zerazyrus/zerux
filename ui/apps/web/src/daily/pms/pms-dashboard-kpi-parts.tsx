@@ -1,7 +1,7 @@
-import { useState, type ReactNode } from "react";
-import { Info, User } from "lucide-react";
+import { useState } from "react";
+import { User } from "lucide-react";
 import { cn } from "~/lib/utils";
-import { translate } from "./pms-i18n";
+import { pmsText } from "./pms-text";
 import type {
   PmsDashboardKpiDrillArgs,
   PmsKpiCounts,
@@ -19,49 +19,43 @@ export type KpiColumn = keyof PmsKpiCounts | "kpiAmount";
 export type KpiTone = "primary" | "neutral" | "danger" | "amount";
 
 export const KPI_TONE_TEXT: Record<KpiTone, string> = {
-  primary: "text-callout-note",
+  primary: "text-info-foreground",
   neutral: "",
-  danger: "text-destructive",
-  amount: "text-status-success",
+  danger: "text-destructive-foreground",
+  amount: "text-success-foreground",
 };
 
 export function kpiColumnLabel(key: KpiColumn): string {
   switch (key) {
     case "ticketCount":
-      return translate("dashboard.kpi.colTickets", "Tickets");
+      return pmsText("Tickets");
     case "totalTurns":
-      return translate("dashboard.kpi.colTotalTurns", "Total turns");
+      return pmsText("Total turns");
     case "excludedTurns":
-      return translate("dashboard.kpi.colExcluded", "Excluded");
+      return pmsText("Excluded");
     case "thresholdTurns":
-      return translate("dashboard.kpi.colThreshold", "Quota");
+      return pmsText("Quota");
     case "paidTurns":
-      return translate("dashboard.kpi.colPaid", "KPI");
+      return pmsText("KPI");
     case "kpiAmount":
-      return translate("dashboard.kpi.colAmount", "KPI bonus");
+      return pmsText("KPI bonus");
   }
 }
 
 export function kpiColumnHint(key: KpiColumn): string | undefined {
   switch (key) {
     case "totalTurns":
-      return translate(
-        "dashboard.kpi.colTotalTurnsHint",
+      return pmsText(
         "Each role of this person on one ticket is one turn. Total = Excluded + Quota + KPI",
       );
     case "excludedTurns":
-      return translate(
-        "dashboard.kpi.colExcludedHint",
+      return pmsText(
         "Category not counted, error caused by the employee, reception without a description file, or a lower role when only one role is paid",
       );
     case "thresholdTurns":
-      return translate(
-        "dashboard.kpi.colThresholdHint",
-        "Turns within the monthly base quota, not counted for KPI",
-      );
+      return pmsText("Turns within the monthly base quota, not counted for KPI");
     case "paidTurns":
-      return translate(
-        "dashboard.kpi.colPaidHint",
+      return pmsText(
         "Valid turns above the quota that earn the KPI bonus; split by role in and out of hours on the right",
       );
     default:
@@ -72,22 +66,20 @@ export function kpiColumnHint(key: KpiColumn): string | undefined {
 export function kpiRoleLabel(role: PmsKpiRole): string {
   switch (role) {
     case "reception":
-      return translate("dashboard.kpi.colReception", "Reception");
+      return pmsText("Reception");
     case "verification":
-      return translate("dashboard.kpi.colVerification", "Verification");
+      return pmsText("Verification");
     case "processing":
-      return translate("dashboard.kpi.colProcessing", "Processing");
+      return pmsText("Processing");
   }
 }
 
 export function kpiHoursLabel(hours: PmsKpiHours): string {
-  return hours === "in"
-    ? translate("dashboard.kpi.colInHours", "In hours")
-    : translate("dashboard.kpi.colOutHours", "Out of hours");
+  return hours === "in" ? pmsText("In hours") : pmsText("Out of hours");
 }
 
 export function kpiTurnsText(count: number): string {
-  return translate("dashboard.kpi.nTurns", "{{count}} turns", { count });
+  return pmsText("{{count}} turns", { count });
 }
 
 /** An amount hidden from the user comes as null. */
@@ -133,57 +125,5 @@ export function KpiAvatar({
         <User className="size-1/2" />
       )}
     </span>
-  );
-}
-
-export function KpiHint({ text }: { text: string }) {
-  return (
-    <span title={text} className="inline-flex text-muted-foreground">
-      <Info className="size-3.5" />
-    </span>
-  );
-}
-
-/** One count tile (KpiMetric.tpl): the value over its label; a non-zero count opens its turns. */
-export function KpiMetric({
-  label,
-  value,
-  tone,
-  count,
-  note,
-  onClick,
-}: {
-  label: string;
-  value: ReactNode;
-  tone: KpiTone;
-  /** The turns behind the tile; 0 or absent keeps it static. */
-  count?: number;
-  note?: string | undefined;
-  onClick?: (() => void) | undefined;
-}) {
-  const clickable = onClick !== undefined && (count ?? 0) > 0;
-  return (
-    <button
-      type="button"
-      disabled={!clickable}
-      onClick={onClick}
-      title={label}
-      className={cn(
-        "flex min-w-0 flex-col rounded-lg border border-border/50 px-3 py-2 text-left disabled:cursor-default",
-        clickable && "transition hover:bg-muted/40",
-      )}
-    >
-      <span
-        className={cn(
-          "truncate text-lg font-semibold tabular-nums",
-          KPI_TONE_TEXT[tone],
-          count === 0 && "opacity-50",
-        )}
-      >
-        {value}
-      </span>
-      <span className="truncate text-2xs text-muted-foreground">{label}</span>
-      {note ? <span className="truncate text-3xs text-muted-foreground">{note}</span> : null}
-    </button>
   );
 }

@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { pms } from "./pms-api";
-import { Loader2 } from "lucide-react";
 import { toast } from "../toast";
-import { translate } from "./pms-i18n";
-import { Button } from "../ui/button";
-import { Input } from "../ui/field";
-import { Textarea } from "../ui/field";
+import { pmsText } from "./pms-text";
+import { Button } from "~/components/ui/button";
+import { Input } from "~/components/ui/input";
+import { Textarea } from "~/components/ui/textarea";
+import { Spinner } from "~/components/ui/spinner";
+
 import { PmsPicker } from "./pms-picker";
 import type { PmsItemDetail, PmsLinkedTask, PmsStatusOption } from "./pms-types";
 import { pmsErrorText, pmsToday, usePmsStore } from "./pms-store";
@@ -88,7 +89,7 @@ export function PmsLogTimeForm({ item, onDone }: { item: PmsItemDetail; onDone: 
       .logTime({ kind, id, hours: hoursValue, minutes: minutesValue, category, date, description })
       .then(() => {
         toast.success(
-          translate("logged", "Logged {{hours}}h {{minutes}}m on {{item}}", {
+          pmsText("Logged {{hours}}h {{minutes}}m on {{item}}", {
             hours: hoursValue,
             minutes: minutesValue,
             item: label,
@@ -106,7 +107,7 @@ export function PmsLogTimeForm({ item, onDone }: { item: PmsItemDetail; onDone: 
     });
     if (created.needs === "taskType") {
       setTaskTypes(created.options);
-      setError(translate("chooseTaskType", "Choose a task type for the new task."));
+      setError(pmsText("Choose a task type for the new task."));
       return;
     }
     const title = newTaskTitle.trim() || item.title;
@@ -133,7 +134,7 @@ export function PmsLogTimeForm({ item, onDone }: { item: PmsItemDetail; onDone: 
 
   return (
     <form
-      className="flex flex-col gap-1.5 rounded-md border border-border/60 bg-muted/30 p-3 text-[13px]"
+      className="flex flex-col gap-3"
       onSubmit={(event) => {
         event.preventDefault();
         if (valid) {
@@ -154,34 +155,36 @@ export function PmsLogTimeForm({ item, onDone }: { item: PmsItemDetail; onDone: 
         />
       ) : null}
       {target === NEW_TASK_TARGET ? (
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2">
           <Input
             value={newTaskTitle}
             onChange={(event) => setNewTaskTitle(event.target.value)}
             placeholder={item.title}
-            className="h-8 min-w-0 flex-1 text-[13px]"
-            aria-label={translate("newTaskTitle", "New task title")}
+            size="sm"
+            className="min-w-0 flex-1"
+            aria-label={pmsText("New task title")}
           />
           {taskTypes ? (
             <PmsPicker
               value={taskType ?? ""}
               onChange={setTaskType}
-              placeholder={translate("taskType", "Task type")}
+              placeholder={pmsText("Task type")}
               options={taskTypes}
               className="w-44"
             />
           ) : null}
         </div>
       ) : null}
-      <div className="flex items-center gap-1.5">
+      <div className="flex items-center gap-2">
         <Input
           type="number"
           min={0}
           max={24}
           value={hours}
           onChange={(event) => setHours(event.target.value)}
-          className="h-8 w-16 text-[13px]"
-          aria-label={translate("hours", "Hours")}
+          size="sm"
+          className="w-16"
+          aria-label={pmsText("Hours")}
         />
         <span className="text-muted-foreground">h</span>
         <Input
@@ -191,16 +194,18 @@ export function PmsLogTimeForm({ item, onDone }: { item: PmsItemDetail; onDone: 
           step={5}
           value={minutes}
           onChange={(event) => setMinutes(event.target.value)}
-          className="h-8 w-16 text-[13px]"
-          aria-label={translate("minutes", "Minutes")}
+          size="sm"
+          className="w-16"
+          aria-label={pmsText("Minutes")}
         />
         <span className="text-muted-foreground">m</span>
         <Input
           type="date"
           value={date}
           onChange={(event) => setDate(event.target.value)}
-          className="h-8 min-w-0 flex-1 text-[13px]"
-          aria-label={translate("date", "Date")}
+          size="sm"
+          className="min-w-0 flex-1"
+          aria-label={pmsText("Date")}
         />
       </div>
       <PmsPicker
@@ -216,23 +221,21 @@ export function PmsLogTimeForm({ item, onDone }: { item: PmsItemDetail; onDone: 
       <Textarea
         value={description}
         onChange={(event) => setDescription(event.target.value)}
-        placeholder={translate("logDescription", "What did you do? (defaults to the title)")}
-        className="min-h-20 text-[13px]"
+        placeholder={pmsText("What did you do? (defaults to the title)")}
+        size="sm"
       />
-      {error ? <p className="break-words text-destructive">{error}</p> : null}
-      <div className="flex justify-end gap-1.5">
-        <Button type="button" variant="ghost" size="sm" onClick={onDone}>
-          {translate("cancel", "Cancel")}
+      {error ? <p className="text-xs break-words text-destructive-foreground">{error}</p> : null}
+      <div className="flex justify-end gap-2">
+        <Button type="button" variant="outline" size="sm" onClick={onDone}>
+          {pmsText("Cancel")}
         </Button>
         <Button
           type="submit"
           size="sm"
           disabled={saving || !valid || (target === NEW_TASK_TARGET && !!taskTypes && !taskType)}
         >
-          {saving ? <Loader2 className="size-4 animate-spin" /> : null}
-          {target === NEW_TASK_TARGET
-            ? translate("createTaskAndLog", "Create task & log time")
-            : translate("logTime", "Log time")}
+          {saving ? <Spinner /> : null}
+          {target === NEW_TASK_TARGET ? pmsText("Create task & log time") : pmsText("Log time")}
         </Button>
       </div>
     </form>
@@ -241,13 +244,13 @@ export function PmsLogTimeForm({ item, onDone }: { item: PmsItemDetail; onDone: 
 
 function targetLabel(target: string, tasks: PmsLinkedTask[] | null): string {
   if (target === NEW_TASK_TARGET) {
-    return translate("logOnNewTask", "New task under this ticket");
+    return pmsText("New task under this ticket");
   }
   const task = tasks?.find((entry) => entry.id === target);
   if (!task) {
-    return translate("logOnTicket", "The ticket itself");
+    return pmsText("The ticket itself");
   }
-  return translate("logOnTask", "Task {{number}} · {{status}} · {{hours}}h", {
+  return pmsText("Task {{number}} · {{status}} · {{hours}}h", {
     number: task.number || task.id,
     status: task.status.trim(),
     hours: task.hours,

@@ -2743,6 +2743,7 @@ export default function ChatView(props: ChatViewProps) {
     isServerThread,
     embedded,
     diffAvailable,
+    sourceControlAvailable: serverConfig?.dailyTools === true,
     browserAvailable,
     canOperatePreview,
     diffOpen,

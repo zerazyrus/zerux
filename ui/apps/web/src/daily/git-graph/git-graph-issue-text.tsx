@@ -54,7 +54,7 @@ export function GitGraphIssueText({
           <a
             key={segment.start}
             href={segment.url}
-            className="text-sky-400 underline-offset-2 hover:underline"
+            className="text-info-foreground underline-offset-2 hover:underline"
             onClick={(event) => {
               event.preventDefault();
               event.stopPropagation();

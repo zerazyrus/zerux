@@ -4,11 +4,15 @@ import { readLastUsedProjectKey } from "~/hooks/useHandleNewThread";
 import { useProjects } from "~/state/entities";
 import { useState } from "react";
 import { pms } from "./pms-api";
-import { Loader2 } from "lucide-react";
 import { toast } from "../toast";
-import { translate } from "./pms-i18n";
-import { Button } from "../ui/button";
-import { Input } from "../ui/field";
+import { pmsText } from "./pms-text";
+import { Button } from "~/components/ui/button";
+import { Checkbox } from "~/components/ui/checkbox";
+import { Label } from "~/components/ui/label";
+import { Toggle, ToggleGroup } from "~/components/ui/toggle-group";
+import { Input } from "~/components/ui/input";
+import { Spinner } from "~/components/ui/spinner";
+
 import { PmsPicker } from "./pms-picker";
 import type { PmsFormField, PmsItemDetail, PmsStatusOption } from "./pms-types";
 import { usePmsLinks } from "./pms-task-links";
@@ -111,7 +115,7 @@ export function PmsTakePanel({
           onTaken(taken);
         }
         await launch(taken);
-        toast.success(translate("taken", "Started {{item}}", { item: taken.number }));
+        toast.success(pmsText("Started {{item}}", { item: taken.number }));
         onClose();
       } catch (err) {
         setError(pmsErrorText(err));
@@ -123,38 +127,29 @@ export function PmsTakePanel({
 
   return (
     <form
-      className="flex flex-col gap-2 rounded-md border border-border/60 bg-muted/30 p-3 text-[13px]"
+      className="flex flex-col gap-3"
       onSubmit={(event) => {
         event.preventDefault();
         void submit();
       }}
     >
-      <div className="flex gap-1">
-        {(
-          [
-            ["worktree", translate("placeWorktree", "New worktree")],
-            ["main", translate("placeMain", "Main checkout")],
-            ["none", translate("placeNone", "No workspace")],
-          ] as const
-        ).map(([value, label]) => (
-          <Button
-            key={value}
-            type="button"
-            size="sm"
-            variant={place === value ? "secondary" : "ghost"}
-            className="flex-1"
-            onClick={() => setPlace(value)}
-          >
-            {label}
-          </Button>
-        ))}
-      </div>
+      <ToggleGroup
+        value={[place]}
+        aria-label={pmsText("Where the agent works")}
+        onValueChange={([next]) => {
+          if (next === "worktree" || next === "main" || next === "none") setPlace(next);
+        }}
+      >
+        <Toggle value="worktree">{pmsText("New worktree")}</Toggle>
+        <Toggle value="main">{pmsText("Local checkout")}</Toggle>
+        <Toggle value="none">{pmsText("No workspace")}</Toggle>
+      </ToggleGroup>
       {place !== "none" ? (
         <>
           <PmsPicker
             value={projectKey}
             onChange={setProjectKey}
-            placeholder={translate("pickRepo", "Choose a project")}
+            placeholder={pmsText("Choose a project")}
             options={projects.map(({ key, project }) => ({ value: key, label: project.title }))}
             className="w-full"
           />
@@ -162,34 +157,28 @@ export function PmsTakePanel({
             <Input
               value={branch}
               onChange={(event) => setBranch(event.target.value)}
-              aria-label={translate("branch", "Branch")}
-              className="h-8 font-mono text-[13px]"
+              aria-label={pmsText("Branch")}
+              size="sm"
+              font="mono"
             />
           ) : (
-            <p className="text-muted-foreground">
-              {translate(
-                "mainHint",
-                "The agent works in the project folder on its current branch.",
-              )}
+            <p className="text-xs text-muted-foreground">
+              {pmsText("The agent works in the project folder on its current branch.")}
             </p>
           )}
         </>
       ) : null}
       {detail.kind === "ticket" ? (
-        <label className="flex items-center gap-2 text-muted-foreground">
-          <input
-            type="checkbox"
-            checked={createTask}
-            onChange={(event) => setCreateTask(event.target.checked)}
-          />
-          {translate("createTask", "Create a linked task to log time on")}
-        </label>
+        <Label className="font-normal">
+          <Checkbox checked={createTask} onCheckedChange={(checked) => setCreateTask(checked)} />
+          {pmsText("Create a linked task to log time on")}
+        </Label>
       ) : null}
       {taskTypes ? (
         <PmsPicker
           value={taskType}
           onChange={setTaskType}
-          placeholder={translate("taskType", "Task type")}
+          placeholder={pmsText("Task type")}
           options={taskTypes}
           className="w-full"
         />
@@ -197,14 +186,14 @@ export function PmsTakePanel({
       {fields.length > 0 ? (
         <PmsFieldForm fields={fields} values={values} onChange={setValues} ticketUrl={detail.url} />
       ) : null}
-      {error ? <p className="break-words text-destructive">{error}</p> : null}
-      <div className="flex justify-end gap-1">
-        <Button type="button" variant="ghost" size="sm" onClick={onClose}>
-          {translate("cancel", "Cancel")}
+      {error ? <p className="text-xs break-words text-destructive-foreground">{error}</p> : null}
+      <div className="flex justify-end gap-2">
+        <Button type="button" variant="outline" size="sm" onClick={onClose}>
+          {pmsText("Cancel")}
         </Button>
         <Button type="submit" size="sm" disabled={!ready}>
-          {busy ? <Loader2 className="size-4 animate-spin" /> : null}
-          {translate("start", "Start")}
+          {busy ? <Spinner /> : null}
+          {pmsText("Start")}
         </Button>
       </div>
     </form>

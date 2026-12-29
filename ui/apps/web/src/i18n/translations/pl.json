@@ -15451,6 +15451,7 @@
   "a98430e73239726f": "Dodaj projekt",
   "5e80a98bcdfca4b7": "Otwórz folder WSL",
   "cb786d50180baabf": "Otwórz użycie",
+  "9b6757613d3372b3": "Otwórz zadania",
   "43bf8f748f083289": "Przejdź do następnego obszaru workspace",
   "b67bb846c01caafa": "Przejdź do poprzedniego obszaru workspace",
   "534ca1f3a56c84db": "Otwórz ustawienia",
@@ -34900,12 +34901,14 @@
   ],
   "787fb99d707d9aae": "Wczytaj więcej commitów",
   "0d57b651d5ba45a7": "Brak commitów.",
+  "6acb5afcb710edda": "Wszystkie gałęzie",
   "746955d367123b6d": [
     "Gałęzie: ",
     [
       "count"
     ]
   ],
+  "59da894b34954a5f": "Gałęzie pokazywane na grafie",
   "bf6f19082451b53e": "Szukaj gałęzi...",
   "1f06095963bf9fa5": "Brak pasujących gałęzi.",
   "ed33aad08c44de5b": "Rodzice",

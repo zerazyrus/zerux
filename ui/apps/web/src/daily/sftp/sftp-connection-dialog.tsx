@@ -4,10 +4,20 @@ import { Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { callDaily } from "../call";
-import { Button } from "../ui/button";
-import { Switch } from "../ui/controls";
-import { Input, Label, Textarea } from "../ui/field";
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "../ui/overlays";
+import { Button } from "~/components/ui/button";
+import { Switch } from "~/components/ui/switch";
+import { Input } from "~/components/ui/input";
+import { Label } from "~/components/ui/label";
+import { Textarea } from "~/components/ui/textarea";
+import {
+  Dialog,
+  DialogPopup,
+  DialogFooter,
+  DialogHeader,
+  DialogPanel,
+  DialogTitle,
+} from "~/components/ui/dialog";
+
 import { sftpErrorText } from "./sftp-actions";
 import { addSshTarget, SftpHostDialog } from "./sftp-host-dialog";
 import { pickedSshAlias, SftpHostPicker } from "./sftp-host-picker";
@@ -144,105 +154,106 @@ function ConnectionForm({
   return (
     <>
       <DialogHeader>
-        <DialogTitle className="text-base">
-          {profile ? gt`Edit SFTP profile` : gt`Add SFTP connection`}
-        </DialogTitle>
+        <DialogTitle>{profile ? gt`Edit SFTP profile` : gt`Add SFTP connection`}</DialogTitle>
       </DialogHeader>
       <form
-        className="flex flex-col gap-3"
+        className="contents"
         onSubmit={(event) => {
           event.preventDefault();
           if (!saving) void submit();
         }}
       >
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="sftp-profile-name">{gt`Profile name`}</Label>
-          <Input
-            id="sftp-profile-name"
-            value={form.name}
-            placeholder={gt`e.g. dev, prod`}
-            autoFocus
-            onChange={(event) => update({ name: event.target.value })}
-          />
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <div className="flex items-center justify-between gap-2">
-            <Label htmlFor="sftp-profile-host">{gt`SSH host`}</Label>
-            <Button
-              type="button"
-              variant="ghost"
-              size="xs"
-              className="gap-1 text-muted-foreground"
-              onClick={() => setAddingHost(true)}
-            >
-              <Plus className="size-3" />
-              {gt`Add SSH host`}
-            </Button>
+        <DialogPanel>
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="sftp-profile-name">{gt`Profile name`}</Label>
+            <Input
+              id="sftp-profile-name"
+              value={form.name}
+              placeholder={gt`e.g. dev, prod`}
+              autoFocus
+              onChange={(event) => update({ name: event.target.value })}
+            />
           </div>
-          <SftpHostPicker
-            id="sftp-profile-host"
-            value={form.sshTargetId}
-            onChange={(sshTargetId) => update({ sshTargetId })}
-            targets={hosts.targets}
-            aliases={hosts.aliases}
-          />
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="sftp-profile-remote">{gt`Remote path`}</Label>
-          <Input
-            id="sftp-profile-remote"
-            value={form.remotePath}
-            placeholder="/var/www/site"
-            onChange={(event) => update({ remotePath: event.target.value })}
-          />
-        </div>
-        <div className="flex items-center justify-between gap-2">
-          <Label htmlFor="sftp-profile-upload-on-save">{gt`Upload on save`}</Label>
-          <Switch
-            id="sftp-profile-upload-on-save"
-            checked={form.uploadOnSave}
-            onCheckedChange={(uploadOnSave) => update({ uploadOnSave })}
-          />
-        </div>
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex min-w-0 flex-col gap-0.5">
-            <Label htmlFor="sftp-profile-sudo">{gt`Upload as root (sudo)`}</Label>
-            <p className="text-xs text-muted-foreground">
-              {gt`For logins like devops that need sudo su; asks for the login password once per session`}
-            </p>
+          <div className="flex flex-col gap-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <Label htmlFor="sftp-profile-host">{gt`SSH host`}</Label>
+              <Button
+                type="button"
+                variant="ghost-muted"
+                size="xs"
+                onClick={() => setAddingHost(true)}
+              >
+                <Plus />
+                {gt`Add SSH host`}
+              </Button>
+            </div>
+            <SftpHostPicker
+              id="sftp-profile-host"
+              value={form.sshTargetId}
+              onChange={(sshTargetId) => update({ sshTargetId })}
+              targets={hosts.targets}
+              aliases={hosts.aliases}
+            />
           </div>
-          <Switch
-            id="sftp-profile-sudo"
-            checked={form.sudo}
-            onCheckedChange={(sudo) => update({ sudo })}
-          />
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="sftp-profile-ignore">{gt`Ignore (one glob per line)`}</Label>
-          <Textarea
-            id="sftp-profile-ignore"
-            rows={4}
-            className="font-mono text-xs"
-            value={form.ignore}
-            onChange={(event) => update({ ignore: event.target.value })}
-          />
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="sftp-profile-terminal">{gt`Terminal command (optional)`}</Label>
-          <Input
-            id="sftp-profile-terminal"
-            className="font-mono text-xs"
-            value={form.terminalCommand}
-            placeholder={DEFAULT_SFTP_TERMINAL_COMMAND}
-            onChange={(event) => update({ terminalCommand: event.target.value })}
-          />
-        </div>
-        {shownError && <p className="text-xs break-words text-destructive">{shownError}</p>}
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="sftp-profile-remote">{gt`Remote path`}</Label>
+            <Input
+              id="sftp-profile-remote"
+              value={form.remotePath}
+              placeholder="/var/www/site"
+              onChange={(event) => update({ remotePath: event.target.value })}
+            />
+          </div>
+          <div className="flex items-center justify-between gap-4">
+            <Label htmlFor="sftp-profile-upload-on-save">{gt`Upload on save`}</Label>
+            <Switch
+              id="sftp-profile-upload-on-save"
+              checked={form.uploadOnSave}
+              onCheckedChange={(uploadOnSave) => update({ uploadOnSave })}
+            />
+          </div>
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex min-w-0 flex-col gap-1">
+              <Label htmlFor="sftp-profile-sudo">{gt`Upload as root (sudo)`}</Label>
+              <p className="text-xs text-muted-foreground">
+                {gt`For logins like devops that need sudo su; asks for the login password once per session`}
+              </p>
+            </div>
+            <Switch
+              id="sftp-profile-sudo"
+              checked={form.sudo}
+              onCheckedChange={(sudo) => update({ sudo })}
+            />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="sftp-profile-ignore">{gt`Ignore (one glob per line)`}</Label>
+            <Textarea
+              id="sftp-profile-ignore"
+              rows={4}
+              className="font-mono"
+              value={form.ignore}
+              onChange={(event) => update({ ignore: event.target.value })}
+            />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="sftp-profile-terminal">{gt`Terminal command (optional)`}</Label>
+            <Input
+              id="sftp-profile-terminal"
+              font="mono"
+              value={form.terminalCommand}
+              placeholder={DEFAULT_SFTP_TERMINAL_COMMAND}
+              onChange={(event) => update({ terminalCommand: event.target.value })}
+            />
+          </div>
+          {shownError && (
+            <p className="text-xs break-words text-destructive-foreground">{shownError}</p>
+          )}
+        </DialogPanel>
         <DialogFooter>
-          <Button type="button" variant="outline" size="sm" onClick={onClose}>
+          <Button type="button" variant="outline" onClick={onClose}>
             {gt`Cancel`}
           </Button>
-          <Button type="submit" size="sm" disabled={saving}>
+          <Button type="submit" disabled={saving}>
             {gt({ context: "verb, saves an SFTP connection" })`Save`}
           </Button>
         </DialogFooter>
@@ -276,9 +287,9 @@ export function SftpConnectionDialog({
 }) {
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
-      <DialogContent className="sm:max-w-md" showCloseButton={false}>
+      <DialogPopup className="max-w-lg">
         <ConnectionForm onClose={onClose} {...form} />
-      </DialogContent>
+      </DialogPopup>
     </Dialog>
   );
 }

@@ -5,24 +5,19 @@ import {
   Check,
   ChevronDown,
   CloudUpload,
-  Loader2,
   Plus,
-  RefreshCw,
   Sparkles,
   Square,
   type LucideIcon,
 } from "lucide-react";
 
-import { cn } from "~/lib/utils";
-import { Button } from "../ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "../ui/menus";
-import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/overlays";
+import { Button } from "~/components/ui/button";
+import { Group, GroupSeparator } from "~/components/ui/group";
+import { Menu, MenuPopup, MenuItem, MenuSeparator, MenuTrigger } from "~/components/ui/menu";
+import { Tooltip, TooltipPopup, TooltipTrigger } from "~/components/ui/tooltip";
+import { Spinner } from "~/components/ui/spinner";
+import { Textarea } from "~/components/ui/textarea";
+
 import type { ChangesStatus } from "./change-entries";
 import {
   actionBlock,
@@ -205,7 +200,8 @@ function MessageBox({
             : null;
   return (
     <div className="relative">
-      <textarea
+      <Textarea
+        size="sm"
         rows={rows}
         value={message}
         disabled={running !== null || conflicts}
@@ -219,45 +215,45 @@ function MessageBox({
         placeholder={gt({ context: "placeholder of the commit message box" })`Message`}
         aria-label={gt`Commit message`}
         aria-describedby={describedBy}
-        className="mt-0.5 min-h-14 w-full resize-none appearance-none rounded-md border border-input bg-background px-2 py-1.5 pr-8 text-xs text-foreground shadow-xs outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:border-input disabled:bg-background disabled:text-foreground disabled:shadow-xs dark:bg-input/30 dark:disabled:bg-input/30"
+        className="[&_textarea]:resize-none [&_textarea]:pr-8"
       />
       {generating ? (
         <Tooltip>
-          <TooltipTrigger asChild>
-            <button
-              type="button"
-              onClick={onStopGenerating}
-              aria-label={gt`Stop generating commit message`}
-              className="group absolute top-1.5 right-1.5 inline-flex size-5 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive focus-visible:bg-destructive/10 focus-visible:text-destructive focus-visible:ring-1 focus-visible:ring-destructive/40 focus-visible:outline-none"
-            >
-              <RefreshCw className="size-3.5 animate-spin group-hover:hidden group-focus-visible:hidden" />
-              <Square className="hidden size-3.5 fill-current group-hover:block group-focus-visible:block" />
-            </button>
+          <TooltipTrigger
+            render={
+              <Button
+                variant="ghost-destructive"
+                size="icon-xs"
+                onClick={onStopGenerating}
+                aria-label={gt`Stop generating commit message`}
+                className="group absolute top-1 right-1"
+              />
+            }
+          >
+            <Spinner className="group-hover:hidden group-focus-visible:hidden" />
+            <Square className="hidden fill-current group-hover:block group-focus-visible:block" />
           </TooltipTrigger>
-          <TooltipContent side="left" sideOffset={6}>
-            {gt`Generating commit message. Click to stop.`}
-          </TooltipContent>
+          <TooltipPopup side="left">{gt`Generating commit message. Click to stop.`}</TooltipPopup>
         </Tooltip>
       ) : (
         <Tooltip>
-          <TooltipTrigger asChild>
-            <button
-              type="button"
-              aria-disabled={generateBlock !== null}
-              onClick={() => generateBlock === null && onGenerate()}
-              aria-label={gt`Generate commit message with AI`}
-              className={cn(
-                "absolute top-1.5 right-1.5 inline-flex size-5 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none",
-                generateBlock !== null &&
-                  "cursor-not-allowed opacity-40 hover:bg-transparent hover:text-muted-foreground",
-              )}
-            >
-              <Sparkles className="size-3.5" />
-            </button>
+          <TooltipTrigger
+            render={
+              <Button
+                variant="ghost-muted"
+                size="icon-xs"
+                aria-disabled={generateBlock !== null}
+                onClick={() => generateBlock === null && onGenerate()}
+                aria-label={gt`Generate commit message with AI`}
+                className="absolute top-1 right-1"
+              />
+            }
+          >
+            <Sparkles />
           </TooltipTrigger>
-          <TooltipContent side="left" sideOffset={6}>
+          <TooltipPopup side="left">
             {generateBlock ?? gt`Generate commit message with AI`}
-          </TooltipContent>
+          </TooltipPopup>
         </Tooltip>
       )}
     </div>
@@ -302,88 +298,68 @@ function SplitButton({
     const note = noteOf(kind, status);
     const blocked = blockText(kind, context);
     return (
-      <DropdownMenuItem
+      <MenuItem
         key={kind}
-        className="min-h-7"
         disabled={blocked !== null}
         aria-description={blocked ?? undefined}
-        onSelect={() => onRun(kind)}
+        onClick={() => onRun(kind)}
       >
         <span className="min-w-0 truncate">{labelOf(kind)}</span>
         {note ? (
-          <span className="ml-auto shrink-0 pl-3 text-2xs whitespace-nowrap text-muted-foreground tabular-nums">
+          <span className="ml-auto shrink-0 pl-3 text-xs text-muted-foreground tabular-nums">
             {note}
           </span>
         ) : null}
-      </DropdownMenuItem>
+      </MenuItem>
     );
   };
   return (
-    <div className="mt-1 flex min-w-0 items-stretch gap-1">
-      <div className="flex min-w-0 flex-1 items-stretch">
+    <Group className="w-full">
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            // Not `disabled`, which would keep the reason in the tooltip from showing.
+            <Button
+              variant="outline"
+              size="sm"
+              className="min-w-0 flex-1"
+              aria-disabled={disabled}
+              onClick={() => !disabled && onRun(primary)}
+            />
+          }
+        >
+          {primarySpins ? <Spinner /> : PrimaryIcon ? <PrimaryIcon aria-hidden="true" /> : null}
+          <span className="truncate">{labelOf(primary)}</span>
+        </TooltipTrigger>
+        <TooltipPopup side="top">{title}</TooltipPopup>
+      </Tooltip>
+      <GroupSeparator />
+      <Menu>
         <Tooltip>
-          <TooltipTrigger asChild>
-            {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a disabled button takes no focus, and its reason has to be reachable */}
-            <span className="flex min-w-0 flex-1" tabIndex={disabled ? 0 : undefined}>
-              <Button
-                variant="outline"
-                size="xs"
-                disabled={disabled}
-                onClick={() => onRun(primary)}
-                className="w-full rounded-r-none px-3 text-[11px]"
-              >
-                {primarySpins ? (
-                  <Loader2 className="size-3.5 animate-spin" />
-                ) : PrimaryIcon ? (
-                  <PrimaryIcon className="size-3.5" aria-hidden="true" />
-                ) : null}
-                <span className="truncate">{labelOf(primary)}</span>
-              </Button>
-            </span>
+          <TooltipTrigger
+            render={
+              <MenuTrigger
+                render={<Button variant="outline" size="icon-sm" aria-label={moreLabel} />}
+              />
+            }
+          >
+            {menuSpins ? <Spinner /> : <ChevronDown />}
           </TooltipTrigger>
-          <TooltipContent side="top" sideOffset={6}>
-            {title}
-          </TooltipContent>
+          <TooltipPopup side="top">{moreLabel}</TooltipPopup>
         </Tooltip>
-        <DropdownMenu>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="outline"
-                  size="xs"
-                  className={cn(
-                    "shrink-0 rounded-l-none border-l border-border px-1.5",
-                    disabled && "opacity-50",
-                  )}
-                  aria-label={moreLabel}
-                >
-                  {menuSpins ? (
-                    <Loader2 className="size-3.5 animate-spin" />
-                  ) : (
-                    <ChevronDown className="size-3.5" />
-                  )}
-                </Button>
-              </DropdownMenuTrigger>
-            </TooltipTrigger>
-            <TooltipContent side="top" sideOffset={6}>
-              {moreLabel}
-            </TooltipContent>
-          </Tooltip>
-          <DropdownMenuContent align="end" className="w-58 max-w-[calc(100vw-1rem)]">
-            {COMMIT_KINDS.map(item)}
-            <DropdownMenuSeparator />
-            {remote.length > 0 ? (
-              <>
-                {remote.map(item)}
-                <DropdownMenuSeparator />
-              </>
-            ) : null}
-            {item("fetch")}
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </div>
-    </div>
+        <MenuPopup align="end" className="w-60">
+          {COMMIT_KINDS.map(item)}
+          <MenuSeparator />
+          {remote.length > 0 ? (
+            <>
+              {remote.map(item)}
+              <MenuSeparator />
+            </>
+          ) : null}
+          {item("fetch")}
+        </MenuPopup>
+      </Menu>
+    </Group>
   );
 }
 
@@ -409,7 +385,7 @@ export function CommitArea({
   onDismissFailure: () => void;
 }) {
   return (
-    <div className="px-3 pb-2">
+    <div className="flex shrink-0 flex-col gap-2 px-3 pt-3 pb-1">
       <MessageBox
         message={message}
         context={context}

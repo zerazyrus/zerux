@@ -1,5 +1,5 @@
 import { History } from "lucide-react";
-import { translate } from "./pms-i18n";
+import { pmsText } from "./pms-text";
 import { cn } from "~/lib/utils";
 import {
   PMS_TICKET_STATUS_PHASES,
@@ -11,13 +11,13 @@ import {
 function phaseLabel(phase: PmsTicketPhase): string {
   switch (phase) {
     case "reception":
-      return translate("phase.reception", "Intake");
+      return pmsText("Intake");
     case "processing":
-      return translate("phase.processing", "Processing");
+      return pmsText("Processing");
     case "testing":
-      return translate("phase.testing", "Testing");
+      return pmsText("Testing");
     case "closing":
-      return translate("phase.closing", "Closing");
+      return pmsText("Closing");
   }
 }
 
@@ -46,14 +46,12 @@ export function PmsStatusRail({
   const known = [...options, ...allowed];
   return (
     <nav
-      className="flex w-56 shrink-0 flex-col gap-3 overflow-y-auto border-r border-border/50 bg-muted/20 px-2 py-3"
-      aria-label={translate("changeStatus", "Change status")}
+      className="hidden w-56 shrink-0 flex-col gap-4 overflow-y-auto border-r px-2 py-4 @2xl:flex"
+      aria-label={pmsText("Change status")}
     >
       {(Object.keys(PMS_TICKET_STATUS_PHASES) as PmsTicketPhase[]).map((phase) => (
         <div key={phase} className="flex flex-col gap-0.5">
-          <span className="px-2 pb-1 text-2xs font-medium text-muted-foreground">
-            {phaseLabel(phase)}
-          </span>
+          <span className="px-2 pb-1 text-xs text-muted-foreground">{phaseLabel(phase)}</span>
           {PMS_TICKET_STATUS_PHASES[phase].map((status: string) => {
             const isCurrent = status === current;
             const isSelected = status === selected;
@@ -66,32 +64,24 @@ export function PmsStatusRail({
                 disabled={disabled || !selectable}
                 onClick={() => onSelect(status)}
                 className={cn(
-                  "flex flex-col items-start gap-0.5 rounded-md px-2 py-1.5 text-left text-[13px] transition",
-                  isSelected ? "bg-primary/12 text-foreground" : "hover:bg-accent",
+                  "flex cursor-pointer flex-col items-start gap-0.5 rounded-md px-2 py-1.5 text-left text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+                  isSelected ? "bg-accent text-accent-foreground" : "hover:bg-accent/50",
                   !selectable && "cursor-not-allowed text-muted-foreground/60 hover:bg-transparent",
                 )}
               >
                 <span className="flex w-full items-center gap-2">
-                  <span
-                    className={cn(
-                      "flex size-3.5 shrink-0 items-center justify-center rounded-full border",
-                      isSelected ? "border-primary" : "border-muted-foreground/50",
-                    )}
-                  >
-                    {isSelected ? <span className="size-1.5 rounded-full bg-primary" /> : null}
-                  </span>
                   <span className={cn("min-w-0 flex-1 truncate", isSelected && "font-medium")}>
                     {known.find((option) => option.value === status)?.label ?? status}
                   </span>
                   {isCurrent ? (
                     <History
-                      className="size-3.5 shrink-0 text-primary"
-                      aria-label={translate("currentStatus", "Current status")}
+                      className="size-3.5 shrink-0 text-muted-foreground"
+                      aria-label={pmsText("Current status")}
                     />
                   ) : null}
                 </span>
                 {step && step.state !== "not_yet" && step.by ? (
-                  <span className="flex w-full min-w-0 flex-col pl-5.5 text-2xs leading-tight text-muted-foreground">
+                  <span className="flex w-full min-w-0 flex-col text-2xs leading-tight text-muted-foreground">
                     <span className="truncate">{step.by}</span>
                     <span className="tabular-nums">{step.at.slice(0, 16)}</span>
                   </span>

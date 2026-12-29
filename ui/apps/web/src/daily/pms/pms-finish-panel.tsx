@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { pms } from "./pms-api";
-import { Loader2 } from "lucide-react";
 import { toast } from "../toast";
-import { translate } from "./pms-i18n";
-import { Button } from "../ui/button";
-import { Input } from "../ui/field";
-import { Textarea } from "../ui/field";
+import { pmsText } from "./pms-text";
+import { Button } from "~/components/ui/button";
+import { Input } from "~/components/ui/input";
+import { Textarea } from "~/components/ui/textarea";
+import { Spinner } from "~/components/ui/spinner";
+
 import { PmsPicker, pmsStatusPicks } from "./pms-picker";
 import type { PmsFormField, PmsItemDetail } from "./pms-types";
 import { PmsFieldForm, pmsFieldsFilled } from "./pms-field-form";
@@ -65,7 +66,7 @@ export function PmsFinishPanel({
         }
         onFinished(result.detail);
         toast.success(
-          translate("finished", "{{item}} moved to {{status}}", {
+          pmsText("{{item}} moved to {{status}}", {
             item: detail.number,
             status,
           }),
@@ -81,15 +82,15 @@ export function PmsFinishPanel({
 
   return (
     <form
-      className="flex flex-col gap-2 rounded-md border border-border/60 bg-muted/30 p-3 text-[13px]"
+      className="flex flex-col gap-3"
       onSubmit={(event) => {
         event.preventDefault();
         void submit();
       }}
     >
       {choices.length === 0 ? (
-        <p className="text-muted-foreground">
-          {translate("noFinishStatus", "PMS allows no finishing move from this status.")}
+        <p className="text-xs text-muted-foreground">
+          {pmsText("PMS allows no finishing move from this status.")}
         </p>
       ) : (
         <PmsPicker
@@ -105,32 +106,33 @@ export function PmsFinishPanel({
       <Textarea
         value={cause}
         onChange={(event) => setCause(event.target.value)}
-        placeholder={translate("cause", "Root cause, in the user’s words")}
-        className="min-h-20 text-[13px]"
+        placeholder={pmsText("Root cause, in the user’s words")}
+        size="sm"
       />
       <Textarea
         value={solution}
         onChange={(event) => setSolution(event.target.value)}
-        placeholder={translate("solution", "Solution, in the user’s words")}
-        className="min-h-20 text-[13px]"
+        placeholder={pmsText("Solution, in the user’s words")}
+        size="sm"
       />
       <Input
         value={gitCommit}
         onChange={(event) => setGitCommit(event.target.value)}
-        placeholder={translate("gitCommit", "Git commit / MR link")}
-        className="h-8 font-mono text-[13px]"
+        placeholder={pmsText("Git commit / MR link")}
+        size="sm"
+        font="mono"
       />
       {fields.length > 0 ? (
         <PmsFieldForm fields={fields} values={values} onChange={setValues} ticketUrl={detail.url} />
       ) : null}
-      {error ? <p className="break-words text-destructive">{error}</p> : null}
-      <div className="flex justify-end gap-1">
-        <Button type="button" variant="ghost" size="sm" onClick={onClose}>
-          {translate("cancel", "Cancel")}
+      {error ? <p className="text-xs break-words text-destructive-foreground">{error}</p> : null}
+      <div className="flex justify-end gap-2">
+        <Button type="button" variant="outline" size="sm" onClick={onClose}>
+          {pmsText("Cancel")}
         </Button>
         <Button type="submit" size="sm" disabled={!ready}>
-          {busy ? <Loader2 className="size-4 animate-spin" /> : null}
-          {translate("finish", "Finish")}
+          {busy ? <Spinner /> : null}
+          {pmsText("Finish")}
         </Button>
       </div>
     </form>

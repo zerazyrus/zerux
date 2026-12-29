@@ -9,6 +9,7 @@ Updated: 2026-12-29 by omp (claude-opus) on Zeras-MacBook-Pro
 - [x] Phát hành 0.5.1: thanh tiêu đề Windows
 - [x] Giai đoạn 2: anh dùng thấy ổn (29/12/2026), chỉ sửa khi anh góp ý
 - [x] PMS, `zerux pms`, Source Control, Git Graph, SFTP (29/12/2026): code xong, đã commit, chưa đẩy, chưa phát hành
+- [x] Góp ý lần 1 của anh (29/12/2026): nút Tasks ở chân thanh trái, popup lớn, Changes mở Source Control, nhãn PMS tiếng Anh, giao diện theo phong cách Zerux
 - Gác lại (29/12/2026): giai đoạn 3, thông báo đẩy, tới khi anh có tài khoản Apple Developer trả phí. Không làm Web Push thay.
 - Anh bỏ (29/12/2026): 0.5.2 (siết `zerux-connect`), `scripts/dev-app.sh`, nhập phiên cho agent OMP có sẵn. Không đề nghị lại.
 

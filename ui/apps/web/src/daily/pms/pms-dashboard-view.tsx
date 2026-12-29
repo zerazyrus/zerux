@@ -1,7 +1,14 @@
 import { useCallback, useMemo, useState } from "react";
-import { ToggleGroup, ToggleGroupItem } from "../ui/controls";
-import { cn } from "~/lib/utils";
-import { translate } from "./pms-i18n";
+import {
+  Menu,
+  MenuCheckboxItem,
+  MenuPopup,
+  MenuSeparator,
+  MenuTrigger,
+} from "~/components/ui/menu";
+import { SelectButton } from "~/components/ui/select";
+import { ToggleGroup, Toggle } from "~/components/ui/toggle-group";
+import { pmsText } from "./pms-text";
 import { PmsMultiPicker } from "./pms-multi-picker";
 import { PmsQueueView } from "./pms-queue-view";
 import { PmsDashboardOverviewView } from "./pms-dashboard-overview";
@@ -24,23 +31,15 @@ type Section = (typeof SECTIONS)[number];
 function roleLabel(role: PmsQueueRole | "all", mine: boolean): string {
   switch (role) {
     case "processing":
-      return mine
-        ? translate("role.processing", "I handle")
-        : translate("role.processingOf", "Handles");
+      return mine ? pmsText("I handle") : pmsText("Handles");
     case "verification":
-      return mine
-        ? translate("role.verification", "I verify")
-        : translate("role.verificationOf", "Verifies");
+      return mine ? pmsText("I verify") : pmsText("Verifies");
     case "analysis":
-      return mine
-        ? translate("role.analysis", "I analyze")
-        : translate("role.analysisOf", "Analyzes");
+      return mine ? pmsText("I analyze") : pmsText("Analyzes");
     case "reception":
-      return mine
-        ? translate("role.reception", "I receive")
-        : translate("role.receptionOf", "Receives");
+      return mine ? pmsText("I receive") : pmsText("Receives");
     default:
-      return mine ? translate("role.all", "All my roles") : translate("role.allOf", "All roles");
+      return mine ? pmsText("All my roles") : pmsText("All roles");
   }
 }
 
@@ -116,124 +115,106 @@ export function PmsDashboardView({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex flex-col gap-2 border-b border-border/50 px-4 py-2.5">
-        <div className="flex flex-wrap items-center gap-2">
+      <div className="flex shrink-0 flex-wrap items-center gap-2 border-b px-5 py-2.5 sm:px-6">
+        <ToggleGroup
+          value={[section]}
+          onValueChange={([value]) => {
+            const next = SECTIONS.find((entry) => entry === value);
+            if (next) {
+              showSection(next);
+            }
+          }}
+          aria-label={pmsText("Dashboard view")}
+        >
+          <Toggle value="overview">{pmsText("Overview")}</Toggle>
+          <Toggle value="detail">{pmsText("Detail")}</Toggle>
+          <Toggle value="report">{pmsText("Report")}</Toggle>
+        </ToggleGroup>
+        <PmsMultiPicker
+          values={companies}
+          onChange={setCompanies}
+          options={(scope?.companies ?? []).map((name) => ({ value: name, label: name }))}
+          allLabel={pmsText("All companies")}
+          ariaLabel={pmsText("Company")}
+          className="w-40"
+        />
+        <PmsMultiPicker
+          values={projects}
+          onChange={setProjects}
+          options={(scope?.projects ?? []).map((name) => ({
+            value: name,
+            label: pmsProjectLabel(name),
+          }))}
+          allLabel={pmsText("All projects")}
+          ariaLabel={pmsText("Project")}
+          className="w-44"
+        />
+        {scope && scope.departments.length > 0 ? (
+          <PmsMultiPicker
+            values={departments}
+            onChange={setDepartments}
+            options={scope.departments.map((name) => ({ value: name, label: name }))}
+            allLabel={pmsText("All departments")}
+            ariaLabel={pmsText("Department")}
+            className="w-40"
+          />
+        ) : null}
+        {scope && scope.projectTypes.length > 1 ? (
           <ToggleGroup
-            type="single"
-            value={section}
-            onValueChange={(value) => {
-              const next = SECTIONS.find((entry) => entry === value);
-              if (next) {
-                showSection(next);
-              }
-            }}
-            aria-label={translate("dashboard.sections", "Dashboard view")}
-            variant="outline"
-            size="sm"
+            multiple
+            value={projectTypes.length === 0 ? ["all"] : projectTypes}
+            onValueChange={(next) =>
+              setProjectTypes(
+                next.includes("all") && projectTypes.length > 0
+                  ? []
+                  : next.filter((value) => value !== "all"),
+              )
+            }
+            aria-label={pmsText("Project type")}
           >
-            <ToggleGroupItem value="overview">
-              {translate("dashboard.overview", "Overview")}
-            </ToggleGroupItem>
-            <ToggleGroupItem value="detail">
-              {translate("dashboard.detail", "Detail")}
-            </ToggleGroupItem>
-            <ToggleGroupItem value="report">
-              {translate("dashboard.report", "Report")}
-            </ToggleGroupItem>
+            <Toggle value="all">{pmsText("All")}</Toggle>
+            {scope.projectTypes.map((type) => (
+              <Toggle key={type.value} value={type.value}>
+                {type.label}
+              </Toggle>
+            ))}
           </ToggleGroup>
-          <PmsMultiPicker
-            values={companies}
-            onChange={setCompanies}
-            options={(scope?.companies ?? []).map((name) => ({ value: name, label: name }))}
-            allLabel={translate("dashboard.allCompanies", "All companies")}
-            ariaLabel={translate("dashboard.company", "Company")}
-            className="w-48 text-xs"
-          />
-          <PmsMultiPicker
-            values={projects}
-            onChange={setProjects}
-            options={(scope?.projects ?? []).map((name) => ({
-              value: name,
-              label: pmsProjectLabel(name),
-            }))}
-            allLabel={translate("dashboard.allProjects", "All projects")}
-            ariaLabel={translate("dashboard.project", "Project")}
-            className="w-56 text-xs"
-          />
-          {scope && scope.departments.length > 0 ? (
-            <PmsMultiPicker
-              values={departments}
-              onChange={setDepartments}
-              options={scope.departments.map((name) => ({ value: name, label: name }))}
-              allLabel={translate("dashboard.allDepartments", "All departments")}
-              ariaLabel={translate("dashboard.department", "Department")}
-              className="w-44 text-xs"
-            />
-          ) : null}
-          {scope && scope.projectTypes.length > 1 ? (
-            <div
-              className="flex"
-              role="group"
-              aria-label={translate("dashboard.projectType", "Project type")}
+        ) : null}
+        <Menu>
+          <MenuTrigger render={<SelectButton size="sm" />} className="w-40">
+            {roles.length === 0
+              ? roleLabel("all", mine)
+              : roles.length === 1
+                ? roleLabel(roles[0] ?? "all", mine)
+                : pmsText("{{count}} roles", { count: roles.length })}
+          </MenuTrigger>
+          <MenuPopup align="start">
+            <MenuCheckboxItem
+              checked={roles.length === 0}
+              closeOnClick={false}
+              onCheckedChange={() => pickRoles([])}
             >
-              <ToggleGroup
-                type="single"
-                value={projectTypes.length === 0 ? "all" : ""}
-                onValueChange={(value) => value === "all" && setProjectTypes([])}
-                variant="outline"
-                size="sm"
-                className="rounded-r-none"
-              >
-                <ToggleGroupItem value="all">
-                  {translate("dashboard.allTypes", "All")}
-                </ToggleGroupItem>
-              </ToggleGroup>
-              <ToggleGroup
-                type="multiple"
-                value={projectTypes}
-                onValueChange={setProjectTypes}
-                variant="outline"
-                size="sm"
-                className="-ml-px rounded-l-none"
-              >
-                {scope.projectTypes.map((type) => (
-                  <ToggleGroupItem key={type.value} value={type.value}>
-                    {type.label}
-                  </ToggleGroupItem>
-                ))}
-              </ToggleGroup>
-            </div>
-          ) : null}
-        </div>
-        <div className="flex flex-wrap gap-1.5" role="group">
-          {(["all", ...PMS_QUEUE_ROLES] as const).map((entry) => {
-            const pressed = entry === "all" ? roles.length === 0 : roles.includes(entry);
-            return (
-              <button
-                key={entry}
-                type="button"
-                aria-pressed={pressed}
-                onClick={() =>
+              {roleLabel("all", mine)}
+            </MenuCheckboxItem>
+            <MenuSeparator />
+            {PMS_QUEUE_ROLES.map((role) => (
+              <MenuCheckboxItem
+                key={role}
+                checked={roles.includes(role)}
+                closeOnClick={false}
+                onCheckedChange={(checked) =>
                   pickRoles(
-                    entry === "all"
-                      ? []
-                      : PMS_QUEUE_ROLES.filter((role) =>
-                          role === entry ? !pressed : roles.includes(role),
-                        ),
+                    PMS_QUEUE_ROLES.filter((entry) =>
+                      entry === role ? checked : roles.includes(entry),
+                    ),
                   )
                 }
-                className={cn(
-                  "rounded-md border px-2 py-1 text-xs transition",
-                  pressed
-                    ? "border-border/50 bg-foreground/90 text-background"
-                    : "border-border/50 bg-transparent text-foreground hover:bg-muted/50",
-                )}
               >
-                {roleLabel(entry, mine)}
-              </button>
-            );
-          })}
-        </div>
+                {roleLabel(role, mine)}
+              </MenuCheckboxItem>
+            ))}
+          </MenuPopup>
+        </Menu>
       </div>
       {section === "overview" ? (
         <PmsDashboardOverviewView

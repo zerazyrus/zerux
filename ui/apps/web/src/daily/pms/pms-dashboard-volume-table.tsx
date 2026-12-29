@@ -1,7 +1,8 @@
 import { ArrowDown } from "lucide-react";
+import { InlineButton } from "~/components/ui/button";
 import { cn } from "~/lib/utils";
-import { translate } from "./pms-i18n";
-import { groupLabel, type DrillQuery } from "./pms-dashboard-report-parts";
+import { pmsText } from "./pms-text";
+import { groupLabel, Meter, ReportEmpty, type DrillQuery } from "./pms-dashboard-report-parts";
 import type { PmsDashboardReportGroup, PmsDashboardReportRow } from "./pms-dashboard-types";
 
 /** Sortable columns of the report table, as Report.js sorts them. */
@@ -36,13 +37,9 @@ function Num({
   return value === 0 ? (
     <span className="text-muted-foreground/50">0</span>
   ) : (
-    <button
-      type="button"
-      onClick={onClick}
-      className={cn("tabular-nums underline-offset-2 hover:underline", className)}
-    >
+    <InlineButton onClick={onClick} className={cn("font-normal tabular-nums", className)}>
       {value}
-    </button>
+    </InlineButton>
   );
 }
 
@@ -76,17 +73,14 @@ export function ReportTable({
   const head = (column: ReportColumn, label: string, className?: string) => (
     <th className={className} aria-sort={sort === column ? "descending" : undefined}>
       {onSort ? (
-        <button
-          type="button"
+        <InlineButton
+          tone={sort === column ? "default" : "muted"}
           onClick={() => onSort(column)}
-          className={cn(
-            "inline-flex items-center gap-0.5 hover:text-foreground",
-            sort === column && "font-medium text-foreground",
-          )}
+          className={cn(sort !== column && "font-normal")}
         >
           {label}
-          {sort === column ? <ArrowDown className="size-3" /> : null}
-        </button>
+          {sort === column ? <ArrowDown className="size-3.5" /> : null}
+        </InlineButton>
       ) : (
         label
       )}
@@ -94,44 +88,49 @@ export function ReportTable({
   );
   return (
     <div className="overflow-x-auto">
-      <table className="w-full text-xs">
-        <thead className="text-muted-foreground">
-          <tr className="border-b border-border/50">
-            <th className="px-3 py-2 text-left font-medium" rowSpan={2}>
+      <table className="w-full text-sm">
+        <thead className="text-xs text-muted-foreground">
+          <tr className="[&>th]:font-normal">
+            <th
+              className="border-b border-border py-2 pr-3 pl-2 text-left align-bottom"
+              rowSpan={2}
+            >
               {groupLabel(group)}
             </th>
-            <th className="border-l border-border/50 px-3 pt-2 font-medium" colSpan={5}>
-              {translate("dashReport.createdInPeriod", "Created in the period")}
+            <th className="border-l border-border/50 px-3 pt-2 text-right" colSpan={5}>
+              {pmsText("Created in the period")}
             </th>
-            <th className="border-l border-border/50 px-3 pt-2 font-medium" colSpan={2}>
-              {translate("dashReport.completedInPeriod", "Completed in the period")}
+            <th className="border-l border-border/50 px-3 pt-2 text-right" colSpan={2}>
+              {pmsText("Completed in the period")}
             </th>
-            <th className="border-l border-border/50 px-3 py-2 font-medium" rowSpan={2}>
-              {translate("dashReport.backlog", "Backlog change")}
+            <th
+              className="border-b border-l border-b-border border-l-border/50 py-2 pr-2 pl-3 text-right align-bottom"
+              rowSpan={2}
+            >
+              {pmsText("Backlog change")}
             </th>
           </tr>
-          <tr className="border-b border-border/50 [&>th]:px-3 [&>th]:py-1.5 [&>th]:text-right [&>th]:font-normal">
-            {head("created", translate("dashReport.total", "Total"), "border-l border-border/50")}
+          <tr className="border-b border-border [&>th]:px-3 [&>th]:py-2 [&>th]:text-right [&>th]:font-normal [&>th]:whitespace-nowrap">
+            {head("created", pmsText("Total"), "border-l border-border/50")}
             {head("done", titles.done)}
-            {head("open", translate("dashReport.stillOpen", "Open"))}
+            {head("open", pmsText("Open"))}
             {head("overdue", titles.overdue)}
-            {head("rate", translate("dashReport.doneRate", "Done rate"))}
-            {head(
-              "completed",
-              translate("dashReport.tickets", "Tickets"),
-              "border-l border-border/50",
-            )}
-            {head("change", translate("dashReport.vsBefore", "± before"))}
+            {head("rate", pmsText("Done rate"))}
+            {head("completed", pmsText("Tickets"), "border-l border-border/50")}
+            {head("change", pmsText("± before"))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-border/50">
+        <tbody>
           {rows.map((row) => {
             const rate = row.created ? Math.round((row.done / row.created) * 100) : 0;
             const delta = row.completed - row.previousCompleted;
             const backlog = row.created - row.completed;
             return (
-              <tr key={row.key} className="[&>td]:px-3 [&>td]:py-2 [&>td]:text-right">
-                <td className="max-w-64 truncate !text-left">{rowLabel(row)}</td>
+              <tr
+                key={row.key}
+                className="border-b border-border/50 text-right transition-colors hover:bg-accent/50 [&>td]:py-2 [&>td]:pr-3 [&>td]:pl-3 [&>td]:first:pl-2 [&>td]:last:pr-2"
+              >
+                <td className="max-w-64 truncate text-left">{rowLabel(row)}</td>
                 <td className="border-l border-border/50">
                   <Num
                     value={row.created}
@@ -144,71 +143,61 @@ export function ReportTable({
                 <td>
                   <Num
                     value={row.open}
-                    className="text-status-warning-text"
+                    className="text-warning-foreground"
                     onClick={() => open("created", "open", titles.open, row)}
                   />
                 </td>
                 <td>
                   <Num
                     value={row.overdue}
-                    className="text-destructive"
+                    className="text-destructive-foreground"
                     onClick={() => open("created", "overdue", titles.overdue, row)}
                   />
                 </td>
                 <td>
                   <div className="flex items-center justify-end gap-2">
-                    <div className="h-1.5 w-16 rounded-full bg-muted/60">
-                      <div
-                        className="h-1.5 rounded-full bg-callout-note"
-                        style={{ width: `${rate}%` }}
-                      />
-                    </div>
-                    <span className="w-8 tabular-nums">{rate}%</span>
+                    <Meter className="w-16" percent={rate} color="bg-info" />
+                    <span className="w-9 tabular-nums">{rate}%</span>
                   </div>
                 </td>
                 <td className="border-l border-border/50">
                   <Num
                     value={row.completed}
-                    className="font-medium text-callout-note"
+                    className="text-info-foreground"
                     onClick={() => open("completed", "", titles.completed, row)}
                   />
                 </td>
                 <td
                   className={cn(
                     "tabular-nums",
-                    delta > 0 ? "text-status-success" : delta < 0 && "text-destructive",
+                    delta > 0
+                      ? "text-success-foreground"
+                      : delta < 0 && "text-destructive-foreground",
                   )}
                 >
                   {delta > 0 ? `+${delta}` : delta}
                 </td>
                 <td
                   className="border-l border-border/50"
-                  title={translate(
-                    "dashReport.backlogHint",
-                    "{{created}} created, {{completed}} completed",
-                    row,
-                  )}
+                  title={pmsText("{{created}} created, {{completed}} completed", row)}
                 >
                   <div className="flex items-center justify-end gap-2">
                     {flowMax ? (
                       <div className="flex w-20 flex-col gap-0.5">
                         {[
                           { value: row.created, color: "bg-muted-foreground/40" },
-                          { value: row.completed, color: "bg-callout-note" },
+                          { value: row.completed, color: "bg-info" },
                         ].map(({ value, color }) => (
-                          <div key={color} className="h-1.5 rounded-full bg-muted/60">
-                            <div
-                              className={cn("h-1.5 rounded-full", color)}
-                              style={{ width: `${(value / flowMax) * 100}%` }}
-                            />
-                          </div>
+                          <Meter key={color} percent={(value / flowMax) * 100} color={color} />
                         ))}
                       </div>
                     ) : null}
                     <span
                       className={cn(
                         "w-8 tabular-nums",
-                        backlog > 0 ? "text-destructive" : backlog < 0 && "text-status-success",
+                        backlog > 0
+                          ? "text-destructive-foreground"
+                          : backlog < 0 && "text-success-foreground",
                       )}
                     >
                       {backlog > 0 ? `+${backlog}` : backlog}
@@ -220,11 +209,7 @@ export function ReportTable({
           })}
         </tbody>
       </table>
-      {rows.length === 0 ? (
-        <p className="px-4 py-6 text-center text-sm text-muted-foreground">
-          {translate("empty", "Nothing here.")}
-        </p>
-      ) : null}
+      {rows.length === 0 ? <ReportEmpty /> : null}
     </div>
   );
 }

@@ -1,19 +1,21 @@
 import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import { useGT } from "gt-react";
-import { FileKey } from "lucide-react";
 import { useState } from "react";
 
 import { callDaily, failureText } from "../call";
-import { Button } from "../ui/button";
-import { Input, Label } from "../ui/field";
+import { Button } from "~/components/ui/button";
+import { Input } from "~/components/ui/input";
+import { Label } from "~/components/ui/label";
 import {
   Dialog,
-  DialogContent,
+  DialogPopup,
   DialogDescription,
   DialogFooter,
   DialogHeader,
+  DialogPanel,
   DialogTitle,
-} from "../ui/overlays";
+} from "~/components/ui/dialog";
+
 import type { SshTarget, SshTargetInput } from "./sftp-types";
 import { defaultSshLabel, EMPTY_SSH_HOST, spreadSshHost, sshHostPort } from "./ssh-host-input";
 
@@ -63,21 +65,21 @@ function HostForm({ environmentId, onAdded, onClose }: SftpHostDialogProps) {
   return (
     <form
       noValidate
-      className="flex min-h-0 flex-1 flex-col"
+      className="contents"
       onSubmit={(event) => {
         event.preventDefault();
         if (!saving) void submit();
       }}
     >
-      <DialogHeader className="shrink-0 gap-1.5 border-b border-border/60 px-6 pt-6 pr-12 pb-4 text-left">
+      <DialogHeader>
         <DialogTitle>{gt`Add SSH host`}</DialogTitle>
         <DialogDescription>
           {gt`Add a persistent machine you can log into over SSH.`}
         </DialogDescription>
       </DialogHeader>
-      <div className="min-h-0 flex-1 overflow-y-auto px-6 py-4">
-        <div className="grid grid-cols-2 gap-3">
-          <div className="space-y-1.5">
+      <DialogPanel>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="flex min-w-0 flex-col gap-1.5">
             <Label htmlFor="ssh-target-label">
               {gt({ context: "noun, the name shown for an SSH host" })`Label`}
             </Label>
@@ -88,7 +90,7 @@ function HostForm({ environmentId, onAdded, onClose }: SftpHostDialogProps) {
               onChange={(event) => update({ label: event.target.value })}
             />
           </div>
-          <div className="space-y-1.5">
+          <div className="flex min-w-0 flex-col gap-1.5">
             <Label htmlFor="ssh-target-host">{gt`Host or alias *`}</Label>
             <Input
               id="ssh-target-host"
@@ -99,7 +101,7 @@ function HostForm({ environmentId, onAdded, onClose }: SftpHostDialogProps) {
               onBlur={() => setDraft(spreadSshHost)}
             />
           </div>
-          <div className="space-y-1.5">
+          <div className="flex min-w-0 flex-col gap-1.5">
             <Label htmlFor="ssh-target-username">{gt`Username`}</Label>
             <Input
               id="ssh-target-username"
@@ -108,7 +110,7 @@ function HostForm({ environmentId, onAdded, onClose }: SftpHostDialogProps) {
               onChange={(event) => update({ username: event.target.value })}
             />
           </div>
-          <div className="space-y-1.5">
+          <div className="flex min-w-0 flex-col gap-1.5">
             <Label htmlFor="ssh-target-port">
               {gt({ context: "noun, the port an SSH server listens on" })`Port`}
             </Label>
@@ -122,29 +124,26 @@ function HostForm({ environmentId, onAdded, onClose }: SftpHostDialogProps) {
               onChange={(event) => update({ port: event.target.value })}
             />
           </div>
-          <div className="col-span-2 space-y-1.5">
-            <Label htmlFor="ssh-target-identity" className="flex items-center gap-1.5">
-              <FileKey className="size-3.5" />
-              {gt`Identity file`}
-            </Label>
+          <div className="flex min-w-0 flex-col gap-1.5 sm:col-span-2">
+            <Label htmlFor="ssh-target-identity">{gt`Identity file`}</Label>
             <Input
               id="ssh-target-identity"
               value={draft.identityFile}
               placeholder={gt`~/.ssh/id_ed25519 (leave empty for SSH agent)`}
               onChange={(event) => update({ identityFile: event.target.value })}
             />
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               {gt`Optional. SSH agent is used by default.`}
             </p>
           </div>
-          {error && <p className="col-span-2 text-xs break-words text-destructive">{error}</p>}
         </div>
-      </div>
-      <DialogFooter className="shrink-0 gap-2 border-t border-border/60 bg-muted/10 px-6 py-4 sm:justify-end">
-        <Button type="button" variant="outline" size="sm" onClick={onClose}>
+        {error && <p className="text-xs break-words text-destructive-foreground">{error}</p>}
+      </DialogPanel>
+      <DialogFooter>
+        <Button type="button" variant="outline" onClick={onClose}>
           {gt`Cancel`}
         </Button>
-        <Button type="submit" size="sm" disabled={saving}>
+        <Button type="submit" disabled={saving}>
           {gt`Add host`}
         </Button>
       </DialogFooter>
@@ -156,9 +155,9 @@ function HostForm({ environmentId, onAdded, onClose }: SftpHostDialogProps) {
 export function SftpHostDialog({ open, ...props }: SftpHostDialogProps & { open: boolean }) {
   return (
     <Dialog open={open} onOpenChange={(next) => !next && props.onClose()}>
-      <DialogContent className="flex max-h-[calc(100vh-3rem)] flex-col gap-0 overflow-hidden p-0 sm:max-w-xl">
+      <DialogPopup className="max-w-xl">
         <HostForm {...props} />
-      </DialogContent>
+      </DialogPopup>
     </Dialog>
   );
 }

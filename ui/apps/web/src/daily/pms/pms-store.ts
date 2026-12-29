@@ -2,7 +2,6 @@ import { create } from "zustand";
 import { pms } from "./pms-api";
 import type {
   PmsAccountInput,
-  PmsItem,
   PmsItemKind,
   PmsStatus,
   PmsStatusOption,
@@ -36,10 +35,6 @@ export function storedChoice<T extends string>(key: string, choices: readonly T[
   return choices.find((choice) => choice === saved) ?? fallback;
 }
 
-export type PmsListView = "queue" | PmsItemKind | "report";
-/** What another surface asks the PMS page to show once it is open. */
-export type PmsOpenRequest = { view?: PmsListView; item?: PmsItem };
-
 type PmsStore = {
   status: PmsStatus | null;
   loadingStatus: boolean;
@@ -54,8 +49,6 @@ type PmsStore = {
   /** Whose work the lists show: empty is the user, an employee id, or `PMS_ALL_EMPLOYEES`. */
   viewAs: string;
   setViewAs: (viewAs: string) => void;
-  openRequest: PmsOpenRequest | null;
-  setOpenRequest: (request: PmsOpenRequest | null) => void;
   loadStatus: () => Promise<void>;
   connect: (input: PmsAccountInput) => Promise<void>;
   connectFromSkillConfig: () => Promise<void>;
@@ -82,8 +75,6 @@ export const usePmsStore = create<PmsStore>()((set, get) => ({
   },
   viewAs: "",
   setViewAs: (viewAs) => set({ viewAs }),
-  openRequest: null,
-  setOpenRequest: (request) => set({ openRequest: request }),
   loadStatus: async () => {
     if (get().loadingStatus) {
       return;

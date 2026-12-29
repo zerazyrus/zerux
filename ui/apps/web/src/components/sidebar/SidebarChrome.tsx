@@ -1,4 +1,10 @@
-import { ArrowLeftIcon, ArrowRightIcon, ChartNoAxesColumnIcon, SettingsIcon } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ChartNoAxesColumnIcon,
+  ListTodoIcon,
+  SettingsIcon,
+} from "lucide-react";
 import { type ReactNode, memo } from "react";
 import { T, useGT } from "gt-react";
 import { Link, useLocation, useNavigate, useRouter } from "@tanstack/react-router";
@@ -13,6 +19,7 @@ import {
   type HistoryDirection,
 } from "../../navigationHistory";
 import { hasMcpFailuresAtom } from "../../state/presentation";
+import { useDailyTools } from "../../daily/use-daily-tools";
 import { primaryServerKeybindingsAtom } from "../../state/server";
 import { cn } from "../../lib/utils";
 import { ZeruxMark } from "../ZeruxMark";
@@ -239,6 +246,7 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
   });
   const hasMcpFailures = useAtomValue(hasMcpFailuresAtom);
   const [hiddenEntries] = useHiddenNavigationEntries();
+  const hasTasks = useDailyTools();
   const closeMobileSidebar = () => {
     if (isMobile) {
       setOpenMobile(false);
@@ -254,6 +262,11 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
       setOpenMobile(false);
     }
     void navigate({ to: "/usage" });
+  };
+
+  const handleTasksClick = () => {
+    closeMobileSidebar();
+    void navigate({ to: "/tasks" });
   };
 
   const handleBackClick = () => {
@@ -295,6 +308,13 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
               icon={<ChartNoAxesColumnIcon />}
               label={gt`Usage`}
               onClick={handleUsageClick}
+            />
+          ) : null}
+          {hasTasks ? (
+            <SidebarUtilityItem
+              icon={<ListTodoIcon />}
+              label={gt`Tasks`}
+              onClick={handleTasksClick}
             />
           ) : null}
         </>

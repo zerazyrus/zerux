@@ -1,17 +1,20 @@
 import { useState } from "react";
 import { cn } from "~/lib/utils";
-import { translate } from "./pms-i18n";
+import { pmsText } from "./pms-text";
 import { storedChoice } from "./pms-store";
+import {
+  LegendKey,
+  ReportEmpty,
+  ReportHint,
+  ReportSection,
+  ReportTabs,
+} from "./pms-dashboard-report-parts";
 import {
   keptIn,
   lateIn,
   RateBar,
   SLA_BAR_COLORS,
   SlaCount,
-  SlaEmpty,
-  SlaHint,
-  SlaPanel,
-  SlaTabs,
   slaHours,
   slaStepLabel,
   type SlaOpen,
@@ -29,63 +32,52 @@ type TimeTab = (typeof TIME_TABS)[number];
 export function slaTypeLabel(type: PmsSlaResolutionType): string {
   switch (type) {
     case "bug":
-      return translate("dashboard.sla.typeBug", "Bug");
+      return pmsText("Bug");
     case "support":
-      return translate("dashboard.sla.typeSupport", "Support");
+      return pmsText("Support");
     case "request":
-      return translate("dashboard.sla.typeRequest", "Change request");
+      return pmsText("Change request");
     case "other":
-      return translate("dashboard.sla.typeOther", "Other");
+      return pmsText("Other");
     case "all":
-      return translate("dashboard.sla.typeAll", "All");
+      return pmsText("All");
   }
 }
+
+const HEAD =
+  "border-b border-border text-xs text-muted-foreground [&>th]:px-2 [&>th]:py-2 [&>th]:font-normal";
+const ROW = "border-b border-border/50 transition-colors hover:bg-accent/50 [&>td]:p-2";
 
 /** Per step of the SLA tickets: kept, late, on-time share, median use of the target and median time past it. */
 function StageTable({ data, open }: { data: PmsDashboardSla; open: SlaOpen }) {
   if (!data.summary.stepped) {
-    return (
-      <SlaEmpty text={translate("dashboard.sla.noStepTarget", "Category has no step targets")} />
-    );
+    return <ReportEmpty text={pmsText("Category has no step targets")} />;
   }
   return (
     <div className="overflow-x-auto">
-      <table className="w-full text-xs">
-        <thead className="text-muted-foreground [&_th]:px-2 [&_th]:py-1.5 [&_th]:font-normal">
-          <tr className="border-b border-border/50">
-            <th className="!px-3 text-left !font-medium">
-              {translate("dashboard.sla.stage", "Step")}
-            </th>
-            <th className="w-18 text-center">
-              {translate("dashboard.sla.stepTickets", "Tickets")}
-            </th>
-            <th className="w-18 text-center">{translate("dashboard.sla.stepKept", "On time")}</th>
-            <th className="w-18 text-center">{translate("dashboard.sla.stepLate", "Late")}</th>
-            <th className="w-36 text-left">
-              {translate("dashboard.sla.keptRate", "On-time rate")}
-            </th>
-            <th className="w-24 text-right">
-              {translate("dashboard.sla.useMedian", "Median use")}
-            </th>
-            <th className="w-24 text-right">
-              {translate("dashboard.sla.pastMedian", "Median late")}
-            </th>
+      <table className="w-full text-sm">
+        <thead>
+          <tr className={HEAD}>
+            <th className="text-left">{pmsText("Step")}</th>
+            <th className="w-20 text-center">{pmsText("Tickets")}</th>
+            <th className="w-20 text-center">{pmsText("On time")}</th>
+            <th className="w-20 text-center">{pmsText("Late")}</th>
+            <th className="w-36 text-left">{pmsText("On-time rate")}</th>
+            <th className="w-24 text-right">{pmsText("Median use")}</th>
+            <th className="w-24 text-right">{pmsText("Median late")}</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-border/50">
+        <tbody>
           {PMS_SLA_STEPS.map((step) => {
             const stage = data.stages[step];
             const kept = stage.total - stage.late;
             return (
-              <tr key={step}>
-                <td className="px-3 py-1.5">
-                  <span className="flex items-center gap-1.5">
-                    <span className={cn("size-2 rounded-sm", SLA_BAR_COLORS[step])} />
-                    {slaStepLabel(step)}
-                  </span>
+              <tr key={step} className={ROW}>
+                <td>
+                  <LegendKey label={slaStepLabel(step)} className={SLA_BAR_COLORS[step]} />
                 </td>
-                <td className="px-2 py-1.5 text-center tabular-nums">{stage.total}</td>
-                <td className="px-2 py-1.5 text-center">
+                <td className="text-center tabular-nums">{stage.total}</td>
+                <td className="text-center">
                   <SlaCount
                     value={kept}
                     onClick={() =>
@@ -93,27 +85,29 @@ function StageTable({ data, open }: { data: PmsDashboardSla; open: SlaOpen }) {
                     }
                   />
                 </td>
-                <td className="px-2 py-1.5 text-center">
+                <td className="text-center">
                   <SlaCount
                     value={stage.late}
-                    className="text-destructive"
+                    className="text-destructive-foreground"
                     onClick={() =>
                       open({ result: "", step, group: "", key: "" }, lateIn(step), step)
                     }
                   />
                 </td>
-                <td className="px-2 py-1.5">
+                <td>
                   <RateBar rate={stage.total ? Math.round((kept / stage.total) * 100) : 0} />
                 </td>
                 <td
                   className={cn(
-                    "px-2 py-1.5 text-right tabular-nums",
-                    stage.usePercent !== null && stage.usePercent > 100 && "text-destructive",
+                    "text-right tabular-nums",
+                    stage.usePercent !== null &&
+                      stage.usePercent > 100 &&
+                      "text-destructive-foreground",
                   )}
                 >
                   {stage.usePercent === null ? "-" : `${stage.usePercent.toLocaleString("vi-VN")}%`}
                 </td>
-                <td className="px-2 py-1.5 text-right tabular-nums">
+                <td className="text-right tabular-nums">
                   {stage.pastMedian === null ? "-" : slaHours(stage.pastMedian)}
                 </td>
               </tr>
@@ -135,52 +129,46 @@ function ResolutionTable({
 }) {
   const all = data.resolution.find((row) => row.type === "all");
   if (!all?.total) {
-    return <SlaEmpty />;
+    return <ReportEmpty />;
   }
   const days = all.within.map((entry) => entry.days);
   return (
     <div className="overflow-x-auto">
-      <table className="w-full text-xs">
-        <thead className="text-muted-foreground [&_th]:px-2 [&_th]:py-1.5 [&_th]:font-normal">
-          <tr className="border-b border-border/50">
-            <th className="!px-3 text-left !font-medium">
-              {translate("dashboard.sla.byType", "Ticket type")}
-            </th>
-            <th className="w-20 text-center">
-              {translate("dashboard.sla.completed", "Completed")}
-            </th>
-            <th className="w-20 text-right">{translate("dashboard.sla.median", "Median")}</th>
+      <table className="w-full text-sm">
+        <thead>
+          <tr className={HEAD}>
+            <th className="text-left">{pmsText("Ticket type")}</th>
+            <th className="w-20 text-center">{pmsText("Completed")}</th>
+            <th className="w-20 text-right">{pmsText("Median")}</th>
             {days.map((count) => (
               <th key={count} className="w-32 text-left">
-                {translate("dashboard.sla.within", "Within {{days}} days", {
+                {pmsText("Within {{days}} days", {
                   days: count,
                 })}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-border/50">
+        <tbody>
           {data.resolution
             .filter((row) => row.total || row.type === "all")
             .map((row) => (
-              <tr key={row.type} className={cn(row.type === "all" && "bg-muted/30")}>
-                <td className="px-3 py-1.5 font-medium">{slaTypeLabel(row.type)}</td>
-                <td className="px-2 py-1.5 text-center">
+              <tr key={row.type} className={cn(ROW, row.type === "all" && "font-medium")}>
+                <td>{slaTypeLabel(row.type)}</td>
+                <td className="text-center">
                   <SlaCount value={row.total} onClick={() => onOpen(row.type)} />
                 </td>
-                <td className="px-2 py-1.5 text-right tabular-nums">
+                <td className="text-right tabular-nums">
                   {row.median === null
                     ? "–"
-                    : translate("dashboard.sla.days", "{{value}} days", {
+                    : pmsText("{{value}} days", {
                         value: row.median.toLocaleString("vi-VN"),
                       })}
                 </td>
                 {row.within.map((entry) => (
                   <td
                     key={entry.days}
-                    className="px-2 py-1.5"
-                    title={translate(
-                      "dashboard.sla.withinTip",
+                    title={pmsText(
                       "{{count}} of {{total}} tickets done within {{days}} working days",
                       { count: entry.count, total: row.total, days: entry.days },
                     )}
@@ -196,7 +184,7 @@ function ResolutionTable({
   );
 }
 
-/** Time panel: per step of the SLA tickets, or processing time per type of every completed ticket. */
+/** Time section: per step of the SLA tickets, or processing time per type of every completed ticket. */
 export function SlaTimePanel({
   data,
   open,
@@ -208,19 +196,19 @@ export function SlaTimePanel({
 }) {
   const [timeTab, setTimeTab] = useState<TimeTab>(() => storedChoice(TIME_KEY, TIME_TABS, "stage"));
   return (
-    <SlaPanel
+    <ReportSection
       head={
         <>
-          <SlaTabs
+          <ReportTabs
             value={timeTab}
             options={[
               {
                 value: "stage",
-                label: translate("dashboard.sla.stages", "By step"),
+                label: pmsText("By step"),
               },
               {
                 value: "type",
-                label: translate("dashboard.sla.resolution", "Processing time"),
+                label: pmsText("Processing time"),
               },
             ]}
             onChange={(next) => {
@@ -228,15 +216,13 @@ export function SlaTimePanel({
               setTimeTab(next);
             }}
           />
-          <SlaHint
+          <ReportHint
             text={
               timeTab === "stage"
-                ? translate(
-                    "dashboard.sla.stagesHint",
+                ? pmsText(
                     "SLA tickets completed in the period with step targets. Median use: half of the tickets use no more than this share of the step target. Median late: working hours past the target of late tickets",
                   )
-                : translate(
-                    "dashboard.sla.resolutionHint",
+                : pmsText(
                     "Every ticket completed in the period, with or without an SLA category. Counted in working days of the SLA calendar, from ticket creation to completion, customer waiting included.",
                   )
             }
@@ -249,6 +235,6 @@ export function SlaTimePanel({
       ) : (
         <ResolutionTable data={data} onOpen={onOpenType} />
       )}
-    </SlaPanel>
+    </ReportSection>
   );
 }

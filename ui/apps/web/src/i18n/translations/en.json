@@ -11501,6 +11501,7 @@
   "a98430e73239726f": "Add project",
   "5e80a98bcdfca4b7": "Open WSL folder",
   "cb786d50180baabf": "Open usage",
+  "9b6757613d3372b3": "Open tasks",
   "43bf8f748f083289": "Focus Next Workspace Area",
   "b67bb846c01caafa": "Focus Previous Workspace Area",
   "534ca1f3a56c84db": "Open settings",
@@ -28636,12 +28637,14 @@
   ],
   "787fb99d707d9aae": "Load more commits",
   "0d57b651d5ba45a7": "No commits yet.",
+  "6acb5afcb710edda": "All branches",
   "746955d367123b6d": [
     [
       "count"
     ],
     " branches"
   ],
+  "59da894b34954a5f": "Branches shown in the graph",
   "bf6f19082451b53e": "Search branches...",
   "1f06095963bf9fa5": "No branches match.",
   "ed33aad08c44de5b": "Parents",

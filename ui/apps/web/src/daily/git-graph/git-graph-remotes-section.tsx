@@ -1,10 +1,11 @@
 import { useGT } from "gt-react";
 import type { ReactNode } from "react";
 import { useState } from "react";
-import { CloudDownload, Eye, EyeOff, Pencil, Scissors, Trash2 } from "lucide-react";
-import { Button } from "../ui/button";
-import { Input } from "../ui/field";
-import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/overlays";
+import { CloudDownload, Eye, EyeOff, Pencil, Plus, Scissors, Trash2 } from "lucide-react";
+import { Button } from "~/components/ui/button";
+import { Tooltip, TooltipPopup, TooltipTrigger } from "~/components/ui/tooltip";
+
+import { GitGraphSettingsInput } from "./git-graph-repo-settings-sections";
 import type { GitGraphAction, GitGraphRemote } from "./git-graph-types";
 
 type RemoteDraft = { original: string | null; name: string; fetchUrl: string; pushUrl: string };
@@ -22,21 +23,20 @@ function IconAction({
 }) {
   return (
     <Tooltip>
-      <TooltipTrigger asChild>
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon-xs"
-          aria-label={label}
-          disabled={disabled}
-          onClick={onClick}
-        >
-          {children}
-        </Button>
+      <TooltipTrigger
+        render={
+          <Button
+            variant="ghost-muted"
+            size="icon-xs"
+            aria-label={label}
+            disabled={disabled}
+            onClick={onClick}
+          />
+        }
+      >
+        {children}
       </TooltipTrigger>
-      <TooltipContent side="top" sideOffset={4}>
-        {label}
-      </TooltipContent>
+      <TooltipPopup side="top">{label}</TooltipPopup>
     </Tooltip>
   );
 }
@@ -57,34 +57,36 @@ function RemoteForm({
   const gt = useGT();
   return (
     <form
-      className="grid grid-cols-[6rem_1fr] items-center gap-2 rounded-md border border-border p-3"
+      className="flex flex-col gap-3 p-4"
       data-testid="git-graph-remote-form"
       onSubmit={(event) => {
         event.preventDefault();
         onSave();
       }}
     >
-      <span className="text-muted-foreground">{gt`Name`}</span>
-      <Input
+      <GitGraphSettingsInput
+        label={gt`Name`}
         autoFocus
         value={draft.name}
         placeholder={"origin"}
         onChange={(event) => onChange({ ...draft, name: event.target.value })}
       />
-      <span className="text-muted-foreground">{gt`Fetch URL`}</span>
-      <Input
+      <GitGraphSettingsInput
+        label={gt`Fetch URL`}
+        font="mono"
         value={draft.fetchUrl}
         placeholder={"git@gitlab.com:group/project.git"}
         onChange={(event) => onChange({ ...draft, fetchUrl: event.target.value })}
       />
-      <span className="text-muted-foreground">{gt`Push URL`}</span>
-      <Input
+      <GitGraphSettingsInput
+        label={gt`Push URL`}
+        font="mono"
         value={draft.pushUrl}
         placeholder={gt`Same as fetch URL`}
         onChange={(event) => onChange({ ...draft, pushUrl: event.target.value })}
       />
-      <div className="col-span-2 flex justify-end gap-2">
-        <Button type="button" variant="ghost" size="sm" disabled={busy} onClick={onCancel}>
+      <div className="flex justify-end gap-2">
+        <Button variant="outline" size="sm" disabled={busy} onClick={onCancel}>
           {gt`Cancel`}
         </Button>
         <Button
@@ -134,9 +136,11 @@ export function GitGraphRemotesSection({
   };
 
   return (
-    <div className="flex flex-col gap-2">
+    <>
       {remotes.length === 0 ? (
-        <span className="text-muted-foreground">{gt`This repository has no remotes.`}</span>
+        <p className="px-4 py-3 text-sm text-muted-foreground">
+          {gt`This repository has no remotes.`}
+        </p>
       ) : null}
       {remotes.map((remote) => {
         const hidden = hiddenRemotes.includes(remote.name);
@@ -144,23 +148,20 @@ export function GitGraphRemotesSection({
           <div
             key={remote.name}
             data-testid="git-graph-remote"
-            className="grid grid-cols-[8rem_1fr_auto] items-center gap-2 rounded-md border border-border px-3 py-2"
+            className="flex items-center gap-3 px-4 py-3"
           >
-            <span className="truncate font-bold">{remote.name}</span>
-            <div className="min-w-0 font-mono text-[12px] leading-5">
+            <div className="min-w-0 flex-1 text-xs text-muted-foreground">
+              <div className="truncate text-sm font-medium text-foreground">{remote.name}</div>
               <div className="truncate" title={remote.fetchUrl ?? ""}>
-                <span className="text-muted-foreground">{gt`fetch`} </span>
-                {remote.fetchUrl}
+                {gt`fetch`} <span className="font-mono">{remote.fetchUrl}</span>
               </div>
               <div className="truncate" title={remote.pushUrl ?? ""}>
-                <span className="text-muted-foreground">{gt`push`} </span>
-                {remote.pushUrl ?? remote.fetchUrl}
+                {gt`push`} <span className="font-mono">{remote.pushUrl ?? remote.fetchUrl}</span>
               </div>
             </div>
             {pendingDelete === remote.name ? (
-              <div className="flex items-center gap-1">
+              <div className="flex shrink-0 items-center gap-1">
                 <Button
-                  type="button"
                   variant="destructive"
                   size="xs"
                   disabled={busy}
@@ -172,17 +173,12 @@ export function GitGraphRemotesSection({
                 >
                   {gt`Delete`}
                 </Button>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="xs"
-                  onClick={() => setPendingDelete(null)}
-                >
+                <Button variant="outline" size="xs" onClick={() => setPendingDelete(null)}>
                   {gt`Cancel`}
                 </Button>
               </div>
             ) : (
-              <div className="flex items-center">
+              <div className="flex shrink-0 items-center">
                 <IconAction
                   label={gt`Fetch`}
                   disabled={busy}
@@ -241,18 +237,18 @@ export function GitGraphRemotesSection({
           onSave={() => void saveDraft()}
         />
       ) : (
-        <div>
+        <div className="px-4 py-3">
           <Button
-            type="button"
             variant="outline"
-            size="sm"
+            size="xs"
             disabled={busy}
             onClick={() => setDraft({ original: null, name: "", fetchUrl: "", pushUrl: "" })}
           >
+            <Plus />
             {gt`Add remote`}
           </Button>
         </div>
       )}
-    </div>
+    </>
   );
 }

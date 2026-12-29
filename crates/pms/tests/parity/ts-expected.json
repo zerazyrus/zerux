@@ -3990,7 +3990,7 @@
     "fields": [
      {
       "field": "ticketseverities",
-      "label": "Mức độ nghiêm trọng",
+      "label": "Severity",
       "kind": "picklist",
       "options": [
        {
@@ -4007,22 +4007,22 @@
      },
      {
       "field": "steps_to_reproduce",
-      "label": "Các bước lặp case",
+      "label": "Steps to reproduce",
       "kind": "textarea"
      },
      {
       "field": "actual_result",
-      "label": "Kết quả thực tế",
+      "label": "Actual result",
       "kind": "textarea"
      },
      {
       "field": "expected_date",
-      "label": "Ngày mong muốn hoàn thành",
+      "label": "Wanted by",
       "kind": "date"
      },
      {
       "field": "helpdesk_detection_phase",
-      "label": "Giai đoạn phát hiện",
+      "label": "Found in phase",
       "kind": "picklist",
       "options": [
        {
@@ -4034,7 +4034,7 @@
      },
      {
       "field": "helpdesk_error_cause",
-      "label": "Nguyên nhân vấn đề",
+      "label": "Cause of the problem",
       "kind": "picklist",
       "options": [
        {
@@ -4046,12 +4046,12 @@
      },
      {
       "field": "verification_user_id",
-      "label": "Người xác minh",
+      "label": "Verified by",
       "kind": "user"
      },
      {
       "field": "expected_doneline",
-      "label": "Ngày dự kiến hoàn thành",
+      "label": "Planned done date",
       "kind": "date"
      }
     ]

@@ -46,13 +46,13 @@ export const STATUS_LETTERS: Record<ChangeEntry["status"], string> = {
 };
 
 export const STATUS_COLORS: Record<ChangeEntry["status"], string> = {
-  modified: "var(--git-decoration-modified)",
-  added: "var(--git-decoration-added)",
-  deleted: "var(--git-decoration-deleted)",
-  renamed: "var(--git-decoration-renamed)",
-  copied: "var(--git-decoration-added)",
-  untracked: "var(--git-decoration-untracked)",
-  conflicted: "var(--git-decoration-deleted)",
+  modified: "var(--warning-foreground)",
+  added: "var(--diff-addition-foreground)",
+  deleted: "var(--diff-deletion-foreground)",
+  renamed: "var(--info-foreground)",
+  copied: "var(--diff-addition-foreground)",
+  untracked: "var(--diff-addition-foreground)",
+  conflicted: "var(--diff-deletion-foreground)",
 };
 
 export function entryKey(entry: ChangeEntry): string {

@@ -1,5 +1,5 @@
 import { useGT } from "gt-react";
-import { ContextMenuContent, ContextMenuItem, ContextMenuSeparator } from "../ui/menus";
+import { ContextMenuContent, ContextMenuItem, ContextMenuSeparator } from "../context-menu";
 import type { GitHistoryItem } from "./git-history-types";
 import { GIT_GRAPH_STASH_REF_PREFIX } from "./git-graph-types";
 import type { GitGraphRequest } from "./git-graph-request";
@@ -23,7 +23,7 @@ export function GitGraphStashMenuContent({
   return (
     <ContextMenuContent className="w-60">
       <ContextMenuItem
-        onSelect={() =>
+        onClick={() =>
           onRequest({
             kind: "run",
             action: { kind: "stash", operation: "apply", selector },
@@ -33,7 +33,7 @@ export function GitGraphStashMenuContent({
         {gt`Apply stash`}
       </ContextMenuItem>
       <ContextMenuItem
-        onSelect={() =>
+        onClick={() =>
           onRequest({
             kind: "run",
             action: { kind: "stash", operation: "pop", selector },
@@ -45,7 +45,7 @@ export function GitGraphStashMenuContent({
       <ContextMenuSeparator />
       <ContextMenuItem
         variant="destructive"
-        onSelect={() =>
+        onClick={() =>
           onRequest({
             kind: "confirm",
             title: gt`Drop stash`,

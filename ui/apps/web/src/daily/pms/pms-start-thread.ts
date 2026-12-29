@@ -49,7 +49,7 @@ export async function startPmsThread(
 ): Promise<ScopedThreadRef | null> {
   const { environmentId } = project;
   const modelSelection = modelFor(project);
-  if (modelSelection === null) throw new Error("Chưa có agent nào sẵn sàng trong Settings.");
+  if (modelSelection === null) throw new Error("No agent is ready in Settings.");
   let baseBranch: string | null = null;
   if (branch !== null) {
     const approval = await ensureWorktreeLayoutApproved({
@@ -65,7 +65,8 @@ export async function startPmsThread(
     });
     if (refs._tag === "Failure") throw new Error(atomCommandFailureMessage(refs));
     baseBranch = resolveDefaultWorktreeBaseBranch(refs.value.refs);
-    if (baseBranch === null) throw new Error("Dự án chưa có nhánh nào để tạo worktree.");
+    if (baseBranch === null)
+      throw new Error("The project has no branch to create a worktree from.");
   }
   const config = appAtomRegistry.get(environmentServerConfigsAtom).get(environmentId);
   const { settings } = resolveProjectSettings(

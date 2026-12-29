@@ -1,20 +1,18 @@
 import { useGT } from "gt-react";
-import {
-  ChevronRight,
-  CloudDownload,
-  CloudUpload,
-  Folder,
-  FolderOpen,
-  GitCompareArrows,
-  Loader2,
-} from "lucide-react";
+import { ChevronRight, CloudDownload, CloudUpload, GitCompareArrows } from "lucide-react";
 import { Fragment, useEffect, useEffectEvent, useState, type ReactNode } from "react";
 
 import { PierreEntryIcon } from "~/components/chat/PierreEntryIcon";
 import { joinHostPath } from "~/components/files/filePath";
 import { useTheme } from "~/hooks/useTheme";
 import { cn } from "~/lib/utils";
-import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger } from "../ui/menus";
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuTrigger,
+} from "../context-menu";
+import { Spinner } from "~/components/ui/spinner";
 import { openSftpCompare, sftpDownloadRemote, sftpErrorText, sftpUpload } from "./sftp-actions";
 import { callSftp, type SftpWorkspace } from "./sftp-store";
 import type { SftpRemoteEntry } from "./sftp-types";
@@ -76,8 +74,8 @@ export function SftpRemoteTree({
     const indent = { paddingLeft: depth * 16 + 8 };
     if (!listing || listing.status === "loading") {
       return (
-        <div className="flex items-center gap-1 py-1 text-xs text-muted-foreground" style={indent}>
-          <Loader2 className="size-3 animate-spin" />
+        <div className="flex h-7 items-center gap-1.5 text-xs text-muted-foreground" style={indent}>
+          <Spinner size="sm" tone="muted" aria-hidden />
           {gt`Loading…`}
         </div>
       );
@@ -86,7 +84,7 @@ export function SftpRemoteTree({
       // The root error is shown once by the panel header.
       return depth === 0 ? null : (
         <div
-          className="truncate py-1 text-xs text-destructive"
+          className="truncate pe-2 text-xs leading-7 text-destructive-foreground"
           style={indent}
           title={listing.message}
         >
@@ -96,7 +94,7 @@ export function SftpRemoteTree({
     }
     if (listing.entries.length === 0) {
       return (
-        <div className="py-1 text-xs text-muted-foreground" style={indent}>
+        <div className="text-xs leading-7 text-muted-foreground" style={indent}>
           {gt`Empty folder`}
         </div>
       );
@@ -107,58 +105,48 @@ export function SftpRemoteTree({
         workspace.workspacePath,
         entry.path.slice(remoteRoot.length).replace(/^\/+/, ""),
       );
-      const EntryFolder = isExpanded ? FolderOpen : Folder;
       return (
         <Fragment key={entry.path}>
           <ContextMenu>
-            <ContextMenuTrigger asChild>
-              <button
-                type="button"
-                className="flex w-full cursor-pointer items-center gap-1 rounded-sm px-2 py-1 text-left text-xs hover:bg-accent"
-                style={indent}
-                title={entry.path}
-                {...(entry.isDirectory ? { "aria-expanded": isExpanded } : {})}
-                onClick={() =>
-                  entry.isDirectory ? toggle(entry) : void openSftpCompare(workspace, localPath)
-                }
-              >
-                {entry.isDirectory ? (
-                  <>
-                    <ChevronRight
-                      className={cn(
-                        "size-3 shrink-0 text-muted-foreground transition-transform",
-                        isExpanded && "rotate-90",
-                      )}
-                    />
-                    <EntryFolder className="size-3 shrink-0 text-muted-foreground" />
-                  </>
-                ) : (
-                  <>
-                    <span className="size-3 shrink-0" />
-                    <PierreEntryIcon
-                      pathValue={entry.name}
-                      kind="file"
-                      theme={resolvedTheme}
-                      className="size-3"
-                    />
-                  </>
-                )}
-                <span className="truncate">{entry.name}</span>
-              </button>
+            <ContextMenuTrigger
+              render={
+                <button
+                  type="button"
+                  className="flex h-7 w-full cursor-pointer items-center gap-1.5 rounded-md pe-2 text-left text-sm outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring data-popup-open:bg-accent"
+                  style={indent}
+                  title={entry.path}
+                  {...(entry.isDirectory ? { "aria-expanded": isExpanded } : {})}
+                  onClick={() =>
+                    entry.isDirectory ? toggle(entry) : void openSftpCompare(workspace, localPath)
+                  }
+                />
+              }
+            >
+              {entry.isDirectory ? (
+                <ChevronRight
+                  className={cn(
+                    "size-4 shrink-0 text-muted-foreground transition-transform",
+                    isExpanded && "rotate-90",
+                  )}
+                />
+              ) : (
+                <PierreEntryIcon pathValue={entry.name} kind="file" theme={resolvedTheme} />
+              )}
+              <span className="min-w-0 truncate">{entry.name}</span>
             </ContextMenuTrigger>
             <ContextMenuContent className="w-52">
-              <ContextMenuItem onSelect={() => void sftpDownloadRemote(workspace, entry.path)}>
-                <CloudDownload className="size-3.5" />
+              <ContextMenuItem onClick={() => void sftpDownloadRemote(workspace, entry.path)}>
+                <CloudDownload />
                 {gt({ context: "verb, saves a file" })`Download`}
               </ContextMenuItem>
               {!entry.isDirectory && (
                 <>
-                  <ContextMenuItem onSelect={() => void openSftpCompare(workspace, localPath)}>
-                    <GitCompareArrows className="size-3.5" />
+                  <ContextMenuItem onClick={() => void openSftpCompare(workspace, localPath)}>
+                    <GitCompareArrows />
                     {gt`Diff with local`}
                   </ContextMenuItem>
-                  <ContextMenuItem onSelect={() => void sftpUpload(workspace, localPath)}>
-                    <CloudUpload className="size-3.5" />
+                  <ContextMenuItem onClick={() => void sftpUpload(workspace, localPath)}>
+                    <CloudUpload />
                     {gt`Upload local copy`}
                   </ContextMenuItem>
                 </>
@@ -171,5 +159,5 @@ export function SftpRemoteTree({
     });
   };
 
-  return <div className="py-1">{renderDirectory(remoteRoot, 0)}</div>;
+  return <div className="p-1.5">{renderDirectory(remoteRoot, 0)}</div>;
 }

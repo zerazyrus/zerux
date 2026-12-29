@@ -2,9 +2,11 @@ import { thrownErrorMessage } from "@zerux/client-runtime/errors";
 import { projectPanelPath } from "@zerux/client-runtime/project-entry-path";
 import { executeAtomQuery, squashAtomCommandFailure } from "@zerux/client-runtime/state/runtime";
 import { useGT, useMessages } from "gt-react";
-import { CloudDownload, CloudUpload, RefreshCw } from "lucide-react";
+import { CloudDownload, CloudUpload } from "lucide-react";
 import { useState } from "react";
 
+import { Badge } from "~/components/ui/badge";
+import { RefreshIcon } from "~/components/ui/refresh-icon";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { projectEnvironment } from "~/state/projects";
 import { CompareDialog, type CompareVersions } from "../compare";
@@ -79,28 +81,26 @@ export function SftpCompareDialog({
         actions: (
           <>
             {versions?.before === null && (
-              <span className="shrink-0 text-xs text-muted-foreground">{gt`Not on server`}</span>
+              <Badge variant="secondary" size="sm">{gt`Not on server`}</Badge>
             )}
             {versions?.after === null && (
-              <span className="shrink-0 text-xs text-muted-foreground">
-                {gt`Not on this computer`}
-              </span>
+              <Badge variant="secondary" size="sm">{gt`Not on this computer`}</Badge>
             )}
             <ToolbarButton
               label={gt`Upload local copy`}
               onClick={() => void sftpUpload(workspace, localPath).then(reload)}
             >
-              <CloudUpload className="size-3" />
+              <CloudUpload />
             </ToolbarButton>
             <ToolbarButton
               label={gt`Download server copy`}
               onClick={() => void sftpDownloadLocal(workspace, localPath).then(reload)}
             >
-              <CloudDownload className="size-3" />
+              <CloudDownload />
             </ToolbarButton>
             {/* Otherwise the dialog focuses the upload, one Enter away from replacing the file. */}
             <ToolbarButton label={gt`Refresh`} autoFocus onClick={reload}>
-              <RefreshCw className="size-3" />
+              <RefreshIcon />
             </ToolbarButton>
           </>
         ),

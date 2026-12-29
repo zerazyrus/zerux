@@ -1,18 +1,9 @@
 import { useGT } from "gt-react";
-import {
-  ChevronLeft,
-  ChevronRight,
-  CloudDownload,
-  Loader2,
-  RefreshCw,
-  Search,
-  Settings,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, CloudDownload, Search, Settings } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 import { readComposerDraftPrompt, useComposerDraftStore } from "~/composerDraftStore";
 import { writeTextToClipboard } from "~/hooks/useCopyToClipboard";
-import { cn } from "~/lib/utils";
 import { useRightPanelStore } from "~/rightPanelStore";
 import { callDaily, failureText } from "../call";
 import { CompareDialog, type CompareTarget, type CompareVersions } from "../compare";
@@ -20,10 +11,13 @@ import { useGitStatusKey } from "../git-status-key";
 import { openUrl } from "../open-url";
 import type { DailyPanelProps } from "../panel";
 import { toast } from "../toast";
-import { Button } from "../ui/button";
-import { Checkbox } from "../ui/controls";
-import { Label } from "../ui/field";
-import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/overlays";
+import { Button } from "~/components/ui/button";
+import { Checkbox } from "~/components/ui/checkbox";
+import { Label } from "~/components/ui/label";
+import { RefreshIcon } from "~/components/ui/refresh-icon";
+import { Tooltip, TooltipPopup, TooltipTrigger } from "~/components/ui/tooltip";
+import { Spinner } from "~/components/ui/spinner";
+
 import { commitUrl } from "./commit-url";
 import { GitGraphBranchPicker } from "./git-graph-branch-picker";
 import { useGitGraphColumns } from "./git-graph-columns";
@@ -63,20 +57,20 @@ function ToolbarIconButton({
 }) {
   return (
     <Tooltip>
-      <TooltipTrigger asChild>
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          aria-label={label}
-          disabled={disabled}
-          onClick={onClick}
-        >
-          {children}
-        </Button>
+      <TooltipTrigger
+        render={
+          <Button
+            variant="ghost-muted"
+            size="icon-xs"
+            aria-label={label}
+            disabled={disabled}
+            onClick={onClick}
+          />
+        }
+      >
+        {children}
       </TooltipTrigger>
-      <TooltipContent side="bottom" sideOffset={4}>
-        {label}
-      </TooltipContent>
+      <TooltipPopup side="bottom">{label}</TooltipPopup>
     </Tooltip>
   );
 }
@@ -286,7 +280,7 @@ export function GitGraphPanel({
               {gt`${{ current: index + 1 }} of ${{ total: entries.length }}`}
             </span>
             <Button
-              variant="ghost"
+              variant="ghost-muted"
               size="icon-sm"
               aria-label={gt`Previous file`}
               title={gt`Previous file`}
@@ -295,7 +289,7 @@ export function GitGraphPanel({
               <ChevronLeft />
             </Button>
             <Button
-              variant="ghost"
+              variant="ghost-muted"
               size="icon-sm"
               aria-label={gt`Next file`}
               title={gt`Next file`}
@@ -318,37 +312,36 @@ export function GitGraphPanel({
     <div
       ref={rootRef}
       tabIndex={-1}
-      className="@container/graph relative flex h-full min-h-0 flex-col bg-editor-surface text-[13px] focus:outline-none"
+      className="@container/graph relative flex h-full min-h-0 flex-col bg-background outline-none"
       style={style}
       data-testid="git-graph-view"
     >
-      <div className="relative flex h-10 shrink-0 items-center gap-3 border-b border-border px-3 @2xl/graph:justify-center">
-        <span className="hidden font-medium text-muted-foreground @2xl/graph:inline">
-          {gt`Branches`}:
-        </span>
+      <div className="flex min-h-10 shrink-0 items-center gap-3 border-b border-border/60 px-2">
         <GitGraphBranchPicker
           branches={result?.branches ?? []}
           selectedRefs={selectedRefs}
           showRemoteBranches={showRemoteBranches}
           onChange={(refs) => patchView(checkoutKey, { selectedRefs: refs })}
         />
-        <Label className="flex min-w-0 items-center gap-1.5 text-[13px] font-medium text-muted-foreground">
+        <Label className="min-w-0">
           <Checkbox
             checked={showRemoteBranches}
             onCheckedChange={(value) => setShowRemoteBranches(value)}
           />
-          <span className="truncate" title={gt`Show Remote Branches`}>
+          <span
+            className="truncate text-xs font-normal text-muted-foreground"
+            title={gt`Show Remote Branches`}
+          >
             {gt`Show Remote Branches`}
           </span>
         </Label>
-        <div className="-mr-1 ml-auto flex shrink-0 items-center gap-0.5 @2xl/graph:absolute @2xl/graph:right-2 @2xl/graph:mr-0">
-          {loading ? <Loader2 className="mr-1 size-4 animate-spin text-muted-foreground" /> : null}
+        <div className="ml-auto flex shrink-0 items-center gap-0.5">
           <ToolbarIconButton
             label={gt`Fetch from Remote(s)`}
             disabled={fetching}
             onClick={() => void fetchAll()}
           >
-            <CloudDownload className={cn(fetching && "animate-pulse")} />
+            {fetching ? <Spinner /> : <CloudDownload />}
           </ToolbarIconButton>
           <ToolbarIconButton label={gt`Find (${{ shortcut: shortcutLabel }})`} onClick={openFind}>
             <Search />
@@ -357,7 +350,7 @@ export function GitGraphPanel({
             label={gt`Refresh`}
             onClick={() => (settings ? void refresh() : retry())}
           >
-            <RefreshCw />
+            <RefreshIcon refreshing={loading} />
           </ToolbarIconButton>
           <ToolbarIconButton
             label={gt`Repository Settings`}
@@ -371,15 +364,20 @@ export function GitGraphPanel({
       <GitGraphHeader columns={columns} />
       <div ref={scrollRef} role="table" className="min-h-0 flex-1 overflow-auto">
         {settingsError !== null || state.status === "error" ? (
-          <div className="px-3 py-2 text-destructive">
+          <div className="px-3 py-2 text-xs wrap-anywhere text-destructive-foreground">
             {settingsError ?? (state.status === "error" ? state.error : null)}
+          </div>
+        ) : null}
+        {loading && !result ? (
+          <div className="flex justify-center py-8">
+            <Spinner size="md" tone="muted" />
           </div>
         ) : null}
         {result && layout.uncommitted ? (
           <div
             role="row"
             tabIndex={0}
-            className="grid cursor-pointer items-center gap-x-2 pr-2 hover:bg-accent/60"
+            className="grid cursor-pointer items-center gap-x-2 pr-2 text-xs outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
             style={{
               gridTemplateColumns: "var(--git-graph-columns)",
               height: GIT_GRAPH_ROW_HEIGHT,
@@ -392,7 +390,7 @@ export function GitGraphPanel({
               {gt`Uncommitted Changes (${{ count: result.uncommittedCount }})`}
             </span>
             {columns.visible.map((column) => (
-              <span key={column} className="truncate tabular-nums">
+              <span key={column} className="truncate text-muted-foreground tabular-nums">
                 {column === "date" ? formatDate(result.loadedAt) : "*"}
               </span>
             ))}
@@ -434,13 +432,15 @@ export function GitGraphPanel({
         })}
         {result?.hasMore ? (
           <div className="flex justify-center py-2">
-            <Button variant="outline" size="xs" disabled={loading} onClick={loadMore}>
+            <Button variant="ghost-muted" size="xs" disabled={loading} onClick={loadMore}>
               {gt`Load more commits`}
             </Button>
           </div>
         ) : null}
         {result && result.items.length === 0 && !loading ? (
-          <div className="px-3 py-2 text-muted-foreground">{gt`No commits yet.`}</div>
+          <p className="px-3 py-8 text-center text-sm text-muted-foreground">
+            {gt`No commits yet.`}
+          </p>
         ) : null}
       </div>
       {findBar ? <GitGraphFindBar {...findBar} /> : null}

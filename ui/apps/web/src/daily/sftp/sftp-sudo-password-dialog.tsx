@@ -1,16 +1,18 @@
 import { useGT } from "gt-react";
 import { useState } from "react";
 
-import { Button } from "../ui/button";
-import { Input, Label } from "../ui/field";
+import { Button } from "~/components/ui/button";
+import { Input } from "~/components/ui/input";
+import { Label } from "~/components/ui/label";
 import {
   Dialog,
-  DialogContent,
+  DialogPopup,
   DialogDescription,
   DialogFooter,
   DialogHeader,
+  DialogPanel,
   DialogTitle,
-} from "../ui/overlays";
+} from "~/components/ui/dialog";
 
 export function SftpSudoPasswordDialog({
   account,
@@ -25,21 +27,21 @@ export function SftpSudoPasswordDialog({
   const [password, setPassword] = useState("");
   return (
     <Dialog defaultOpen onOpenChange={(open) => !open && onDone(null)}>
-      <DialogContent className="sm:max-w-sm" showCloseButton={false}>
+      <DialogPopup className="max-w-sm">
         <DialogHeader>
-          <DialogTitle className="text-base">{gt`Sudo password for ${{ account }}`}</DialogTitle>
-          <DialogDescription className="text-xs">
+          <DialogTitle>{gt`Sudo password for ${{ account }}`}</DialogTitle>
+          <DialogDescription>
             {gt`Kept only until Zerux quits; never saved to disk.`}
           </DialogDescription>
         </DialogHeader>
         <form
-          className="flex flex-col gap-3"
+          className="contents"
           onSubmit={(event) => {
             event.preventDefault();
             if (password) onDone(password);
           }}
         >
-          <div className="flex flex-col gap-1.5">
+          <DialogPanel className="flex flex-col gap-1.5 space-y-0">
             <Label htmlFor="sftp-sudo-password">{gt`Password`}</Label>
             <Input
               id="sftp-sudo-password"
@@ -49,18 +51,20 @@ export function SftpSudoPasswordDialog({
               value={password}
               onChange={(event) => setPassword(event.target.value)}
             />
-            {wrong && <p className="text-xs text-destructive">{gt`Wrong password, try again.`}</p>}
-          </div>
+            {wrong && (
+              <p className="text-xs text-destructive-foreground">{gt`Wrong password, try again.`}</p>
+            )}
+          </DialogPanel>
           <DialogFooter>
-            <Button type="button" variant="outline" size="sm" onClick={() => onDone(null)}>
+            <Button type="button" variant="outline" onClick={() => onDone(null)}>
               {gt`Cancel`}
             </Button>
-            <Button type="submit" size="sm" disabled={!password}>
+            <Button type="submit" disabled={!password}>
               {gt({ context: "verb, sends files to the server" })`Upload`}
             </Button>
           </DialogFooter>
         </form>
-      </DialogContent>
+      </DialogPopup>
     </Dialog>
   );
 }

@@ -10,7 +10,7 @@ import {
   ContextMenuSubContent,
   ContextMenuSubTrigger,
   ContextMenuTrigger,
-} from "../ui/menus";
+} from "../context-menu";
 import type { GitGraphColumn } from "./git-graph-columns";
 import type { GitHistoryItem } from "./git-history-types";
 import { GitGraphRefBadges } from "./git-graph-ref-badges";
@@ -52,11 +52,11 @@ function CommitMenu({
   const mainline = item.parentIds.length > 1 ? { mainline: 1 } : {};
   return (
     <ContextMenuContent className="w-64">
-      <ContextMenuItem onSelect={() => onRequest({ kind: "createBranch", startPoint: item.id })}>
+      <ContextMenuItem onClick={() => onRequest({ kind: "createBranch", startPoint: item.id })}>
         {gt`Create branch here…`}
       </ContextMenuItem>
       <ContextMenuItem
-        onSelect={() =>
+        onClick={() =>
           onRequest({
             kind: "confirm",
             title: gt`Checkout commit`,
@@ -69,7 +69,7 @@ function CommitMenu({
       </ContextMenuItem>
       <ContextMenuSeparator />
       <ContextMenuItem
-        onSelect={() =>
+        onClick={() =>
           onRequest({
             kind: "confirm",
             title: gt`Cherry-pick commit`,
@@ -81,7 +81,7 @@ function CommitMenu({
         {gt`Cherry-pick…`}
       </ContextMenuItem>
       <ContextMenuItem
-        onSelect={() =>
+        onClick={() =>
           onRequest({
             kind: "confirm",
             title: gt`Revert commit`,
@@ -99,7 +99,7 @@ function CommitMenu({
             <ContextMenuItem
               key={mode}
               variant={mode === "hard" ? "destructive" : "default"}
-              onSelect={() =>
+              onClick={() =>
                 onRequest({
                   kind: "confirm",
                   title: gt`Reset (${{ mode }})`,
@@ -122,16 +122,16 @@ function CommitMenu({
         </ContextMenuSubContent>
       </ContextMenuSub>
       <ContextMenuSeparator />
-      <ContextMenuItem onSelect={() => onCommitAction("copy-hash", item)}>
+      <ContextMenuItem onClick={() => onCommitAction("copy-hash", item)}>
         {gt`Copy commit hash`}
       </ContextMenuItem>
-      <ContextMenuItem onSelect={() => onCommitAction("copy-message", item)}>
+      <ContextMenuItem onClick={() => onCommitAction("copy-message", item)}>
         {gt`Copy commit message`}
       </ContextMenuItem>
-      <ContextMenuItem onSelect={() => onCommitAction("open-remote", item)}>
+      <ContextMenuItem onClick={() => onCommitAction("open-remote", item)}>
         {gt`Open commit in browser`}
       </ContextMenuItem>
-      <ContextMenuItem onSelect={() => onCommitAction("explain", item)}>
+      <ContextMenuItem onClick={() => onCommitAction("explain", item)}>
         {gt`Explain changes`}
       </ContextMenuItem>
     </ContextMenuContent>
@@ -171,72 +171,70 @@ export function GitGraphCommitRow({
   const formatDate = useGitGraphDateFormat();
   const cells: Record<GitGraphColumn, ReactNode> = {
     date: (
-      <span
-        key="date"
-        className={cn("truncate tabular-nums text-muted-foreground", muted && "opacity-50")}
-      >
+      <span key="date" className="truncate tabular-nums text-muted-foreground">
         {item.timestamp ? formatDate(item.timestamp) : ""}
       </span>
     ),
     author: (
-      <span
-        key="author"
-        className={cn("truncate text-muted-foreground", muted && "opacity-50")}
-        title={item.authorEmail}
-      >
+      <span key="author" className="truncate text-muted-foreground" title={item.authorEmail}>
         {item.author}
       </span>
     ),
     commit: (
-      <span
-        key="commit"
-        className={cn(
-          "truncate font-mono text-[12px] text-muted-foreground",
-          muted && "opacity-50",
-        )}
-      >
+      <span key="commit" className="truncate font-mono text-muted-foreground">
         {item.id.slice(0, 8)}
       </span>
     ),
   };
   return (
     <ContextMenu>
-      <ContextMenuTrigger asChild>
-        <div
-          role="row"
-          tabIndex={0}
-          aria-expanded={expanded}
-          data-testid="git-graph-commit"
-          data-commit-id={item.id}
-          className={cn(
-            "grid cursor-pointer items-center gap-x-2 pr-2 hover:bg-accent/60 focus-visible:outline-none",
-            expanded && "bg-accent",
-            findMatch === "match" && "bg-amber-500/10",
-            findMatch === "current" && "bg-amber-500/25 ring-1 ring-inset ring-amber-500/70",
-          )}
-          style={{ gridTemplateColumns: "var(--git-graph-columns)", height: GIT_GRAPH_ROW_HEIGHT }}
-          onClick={onToggle}
-          onKeyDown={(event) => {
-            if (event.key === "Enter" || event.key === " ") {
-              event.preventDefault();
-              onToggle();
-            }
-          }}
-        >
-          <GitGraphRowSvg row={row} width={graphWidth} node={isHead ? "hollow" : "filled"} />
-          <div className="flex min-w-0 items-center gap-1">
-            <GitGraphRefBadges
-              refs={item.references ?? []}
-              color={row.color}
-              currentBranch={currentBranch}
-              onRequest={onRequest}
-            />
-            <span className={cn("truncate", isHead && "font-semibold", muted && "opacity-50")}>
-              <GitGraphIssueText text={item.subject} linking={issueLinking} />
-            </span>
-          </div>
-          {columns.map((column) => cells[column])}
+      <ContextMenuTrigger
+        render={
+          <div
+            role="row"
+            tabIndex={0}
+            aria-expanded={expanded}
+            data-testid="git-graph-commit"
+            data-commit-id={item.id}
+            className={cn(
+              "grid cursor-pointer items-center gap-x-2 pr-2 text-xs outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+              expanded && "bg-accent",
+              findMatch === "match" && "bg-warning/8",
+              findMatch === "current" && "bg-warning/24 ring-1 ring-inset ring-warning/64",
+            )}
+            style={{
+              gridTemplateColumns: "var(--git-graph-columns)",
+              height: GIT_GRAPH_ROW_HEIGHT,
+            }}
+            onClick={onToggle}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                onToggle();
+              }
+            }}
+          />
+        }
+      >
+        <GitGraphRowSvg row={row} width={graphWidth} node={isHead ? "hollow" : "filled"} />
+        <div className="flex min-w-0 items-center gap-1.5">
+          <GitGraphRefBadges
+            refs={item.references ?? []}
+            color={row.color}
+            currentBranch={currentBranch}
+            onRequest={onRequest}
+          />
+          <span
+            className={cn(
+              "min-w-0 truncate",
+              isHead && "font-medium",
+              muted && "text-muted-foreground",
+            )}
+          >
+            <GitGraphIssueText text={item.subject} linking={issueLinking} />
+          </span>
         </div>
+        {columns.map((column) => cells[column])}
       </ContextMenuTrigger>
       {stashSelector ? (
         <GitGraphStashMenuContent selector={stashSelector} onRequest={onRequest} />

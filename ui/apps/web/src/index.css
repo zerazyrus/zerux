@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "./daily/daily.css";
 /* The terminal surface builds its DOM with utility classes from the shared package. */
 @source "../../../packages/terminal-ghostty/src";
 

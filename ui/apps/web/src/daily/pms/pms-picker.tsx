@@ -1,10 +1,19 @@
-import { useMemo, useState, type ReactNode } from "react";
-import { Check, ChevronDown } from "lucide-react";
-import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "../ui/command";
-import { Popover, PopoverContent, PopoverTrigger } from "../ui/overlays";
+import { CheckIcon } from "lucide-react";
+import { useState, type ReactNode } from "react";
+
+import {
+  Combobox,
+  ComboboxEmpty,
+  ComboboxItem,
+  ComboboxList,
+  ComboboxPopup,
+  ComboboxSearchInput,
+  ComboboxTrigger,
+} from "~/components/ui/combobox";
+import { SelectButton } from "~/components/ui/select";
 import { cn } from "~/lib/utils";
-import { translate } from "./pms-i18n";
 import { PmsStatusLabel } from "./pms-status-label";
+import { pmsText } from "./pms-text";
 import type { PmsStatusOption } from "./pms-types";
 
 export type PmsPickOption = {
@@ -57,89 +66,53 @@ export function PmsPicker({
   className?: string;
   ariaLabel?: string;
 }) {
-  const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const selected = options.find((option) => option.value === value);
-  const shown = useMemo(() => {
-    const needle = foldPmsText(query.trim());
-    return needle
-      ? options.filter((option) => foldPmsText(option.label).includes(needle))
-      : options;
-  }, [options, query]);
+  const needle = foldPmsText(query.trim());
+  const shown = needle
+    ? options.filter((option) => foldPmsText(option.label).includes(needle))
+    : options;
 
   return (
-    <Popover
-      open={open}
-      onOpenChange={(next) => {
-        setOpen(next);
-        if (!next) {
-          setQuery("");
-        }
-      }}
+    <Combobox
+      items={options}
+      filteredItems={shown}
+      autoHighlight
+      value={selected ?? null}
+      onValueChange={(next) => next && onChange(next.value)}
+      onOpenChange={(open) => open && setQuery("")}
+      itemToStringLabel={(option) => option.label}
     >
-      <PopoverTrigger asChild disabled={disabled}>
-        <button
-          type="button"
-          role="combobox"
-          aria-expanded={open}
-          aria-label={ariaLabel}
-          className={cn(
-            "flex h-8 min-w-0 items-center justify-between gap-2 rounded-md border border-input bg-transparent px-3 text-[13px] whitespace-nowrap shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30 dark:hover:bg-input/50",
-            className,
-          )}
-        >
-          <span
-            className={cn(
-              "flex min-w-0 items-center truncate",
-              !selected && !display && "text-muted-foreground",
-            )}
-          >
-            {selected
-              ? (selected.node ?? selected.label)
-              : (display ?? placeholder ?? translate("choose", "Choose…"))}
-          </span>
-          <ChevronDown className="size-4 shrink-0 opacity-50" />
-        </button>
-      </PopoverTrigger>
-      <PopoverContent
-        align="start"
-        className="w-[min(360px,calc(100vw-1rem))] min-w-[var(--anchor-width)] p-0"
+      <ComboboxTrigger
+        disabled={disabled}
+        aria-label={ariaLabel}
+        className={className}
+        render={<SelectButton size="sm" />}
       >
-        <Command>
-          <CommandInput
-            autoFocus
-            value={query}
-            onValueChange={setQuery}
-            placeholder={translate("pickSearch", "Search…")}
-            className="text-[13px]"
-          />
-          <CommandList className="max-h-72">
-            <CommandEmpty className="py-4 text-center text-[13px] text-muted-foreground">
-              {translate("pickEmpty", "No match")}
-            </CommandEmpty>
-            {shown.map((option) => (
-              <CommandItem
-                key={option.value}
-                value={option.value}
-                disabled={option.disabled}
-                className="text-[13px]"
-                onSelect={() => {
-                  onChange(option.value);
-                  setOpen(false);
-                  setQuery("");
-                }}
-              >
-                <span className="flex min-w-0 flex-1 items-center truncate">
-                  {option.node ?? option.label}
-                </span>
-                <Check
-                  className={cn("size-3.5", option.value === value ? "opacity-100" : "opacity-0")}
-                />
-              </CommandItem>
-            ))}
-          </CommandList>
-        </Command>
-      </PopoverContent>
-    </Popover>
+        {selected ? (
+          (selected.node ?? selected.label)
+        ) : (
+          <span className={cn(!display && "text-placeholder")}>
+            {display ?? placeholder ?? pmsText("Choose…")}
+          </span>
+        )}
+      </ComboboxTrigger>
+      <ComboboxPopup className="w-72">
+        <ComboboxSearchInput
+          placeholder={pmsText("Search…")}
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+        <ComboboxEmpty>{pmsText("No match")}</ComboboxEmpty>
+        <ComboboxList>
+          {shown.map((option) => (
+            <ComboboxItem key={option.value} value={option} disabled={option.disabled}>
+              <span className="min-w-0 flex-1 truncate">{option.node ?? option.label}</span>
+              {option.value === value ? <CheckIcon className="size-3.5" /> : null}
+            </ComboboxItem>
+          ))}
+        </ComboboxList>
+      </ComboboxPopup>
+    </Combobox>
   );
 }

@@ -1,7 +1,9 @@
 import { useMemo, useState, Fragment } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
+import { InlineButton } from "~/components/ui/button";
 import { cn } from "~/lib/utils";
-import { translate } from "./pms-i18n";
+import { pmsText } from "./pms-text";
+import { FOCUS_RING, ReportEmpty } from "./pms-dashboard-report-parts";
 import { Pager } from "./pms-queue-sections";
 import {
   KPI_TONE_TEXT,
@@ -34,8 +36,13 @@ const TURN_COLUMNS: { key: keyof PmsKpiCounts; tone: KpiTone; pick: KpiDrillPick
   { key: "paidTurns", tone: "primary", pick: { result: "paid" } },
 ];
 const HEAT: Record<KpiTone, string[]> = {
-  primary: ["bg-callout-note/10", "bg-callout-note/20", "bg-callout-note/35", "bg-callout-note/55"],
-  neutral: ["bg-muted/40", "bg-muted/70", "bg-muted-foreground/20", "bg-muted-foreground/35"],
+  primary: ["bg-info/10", "bg-info/20", "bg-info/35", "bg-info/55"],
+  neutral: [
+    "bg-muted-foreground/8",
+    "bg-muted-foreground/15",
+    "bg-muted-foreground/25",
+    "bg-muted-foreground/35",
+  ],
   danger: ["bg-destructive/10", "bg-destructive/10", "bg-destructive/10", "bg-destructive/10"],
   amount: [],
 };
@@ -55,7 +62,7 @@ function groupByDepartment(rows: PmsDashboardKpiRow[]): Group[] {
   for (const row of rows) {
     const group = groups.get(row.department) ?? {
       key: row.department,
-      label: row.departmentLabel || translate("dashboard.kpi.noDepartment", "No department"),
+      label: row.departmentLabel || pmsText("No department"),
       turns: 0,
       amount: 0,
       rows: [],
@@ -98,7 +105,8 @@ function HeatCell({
         onClick={onClick}
         title={title}
         className={cn(
-          "w-full rounded px-2 py-1 text-center tabular-nums disabled:cursor-default enabled:hover:underline",
+          "w-full rounded-md px-2 py-1 text-center tabular-nums underline-offset-2 enabled:cursor-pointer enabled:hover:underline",
+          FOCUS_RING,
           level ? [HEAT[tone][level - 1], KPI_TONE_TEXT[tone]] : "text-muted-foreground/50",
         )}
       >
@@ -139,7 +147,8 @@ export function KpiTable({ data, open }: { data: PmsDashboardKpi; open: KpiOpen 
   const items = ordered.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
   const columnCount =
     2 + TURN_COLUMNS.length + PMS_KPI_ROLES.length * 2 + (data.canSeeAmounts ? 1 : 0);
-  const head = "px-2 py-1.5 font-medium";
+  const head = "px-2 pt-2 font-normal";
+  const tallHead = "border-b border-b-border pb-2 align-bottom";
 
   const toggle = (key: string): void =>
     setCollapsed((previous) => {
@@ -151,34 +160,34 @@ export function KpiTable({ data, open }: { data: PmsDashboardKpi; open: KpiOpen 
     });
 
   return (
-    <div>
+    <div className="flex flex-col gap-3">
       <div className="overflow-x-auto">
-        <table className="w-full text-xs">
-          <thead className="text-muted-foreground">
-            <tr className="border-b border-border/50">
-              <th className={cn(head, "text-left")} rowSpan={2}>
-                {translate("dashboard.kpi.colEmployee", "Employee")}
+        <table className="w-full text-sm">
+          <thead className="text-xs text-muted-foreground">
+            <tr>
+              <th className={cn(head, tallHead, "text-left")} rowSpan={2}>
+                {pmsText("Employee")}
               </th>
-              <th className={cn(head, SPLIT)} rowSpan={2}>
+              <th className={cn(head, SPLIT, tallHead)} rowSpan={2}>
                 {kpiColumnLabel("ticketCount")}
               </th>
               <th className={cn(head, SPLIT)} colSpan={TURN_COLUMNS.length}>
-                {translate("dashboard.kpi.colTurns", "Turns")}
+                {pmsText("Turns")}
               </th>
               {HOURS.map((hours) => (
                 <th key={hours} className={cn(head, SPLIT)} colSpan={PMS_KPI_ROLES.length}>
                   {hours === "in"
-                    ? translate("dashboard.kpi.colInHoursTurns", "KPI turns in hours")
-                    : translate("dashboard.kpi.colOutHoursTurns", "KPI turns out of hours")}
+                    ? pmsText("KPI turns in hours")
+                    : pmsText("KPI turns out of hours")}
                 </th>
               ))}
               {data.canSeeAmounts ? (
-                <th className={cn(head, SPLIT, "text-right")} rowSpan={2}>
+                <th className={cn(head, SPLIT, tallHead, "text-right")} rowSpan={2}>
                   {kpiColumnLabel("kpiAmount")}
                 </th>
               ) : null}
             </tr>
-            <tr className="border-b border-border/50 [&>th]:px-2 [&>th]:py-1 [&>th]:font-normal">
+            <tr className="border-b border-border [&>th]:p-2 [&>th]:font-normal">
               {TURN_COLUMNS.map(({ key }, i) => (
                 <th key={key} className={cn(i === 0 && SPLIT)} title={kpiColumnHint(key)}>
                   {kpiColumnLabel(key)}
@@ -202,23 +211,28 @@ export function KpiTable({ data, open }: { data: PmsDashboardKpi; open: KpiOpen 
                 <Fragment key={row.userId}>
                   {/* A group continued from the previous page repeats its header. */}
                   {i === 0 || items[i - 1]?.group !== group ? (
-                    <tr className="border-b border-border/50 bg-muted/30">
-                      <td colSpan={columnCount} className="px-2 py-1.5">
+                    <tr className="border-b border-border/50">
+                      <td colSpan={columnCount} className="pt-3 pb-1">
                         <button
                           type="button"
                           onClick={() => toggle(group.key)}
-                          className="flex w-full items-center gap-2 text-left"
+                          className={cn(
+                            "flex h-7 w-full cursor-pointer items-center gap-2 rounded-md px-2 text-left transition-colors hover:bg-accent",
+                            FOCUS_RING,
+                          )}
                         >
                           {collapsed.has(group.key) ? (
                             <ChevronRight className="size-3.5 text-muted-foreground" />
                           ) : (
                             <ChevronDown className="size-3.5 text-muted-foreground" />
                           )}
-                          <b className={cn("font-medium", !group.key && "text-muted-foreground")}>
+                          <span
+                            className={cn("font-medium", !group.key && "text-muted-foreground")}
+                          >
                             {group.label}
-                          </b>
-                          <span className="text-2xs text-callout-note">
-                            {translate("dashboard.kpi.nPeople", "{{count}} people", {
+                          </span>
+                          <span className="text-xs text-muted-foreground tabular-nums">
+                            {pmsText("{{count}} people", {
                               count: group.rows.length,
                             })}
                             {" · "}
@@ -230,8 +244,8 @@ export function KpiTable({ data, open }: { data: PmsDashboardKpi; open: KpiOpen 
                     </tr>
                   ) : null}
                   {collapsed.has(group.key) ? null : (
-                    <tr className="border-b border-border/50">
-                      <td className="px-2 py-1">
+                    <tr className="border-b border-border/50 transition-colors hover:bg-accent/50">
+                      <td className="px-2 py-1.5">
                         <span className="flex min-w-44 items-center gap-2">
                           <KpiAvatar name={name} url={avatars.get(row.userId) ?? ""} />
                           <span className="flex min-w-0 flex-col">
@@ -239,11 +253,14 @@ export function KpiTable({ data, open }: { data: PmsDashboardKpi; open: KpiOpen 
                               type="button"
                               disabled={!row.totalTurns}
                               onClick={() => open(name, person)}
-                              className="truncate text-left font-medium enabled:hover:underline"
+                              className={cn(
+                                "truncate rounded-sm text-left underline-offset-2 enabled:cursor-pointer enabled:hover:underline",
+                                FOCUS_RING,
+                              )}
                             >
                               {name}
                             </button>
-                            <span className="truncate text-3xs text-muted-foreground">
+                            <span className="truncate text-xs text-muted-foreground">
                               {row.departmentLabel}
                             </span>
                           </span>
@@ -286,9 +303,8 @@ export function KpiTable({ data, open }: { data: PmsDashboardKpi; open: KpiOpen 
                         }),
                       )}
                       {data.canSeeAmounts ? (
-                        <td className={cn("px-2 py-1 text-right tabular-nums", SPLIT)}>
-                          <button
-                            type="button"
+                        <td className={cn("px-2 py-1.5 text-right tabular-nums", SPLIT)}>
+                          <InlineButton
                             disabled={!row.paidTurns}
                             onClick={() =>
                               open(label(kpiColumnLabel("kpiAmount")), {
@@ -297,12 +313,12 @@ export function KpiTable({ data, open }: { data: PmsDashboardKpi; open: KpiOpen 
                               })
                             }
                             className={cn(
-                              "enabled:hover:underline",
-                              row.kpiAmount ? "text-callout-note" : "text-muted-foreground",
+                              "font-normal",
+                              row.kpiAmount ? "text-success-foreground" : "text-muted-foreground",
                             )}
                           >
                             {kpiMoney(row.kpiAmount)}
-                          </button>
+                          </InlineButton>
                         </td>
                       ) : null}
                     </tr>
@@ -312,14 +328,10 @@ export function KpiTable({ data, open }: { data: PmsDashboardKpi; open: KpiOpen 
             })}
           </tbody>
         </table>
-        {items.length === 0 ? (
-          <p className="px-4 py-6 text-center text-sm text-muted-foreground">
-            {translate("empty", "Nothing here.")}
-          </p>
-        ) : null}
+        {items.length === 0 ? <ReportEmpty /> : null}
       </div>
       {pageCount > 1 ? (
-        <div className="flex justify-end px-3 py-2">
+        <div className="flex justify-end">
           <Pager page={current} pageCount={pageCount} onPage={setPage} />
         </div>
       ) : null}

@@ -1,10 +1,11 @@
 import { openUrl } from "../open-url";
 import { useEffect, useId } from "react";
 import { ExternalLink } from "lucide-react";
-import { translate } from "./pms-i18n";
-import { Button } from "../ui/button";
-import { Input } from "../ui/field";
-import { Textarea } from "../ui/field";
+import { pmsText } from "./pms-text";
+import { Button } from "~/components/ui/button";
+import { Input } from "~/components/ui/input";
+import { Textarea } from "~/components/ui/textarea";
+
 import { PmsPicker } from "./pms-picker";
 import type { PmsFormField } from "./pms-types";
 import { usePmsStore } from "./pms-store";
@@ -22,8 +23,8 @@ function UserInput({ value, onChange }: { value: string; onChange: (id: string) 
       <Input
         list={listId}
         defaultValue={current?.name ?? ""}
-        placeholder={translate("pickUser", "Type a name")}
-        className="h-8 text-[13px]"
+        placeholder={pmsText("Type a name")}
+        size="sm"
         onChange={(event) => {
           const match = users?.find((user) => user.name === event.target.value);
           onChange(match?.id ?? "");
@@ -55,25 +56,25 @@ export function PmsFieldForm({
 }) {
   const set = (field: string, value: string): void => onChange({ ...values, [field]: value });
   return (
-    <div className="flex flex-col gap-2 rounded-md border border-border bg-background p-2">
-      <p className="text-muted-foreground">
-        {translate("missingFields", "PMS requires these fields for this step:")}
+    <div className="flex flex-col gap-3">
+      <p className="text-xs text-muted-foreground">
+        {pmsText("PMS requires these fields for this step:")}
       </p>
       {fields.map((field) => (
-        <label key={field.field} className="flex flex-col gap-1">
-          <span className="text-foreground">{field.label}</span>
+        <label key={field.field} className="flex flex-col gap-1.5">
+          <span className="text-xs font-medium text-foreground">{field.label}</span>
           {field.kind === "textarea" ? (
             <Textarea
               value={values[field.field] ?? ""}
               onChange={(event) => set(field.field, event.target.value)}
-              className="min-h-20 text-[13px]"
+              size="sm"
             />
           ) : field.kind === "date" ? (
             <Input
               type="date"
               value={values[field.field] ?? ""}
               onChange={(event) => set(field.field, event.target.value)}
-              className="h-8 text-[13px]"
+              size="sm"
             />
           ) : field.kind === "picklist" ? (
             <PmsPicker
@@ -92,14 +93,14 @@ export function PmsFieldForm({
               className="self-start"
               onClick={() => openUrl(ticketUrl)}
             >
-              <ExternalLink className="size-4" />
-              {translate("setOnWeb", "Set it in PMS, then retry")}
+              <ExternalLink />
+              {pmsText("Set it in PMS, then retry")}
             </Button>
           ) : (
             <Input
               value={values[field.field] ?? ""}
               onChange={(event) => set(field.field, event.target.value)}
-              className="h-8 text-[13px]"
+              size="sm"
             />
           )}
         </label>

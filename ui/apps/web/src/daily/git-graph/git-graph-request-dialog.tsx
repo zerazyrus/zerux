@@ -1,18 +1,20 @@
 import { useGT } from "gt-react";
 import { useEffect, useState } from "react";
-import { Loader2 } from "lucide-react";
-import { Button } from "../ui/button";
-import { Checkbox } from "../ui/controls";
-import { Input } from "../ui/field";
-import { Label } from "../ui/field";
+import { Button } from "~/components/ui/button";
+import { Checkbox } from "~/components/ui/checkbox";
+import { Input } from "~/components/ui/input";
+import { Label } from "~/components/ui/label";
 import {
   Dialog,
-  DialogContent,
+  DialogPopup,
   DialogDescription,
   DialogFooter,
   DialogHeader,
+  DialogPanel,
   DialogTitle,
-} from "../ui/overlays";
+} from "~/components/ui/dialog";
+import { Spinner } from "~/components/ui/spinner";
+
 import type { GitGraphAction } from "./git-graph-types";
 import type { GitGraphRequest } from "./git-graph-request";
 
@@ -67,9 +69,9 @@ export function GitGraphRequestDialog({
       open={request !== null}
       onOpenChange={(open) => (!open && !running ? onClose() : undefined)}
     >
-      <DialogContent className="sm:max-w-md">
+      <DialogPopup className="max-w-md">
         <form
-          className="flex flex-col gap-4"
+          className="contents"
           onSubmit={(event) => {
             event.preventDefault();
             void submit();
@@ -86,7 +88,7 @@ export function GitGraphRequestDialog({
             </DialogDescription>
           </DialogHeader>
           {request?.kind === "createBranch" ? (
-            <div className="flex flex-col gap-3">
+            <DialogPanel>
               <Input
                 autoFocus
                 aria-label={gt`Branch name`}
@@ -94,17 +96,17 @@ export function GitGraphRequestDialog({
                 value={branchName}
                 onChange={(event) => setBranchName(event.target.value)}
               />
-              <Label className="flex items-center gap-2 text-sm font-normal">
+              <Label className="font-normal">
                 <Checkbox
                   checked={checkout}
                   onCheckedChange={(value) => setCheckout(value === true)}
                 />
                 {gt`Check out the new branch`}
               </Label>
-            </div>
+            </DialogPanel>
           ) : null}
           <DialogFooter>
-            <Button type="button" variant="ghost" disabled={running} onClick={onClose}>
+            <Button variant="outline" disabled={running} onClick={onClose}>
               {gt`Cancel`}
             </Button>
             <Button
@@ -114,12 +116,12 @@ export function GitGraphRequestDialog({
               }
               disabled={!action || running}
             >
-              {running ? <Loader2 className="size-4 animate-spin" /> : null}
+              {running ? <Spinner /> : null}
               {request?.kind === "createBranch" ? gt`Create branch` : request?.title}
             </Button>
           </DialogFooter>
         </form>
-      </DialogContent>
+      </DialogPopup>
     </Dialog>
   );
 }

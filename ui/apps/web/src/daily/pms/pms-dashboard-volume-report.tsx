@@ -1,17 +1,22 @@
 import { useEffect, useRef, useState } from "react";
 import { pms } from "./pms-api";
-import { Loader2 } from "lucide-react";
-import { ToggleGroup, ToggleGroupItem } from "../ui/controls";
+import { Spinner } from "~/components/ui/spinner";
 import { cn } from "~/lib/utils";
-import { translate } from "./pms-i18n";
+import { pmsText } from "./pms-text";
 import { pmsProjectLabel } from "./pms-queue-row-parts";
 import { Pager } from "./pms-queue-sections";
 import {
   bucketLabel,
-  Card,
   Change,
   DrillDialog,
   groupLabel,
+  LegendKey,
+  Metric,
+  ReportError,
+  ReportHeading,
+  ReportHint,
+  ReportSection,
+  ReportTabs,
   typeLabel,
   type DrillQuery,
 } from "./pms-dashboard-report-parts";
@@ -21,7 +26,6 @@ import {
   CHART_MODES,
   FlowChart,
   prioritySeries,
-  SeriesKey,
   StackChart,
   StandingNote,
   typeSeries,
@@ -92,7 +96,7 @@ export function PmsDashboardVolumeReport({
       ? pmsProjectLabel(row.key)
       : group === "type"
         ? typeLabel(PMS_TICKET_TYPES.find((type) => type === row.key) ?? "other")
-        : row.label || translate("dashboard.noCategory", "No category");
+        : row.label || pmsText("No category");
 
   const value = (row: PmsDashboardReportRow): number =>
     sort === "rate"
@@ -119,10 +123,14 @@ export function PmsDashboardVolumeReport({
   if (!shown) {
     return (
       <>
-        {error ? <p className="px-4 py-3 text-xs break-words text-destructive">{error}</p> : null}
+        {error ? (
+          <div className="px-5 pt-4 sm:px-6">
+            <ReportError text={error} />
+          </div>
+        ) : null}
         {loading ? (
-          <div className="flex justify-center py-6">
-            <Loader2 className="size-4 animate-spin text-muted-foreground" />
+          <div className="flex justify-center py-8">
+            <Spinner size="md" tone="muted" />
           </div>
         ) : null}
       </>
@@ -159,116 +167,116 @@ export function PmsDashboardVolumeReport({
   // A running period compares with the same span of the previous one, a past one with all of it.
   const previousNote = (count: number): string =>
     frame.cutoff
-      ? translate("dashReport.previous", "Same span before: {{count}}", { count })
-      : translate("dashboard.previousWhole", "Previous: {{count}}", { count });
+      ? pmsText("Same span before: {{count}}", { count })
+      : pmsText("Previous: {{count}}", { count });
 
-  const createdTitle = translate("dashReport.created", "Created");
-  const completedTitle = translate("dashReport.completed", "Completed");
-  const openTitle = translate("dashReport.open", "New, still open");
-  const overdueTitle = translate("dashReport.overdue", "Overdue");
-  const doneTitle = translate("dashReport.done", "Done");
-  const originTitle = translate("dashboard.bugOrigin", "Origin");
-  const causeTitle = translate("dashboard.bugCause", "Cause");
+  const createdTitle = pmsText("Created");
+  const completedTitle = pmsText("Completed");
+  const openTitle = pmsText("New, still open");
+  const overdueTitle = pmsText("Overdue");
+  const doneTitle = pmsText("Done");
+  const originTitle = pmsText("Origin");
+  const causeTitle = pmsText("Cause");
   const series = chart === "priority" ? prioritySeries(shown.priorities) : typeSeries();
 
   return (
-    <div className={cn("flex flex-col gap-4 p-4", loading && "opacity-60")}>
-      {error ? <p className="text-xs break-words text-destructive">{error}</p> : null}
-      <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
-        <Card
+    <div
+      className={cn(
+        "flex flex-col gap-6 px-5 pt-5 pb-6 transition-opacity sm:px-6",
+        loading && "opacity-60",
+      )}
+    >
+      {error ? <ReportError text={error} /> : null}
+      <div className="grid grid-cols-2 gap-x-6 gap-y-3 lg:grid-cols-4">
+        <Metric
           title={createdTitle}
           value={shown.created}
           note={previousNote(shown.previousCreated)}
           onClick={() => open("created", "", createdTitle)}
         >
           <Change now={shown.created} before={shown.previousCreated} />
-        </Card>
-        <Card
+        </Metric>
+        <Metric
           title={completedTitle}
           value={shown.completed}
           note={previousNote(shown.previousCompleted)}
           onClick={() => open("completed", "", completedTitle)}
         >
           <Change now={shown.completed} before={shown.previousCompleted} />
-        </Card>
-        <Card
+        </Metric>
+        <Metric
           title={openTitle}
           value={shown.open}
-          tone="text-amber-700 dark:text-amber-300"
-          note={translate("dashReport.openShare", "{{percent}}% of new tickets", {
+          tone="text-warning-foreground"
+          note={pmsText("{{percent}}% of new tickets", {
             percent: shown.created ? Math.round((shown.open / shown.created) * 100) : 0,
           })}
           onClick={() => open("created", "open", openTitle)}
         />
-        <Card
+        <Metric
           title={overdueTitle}
           value={shown.overdue}
-          tone="text-destructive"
-          note={translate("dashReport.overdueHint", "New tickets still open past their due date")}
+          tone="text-destructive-foreground"
+          note={pmsText("New tickets still open past their due date")}
           onClick={() => open("created", "overdue", overdueTitle)}
         />
       </div>
-      <section className="rounded-lg border border-border/50 p-3">
-        <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <ToggleGroup
-            type="single"
-            value={chart}
-            onValueChange={(value) => {
-              const next = CHART_MODES.find((entry) => entry === value);
-              if (next) {
+      <ReportSection
+        head={
+          <>
+            <ReportTabs
+              value={chart}
+              options={[
+                { value: "flow", label: pmsText("Created / Completed") },
+                { value: "type", label: pmsText("By type") },
+                { value: "priority", label: pmsText("By priority") },
+              ]}
+              onChange={(next) => {
                 localStorage.setItem(CHART_KEY, next);
                 setChart(next);
-              }
-            }}
-            aria-label={translate("dashboard.chartMode", "Chart")}
-            variant="outline"
-            size="sm"
-          >
-            <ToggleGroupItem value="flow">
-              {translate("dashboard.chartFlow", "Created / Completed")}
-            </ToggleGroupItem>
-            <ToggleGroupItem value="type">
-              {translate("dashboard.chartType", "By type")}
-            </ToggleGroupItem>
-            <ToggleGroupItem value="priority">
-              {translate("dashboard.chartPriority", "By priority")}
-            </ToggleGroupItem>
-          </ToggleGroup>
-          <div className="flex flex-wrap items-center gap-3 text-muted-foreground">
-            {chart === "flow" ? (
-              <>
-                <span className="flex items-center gap-1">
-                  <span className="size-2 rounded-sm bg-muted-foreground/40" />
-                  {createdTitle}
-                </span>
-                <span className="flex items-center gap-1">
-                  <span className="size-2 rounded-sm bg-callout-note" />
-                  {completedTitle}
-                </span>
-              </>
-            ) : (
-              series.map((part) => <SeriesKey key={part.key} series={part} />)
-            )}
-          </div>
-        </div>
+              }}
+              ariaLabel={pmsText("Chart")}
+            />
+            <div className="ml-auto flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+              {chart === "flow" ? (
+                <>
+                  <LegendKey label={createdTitle} className="bg-muted-foreground/40" />
+                  <LegendKey label={completedTitle} className="bg-info" />
+                </>
+              ) : (
+                series.map((part) => (
+                  <LegendKey
+                    key={part.key}
+                    label={part.label}
+                    className={part.className}
+                    color={part.color}
+                  />
+                ))
+              )}
+            </div>
+          </>
+        }
+      >
         {chart === "flow" ? (
           <FlowChart trend={shown.trend} picked={frame.picked} onPick={onPick} />
         ) : (
           <StackChart trend={shown.trend} series={series} picked={frame.picked} onPick={onPick} />
         )}
-      </section>
-      <section className="rounded-lg border border-border/50">
-        <div
-          className="flex items-center gap-3 border-b border-border/50 px-3 py-2 text-xs"
-          title={translate(
-            "dashboard.bugHint",
-            "Bug tickets created in the period, by the error origin and error cause recorded on the ticket. Not recorded means the field is empty.",
-          )}
-        >
-          <span className="font-medium">{translate("dashboard.bugTitle", "Bug origin")}</span>
-          <span className="ml-auto text-muted-foreground">{pickedLabel}</span>
-        </div>
-        <div className="grid gap-3 p-3 lg:grid-cols-2">
+      </ReportSection>
+      <ReportSection
+        head={
+          <>
+            <ReportHeading>{pmsText("Bug origin")}</ReportHeading>
+            <ReportHint
+              text={pmsText(
+                "Bug tickets created in the period, by the error origin and error cause recorded on the ticket. Not recorded means the field is empty.",
+              )}
+            />
+            <span className="ml-auto text-xs text-muted-foreground">{pickedLabel}</span>
+          </>
+        }
+      >
+        <div className="grid gap-x-12 gap-y-6 lg:grid-cols-2">
           <BugList
             title={originTitle}
             rows={shown.bugs.error_origin}
@@ -280,32 +288,27 @@ export function PmsDashboardVolumeReport({
             onOpen={(row) => openBug("error_cause", causeTitle, row.value, row.label)}
           />
         </div>
-      </section>
-      <section className="rounded-lg border border-border/50">
-        <div className="flex items-center gap-3 border-b border-border/50 px-3 py-2 text-xs">
-          <span className="font-medium">{translate("dashReport.by", "By")}</span>
-          {PMS_DASHBOARD_REPORT_GROUPS.map((entry) => (
-            <button
-              key={entry}
-              type="button"
-              aria-pressed={entry === group}
-              onClick={() => {
-                localStorage.setItem(GROUP_KEY, entry);
-                setGroup(entry);
+      </ReportSection>
+      <ReportSection
+        head={
+          <>
+            <ReportHeading>{pmsText("By")}</ReportHeading>
+            <ReportTabs
+              value={group}
+              options={PMS_DASHBOARD_REPORT_GROUPS.map((entry) => ({
+                value: entry,
+                label: groupLabel(entry),
+              }))}
+              onChange={(next) => {
+                localStorage.setItem(GROUP_KEY, next);
+                setGroup(next);
                 setPage(1);
               }}
-              className={cn(
-                "transition",
-                entry === group
-                  ? "font-medium text-foreground underline underline-offset-4"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {groupLabel(entry)}
-            </button>
-          ))}
-          <span className="ml-auto text-muted-foreground">{pickedLabel}</span>
-        </div>
+            />
+            <span className="ml-auto text-xs text-muted-foreground">{pickedLabel}</span>
+          </>
+        }
+      >
         {shown.standing ? <StandingNote standing={shown.standing} /> : null}
         <ReportTable
           group={group}
@@ -328,7 +331,7 @@ export function PmsDashboardVolumeReport({
           }}
         />
         {rows.length > TABLE_PAGE_SIZE ? (
-          <div className="flex justify-end border-t border-border/50 px-3 py-2">
+          <div className="flex justify-end">
             <Pager
               page={page}
               pageCount={Math.ceil(rows.length / TABLE_PAGE_SIZE)}
@@ -336,7 +339,7 @@ export function PmsDashboardVolumeReport({
             />
           </div>
         ) : null}
-      </section>
+      </ReportSection>
       <DrillDialog query={drill} filters={filters} onClose={() => setDrill(null)} onOpen={onOpen} />
     </div>
   );

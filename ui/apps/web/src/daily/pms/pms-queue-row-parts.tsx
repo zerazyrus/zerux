@@ -1,52 +1,54 @@
 import { openUrl } from "../open-url";
 import { Ban, CalendarCheck, ExternalLink, Users, Zap } from "lucide-react";
-import { translate } from "./pms-i18n";
-import { Button } from "../ui/button";
-import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/overlays";
+import { pmsText } from "./pms-text";
+import { Badge } from "~/components/ui/badge";
+import { Button } from "~/components/ui/button";
+import { SharedTooltipTrigger } from "~/components/ui/shared-tooltip";
+
 import { cn } from "~/lib/utils";
 import type { PmsItem } from "./pms-types";
 import { PMS_NO_PROJECT, type PmsQueueRow } from "./pms-dashboard-types";
 
 export function pmsProjectLabel(project: string): string {
-  return project === PMS_NO_PROJECT ? translate("dashboard.noProject", "No project") : project;
+  return project === PMS_NO_PROJECT ? pmsText("No project") : project;
 }
 
 export function priorityLabel(priority: string): string {
   switch (priority) {
     case "Low":
-      return translate("priority.low", "Low");
+      return pmsText("Low");
     case "Normal":
-      return translate("priority.normal", "Normal");
+      return pmsText("Normal");
     case "High":
-      return translate("priority.high", "High");
+      return pmsText("High");
     case "Urgent":
-      return translate("priority.urgent", "Urgent");
+      return pmsText("Urgent");
     default:
       return priority;
   }
 }
 
-export function priorityTone(priority: string): string {
+export function priorityTone(priority: string): "error" | "warning" | "info" | "secondary" {
   switch (priority) {
     case "Urgent":
-      return "border-destructive/40 bg-destructive/10 text-destructive";
+      return "error";
     case "High":
-      return "border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300";
+      return "warning";
     case "Normal":
-      return "border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300";
+      return "info";
     default:
-      return "border-border/60 bg-muted/40 text-muted-foreground";
+      return "secondary";
   }
 }
 
 export function categoryLabel(category: string): string {
   switch (category) {
     case "Bug":
-      return translate("category.bug", "Bug");
+      return pmsText("Bug");
     case "Improve":
-      return translate("category.improve", "Improvement");
+      return pmsText("Improvement");
     case "support":
-      return translate("category.support", "Support");
+      return pmsText("Support");
     default:
       return category;
   }
@@ -56,27 +58,27 @@ export function categoryLabel(category: string): string {
 export function nextAction(status: string): string | null {
   switch (status) {
     case "Open":
-      return translate("next.open", "Verify and assign a handler");
+      return pmsText("Verify and assign a handler");
     case "Wait For Verifying":
-      return translate("next.verifying", "Reproduce, record the cause");
+      return pmsText("Reproduce, record the cause");
     case "Assigned":
-      return translate("next.assigned", "Start, set the due date");
+      return pmsText("Start, set the due date");
     case "Reopen":
-      return translate("next.reopen", "Read why it reopened, fix it");
+      return pmsText("Read why it reopened, fix it");
     case "In Progress":
-      return translate("next.inProgress", "Fix, update progress");
+      return pmsText("Fix, update progress");
     case "Follow Up":
-      return translate("next.followUp", "Check the result with the customer");
+      return pmsText("Check the result with the customer");
     case "Wait For Response":
-      return translate("next.waitResponse", "Remind the customer");
+      return pmsText("Remind the customer");
     case "Pending":
-      return translate("next.pending", "See why it is on hold");
+      return pmsText("See why it is on hold");
     case "Testing":
-      return translate("next.testing", "Test the fix");
+      return pmsText("Test the fix");
     case "Pending Golive":
-      return translate("next.golive", "Schedule the golive");
+      return pmsText("Schedule the golive");
     case "Wait Close":
-      return translate("next.waitClose", "Wait for the customer to confirm");
+      return pmsText("Wait for the customer to confirm");
     default:
       return null;
   }
@@ -94,30 +96,30 @@ export function quadrantStyle(key: string): QuadrantStyle {
     case "do_now":
       return {
         icon: Zap,
-        title: translate("quadrant.doNow.title", "Do now"),
-        hint: translate("quadrant.doNow.hint", "Urgent and important"),
-        tone: "border-destructive/35 bg-destructive/8 text-destructive",
+        title: pmsText("Do now"),
+        hint: pmsText("Urgent and important"),
+        tone: "text-destructive",
       };
     case "plan":
       return {
         icon: CalendarCheck,
-        title: translate("quadrant.plan.title", "Plan"),
-        hint: translate("quadrant.plan.hint", "Important, not urgent"),
-        tone: "border-amber-500/35 bg-amber-500/8 text-amber-700 dark:text-amber-300",
+        title: pmsText("Plan"),
+        hint: pmsText("Important, not urgent"),
+        tone: "text-warning",
       };
     case "delegate":
       return {
         icon: Users,
-        title: translate("quadrant.delegate.title", "Delegate"),
-        hint: translate("quadrant.delegate.hint", "Urgent, not important"),
-        tone: "border-sky-500/35 bg-sky-500/8 text-sky-700 dark:text-sky-300",
+        title: pmsText("Delegate"),
+        hint: pmsText("Urgent, not important"),
+        tone: "text-info",
       };
     default:
       return {
         icon: Ban,
-        title: translate("quadrant.limit.title", "Limit"),
-        hint: translate("quadrant.limit.hint", "Neither urgent nor important"),
-        tone: "border-border bg-muted/50 text-muted-foreground",
+        title: pmsText("Limit"),
+        hint: pmsText("Neither urgent nor important"),
+        tone: "text-muted-foreground",
       };
   }
 }
@@ -144,22 +146,16 @@ export function toItem(row: PmsQueueRow, baseUrl: string): PmsItem {
 export function DueText({ row, className }: { row: PmsQueueRow; className?: string }) {
   if (row.late) {
     return (
-      <span className={cn("font-medium text-destructive", className)} title={row.due}>
-        {translate("lateDays", "{{days}}d late", { days: row.lateDays })}
+      <span className={cn("font-medium text-destructive-foreground", className)} title={row.due}>
+        {pmsText("{{days}}d late", { days: row.lateDays })}
       </span>
     );
   }
   if (!row.due) {
-    return (
-      <span className={cn("text-muted-foreground", className)}>
-        {translate("noDue", "No due date")}
-      </span>
-    );
+    return <span className={cn("text-muted-foreground", className)}>{pmsText("No due date")}</span>;
   }
   return (
-    <span
-      className={cn(row.soon ? "text-amber-700 dark:text-amber-300" : "text-foreground", className)}
-    >
+    <span className={cn(row.soon ? "text-warning-foreground" : "text-foreground", className)}>
       {row.due}
     </span>
   );
@@ -170,8 +166,8 @@ export function slaDurationText(minutes: number): string {
   const hours = Math.floor(minutes / 60);
   const rest = minutes % 60;
   return hours
-    ? `${hours}${translate("sla.hourShort", "h")}${rest ? String(rest).padStart(2, "0") : ""}`
-    : `${rest}${translate("sla.minuteShort", "m")}`;
+    ? `${hours}${pmsText("h")}${rest ? String(rest).padStart(2, "0") : ""}`
+    : `${rest}${pmsText("m")}`;
 }
 
 /** SLA time left or past with a used-share bar; nothing without an SLA category. */
@@ -181,16 +177,16 @@ export function SlaTag({ row, className }: { row: PmsQueueRow; className?: strin
   }
   const used = Math.round(((row.slaTotal - row.slaLeft) / row.slaTotal) * 100);
   const tone = row.slaOver
-    ? "text-destructive"
+    ? "text-destructive-foreground"
     : row.slaSoon
-      ? "text-amber-700 dark:text-amber-300"
+      ? "text-warning-foreground"
       : "text-muted-foreground";
-  const fill = row.slaOver ? "bg-destructive" : row.slaSoon ? "bg-amber-500" : "bg-primary";
+  const fill = row.slaOver ? "bg-destructive" : row.slaSoon ? "bg-warning" : "bg-primary";
   const duration = slaDurationText(Math.abs(row.slaLeft));
   return (
     <span
       className={cn("inline-flex items-center gap-1 tabular-nums", tone, className)}
-      title={translate("sla.tip", "Used {{pct}}% of {{total}} SLA time", {
+      title={pmsText("Used {{pct}}% of {{total}} SLA time", {
         pct: used,
         total: slaDurationText(row.slaTotal),
       })}
@@ -198,8 +194,8 @@ export function SlaTag({ row, className }: { row: PmsQueueRow; className?: strin
       <b className="font-semibold">SLA</b>
       <span>
         {row.slaLeft < 0
-          ? translate("sla.past", "{{duration}} over", { duration })
-          : translate("sla.left", "{{duration}} left", { duration })}
+          ? pmsText("{{duration}} over", { duration })
+          : pmsText("{{duration}} left", { duration })}
       </span>
       <span className="h-1 w-8 overflow-hidden rounded-full bg-muted">
         <span
@@ -216,90 +212,62 @@ export function IdleText({ row, className }: { row: PmsQueueRow; className?: str
     <span
       className={cn(
         "tabular-nums",
-        row.stale ? "text-destructive" : "text-muted-foreground",
+        row.stale ? "text-destructive-foreground" : "text-muted-foreground",
         className,
       )}
-      title={translate("idleHint", "Days since the last update")}
+      title={pmsText("Days since the last update")}
     >
-      {translate("days", "{{days}}d", { days: row.ageDays })}
+      {pmsText("{{days}}d", { days: row.ageDays })}
     </span>
   );
 }
 
 export function ImportanceChip({ row }: { row: PmsQueueRow }) {
   return (
-    <span
-      className={cn(
-        "inline-flex shrink-0 items-center rounded-md border px-1.5 py-0.5 text-2xs",
-        row.important
-          ? "border-foreground/30 font-medium text-foreground"
-          : "border-border/60 text-muted-foreground",
-      )}
-    >
-      {row.important
-        ? translate("important", "Important")
-        : translate("notImportant", "Not important")}
-    </span>
+    <Badge variant="outline" className={cn(!row.important && "text-muted-foreground")}>
+      {row.important ? pmsText("Important") : pmsText("Not important")}
+    </Badge>
   );
 }
 
 export function OpenInPms({ row, baseUrl }: { row: PmsQueueRow; baseUrl: string }) {
-  const label = translate("openInPms", "Open in PMS");
+  const label = pmsText("Open in PMS");
   return (
-    <Tooltip>
-      <TooltipTrigger asChild>
+    <SharedTooltipTrigger
+      label={label}
+      side="bottom"
+      render={
         <Button
-          type="button"
-          variant="ghost"
+          variant="ghost-muted"
           size="icon-xs"
-          className="text-muted-foreground opacity-0 transition group-hover/row:opacity-100 focus-visible:opacity-100"
+          className="opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100"
           aria-label={label}
           onClick={(event) => {
             event.stopPropagation();
             openUrl(ticketUrl(baseUrl, row.id));
           }}
-        >
-          <ExternalLink className="size-3.5" />
-        </Button>
-      </TooltipTrigger>
-      <TooltipContent side="bottom" sideOffset={6}>
-        {label}
-      </TooltipContent>
-    </Tooltip>
+        />
+      }
+    >
+      <ExternalLink />
+    </SharedTooltipTrigger>
   );
 }
 
+/** The ticket's title over its number, project, type and people. */
 export function RowHeading({ row }: { row: PmsQueueRow }) {
-  const people = [row.receptionName, row.processingName].filter(Boolean);
-  const uniquePeople = [...new Set(people)];
+  const people = [...new Set([row.receptionName, row.processingName].filter(Boolean))].join(" → ");
   return (
     <div className="min-w-0">
-      <div className="flex min-w-0 items-center gap-1.5 text-2xs text-muted-foreground">
-        <span className="shrink-0 font-mono">{row.number}</span>
-        {row.project ? (
-          <>
-            <span aria-hidden>·</span>
-            <span className="truncate">{row.project}</span>
-          </>
-        ) : null}
-      </div>
-      <h3 className="mt-0.5 line-clamp-2 text-[13px] leading-snug font-medium text-foreground">
-        {row.title}
-      </h3>
-      <div className="mt-1 flex min-w-0 items-center gap-1.5 text-2xs text-muted-foreground">
-        {row.category ? <span className="shrink-0">{categoryLabel(row.category)}</span> : null}
-        {uniquePeople.length > 0 ? (
-          <>
-            <span aria-hidden>·</span>
-            <span className="truncate">{uniquePeople.join(" → ")}</span>
-          </>
-        ) : null}
-      </div>
+      <h3 className="line-clamp-2 text-sm font-medium text-foreground">{row.title}</h3>
+      <p className="mt-0.5 truncate text-xs text-muted-foreground">
+        {[row.number, row.project, row.category && categoryLabel(row.category), people]
+          .filter(Boolean)
+          .join(" · ")}
+      </p>
       {row.missing.length > 0 ? (
-        <p className="mt-1 text-2xs text-destructive">
-          {translate("missing", "Missing: {{fields}}", {
-            fields: row.missing.join(", "),
-          })}
+        <p className="mt-0.5 text-xs text-destructive-foreground">
+          {pmsText("Missing: {{fields}}", { fields: row.missing.join(", ") })}
         </p>
       ) : null}
     </div>

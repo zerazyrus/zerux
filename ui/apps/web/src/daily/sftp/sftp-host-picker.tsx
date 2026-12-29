@@ -1,10 +1,17 @@
 import { part, plural, useGT } from "gt-react";
-import { Check, ChevronDown } from "lucide-react";
+import { CheckIcon } from "lucide-react";
 import { useState } from "react";
 
-import { Button } from "../ui/button";
-import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "../ui/command";
-import { Popover, PopoverContent, PopoverTrigger } from "../ui/overlays";
+import {
+  Combobox,
+  ComboboxEmpty,
+  ComboboxItem,
+  ComboboxList,
+  ComboboxPopup,
+  ComboboxSearchInput,
+  ComboboxTrigger,
+} from "~/components/ui/combobox";
+import { SelectButton } from "~/components/ui/select";
 import type { SshTarget } from "./sftp-types";
 
 const ALIAS_PREFIX = "alias:";
@@ -51,7 +58,6 @@ export function SftpHostPicker({
   aliases: readonly string[];
 }) {
   const gt = useGT();
-  const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const saved = new Set(targets.flatMap(({ label, configHost }) => [label, configHost]));
   const options: HostOption[] = [
@@ -65,67 +71,48 @@ export function SftpHostPicker({
       .map((alias) => ({ id: ALIAS_PREFIX + alias, label: alias, detail: "~/.ssh/config" })),
   ];
   const selected = options.find((option) => option.id === value);
-  const matches = open ? matching(options, query) : [];
-  const count = Math.max(0, matches.length - ROW_LIMIT);
+  const matches = matching(options, query);
+  const shown = matches.slice(0, ROW_LIMIT);
+  const count = matches.length - shown.length;
 
   return (
-    <Popover
-      open={open}
-      onOpenChange={(next) => {
-        setOpen(next);
-        if (next) setQuery("");
-      }}
+    <Combobox
+      items={options}
+      filteredItems={shown}
+      autoHighlight
+      value={selected ?? null}
+      onValueChange={(next) => next && onChange(next.id)}
+      onOpenChange={(open) => open && setQuery("")}
+      itemToStringLabel={(option) => option.label}
     >
-      <PopoverTrigger asChild>
-        <Button
-          id={id}
-          type="button"
-          variant="outline"
-          role="combobox"
-          aria-expanded={open}
-          className="w-full justify-between"
-        >
-          <span className="min-w-0 truncate">
-            {selected ? selected.label : gt`Choose a saved SSH host`}
-          </span>
-          <ChevronDown className="opacity-50" />
-        </Button>
-      </PopoverTrigger>
-      <PopoverContent align="start" className="w-[min(20rem,calc(100vw-1rem))]">
-        <Command>
-          <CommandInput
-            autoFocus
-            value={query}
-            onValueChange={setQuery}
-            placeholder={gt`Search hosts…`}
-          />
-          <CommandList>
-            <CommandEmpty>{gt`No hosts match.`}</CommandEmpty>
-            {matches.slice(0, ROW_LIMIT).map((option) => (
-              <CommandItem
-                key={option.id}
-                value={option.id}
-                onSelect={() => {
-                  setOpen(false);
-                  onChange(option.id);
-                }}
-              >
-                {/* Two lines: a long address would leave no room for the host's name. */}
-                <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="truncate">{option.label}</span>
-                  <span className="truncate text-xs text-muted-foreground">{option.detail}</span>
-                </span>
-                {option.id === value && <Check aria-hidden className="size-3.5 shrink-0" />}
-              </CommandItem>
-            ))}
-          </CommandList>
-          {count > 0 && (
-            <div className="border-t border-border px-3 py-2 text-xs text-muted-foreground">
-              {gt`${plural({ count }, { one: part`${{ count }} more host. Search by name to find it.`, other: part`${{ count }} more hosts. Search by name to find one.` })}`}
-            </div>
-          )}
-        </Command>
-      </PopoverContent>
-    </Popover>
+      <ComboboxTrigger id={id} render={<SelectButton />}>
+        {selected ? selected.label : gt`Choose a saved SSH host`}
+      </ComboboxTrigger>
+      <ComboboxPopup>
+        <ComboboxSearchInput
+          placeholder={gt`Search hosts…`}
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+        <ComboboxEmpty>{gt`No hosts match.`}</ComboboxEmpty>
+        <ComboboxList>
+          {shown.map((option) => (
+            <ComboboxItem key={option.id} value={option}>
+              {/* Two lines: a long address would leave no room for the host's name. */}
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="truncate">{option.label}</span>
+                <span className="truncate text-xs text-muted-foreground">{option.detail}</span>
+              </span>
+              {option.id === value ? <CheckIcon className="size-3.5" /> : null}
+            </ComboboxItem>
+          ))}
+        </ComboboxList>
+        {count > 0 ? (
+          <div className="border-t border-border/60 px-3 py-2 text-xs text-muted-foreground">
+            {gt`${plural({ count }, { one: part`${{ count }} more host. Search by name to find it.`, other: part`${{ count }} more hosts. Search by name to find one.` })}`}
+          </div>
+        ) : null}
+      </ComboboxPopup>
+    </Combobox>
   );
 }

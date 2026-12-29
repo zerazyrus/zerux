@@ -1,10 +1,16 @@
 import { useState } from "react";
-import { ToggleGroup, ToggleGroupItem } from "../ui/controls";
 import { cn } from "~/lib/utils";
-import { translate } from "./pms-i18n";
+import { pmsText } from "./pms-text";
 import { storedChoice } from "./pms-store";
-import { bucketLabel } from "./pms-dashboard-report-parts";
-import { SLA_BAR_COLORS, SlaPanel, slaRate, slaStepLabel } from "./pms-dashboard-sla-parts";
+import {
+  bucketLabel,
+  ChartBar,
+  ChartColumn,
+  LegendKey,
+  ReportSection,
+  ReportTabs,
+} from "./pms-dashboard-report-parts";
+import { SLA_BAR_COLORS, slaRate, slaStepLabel } from "./pms-dashboard-sla-parts";
 import { PMS_SLA_STEPS, type PmsDashboardSla } from "./pms-dashboard-sla-types";
 
 const CHART_KEY = "zerux:pms:slaChart";
@@ -31,17 +37,16 @@ function SlaChart({
     ),
   );
   return (
-    <div className="flex h-44 items-end gap-1 p-3">
+    <div className="flex h-44 items-end gap-1">
       {data.trend.map((entry) => {
         const tip =
           mode === "result"
-            ? translate("dashboard.sla.chartTip", "{{period}}: {{met}} met, {{over}} over SLA", {
+            ? pmsText("{{period}}: {{met}} met, {{over}} over SLA", {
                 period: bucketLabel(entry.bucket),
                 met: entry.total - entry.over,
                 over: entry.over,
               })
-            : translate(
-                "dashboard.sla.stepChartTip",
+            : pmsText(
                 "{{period}}: {{total}} tickets, late reception {{reception}}, verification {{verification}}, processing {{processing}}, over SLA {{over}}",
                 {
                   period: bucketLabel(entry.bucket),
@@ -51,66 +56,46 @@ function SlaChart({
                 },
               );
         return (
-          <button
-            type="button"
+          <ChartColumn
             key={entry.bucket}
+            bucket={entry.bucket}
+            picked={picked}
             title={tip}
-            onClick={() => onPick(entry.bucket)}
-            className={cn(
-              "flex h-full min-w-0 flex-1 flex-col justify-end rounded-md border border-transparent px-0.5 pt-1 hover:bg-muted/40",
-              entry.bucket === picked && "border-dashed border-callout-note/60 bg-callout-note/5",
-            )}
+            onPick={onPick}
           >
             {mode === "result" ? (
-              <div className="flex min-h-0 flex-1 flex-col items-center justify-end">
-                <span className="text-center text-3xs text-muted-foreground tabular-nums">
-                  {entry.total ? `${slaRate(entry.total, entry.over)}%` : ""}
-                </span>
-                <div
-                  className="flex w-full max-w-8 flex-col overflow-hidden rounded-t-sm"
-                  style={{ height: `${(entry.total / max) * 85}%` }}
-                >
-                  <div
-                    className={SLA_BAR_COLORS.over}
-                    style={{ height: entry.total ? `${(entry.over / entry.total) * 100}%` : 0 }}
-                  />
-                  <div className={cn("flex-1", SLA_BAR_COLORS.met)} />
-                </div>
-              </div>
+              <ChartBar
+                label={entry.total ? `${slaRate(entry.total, entry.over)}%` : ""}
+                percent={(entry.total / max) * 100}
+              >
+                <span
+                  className={SLA_BAR_COLORS.over}
+                  style={{ height: entry.total ? `${(entry.over / entry.total) * 100}%` : 0 }}
+                />
+                <span className={cn("flex-1", SLA_BAR_COLORS.met)} />
+              </ChartBar>
             ) : (
-              <div className="flex min-h-0 flex-1 items-end justify-center gap-0.5">
-                {[
-                  ...PMS_SLA_STEPS.map((step) => ({ key: step, value: entry.late[step] })),
-                  { key: "over" as const, value: entry.over },
-                ].map(({ key, value }) => (
-                  <div key={key} className="flex h-full w-full max-w-4 flex-col justify-end">
-                    <span className="text-center text-3xs text-muted-foreground tabular-nums">
-                      {value || ""}
-                    </span>
-                    <div
-                      className={cn("w-full rounded-t-sm", SLA_BAR_COLORS[key])}
-                      style={{ height: `${(value / max) * 85}%` }}
-                    />
-                  </div>
-                ))}
-              </div>
+              [
+                ...PMS_SLA_STEPS.map((step) => ({ key: step, value: entry.late[step] })),
+                { key: "over" as const, value: entry.over },
+              ].map(({ key, value }) => (
+                <ChartBar
+                  key={key}
+                  label={value ? String(value) : ""}
+                  percent={(value / max) * 100}
+                >
+                  <span className={cn("h-full", SLA_BAR_COLORS[key])} />
+                </ChartBar>
+              ))
             )}
-            <span
-              className={cn(
-                "mt-1 truncate text-center text-3xs text-muted-foreground",
-                entry.bucket === picked && "font-medium text-callout-note",
-              )}
-            >
-              {bucketLabel(entry.bucket)}
-            </span>
-          </button>
+          </ChartColumn>
         );
       })}
     </div>
   );
 }
 
-/** Chart panel with its mode switch and legend; the mode is remembered. */
+/** The chart with its mode switch and legend; the mode is remembered. */
 export function SlaChartPanel({
   data,
   onPick,
@@ -122,35 +107,26 @@ export function SlaChartPanel({
     storedChoice(CHART_KEY, CHART_MODES, "result"),
   );
   return (
-    <SlaPanel
+    <ReportSection
       head={
         <>
-          <ToggleGroup
-            type="single"
+          <ReportTabs
             value={chartMode}
-            onValueChange={(value) => {
-              const next = CHART_MODES.find((mode) => mode === value);
-              if (next) {
-                localStorage.setItem(CHART_KEY, next);
-                setChartMode(next);
-              }
+            options={[
+              { value: "result", label: pmsText("Met / Over SLA") },
+              { value: "steps", label: pmsText("Late steps") },
+            ]}
+            onChange={(next) => {
+              localStorage.setItem(CHART_KEY, next);
+              setChartMode(next);
             }}
-            variant="outline"
-            size="sm"
-          >
-            <ToggleGroupItem value="result">
-              {translate("dashboard.sla.chartResult", "Met / Over SLA")}
-            </ToggleGroupItem>
-            <ToggleGroupItem value="steps">
-              {translate("dashboard.sla.chartSteps", "Late steps")}
-            </ToggleGroupItem>
-          </ToggleGroup>
-          <div className="ml-auto flex flex-wrap items-center gap-3 text-muted-foreground">
+          />
+          <div className="ml-auto flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
             {(chartMode === "result"
               ? [
                   {
                     color: SLA_BAR_COLORS.met,
-                    label: translate("dashboard.sla.met", "Met SLA"),
+                    label: pmsText("Met SLA"),
                   },
                 ]
               : PMS_SLA_STEPS.map((step) => ({
@@ -160,19 +136,16 @@ export function SlaChartPanel({
             )
               .concat({
                 color: SLA_BAR_COLORS.over,
-                label: translate("dashboard.sla.over", "Over SLA"),
+                label: pmsText("Over SLA"),
               })
               .map((entry) => (
-                <span key={entry.label} className="flex items-center gap-1">
-                  <span className={cn("size-2 rounded-sm", entry.color)} />
-                  {entry.label}
-                </span>
+                <LegendKey key={entry.label} label={entry.label} className={entry.color} />
               ))}
           </div>
         </>
       }
     >
       <SlaChart data={data} mode={chartMode} onPick={onPick} />
-    </SlaPanel>
+    </ReportSection>
   );
 }

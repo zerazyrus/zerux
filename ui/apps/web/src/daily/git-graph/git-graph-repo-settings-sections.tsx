@@ -1,9 +1,12 @@
 import { useGT } from "gt-react";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { failureText } from "../call";
 import { toast } from "../toast";
-import { Button } from "../ui/button";
-import { Input } from "../ui/field";
+import { Button } from "~/components/ui/button";
+import { Input, type InputProps } from "~/components/ui/input";
+import { Label } from "~/components/ui/label";
+import { Toggle, ToggleGroup } from "~/components/ui/toggle-group";
+
 import type {
   GitGraphAction,
   GitGraphConfigScope,
@@ -12,6 +15,18 @@ import type {
 } from "./git-graph-types";
 
 type UserDraft = { name: string; email: string; scope: GitGraphConfigScope };
+
+const SCOPES: readonly GitGraphConfigScope[] = ["local", "global"];
+
+export function GitGraphSettingsInput({ label, ...props }: InputProps & { label: string }) {
+  const id = useId();
+  return (
+    <div className="flex flex-col gap-1.5">
+      <Label htmlFor={id}>{label}</Label>
+      <Input id={id} size="sm" {...props} />
+    </div>
+  );
+}
 
 export function GitGraphUserSection({
   info,
@@ -27,45 +42,42 @@ export function GitGraphUserSection({
   if (draft) {
     return (
       <form
-        className="grid grid-cols-[6rem_1fr] items-center gap-2"
+        className="flex flex-col gap-3 p-4"
         onSubmit={(event) => {
           event.preventDefault();
           void onRun({ kind: "setUser", ...draft }).then((ok) => (ok ? setDraft(null) : undefined));
         }}
       >
-        <span className="text-muted-foreground">{gt`Name`}</span>
-        <Input
+        <GitGraphSettingsInput
+          label={gt`Name`}
           autoFocus
           value={draft.name}
           onChange={(event) => setDraft({ ...draft, name: event.target.value })}
         />
-        <span className="text-muted-foreground">{gt`Email`}</span>
-        <Input
+        <GitGraphSettingsInput
+          label={gt`Email`}
           value={draft.email}
           onChange={(event) => setDraft({ ...draft, email: event.target.value })}
         />
-        <span className="text-muted-foreground">{gt`Scope`}</span>
-        <div className="flex gap-1">
-          {(["local", "global"] as const).map((scope) => (
-            <Button
-              key={scope}
-              type="button"
-              size="xs"
-              variant={draft.scope === scope ? "default" : "outline"}
-              onClick={() => setDraft({ ...draft, scope })}
-            >
-              {scope === "local" ? gt`This repository` : gt`Global (all repositories)`}
-            </Button>
-          ))}
-        </div>
-        <div className="col-span-2 flex justify-end gap-2">
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            disabled={busy}
-            onClick={() => setDraft(null)}
+        <div className="flex flex-col gap-1.5">
+          <Label render={<span />}>{gt`Scope`}</Label>
+          <ToggleGroup
+            aria-label={gt`Scope`}
+            value={[draft.scope]}
+            onValueChange={(next) => {
+              const scope = SCOPES.find((value) => value === next[0]);
+              if (scope) setDraft({ ...draft, scope });
+            }}
           >
+            {SCOPES.map((scope) => (
+              <Toggle key={scope} value={scope}>
+                {scope === "local" ? gt`This repository` : gt`Global (all repositories)`}
+              </Toggle>
+            ))}
+          </ToggleGroup>
+        </div>
+        <div className="flex justify-end gap-2">
+          <Button variant="outline" size="sm" disabled={busy} onClick={() => setDraft(null)}>
             {gt`Cancel`}
           </Button>
           <Button
@@ -80,8 +92,8 @@ export function GitGraphUserSection({
     );
   }
   return (
-    <div className="flex items-center gap-3">
-      <span className="min-w-0 flex-1 truncate" data-testid="git-graph-settings-user">
+    <div className="flex items-center gap-2 px-4 py-3">
+      <span className="min-w-0 flex-1 truncate text-sm" data-testid="git-graph-settings-user">
         {info?.userName || info?.userEmail ? (
           <>
             {`${info.userName ?? ""} <${info.userEmail ?? ""}>`}{" "}
@@ -94,7 +106,6 @@ export function GitGraphUserSection({
         )}
       </span>
       <Button
-        type="button"
         variant="outline"
         size="xs"
         disabled={busy || !info}
@@ -110,8 +121,7 @@ export function GitGraphUserSection({
       </Button>
       {info?.userScope === "local" ? (
         <Button
-          type="button"
-          variant="ghost"
+          variant="ghost-muted"
           size="xs"
           disabled={busy}
           onClick={() => void onRun({ kind: "unsetUser", scope: "local" })}
@@ -146,29 +156,30 @@ export function GitGraphIssueLinkingSection({
   };
   return (
     <form
-      className="grid grid-cols-[6rem_1fr] items-center gap-2"
+      className="flex flex-col gap-3 p-4"
       onSubmit={(event) => {
         event.preventDefault();
         save();
       }}
     >
-      <span className="text-muted-foreground">{gt`Issue regex`}</span>
-      <Input
+      <GitGraphSettingsInput
+        label={gt`Issue regex`}
+        font="mono"
         value={regex}
         placeholder={"#(\\d+)"}
         onChange={(event) => setRegex(event.target.value)}
       />
-      <span className="text-muted-foreground">{gt`Issue URL`}</span>
-      <Input
+      <GitGraphSettingsInput
+        label={gt`Issue URL`}
+        font="mono"
         value={url}
         placeholder={"https://gitlab.com/group/project/-/issues/$1"}
         onChange={(event) => setUrl(event.target.value)}
       />
-      <div className="col-span-2 flex justify-end gap-2">
+      <div className="flex justify-end gap-2">
         {settings.issueLinking ? (
           <Button
-            type="button"
-            variant="ghost"
+            variant="outline"
             size="sm"
             onClick={() => {
               setRegex("");
