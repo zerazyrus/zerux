@@ -7,6 +7,7 @@ Anh dùng Zerux làm app chính thay Codezera (PMS, git, SFTP: `agents/DAILY.md`
 ## Checklist
 - [x] Phát hành 0.6.0 (`8b473f27`) cho Mac, Windows, Linux: PMS, `zerux pms`, Source Control, Git Graph, SFTP, OMP viết tiêu đề và commit, `zerux_project_*`, `zerux acp-mcp-call`
 - [x] Phát hành 0.6.1 (`643a3954`) cho Mac, Windows, Linux: chuyển động 120 khung/giây trên Mac, sidebar vẽ mọi hàng. GitHub hết máy Mac ở bước `publish`, đã đóng gói và công bố từ Mac
+- [x] Quy trình phát hành mới `scripts/release.sh publish` (`771a9621`): GitHub build Windows/Linux, Mac làm phần còn lại. `try` chạy trọn một lượt ở `b17f9cca` (20 phút 38 giây); bản cuối thêm tải song song và tải tiếp khi đứt mạng, mới thử từng phần
 - [x] Công cụ dự án chạy đúng với OMP thật trên 0.6.0: liệt kê, đọc, thêm, đổi, xoá
 - [x] Skill `~/.agents/skills/zerux-identity` (ngoài repo) dùng các công cụ đó, không cần ghép nối; đã thử với app thật, trừ bước `ckit harness init`
 - [x] Workflow `release` còn một đường: chạy là công bố, không chạy test (`da0fb343`)
@@ -26,7 +27,7 @@ Anh dùng Zerux làm app chính thay Codezera (PMS, git, SFTP: `agents/DAILY.md`
 ## Next
 1. Trước 01/01/2027: anh cắm cáp iPhone, chạy `scripts/mobile.sh` để ký lại app (lặp lại mỗi 7 ngày), rồi mở một thread OMP xem đúng logo và có tên máy.
 2. Anh dùng thử PMS và SFTP thật; sửa theo góp ý. Ngoài các việc anh yêu cầu thì giống mẫu gốc của giao diện là đủ.
-3. Có thay đổi đáng ra bản mới: hỏi anh, chạy `env -u ZERUX_THREAD_ID cargo test --workspace`, rồi theo `RELEASING.md`.
+3. Có thay đổi đáng ra bản mới: hỏi anh, rồi theo `RELEASING.md` (lệnh `publish` tự chạy test).
 
 ## Blockers / open questions
 - Chưa có tài khoản Codex/Claude để thử.
