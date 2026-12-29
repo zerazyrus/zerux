@@ -2,7 +2,7 @@
 
 The `- ` lines under a version are the notes the app shows with its update.
 
-## Unreleased
+## 0.6.1
 
 - On the iPhone, OMP threads show the OMP logo instead of the Codex one, and threads always name the computer they run on.
 - On a Mac with a 120 Hz display, animations run at the full rate of the display, such as a thread moving between groups in the sidebar.
