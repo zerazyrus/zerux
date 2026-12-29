@@ -36,6 +36,27 @@ export const providerClients = makeProviderClientRegistry([
   {
     driverKind: ProviderDriverKind.make("omp"),
     label: "OMP",
+    // The transparent mark of omp.sh; its favicon has a dark square behind it.
+    icon: {
+      viewBox: "0 0 64 64",
+      fill: { light: "#a855f7", dark: "#a855f7" },
+      paths: [
+        {
+          d: "M10 14h44v9H43v33h-9V23h-9v22h-9V23H10z",
+          gradient: {
+            x1: 10,
+            y1: 14,
+            x2: 54,
+            y2: 56,
+            stops: [
+              { offset: 0, color: "#f84fcc" },
+              { offset: 0.5, color: "#9362f4" },
+              { offset: 1, color: "#00dbe4" },
+            ],
+          },
+        },
+      ],
+    },
     settingsSchema: OmpSettings,
   },
   acpRegistryClient,

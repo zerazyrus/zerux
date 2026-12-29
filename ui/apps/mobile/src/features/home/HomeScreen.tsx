@@ -712,11 +712,7 @@ export function HomeScreen(props: HomeScreenProps) {
           project={projectByKey.get(pendingScopeKey) ?? null}
           projectDisplayName={projectDisplayNameByKey.get(pendingScopeKey) ?? null}
           projectIconFallbacks={projectIconFallbacksByKey.get(pendingScopeKey)}
-          environmentLabel={
-            environmentLabelsById.size > 1
-              ? (environmentLabelsById.get(item.pendingTask.environmentId) ?? null)
-              : null
-          }
+          environmentLabel={environmentLabelsById.get(item.pendingTask.environmentId) ?? null}
           environmentMachine={machineByEnvironmentId.get(item.pendingTask.environmentId)}
           showPendingDivider={item.showPendingDivider}
           jumpHint={jumpHintByKey?.get(item.key)}
@@ -855,11 +851,7 @@ export function HomeScreen(props: HomeScreenProps) {
         )}
         providerInstance={resolveProviderInstance(thread)}
         providers={providersByEnvironmentId.get(thread.environmentId)}
-        environmentLabel={
-          environmentLabelsById.size > 1
-            ? (environmentLabelsById.get(thread.environmentId) ?? null)
-            : null
-        }
+        environmentLabel={environmentLabelsById.get(thread.environmentId) ?? null}
         environmentMachine={machineByEnvironmentId.get(thread.environmentId)}
         searchMatch={searchMatch}
         // Only rows that show the query get it, so a new one does not render the others.

@@ -17,7 +17,7 @@ Updated: 2026-12-29 by omp (claude-opus) on Zeras-MacBook-Pro
 - Anh bỏ (29/12/2026): 0.5.2 (siết `zerux-connect`), `scripts/dev-app.sh`, nhập phiên cho agent OMP có sẵn. Không đề nghị lại.
 
 ## Current
-- 0.6.0 đã công bố (`8b473f27`, run 52465470876) đủ Mac, Windows, Linux: PMS, Source Control, Git Graph, SFTP, `zerux_project_*`, `acp-mcp-call`. Mac của anh đã lên 0.6.0. Logo OMP và tên máy trên iPhone không có trong bản này (code chưa commit, dòng changelog ở mục Unreleased).
+- 0.6.0 đã công bố (`8b473f27`, run 52465470876) đủ Mac, Windows, Linux: PMS, Source Control, Git Graph, SFTP, `zerux_project_*`, `acp-mcp-call`. Mac của anh đã lên 0.6.0. Logo OMP và tên máy trên iPhone không có trong bản này: đã lên `main`, chờ bản sau, iPhone phải cài lại bằng `scripts/mobile.sh`.
 - PMS và SFTP chờ anh thử với tài khoản PMS và server thật. Em mới thử với PMS giả và sshd trên máy; lưu các ô mới của ticket chưa thử trên PMS thật.
 - Sửa kèm: file trong worktree của thread trước đây không mở và không lưu được trong tab Files (`workspace::is_internal`, `Projects::folders`).
 - 0.5.1 đã công bố (`2b81820a`), `main` đã đẩy: Windows không còn thanh tiêu đề. Đã thử trên PC thật: kéo, bấm đúp, đổi cỡ cạnh trên, ba nút; chưa thử cập nhật từ bản cũ và kéo sát cạnh màn hình.
