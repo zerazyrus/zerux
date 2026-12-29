@@ -2,7 +2,7 @@
 
 The `- ` lines under a version are the notes the app shows with its update.
 
-## Unreleased
+## 0.6.0
 
 - Tasks in the sidebar shows your CloudGO PMS tickets and tasks, with the overview, SLA and KPI dashboards and daily and weekly reports. Take a task to start a thread for it; its Task tab edits the ticket, changes the status, logs time and closes it. Connect your account in Settings > Integrations.
 - `zerux pms` does the same from a terminal, and Settings > Integrations installs the skill that teaches it to your agents.
