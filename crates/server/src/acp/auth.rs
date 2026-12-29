@@ -71,7 +71,7 @@ async fn login(state: &State, acp: &Instance, flow_id: &str, chosen: Option<&str
     match method["type"].as_str() {
         _ if gateway => {
             drop(agent);
-            cloudgo::login(acp, flow_id, &command, async |run: Launch| terminal(acp, flow_id, &run, &Value::Null, &folder, cancelled).await).await?;
+            cloudgo::login(state, acp, flow_id, &command, async |run: Launch| terminal(acp, flow_id, &run, &Value::Null, &folder, cancelled).await).await?;
             agent = Agent::start(&launch, &folder).await.map_err(said)?;
         }
         Some("terminal") => {

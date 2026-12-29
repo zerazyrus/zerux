@@ -10,7 +10,7 @@ use std::time::Duration;
 use serde_json::{Value, json};
 use tokio::io::AsyncWriteExt;
 
-use super::Instance;
+use super::{Instance, cloudgo_vpn};
 use super::rpc::Launch;
 use crate::sign_in::Answer;
 use crate::{State, instances, usage_limits};
@@ -110,14 +110,32 @@ fn address(typed: &str) -> Result<String, String> {
 }
 
 /// What the gateway answers at `path` to someone with `key`.
-async fn ask(address: &str, path: &str, key: &str) -> Result<reqwest::Response, String> {
-    let client = reqwest::Client::builder().redirect(reqwest::redirect::Policy::none()).timeout(CHECK_WAIT).build().map_err(|error| error.to_string())?;
+async fn ask(address: &str, path: &str, key: &str, proxy: Option<&str>) -> Result<reqwest::Response, String> {
+    let mut client = reqwest::Client::builder().redirect(reqwest::redirect::Policy::none()).timeout(CHECK_WAIT);
+    if let Some(proxy) = proxy {
+        client = client.proxy(reqwest::Proxy::all(proxy).map_err(|error| error.to_string())?);
+    }
+    let client = client.build().map_err(|error| error.to_string())?;
     let asked = client.get(format!("{address}{CLAUDE_PATH}/{path}")).bearer_auth(key).header("x-api-key", key).send().await;
     let answer = asked.map_err(|error| format!("Could not reach the gateway: {}", error.without_url()))?;
     match answer.status().as_u16() {
         200..=299 => Ok(answer),
         401 | 403 => Err("The gateway rejected this key. Check it and try again.".to_owned()),
         code => Err(format!("The gateway answered with an error (HTTP {code}). Check its address and try again.")),
+    }
+}
+
+/// Sends an OMP that runs with `env` to the gateway by the company's VPN where it does not answer
+/// directly, once the user gave a VPN key.
+pub async fn route(state: &State, env: &mut Vec<(String, OsString)>, args: &mut Vec<String>) {
+    let Some(home) = home(env) else { return };
+    let Ok(extension) = tokio::fs::read_to_string(home.join(EXTENSION)).await else { return };
+    let Some(address) = written_address(&extension) else { return };
+    let data_dir = &state.options.data_dir;
+    let Some(proxy) = state.acp.gateway_proxies.get(data_dir, address, None).await else { return };
+    if let Some((variables, extension)) = cloudgo_vpn::for_omp(data_dir, address, &proxy) {
+        env.extend(variables.map(|(name, value)| (name, value.into())));
+        args.extend(extension);
     }
 }
 
@@ -134,7 +152,8 @@ pub async fn limits(state: &State, id: &str) -> Option<Value> {
         return Some(usage_limits::unavailable("probeFailed", Some("OMP did not tell which key it is signed in with.")));
     };
     let key = kept["credentials"].as_array()?.iter().find(|kept| VENDORS.iter().any(|(vendor, _)| kept["provider"] == *vendor))?["credential"]["key"].as_str()?;
-    let read = async { ask(address, "quota", key).await?.json().await.map_err(|_| "The gateway did not return usable quota information.".to_owned()) };
+    let proxy = state.acp.gateway_proxies.get(&state.options.data_dir, address, None).await;
+    let read = async { ask(address, "quota", key, proxy.as_deref()).await?.json().await.map_err(|_| "The gateway did not return usable quota information.".to_owned()) };
     match read.await {
         Ok(quota) => usage_limits::cloudgo(&quota, VENDORS.map(|(vendor, _)| vendor)),
         Err(error) => Some(usage_limits::unavailable("probeFailed", Some(&error))),
@@ -178,11 +197,11 @@ fn set_up(launch: &Launch, home: &Path, address: Option<&str>) -> Launch {
 
 /// Asks for the key, tries it, and gives it to an OMP that ckit has set up. `run` shows a command
 /// to the user in the flow's terminal.
-pub async fn login(acp: &Instance, flow_id: &str, launch: &Launch, run: impl AsyncFnOnce(Launch) -> Result<(), String>) -> Result<(), String> {
+pub async fn login(state: &State, acp: &Instance, flow_id: &str, launch: &Launch, run: impl AsyncFnOnce(Launch) -> Result<(), String>) -> Result<(), String> {
     let home = home(&launch.env).ok_or("Could not find your home folder.")?;
     let extension = tokio::fs::read_to_string(home.join(EXTENSION)).await.unwrap_or_default();
     let known = written_address(&extension);
-    let mut fields = vec![json!({ "name": "key", "label": "CloudGO AI Gateway key", "secret": true })];
+    let mut fields = vec![json!({ "name": "key", "label": "CloudGO AI Gateway key", "secret": true }), json!({ "name": "vpn", "label": "VPN key (ss://…), to use the gateway outside the company network. Optional.", "secret": true })];
     if known.is_none() {
         fields.insert(0, json!({ "name": "address", "label": "Gateway address (https://…/llm)", "secret": false }));
     }
@@ -194,7 +213,22 @@ pub async fn login(acp: &Instance, flow_id: &str, launch: &Launch, run: impl Asy
         return Err("Enter your gateway key.".to_owned());
     }
     let typed = if known.is_none() { Some(address(value("address"))?) } else { None };
-    ask(typed.as_deref().or(known).unwrap_or_default(), "models", key).await?;
+    let address = typed.as_deref().or(known).unwrap_or_default();
+    let data_dir = &state.options.data_dir;
+    // An empty field keeps the VPN key of an earlier sign-in.
+    let vpn = Some(value("vpn")).filter(|vpn| !vpn.is_empty());
+    let trial = match vpn {
+        Some(vpn) => cloudgo_vpn::trial(address, vpn).await?,
+        None => None,
+    };
+    let proxy = state.acp.gateway_proxies.get(data_dir, address, vpn).await;
+    ask(address, "models", key, proxy.as_deref()).await?;
+    if let Some(trial) = trial {
+        ask(address, "models", key, Some(&trial)).await.map_err(|_| "The gateway does not answer through this VPN key. Check the key, or leave it empty.".to_owned())?;
+    }
+    if let Some(vpn) = vpn {
+        cloudgo_vpn::save(data_dir, vpn)?;
+    }
     run(set_up(launch, &home, typed.as_deref())).await?;
     import(launch, key).await
 }

@@ -18,6 +18,7 @@ pub mod catalog;
 mod antigravity;
 mod client;
 pub mod cloudgo;
+mod cloudgo_vpn;
 mod config;
 mod form;
 mod manage;
@@ -113,6 +114,7 @@ pub struct Instance {
 pub struct Acp {
     pub catalog: Catalog,
     accounts: accounts::Accounts,
+    gateway_proxies: cloudgo_vpn::Proxies,
     instances: Mutex<BTreeMap<String, Arc<Instance>>>,
     /// By app thread.
     runs: Mutex<HashMap<String, Run>>,
@@ -145,7 +147,11 @@ async fn launch(state: &State, id: &str, install: bool) -> Result<Launch, Value>
             env.push(("PI_NO_PTY".to_owned(), "1".into()));
         }
         let program = instances::program(state, id).await.map_err(|message| catalog::error("runner_unavailable", message))?;
-        return Ok(Launch { binary: program.binary, args: vec!["acp".to_owned()], env });
+        let mut args = vec!["acp".to_owned()];
+        if is_omp(state, id) {
+            cloudgo::route(state, &mut env, &mut args).await;
+        }
+        return Ok(Launch { binary: program.binary, args, env });
     }
     if config["source"] == "local" {
         let name = override_path.ok_or_else(|| catalog::error("agent_not_configured", "Set the command of this ACP agent in Settings → Providers."))?;

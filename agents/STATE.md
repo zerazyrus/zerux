@@ -12,12 +12,13 @@ Anh dùng Zerux làm app chính thay Codezera (PMS, git, SFTP: `agents/DAILY.md`
 - [x] Skill `~/.agents/skills/zerux-identity` (ngoài repo) dùng các công cụ đó, không cần ghép nối; đã thử với app thật, trừ bước `ckit harness init`
 - [x] Workflow `release` còn một đường: chạy là công bố, không chạy test (`da0fb343`)
 - [x] Logo OMP và tên máy trên iPhone (`ba992638`): kiểm kiểu và test web, iPhone, client-runtime qua hết
+- [x] OMP gọi CloudGO AI Gateway qua VPN khi ở ngoài mạng công ty (`acp/cloudgo_vpn.rs`): đã thử với OMP và VPN thật; chưa thử ở mạng thật sự bị chặn, chưa phát hành
 - [ ] Cài lại app iPhone để có phần trên
 - Gác lại: thông báo đẩy (giai đoạn 3), tới khi anh có tài khoản Apple Developer trả phí. Không làm Web Push thay.
 - Anh bỏ, không đề nghị lại: 0.5.2 (siết `zerux-connect`), `scripts/dev-app.sh`, nhập phiên cho agent OMP có sẵn.
 
 ## Current
-- Không có code dở, `main` đã đẩy.
+- Phần VPN cho gateway đã commit, chưa đẩy, chưa phát hành: `CHANGELOG.md` để ở `## Unreleased`, đổi thành số bản khi phát hành.
 - Hàng trống trong Settled chưa tái hiện được, bản sửa là theo nghi ngờ (`agents/KNOWLEDGE.md`, mục Vỏ app): nếu anh gặp lại trên 0.6.1 thì xem ngay lúc hàng còn trống.
 - Mac của anh lần cuối ghi nhận chạy 0.6.0, cập nhật lên 0.6.1 trong app. PC lần cuối ghi nhận vẫn là bản thử mang số 0.4.0: cập nhật ngay trong app.
 - Chưa thử thật: PMS với tài khoản thật (nhất là lưu các ô mới của ticket), SFTP với server thật, `zerux_project_clone` trong app, Import phiên OMP, logo và tên máy trên iPhone.

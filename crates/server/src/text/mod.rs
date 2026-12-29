@@ -90,7 +90,11 @@ pub async fn ask(state: &State, model: &Model, cwd: &Path, prompt: &str, keys: K
         Some(driver) => {
             let properties: Map<String, Value> = keys.iter().map(|key| ((*key).to_owned(), json!({ "type": "string" }))).collect();
             let schema = json!({ "type": "object", "properties": properties, "required": keys, "additionalProperties": false }).to_string();
-            let program = instances::program(state, &model.instance).await?;
+            let mut program = instances::program(state, &model.instance).await?;
+            if driver == acp::OMP {
+                program.args.clear();
+                acp::cloudgo::route(state, &mut program.env, &mut program.args).await;
+            }
             let question = cli::Question { program: &program, model: &model.model, effort: model.effort.as_deref(), cwd, prompt, schema: &schema };
             match driver {
                 codex::INSTANCE_ID => question.codex().await?,

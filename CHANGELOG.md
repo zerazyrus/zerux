@@ -2,6 +2,10 @@
 
 The `- ` lines under a version are the notes the app shows with its update.
 
+## Unreleased
+
+- OMP reaches the CloudGO AI Gateway outside the company network too. Enter the VPN key when you sign in to the gateway: only what OMP sends to the gateway takes the VPN, and only where the gateway does not answer directly.
+
 ## 0.6.1
 
 - On the iPhone, OMP threads show the OMP logo instead of the Codex one, and threads always name the computer they run on.

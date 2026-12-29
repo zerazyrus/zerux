@@ -82,7 +82,7 @@ impl Login {
 }
 
 /// Writes a file only the user can read, whole or not at all.
-fn write_private(path: &Path, text: &str) -> Result<(), String> {
+pub(super) fn write_private(path: &Path, text: &str) -> Result<(), String> {
     let write = || {
         std::fs::create_dir_all(path.parent().unwrap_or(path))?;
         let staged = path.with_extension("zerux-tmp");

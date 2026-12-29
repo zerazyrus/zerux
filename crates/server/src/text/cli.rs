@@ -98,7 +98,7 @@ impl Question<'_> {
         let folder = Folder::new().await?;
         let (schema, config) = (folder.write("schema.json", self.schema).await?, folder.write("config.yml", OMP_CONFIG).await?);
         let mut command = self.program.command();
-        command.args(["-p", "--no-session", "--no-title", "--no-lsp", "--no-skills", "--no-rules", "--no-context-files", "--tools=", "--only-mcp=none", "--approval-mode=always-ask"]);
+        command.args(&self.program.args).args(["-p", "--no-session", "--no-title", "--no-lsp", "--no-skills", "--no-rules", "--no-context-files", "--tools=", "--only-mcp=none", "--approval-mode=always-ask"]);
         command.args(["--system-prompt", "You write short texts. You have no other task.", "--append-system-prompt="]);
         command.arg("--config").arg(&config).arg("--output-schema").arg(&schema);
         if self.model != "default" {

@@ -488,7 +488,7 @@ esac
     let address = gateway().await;
 
     let (asked, refused) = gateway_sign_in(&mut ws, json!({ "address": address, "key": "bad" })).await;
-    assert_eq!(asked, ["address", "key"]);
+    assert_eq!(asked, ["address", "key", "vpn"]);
     assert_eq!((&refused["phase"], &refused["message"]), (&json!("failed"), &json!("The gateway rejected this key. Check it and try again.")));
     assert!(!user.join("ckit.log").exists(), "nothing is set up with a key that does not work");
 
@@ -505,6 +505,23 @@ esac
 
     // The address is known now, and OMP is set up: only ckit is brought up to date.
     let (asked, done) = gateway_sign_in(&mut ws, json!({ "key": "good" })).await;
-    assert_eq!((asked, &done["phase"]), (vec!["key".to_owned()], &json!("succeeded")));
+    assert_eq!((asked, &done["phase"]), (vec!["key".to_owned(), "vpn".to_owned()], &json!("succeeded")));
     assert!(std::fs::read_to_string(user.join("ckit.log")).unwrap().ends_with("up\n"));
+
+    // A VPN key that is none is refused before anything is kept.
+    let (_, refused) = gateway_sign_in(&mut ws, json!({ "key": "good", "vpn": "ss://nope" })).await;
+    let key = root.join("data/providers/cloudgo-vpn-key");
+    assert_eq!((&refused["phase"], key.exists()), (&json!("failed"), false), "{refused}");
+
+    // With one, OMP is sent to the gateway through Zerux.
+    std::fs::write(user.join(".omp/agent/extensions/cloudgo-gateway.ts"), "const GATEWAY = \"https://gateway.test/llm\";\n").unwrap();
+    std::fs::write(&key, "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTp4@127.0.0.1:9").unwrap();
+    ok(&mut ws, 20, "orchestration.launchThread", json!({
+        "commandId": "routed", "projectId": "p1", "threadId": "routed", "title": "T", "modelSelection": { "instanceId": "omp", "model": "big" }, "runtimeMode": "full-access", "interactionMode": "default",
+        "workspaceStrategy": { "type": "root" }, "initialMessage": { "messageId": "routed-m", "text": "arguments", "attachments": [] },
+    })).await;
+    let done = until(&mut ws, "routed", "answered", |p| run(p, 0) == "completed").await;
+    let extension = root.join("data/providers/cloudgo-vpn.ts");
+    let given = last(&done).strip_prefix("acp --extension ").and_then(|given| given.strip_suffix(" --approval-mode yolo default")).map(std::path::PathBuf::from);
+    assert_eq!(given.and_then(|given| given.canonicalize().ok()), Some(extension), "{done}");
 }
