@@ -146,17 +146,28 @@ github_run() {
   echo "$found"
 }
 
-# Waits for artifact $1 of the GitHub run and puts its files into directory $2.
+# Waits for artifact $1 of the GitHub run and puts its files into directory $2. A download the network
+# cut off goes on where it stopped, which `gh run download` cannot.
 fetch() {
-  local ended
-  until
-    ended=$(gh run view "$run" -R $REPO --json status --jq .status || true)
-    rm -rf "$2"
-    gh run download "$run" -R $REPO -n "$1" -D "$2" 2>/dev/null
-  do
-    [ "$ended" != completed ] || die "run $run has no '$1': https://github.com/$REPO/actions/runs/$run"
-    sleep 15
+  local api=https://api.github.com/repos/$REPO/actions found ended cuts=0
+  rm -rf "$2" "$2.zip"
+  mkdir -p "$2"
+  while :; do
+    ended=$(gh run view "$run" -R $REPO --json status --jq .status 2>/dev/null || true)
+    if found=$(gh api "$api/runs/$run/artifacts?name=$1" --jq '[.artifacts[].id] | max // "none"' 2>/dev/null); then
+      if [ "$found" != none ]; then
+        curl -sSfL -C - --connect-timeout 20 --speed-limit 1000 --speed-time 20 -o "$2.zip" \
+          -H @<(echo "Authorization: Bearer $(gh auth token)") "$api/artifacts/$found/zip" && break
+        cuts=$((cuts + 1))
+        [ $cuts -lt 30 ] || die "$1 did not download"
+      elif [ "$ended" = completed ]; then
+        die "run $run has no '$1': https://github.com/$REPO/actions/runs/$run"
+      fi
+    fi
+    sleep 10
   done
+  unzip -q "$2.zip" -d "$2"
+  rm "$2.zip"
 }
 
 # Tests, builds and signs the pushed commit in $tree, a clean checkout: no .build.env, no unfinished
@@ -176,26 +187,40 @@ build_release() {
   export CARGO_TARGET_DIR=$PWD/target/release-build
   unset ZERUX_CONNECT_URL
   fetch ui "$tree/ui/apps/web/dist"
+  # The installers are large, so they download while this Mac compiles.
+  trap 'kill $(jobs -p) 2>/dev/null || true' EXIT
+  fetch build-windows "$tree/dist/windows" & windows=$!
+  fetch build-linux "$tree/$DESKTOP" & linux=$!
 
   step "test"
   # A server started inside a Zerux thread counts as that thread's own, which one test would trip over.
   (cd "$tree" && env -u ZERUX_THREAD_ID cargo test --workspace --quiet)
   "$tree/scripts/release.sh" compile
   step "wait for Windows and Linux"
-  fetch build-windows "$tree/dist/windows"
-  fetch build-linux "$tree/$DESKTOP"
+  wait $windows
+  wait $linux
   mv "$tree"/dist/windows/* "$tree/$DESKTOP/"
   "$tree/scripts/release.sh" package
 }
 
+# Whether the release of this version is a draft: true, false, or nothing without a release.
+is_draft() { gh release view "v$v" -R $REPO --json isDraft --jq .isDraft 2>/dev/null || true; }
+
 publish() {
-  [ "$(gh release view "v$v" -R $REPO --json isDraft --jq .isDraft 2>/dev/null)" != false ] || die "Zerux $v is already released"
+  [ "$(is_draft)" != false ] || die "Zerux $v is already released"
   build_release
-  step "publish"
-  # A failed earlier attempt leaves a draft.
-  if gh release view "v$v" -R $REPO >/dev/null 2>&1; then gh release delete "v$v" -R $REPO --yes; fi
   notes >"$tree/dist/notes.md"
-  gh release create "v$v" "$tree/$OUT"/* -R $REPO --target "$commit" --title "Zerux $v" --notes-file "$tree/dist/notes.md" --latest
+  for attempt in 1 2 3; do
+    step "publish, attempt $attempt"
+    # An upload that failed leaves a draft.
+    case "$(is_draft)" in
+      true) gh release delete "v$v" -R $REPO --yes || continue ;;
+      false) return ;;
+    esac
+    gh release create "v$v" "$tree/$OUT"/* -R $REPO --target "$commit" --title "Zerux $v" --notes-file "$tree/dist/notes.md" --latest && return
+    sleep 20
+  done
+  die "Zerux $v is not published"
 }
 
 case "${1:-}" in
