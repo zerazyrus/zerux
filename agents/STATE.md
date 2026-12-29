@@ -6,6 +6,7 @@ Anh dùng Zerux làm app chính thay Codezera (PMS, git, SFTP: `agents/DAILY.md`
 
 ## Checklist
 - [x] Phát hành 0.6.0 (`8b473f27`) cho Mac, Windows, Linux: PMS, `zerux pms`, Source Control, Git Graph, SFTP, OMP viết tiêu đề và commit, `zerux_project_*`, `zerux acp-mcp-call`
+- [x] Phát hành 0.6.1 (`643a3954`) cho Mac, Windows, Linux: chuyển động 120 khung/giây trên Mac, sidebar vẽ mọi hàng. GitHub hết máy Mac ở bước `publish`, đã đóng gói và công bố từ Mac
 - [x] Công cụ dự án chạy đúng với OMP thật trên 0.6.0: liệt kê, đọc, thêm, đổi, xoá
 - [x] Skill `~/.agents/skills/zerux-identity` (ngoài repo) dùng các công cụ đó, không cần ghép nối; đã thử với app thật, trừ bước `ckit harness init`
 - [x] Workflow `release` còn một đường: chạy là công bố, không chạy test (`da0fb343`)
@@ -15,16 +16,17 @@ Anh dùng Zerux làm app chính thay Codezera (PMS, git, SFTP: `agents/DAILY.md`
 - Anh bỏ, không đề nghị lại: 0.5.2 (siết `zerux-connect`), `scripts/dev-app.sh`, nhập phiên cho agent OMP có sẵn.
 
 ## Current
-- Không có code dở. `main` trên máy và GitHub giống nhau tới `ba992638`. Sau 0.6.0 chỉ có thay đổi logo và iPhone, nằm ở mục Unreleased của `CHANGELOG.md`; chưa cần ra bản mới cho máy tính.
-- Mac của anh chạy 0.6.0. PC lần cuối ghi nhận vẫn là bản thử mang số 0.4.0: cập nhật ngay trong app.
-- Chưa thử thật: PMS với tài khoản thật (nhất là lưu các ô mới của ticket), SFTP với server thật, `zerux_project_clone` trong app, Import phiên OMP, logo và tên máy trên iPhone, workflow `release` bản rút gọn (lần phát hành tới là lần đầu chạy).
+- Không có code dở, `main` đã đẩy.
+- Hàng trống trong Settled chưa tái hiện được, bản sửa là theo nghi ngờ (`agents/KNOWLEDGE.md`, mục Vỏ app): nếu anh gặp lại trên 0.6.1 thì xem ngay lúc hàng còn trống.
+- Mac của anh lần cuối ghi nhận chạy 0.6.0, cập nhật lên 0.6.1 trong app. PC lần cuối ghi nhận vẫn là bản thử mang số 0.4.0: cập nhật ngay trong app.
+- Chưa thử thật: PMS với tài khoản thật (nhất là lưu các ô mới của ticket), SFTP với server thật, `zerux_project_clone` trong app, Import phiên OMP, logo và tên máy trên iPhone.
 - Anh nói dùng giữa các thiết bị thấy ổn nhưng chưa nói rõ đã thử gì (Google thật, 4G, gõ tiếng Việt, khoá màn hình, PC và Mac tự thấy nhau).
 - Có thể dọn khi anh đồng ý: `~/.zerux-backup-*` (6 bản, mới nhất `20261228-1833`), dữ liệu thử `~/Library/Application Support/net.thezera.zerux.dev`.
 
 ## Next
 1. Trước 01/01/2027: anh cắm cáp iPhone, chạy `scripts/mobile.sh` để ký lại app (lặp lại mỗi 7 ngày), rồi mở một thread OMP xem đúng logo và có tên máy.
 2. Anh dùng thử PMS và SFTP thật; sửa theo góp ý. Ngoài các việc anh yêu cầu thì giống mẫu gốc của giao diện là đủ.
-3. Có thay đổi đáng ra bản mới: hỏi anh, chạy `cargo test --workspace`, rồi theo `RELEASING.md`.
+3. Có thay đổi đáng ra bản mới: hỏi anh, chạy `env -u ZERUX_THREAD_ID cargo test --workspace`, rồi theo `RELEASING.md`.
 
 ## Blockers / open questions
 - Chưa có tài khoản Codex/Claude để thử.
