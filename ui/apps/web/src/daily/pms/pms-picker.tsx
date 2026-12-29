@@ -1,6 +1,7 @@
 import { CheckIcon } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
+import { Button } from "~/components/ui/button";
 import {
   Combobox,
   ComboboxEmpty,
@@ -55,32 +56,58 @@ export function PmsPicker({
   disabled,
   className,
   ariaLabel,
+  emptyText,
+  onClear,
+  onOpen,
+  onClose,
+  onSearch,
 }: {
   value: string;
   onChange: (value: string) => void;
   options: readonly PmsPickOption[];
-  placeholder?: string;
+  placeholder?: string | undefined;
   /** Trigger content when the selected value is not one of `options` (e.g. "All statuses"). */
   display?: ReactNode;
-  disabled?: boolean;
+  disabled?: boolean | undefined;
   className?: string;
   ariaLabel?: string;
+  /** Shown instead of "No match", e.g. while the options load. */
+  emptyText?: string | undefined;
+  /** Lets the value be emptied again. */
+  onClear?: () => void;
+  onOpen?: () => void;
+  onClose?: () => void;
+  /** Set when `options` already answer the query, which the server searched. */
+  onSearch?: (query: string) => void;
 }) {
   const [query, setQuery] = useState("");
+  const [open, setOpen] = useState(false);
   const selected = options.find((option) => option.value === value);
   const needle = foldPmsText(query.trim());
-  const shown = needle
-    ? options.filter((option) => foldPmsText(option.label).includes(needle))
-    : options;
+  const shown =
+    needle && !onSearch
+      ? options.filter((option) => foldPmsText(option.label).includes(needle))
+      : options;
+
+  const changeOpen = (next: boolean): void => {
+    setOpen(next);
+    if (next) {
+      setQuery("");
+      onOpen?.();
+    } else {
+      onClose?.();
+    }
+  };
 
   return (
     <Combobox
+      open={open}
       items={options}
       filteredItems={shown}
       autoHighlight
       value={selected ?? null}
       onValueChange={(next) => next && onChange(next.value)}
-      onOpenChange={(open) => open && setQuery("")}
+      onOpenChange={changeOpen}
       itemToStringLabel={(option) => option.label}
     >
       <ComboboxTrigger
@@ -89,7 +116,7 @@ export function PmsPicker({
         className={className}
         render={<SelectButton size="sm" />}
       >
-        {selected ? (
+        {selected && !onSearch ? (
           (selected.node ?? selected.label)
         ) : (
           <span className={cn(!display && "text-placeholder")}>
@@ -101,9 +128,12 @@ export function PmsPicker({
         <ComboboxSearchInput
           placeholder={pmsText("Search…")}
           value={query}
-          onChange={(event) => setQuery(event.target.value)}
+          onChange={(event) => {
+            setQuery(event.target.value);
+            onSearch?.(event.target.value);
+          }}
         />
-        <ComboboxEmpty>{pmsText("No match")}</ComboboxEmpty>
+        <ComboboxEmpty>{emptyText ?? pmsText("No match")}</ComboboxEmpty>
         <ComboboxList>
           {shown.map((option) => (
             <ComboboxItem key={option.value} value={option} disabled={option.disabled}>
@@ -112,6 +142,21 @@ export function PmsPicker({
             </ComboboxItem>
           ))}
         </ComboboxList>
+        {onClear && value ? (
+          <div className="border-t border-border/60 p-1">
+            <Button
+              variant="ghost-muted"
+              size="sm"
+              className="w-full justify-start"
+              onClick={() => {
+                onClear();
+                changeOpen(false);
+              }}
+            >
+              {pmsText("Clear")}
+            </Button>
+          </div>
+        ) : null}
       </ComboboxPopup>
     </Combobox>
   );

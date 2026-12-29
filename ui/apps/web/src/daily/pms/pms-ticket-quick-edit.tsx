@@ -1,15 +1,18 @@
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { Expand } from "lucide-react";
 import { pmsText } from "./pms-text";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
+import { Textarea } from "~/components/ui/textarea";
 import { ToggleGroup, Toggle } from "~/components/ui/toggle-group";
+import { PmsBlock, PmsField, PmsReadOnly, pmsSectionTitle } from "./pms-block";
 import { PmsPicker } from "./pms-picker";
+import { PmsReferencePicker, PmsUserPicker } from "./pms-record-picker";
 
-import { cn } from "~/lib/utils";
 import type {
   PmsDetailSectionKey,
   PmsItemDetail,
+  PmsReferenceField,
   PmsStatusOption,
   PmsTicketEditField,
   PmsTicketExtras,
@@ -17,21 +20,6 @@ import type {
 import { PmsImageViewer } from "./pms-image-viewer";
 
 export type PmsTicketDraft = Record<PmsTicketEditField, string>;
-
-function sectionTitle(key: PmsDetailSectionKey): string {
-  switch (key) {
-    case "description":
-      return pmsText("Description");
-    case "steps":
-      return pmsText("Steps to reproduce");
-    case "expected":
-      return pmsText("Expected result");
-    case "actual":
-      return pmsText("Actual result");
-    case "solution":
-      return pmsText("Solution");
-  }
-}
 
 /** When each ticket category applies, as the PMS status modal explains it under the chips. */
 function categoryHint(category: string): string | null {
@@ -67,40 +55,6 @@ function categoryHint(category: string): string | null {
     default:
       return null;
   }
-}
-
-function Block({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="flex flex-col gap-3">
-      <h3 className="text-sm font-medium text-foreground">{title}</h3>
-      {children}
-    </section>
-  );
-}
-
-function Field({
-  label,
-  className,
-  children,
-}: {
-  label: string;
-  className?: string;
-  children: ReactNode;
-}) {
-  return (
-    <label className={cn("flex min-w-0 flex-col gap-1.5", className)}>
-      <span className="text-xs text-muted-foreground">{label}</span>
-      {children}
-    </label>
-  );
-}
-
-function ReadOnly({ value }: { value: string | null }) {
-  return (
-    <span className="min-h-7 truncate py-1 text-sm text-foreground select-text">
-      {value || <span className="text-muted-foreground">—</span>}
-    </span>
-  );
 }
 
 function Dot({ color }: { color: string | null }) {
@@ -173,6 +127,55 @@ function Segmented({
   );
 }
 
+/** Formatted text stays as it is until the user agrees to replace it with plain text. */
+function TextField({
+  label,
+  value,
+  formatted,
+  disabled,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  formatted: boolean;
+  disabled: boolean;
+  onChange: (value: string) => void;
+}) {
+  const [asPlain, setAsPlain] = useState(false);
+  if (formatted && !asPlain) {
+    return (
+      <PmsField as="div" label={label}>
+        <PmsReadOnly value={value} />
+        <p className="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
+          {pmsText("Has formatting in PMS. Saving an edit here keeps only the text.")}
+          <Button
+            type="button"
+            variant="outline"
+            size="xs"
+            disabled={disabled}
+            onClick={() => setAsPlain(true)}
+          >
+            {pmsText("Edit as plain text")}
+          </Button>
+        </p>
+      </PmsField>
+    );
+  }
+  return (
+    <PmsField label={label}>
+      {/* The dialog scrolls, so the text shows in full instead of scrolling inside its own box. */}
+      <Textarea
+        value={value}
+        rows={3}
+        size="sm"
+        disabled={disabled}
+        className="*:max-h-none"
+        onChange={(event) => onChange(event.target.value)}
+      />
+    </PmsField>
+  );
+}
+
 /** The PMS ticket status modal's blocks: category, ticket info, customer, problem, assignment. */
 export function PmsTicketQuickEdit({
   detail,
@@ -191,7 +194,7 @@ export function PmsTicketQuickEdit({
   const hint = categoryHint(category);
   const [imageIndex, setImageIndex] = useState<number | null>(null);
   const picklist = (field: PmsTicketEditField, label: string) => (
-    <Field label={label}>
+    <PmsField label={label}>
       <PicklistSelect
         label={label}
         value={draft[field]}
@@ -199,16 +202,54 @@ export function PmsTicketQuickEdit({
         disabled={disabled}
         onChange={(value) => onChange(field, value)}
       />
-    </Field>
+    </PmsField>
   );
+  const reference = (field: PmsReferenceField, label: string, name: string | null) => (
+    <PmsField label={label}>
+      <PmsReferencePicker
+        field={field}
+        label={label}
+        value={draft[field]}
+        saved={{ id: ticket.values[field], name }}
+        disabled={disabled}
+        onChange={(id) => onChange(field, id)}
+      />
+    </PmsField>
+  );
+  const user = (field: PmsTicketEditField, label: string, name: string | null) => (
+    <PmsField label={label}>
+      <PmsUserPicker
+        label={label}
+        value={draft[field]}
+        saved={{ id: ticket.values[field], name }}
+        disabled={disabled}
+        onChange={(id) => onChange(field, id)}
+      />
+    </PmsField>
+  );
+  const text = (key: PmsDetailSectionKey, field: PmsTicketEditField) => (
+    <TextField
+      label={pmsSectionTitle(key)}
+      value={draft[field]}
+      formatted={ticket.formatted.includes(field)}
+      disabled={disabled}
+      onChange={(value) => onChange(field, value)}
+    />
+  );
+  // PMS asks for these of bugs only, but a ticket moved to another category keeps them.
+  const showsBugText = (field: PmsTicketEditField): boolean =>
+    category === "Bug" || ticket.values[field] !== "";
   return (
-    <div className="flex flex-col gap-7">
-      <Block title={pmsText("Type")}>
+    <div className="flex flex-col gap-4">
+      <PmsBlock title={pmsText("Type")}>
         <div className="flex flex-wrap gap-1.5">
           {(ticket.options.ticketcategories ?? []).map((option) => (
             <Button
               key={option.value}
-              variant={option.value === category ? "outline" : "ghost-muted"}
+              variant="outline"
+              className={
+                option.value === category ? "border-primary bg-primary/8" : "text-muted-foreground"
+              }
               size="sm"
               disabled={disabled}
               aria-pressed={option.value === category}
@@ -219,20 +260,24 @@ export function PmsTicketQuickEdit({
             </Button>
           ))}
         </div>
-        {hint ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
-      </Block>
+        {hint ? (
+          <p className="mt-3 rounded-lg bg-muted/60 px-3 py-2 text-xs leading-relaxed text-muted-foreground">
+            {hint}
+          </p>
+        ) : null}
+      </PmsBlock>
 
-      <Block title={pmsText("Ticket")}>
+      <PmsBlock title={pmsText("Ticket")}>
         <div className="grid grid-cols-1 gap-x-4 gap-y-3 @2xl:grid-cols-3">
-          <Field label={pmsText("Title")} className="@2xl:col-span-2">
+          <PmsField label={pmsText("Title")} className="@2xl:col-span-2">
             <Input
               value={draft.ticket_title}
               disabled={disabled}
               onChange={(event) => onChange("ticket_title", event.target.value)}
               size="sm"
             />
-          </Field>
-          <Field label={pmsText("Track")}>
+          </PmsField>
+          <PmsField label={pmsText("Track")}>
             <Segmented
               label={pmsText("Track")}
               value={draft.helpdesk_project_type}
@@ -240,10 +285,10 @@ export function PmsTicketQuickEdit({
               disabled={disabled}
               onChange={(value) => onChange("helpdesk_project_type", value)}
             />
-          </Field>
+          </PmsField>
           {picklist("helpdesk_subcategory", pmsText("Area"))}
           {picklist("ticketpriorities", pmsText("Priority"))}
-          <Field label={pmsText("Importance")}>
+          <PmsField label={pmsText("Importance")}>
             <Segmented
               label={pmsText("Importance")}
               value={draft.importance_level}
@@ -251,10 +296,10 @@ export function PmsTicketQuickEdit({
               disabled={disabled}
               onChange={(value) => onChange("importance_level", value)}
             />
-          </Field>
+          </PmsField>
           {category === "Bug" ? picklist("ticketseverities", pmsText("Severity")) : null}
           {category === "Bug" ? picklist("helpdesk_bug_type", pmsText("Bug type")) : null}
-          <Field label={pmsText("Wanted by")}>
+          <PmsField label={pmsText("Wanted by")}>
             <Input
               type="date"
               value={draft.expected_date}
@@ -262,44 +307,30 @@ export function PmsTicketQuickEdit({
               onChange={(event) => onChange("expected_date", event.target.value)}
               size="sm"
             />
-          </Field>
+          </PmsField>
         </div>
-      </Block>
+      </PmsBlock>
 
-      <Block title={pmsText("Customer")}>
+      <PmsBlock title={pmsText("Customer")}>
         <div className="grid grid-cols-1 gap-x-4 gap-y-3 @2xl:grid-cols-3">
           {picklist("helpdesk_customer_group", pmsText("Customer group"))}
-          <Field label={pmsText("Install link")}>
-            <ReadOnly value={ticket.install} />
-          </Field>
-          <Field label={pmsText("Project")}>
-            <ReadOnly value={detail.projectLabel} />
-          </Field>
-          <Field label={pmsText("Organization")}>
-            <ReadOnly value={ticket.account} />
-          </Field>
-          <Field label={pmsText("Contact")}>
-            <ReadOnly value={ticket.contact} />
-          </Field>
-          <Field label={pmsText("Source")}>
-            <ReadOnly value={ticket.source} />
-          </Field>
+          {reference("related_cpinstance", pmsText("Install link"), ticket.install)}
+          {reference("related_project", pmsText("Project"), detail.projectLabel)}
+          {reference("parent_id", pmsText("Organization"), ticket.account)}
+          {reference("contact_id", pmsText("Contact"), ticket.contact)}
+          {picklist("helpdesk_source", pmsText("Source"))}
         </div>
-      </Block>
+      </PmsBlock>
 
-      <Block title={pmsText("Problem details")}>
+      <PmsBlock title={pmsText("Problem details")}>
         <div className="flex flex-col gap-4">
-          {detail.sections.map((section) => (
-            <section key={section.key} className="flex flex-col gap-1.5">
-              <h4 className="text-xs text-muted-foreground">{sectionTitle(section.key)}</h4>
-              <p className="text-sm leading-relaxed break-words whitespace-pre-wrap text-foreground select-text">
-                {section.text}
-              </p>
-            </section>
-          ))}
+          {text("description", "description")}
+          {showsBugText("steps_to_reproduce") ? text("steps", "steps_to_reproduce") : null}
+          {showsBugText("expected_result") ? text("expected", "expected_result") : null}
+          {showsBugText("actual_result") ? text("actual", "actual_result") : null}
+          {text("solution", "solution")}
           {ticket.images.length > 0 ? (
-            <section className="flex flex-col gap-1.5">
-              <h4 className="text-xs text-muted-foreground">{pmsText("Images")}</h4>
+            <PmsField as="div" label={pmsText("Images")}>
               <div className="flex flex-wrap gap-2">
                 {ticket.images.map((image, index) => (
                   <button
@@ -319,27 +350,21 @@ export function PmsTicketQuickEdit({
                 index={imageIndex}
                 onIndexChange={setImageIndex}
               />
-            </section>
+            </PmsField>
           ) : null}
         </div>
-      </Block>
+      </PmsBlock>
 
-      <Block title={pmsText("Assignment")}>
+      <PmsBlock title={pmsText("Assignment")}>
         <div className="grid grid-cols-1 gap-x-4 gap-y-3 @2xl:grid-cols-3">
-          <Field label={pmsText("Received by")}>
-            <ReadOnly value={ticket.reception} />
-          </Field>
-          <Field label={pmsText("Verified by")}>
-            <ReadOnly value={ticket.verification} />
-          </Field>
-          <Field label={pmsText("Handled by")}>
-            <ReadOnly value={ticket.processing} />
-          </Field>
-          <Field label={pmsText("Followers")} className="@2xl:col-span-3">
-            <ReadOnly value={ticket.followers.join(", ")} />
-          </Field>
+          {user("reception_user_id", pmsText("Received by"), ticket.reception)}
+          {user("verification_user_id", pmsText("Verified by"), ticket.verification)}
+          {user("processing_user_id", pmsText("Handled by"), ticket.processing)}
+          <PmsField as="div" label={pmsText("Followers")} className="@2xl:col-span-3">
+            <PmsReadOnly value={ticket.followers.join(", ")} />
+          </PmsField>
         </div>
-      </Block>
+      </PmsBlock>
     </div>
   );
 }

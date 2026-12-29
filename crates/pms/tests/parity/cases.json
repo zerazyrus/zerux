@@ -532,6 +532,35 @@
   }
  },
  {
+  "name": "ticket references",
+  "channel": "ticketReferences",
+  "arg": {
+   "field": "contact_id",
+   "search": " lan "
+  }
+ },
+ {
+  "name": "ticket references bad field",
+  "channel": "ticketReferences",
+  "arg": {
+   "field": "solution",
+   "search": ""
+  }
+ },
+ {
+  "name": "save ticket text and references",
+  "channel": "saveTicket",
+  "arg": {
+   "ticketId": "27003",
+   "status": null,
+   "fields": {
+    "description": "a <b và\nc",
+    "steps_to_reproduce": "B1",
+    "contact_id": "61"
+   }
+  }
+ },
+ {
   "name": "take ticket",
   "channel": "takeTicket",
   "arg": {

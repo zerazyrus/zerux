@@ -29,10 +29,9 @@ const TICKET_SECTION_FIELDS: [(&str, &str); 5] = [
 ];
 const TASK_SECTION_FIELDS: [(&str, &str); 1] = [("description", "description")];
 
-/// Ticket fields the detail drawer edits in place (`PMS_TICKET_EDIT_FIELDS`).
-pub const TICKET_EDIT_FIELDS: [&str; 10] = [
+/// Ticket fields the detail drawer edits in place (`PMS_TICKET_EDIT_FIELDS`), by input kind.
+const TICKET_PICKLIST_FIELDS: [&str; 9] = [
     "ticketcategories",
-    "ticket_title",
     "helpdesk_project_type",
     "helpdesk_subcategory",
     "ticketpriorities",
@@ -40,7 +39,17 @@ pub const TICKET_EDIT_FIELDS: [&str; 10] = [
     "ticketseverities",
     "helpdesk_bug_type",
     "helpdesk_customer_group",
-    "expected_date",
+    "helpdesk_source",
+];
+const TICKET_LINE_FIELDS: [&str; 2] = ["ticket_title", "expected_date"];
+const TICKET_REFERENCE_FIELDS: [&str; 7] = [
+    "related_project",
+    "related_cpinstance",
+    "parent_id",
+    "contact_id",
+    "reception_user_id",
+    "verification_user_id",
+    "processing_user_id",
 ];
 
 static TICKET_NUMBER: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^#?(\d+)$").unwrap());
@@ -366,13 +375,8 @@ impl Pms {
     /// What the PMS status modal shows besides the description.
     async fn ticket_extras(&self, pms: &PmsClient, rec: &Record) -> Res<Value> {
         let names = owner_names(rec);
-        let picklist_fields: Vec<&str> = TICKET_EDIT_FIELDS
-            .iter()
-            .copied()
-            .filter(|f| *f != "ticket_title" && *f != "expected_date")
-            .collect();
         let option_lists = futures::future::try_join_all(
-            picklist_fields.iter().map(|f| self.picklist("HelpDesk", f)),
+            TICKET_PICKLIST_FIELDS.iter().map(|f| self.picklist("HelpDesk", f)),
         )
         .await?;
         let ids = [
@@ -399,9 +403,24 @@ impl Pms {
                 (!name.is_empty()).then_some(Value::String(name))
             })
             .collect();
-        let values: Map<String, Value> =
-            TICKET_EDIT_FIELDS.iter().map(|f| ((*f).to_string(), json!(field(rec, f)))).collect();
-        let options: Map<String, Value> = picklist_fields
+        let mut values: Map<String, Value> = TICKET_PICKLIST_FIELDS
+            .iter()
+            .chain(&TICKET_LINE_FIELDS)
+            .map(|f| ((*f).to_string(), json!(field(rec, f))))
+            .collect();
+        for name in TICKET_REFERENCE_FIELDS {
+            let id = field(rec, name);
+            values.insert(name.into(), json!(if id == "0" { "" } else { &id }));
+        }
+        let mut formatted = Vec::new();
+        for (_, name) in TICKET_SECTION_FIELDS {
+            let (text, has_format) = records::editable_text(&field(rec, name));
+            values.insert(name.into(), json!(text));
+            if has_format {
+                formatted.push(name);
+            }
+        }
+        let options: Map<String, Value> = TICKET_PICKLIST_FIELDS
             .iter()
             .zip(option_lists)
             .map(|(f, list)| ((*f).to_string(), Value::Array(list)))
@@ -410,10 +429,10 @@ impl Pms {
         Ok(json!({
             "values": values,
             "options": options,
+            "formatted": formatted,
             "install": install,
             "account": if parent.is_empty() { Value::Null } else { Value::String(parent) },
             "contact": contact,
-            "source": field(rec, "helpdesk_source"),
             "reception": reception,
             "verification": verification,
             "processing": processing,

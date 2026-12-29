@@ -63,7 +63,8 @@ pub const AGENT_ACTIONS: [&str; 30] = [
 ];
 
 /// App-only channels (account changes, dashboard, AI writer).
-pub const UI_CHANNELS: [&str; 12] = [
+pub const UI_CHANNELS: [&str; 13] = [
+    "ticketReferences",
     "connect",
     "connectFromSkillConfig",
     "disconnect",
@@ -132,6 +133,7 @@ impl Service {
             "dashboardSlaDrill" => self.pms.dashboard_sla_drill(input).await,
             "dashboardKpi" => self.pms.dashboard_kpi(input).await,
             "dashboardKpiDrill" => self.pms.dashboard_kpi_drill(input).await,
+            "ticketReferences" => self.pms.ticket_references(input).await,
             "writeReport" => self.pms.write_report(input).await,
             "cancelWriteReport" => {
                 self.pms.cancel_write_report();

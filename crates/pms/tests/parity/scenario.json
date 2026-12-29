@@ -19,6 +19,28 @@
  },
  "rules": [
   {
+   "api": "openapi",
+   "action": "list",
+   "module": "Contacts",
+   "response": {
+    "success": 1,
+    "entry_list": [
+     {
+      "id": "12x61",
+      "full_name": "Lan",
+      "account_id_label": "XYZ"
+     },
+     {
+      "id": "62",
+      "label": "Minh"
+     },
+     {
+      "id": "63"
+     }
+    ]
+   }
+  },
+  {
    "api": "cloudwork",
    "action": "getListTicket",
    "contains": "\"offset\":30",

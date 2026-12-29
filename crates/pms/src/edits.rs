@@ -21,6 +21,13 @@ static FIELD_KEY: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^[a-z0-9_]+$")
 static PAREN_SUFFIX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\s*\([^)]*\)\s*$").unwrap());
 static UNSAFE_FILE_CHARS: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"[^A-Za-z0-9_.-]+").unwrap());
 const PROJECT_PAGE_SIZE: i64 = 30;
+/// Ticket reference field, its module, the field searched by name, the field that explains a match.
+const TICKET_REFERENCES: [(&str, &str, &str, &str); 4] = [
+    ("related_project", "Project", "projectname", "projectstatus"),
+    ("related_cpinstance", "CPInstance", "name", "related_account_label"),
+    ("parent_id", "Accounts", "accountname", "phone"),
+    ("contact_id", "Contacts", "full_name", "account_id_label"),
+];
 const FIELD_KINDS: [&str; 4] = ["ticket", "task", "logtime", "project"];
 
 fn edit_module(kind: &str) -> &'static str {
@@ -247,6 +254,48 @@ impl Pms {
             "projects": projects,
             "nextOffset": if rows.len() as i64 == PROJECT_PAGE_SIZE { json!(offset + PROJECT_PAGE_SIZE) } else { Value::Null },
         }))
+    }
+
+    /// Records a ticket reference field can point to, newest change first; `detail` tells apart
+    /// records of the same name.
+    pub async fn ticket_references(&self, input: Option<&Value>) -> Res<Value> {
+        let map = args::object(input)?;
+        let fields = TICKET_REFERENCES.map(|(name, ..)| name);
+        let wanted = args::one_of(map.get("field"), "field", &fields)?;
+        let search = args::string(map.get("search"), "search", 0, 200)?;
+        let (_, module, name_field, detail_field) =
+            TICKET_REFERENCES.into_iter().find(|(name, ..)| *name == wanted).expect("checked above");
+        let search = js::trim(&search);
+        let filters = if search.is_empty() {
+            json!([])
+        } else {
+            json!([{ "name": name_field, "value": search, "operator": "c" }])
+        };
+        let pms = self.connected_client().await?;
+        let payload = pms
+            .open_api(
+                "list",
+                &[
+                    ("module", module.into()),
+                    ("filters", filters.to_string()),
+                    ("offset", "0".into()),
+                    ("max_rows", PROJECT_PAGE_SIZE.to_string()),
+                    ("sort_column", "modifiedtime".into()),
+                    ("sort_order", "DESC".into()),
+                ],
+                None,
+            )
+            .await?;
+        let records = js::array(payload.get("entry_list")).iter().filter_map(|row| {
+            let rec = record(Some(row));
+            let name = [name_field, "label"].map(|key| field(rec, key)).into_iter().find(|n| !n.is_empty())?;
+            Some(json!({
+                "id": strip_ws_prefix(&field(rec, "id")),
+                "name": name,
+                "detail": field(rec, detail_field),
+            }))
+        });
+        Ok(Value::Array(records.collect()))
     }
 
     /// Field names, labels, types and picklist values of a module, from PMS metadata.

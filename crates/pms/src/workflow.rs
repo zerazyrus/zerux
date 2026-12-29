@@ -85,26 +85,26 @@ impl Pms {
         Ok(json!({ "needs": "fields", "fields": out }))
     }
 
-    /// User fields go through the web SaveAjax (OpenAPI rejects user ids as references), the rest
-    /// through OpenAPI; the status move last through CloudWORK, which checks the workflow.
+    /// User fields go through the web SaveAjax (OpenAPI rejects user ids as references) and so does the
+    /// description, which only that save keeps whole after a `<`; the rest through OpenAPI; the status move last through CloudWORK, which checks the workflow.
     async fn save_ticket_data(&self, pms: &PmsClient, id: &str, data: &Map<String, Value>) -> Res<()> {
         let status = value_text(data, "ticketstatus");
         let rest: Vec<(&String, &Value)> = data.iter().filter(|(k, _)| *k != "ticketstatus").collect();
-        let is_user = |k: &str| ASSIGNMENT_USER_FIELDS.contains(&k);
-        let user_fields: Vec<(String, String)> = rest
+        let is_web = |k: &str| k == "description" || ASSIGNMENT_USER_FIELDS.contains(&k);
+        let web_fields: Vec<(String, String)> = rest
             .iter()
-            .filter(|(k, _)| is_user(k))
+            .filter(|(k, _)| is_web(k))
             .map(|(k, v)| ((*k).clone(), v.as_str().unwrap_or_default().to_string()))
             .collect();
         let other_fields: Map<String, Value> =
-            rest.iter().filter(|(k, _)| !is_user(k)).map(|(k, v)| ((*k).clone(), (*v).clone())).collect();
-        if !user_fields.is_empty() {
+            rest.iter().filter(|(k, _)| !is_web(k)).map(|(k, v)| ((*k).clone(), (*v).clone())).collect();
+        if !web_fields.is_empty() {
             let mut form = vec![
                 ("module".to_string(), "HelpDesk".to_string()),
                 ("action".to_string(), "SaveAjax".to_string()),
                 ("record".to_string(), id.to_string()),
             ];
-            for (k, v) in user_fields {
+            for (k, v) in web_fields {
                 crate::client::form_set(&mut form, &k, v);
             }
             pms.web_action(form).await?;

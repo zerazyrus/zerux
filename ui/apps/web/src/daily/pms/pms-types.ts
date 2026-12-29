@@ -76,8 +76,30 @@ export const PMS_TICKET_EDIT_FIELDS = [
   "helpdesk_bug_type",
   "helpdesk_customer_group",
   "expected_date",
+  "helpdesk_source",
+  "related_project",
+  "related_cpinstance",
+  "parent_id",
+  "contact_id",
+  "reception_user_id",
+  "verification_user_id",
+  "processing_user_id",
+  "description",
+  "steps_to_reproduce",
+  "expected_result",
+  "actual_result",
+  "solution",
 ] as const;
 export type PmsTicketEditField = (typeof PMS_TICKET_EDIT_FIELDS)[number];
+
+/** Ticket fields that point to another PMS record. */
+export type PmsReferenceField = Extract<
+  PmsTicketEditField,
+  "related_project" | "related_cpinstance" | "parent_id" | "contact_id"
+>;
+
+/** A record a reference field can point to; `detail` tells apart records of the same name. */
+export type PmsTicketReference = { id: string; name: string; detail: string };
 
 /** One status of the ticket's workflow trail (PMS `progress_data`). */
 export type PmsStatusStep = {
@@ -91,10 +113,11 @@ export type PmsTicketExtras = {
   values: Record<PmsTicketEditField, string>;
   /** Picklist options of the editable picklist fields, with PMS colors. */
   options: Partial<Record<PmsTicketEditField, PmsStatusOption[]>>;
+  /** Text fields stored with HTML formatting, which their plain text in `values` leaves out. */
+  formatted: PmsTicketEditField[];
   install: string | null;
   account: string | null;
   contact: string | null;
-  source: string;
   reception: string | null;
   verification: string | null;
   processing: string | null;
@@ -181,7 +204,7 @@ export type PmsFieldInfo = {
 
 export type PmsCreatedRecord = { id: string; url: string };
 
-/** How the missing-field form edits a ticket field; `reference` fields can only be set on the web. */
+/** How the missing-field form edits a ticket field. */
 export type PmsFormFieldKind = "text" | "textarea" | "date" | "picklist" | "user" | "reference";
 
 export type PmsFormField = {
@@ -339,6 +362,10 @@ export type PmsApi = {
   /** A new in-progress ProjectTask of mine under the ticket, like `/pms task create --ticket`. */
   createTicketTask: (args: PmsCreateTaskArgs) => Promise<PmsCreateTaskResult>;
   users: () => Promise<PmsUser[]>;
+  ticketReferences: (args: {
+    field: PmsReferenceField;
+    search: string;
+  }) => Promise<PmsTicketReference[]>;
   /** Picklist options of a ticket field, for the missing-field form. */
   ticketFieldOptions: (field: string) => Promise<PmsStatusOption[]>;
   logTime: (args: PmsLogTimeArgs) => Promise<PmsTimesheetSaveResult>;

@@ -203,6 +203,24 @@ pub fn html_to_text(html: &str) -> String {
     js::trim(&text).to_string()
 }
 
+static FORMAT_TAG: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(
+        r"(?i)</?(p|div|span|ul|ol|li|table|thead|tbody|tr|td|th|a|b|i|u|s|em|strong|font|img|h[1-6]|pre|code|blockquote|figure|hr|html|head|body|style)(\s[^>]*)?/?>",
+    )
+    .unwrap()
+});
+static BR_LINE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)<br\s*/?>(\r?\n)?").unwrap());
+
+/// A text field as a plain textarea edits it, and whether that drops HTML formatting. Text without
+/// markup keeps everything typed, angle brackets included.
+pub fn editable_text(raw: &str) -> (String, bool) {
+    let text = BR_LINE.replace_all(raw, "\n");
+    if FORMAT_TAG.is_match(&text) {
+        return (html_to_text(&text), true);
+    }
+    (js::trim(&text).replace("\r\n", "\n"), false)
+}
+
 /// PMS business rules for task status moves: dates and progress follow the status.
 pub fn task_status_fields(status: &str, today: &str) -> Record {
     let mut fields = Map::new();
@@ -350,6 +368,15 @@ mod tests {
             Value::Object(f(json!({"projecttaskstatus":"Completed","projecttaskprogress":"80"}))),
             json!({"projecttaskstatus":"Completed","projecttaskprogress":"80%","enddate":"2026-12-08","end_date_plan":"2026-12-08"})
         );
+    }
+
+    #[test]
+    fn editable_text_keeps_plain_text_and_flags_markup() {
+        let plain = |text: &str| (text.to_string(), false);
+        assert_eq!(editable_text("List<String> a < b\r\n\r\n\r\n  x"), plain("List<String> a < b\n\n\n  x"));
+        assert_eq!(editable_text("one<br />\ntwo<br>three"), plain("one\ntwo\nthree"));
+        assert_eq!(editable_text("<p>one</p><p>two</p>"), ("one\ntwo".to_string(), true));
+        assert_eq!(editable_text(""), plain(""));
     }
 
     #[test]

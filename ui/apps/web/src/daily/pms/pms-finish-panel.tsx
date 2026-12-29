@@ -123,7 +123,7 @@ export function PmsFinishPanel({
         font="mono"
       />
       {fields.length > 0 ? (
-        <PmsFieldForm fields={fields} values={values} onChange={setValues} ticketUrl={detail.url} />
+        <PmsFieldForm fields={fields} values={values} onChange={setValues} />
       ) : null}
       {error ? <p className="text-xs break-words text-destructive-foreground">{error}</p> : null}
       <div className="flex justify-end gap-2">

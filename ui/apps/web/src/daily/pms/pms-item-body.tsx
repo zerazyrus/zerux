@@ -118,6 +118,17 @@ export function PmsItemBody({ item, onChanged }: { item: PmsItemRef; onChanged: 
           ).map((field) => [field, draft[field]]),
         )
       : {};
+  // A required field the form above also has is one value, whichever of the two fills it.
+  const required = { ...missingValues, ...draft };
+  const fillRequired = (values: Record<string, string>): void => {
+    if (!draft) return;
+    const next = { ...draft };
+    for (const field of PMS_TICKET_EDIT_FIELDS) next[field] = values[field] ?? next[field];
+    setDraft(next);
+    setMissingValues(
+      Object.fromEntries(Object.entries(values).filter(([field]) => !(field in next))),
+    );
+  };
   const statusChanged = detail !== null && draftStatus !== detail.status;
   const dirty = statusChanged || Object.keys(changedFields).length > 0;
 
@@ -285,13 +296,8 @@ export function PmsItemBody({ item, onChanged }: { item: PmsItemRef; onChanged: 
       {detail?.ticket && (dirty || missing) ? (
         <div className="shrink-0 border-t bg-muted/72 px-5 py-3 text-sm">
           {missing ? (
-            <div className="mb-3">
-              <PmsFieldForm
-                fields={missing}
-                values={missingValues}
-                onChange={setMissingValues}
-                ticketUrl={detail.url}
-              />
+            <div className="mb-3 max-h-[45vh] overflow-y-auto">
+              <PmsFieldForm fields={missing} values={required} onChange={fillRequired} />
             </div>
           ) : null}
           <div className="flex items-center justify-end gap-2">
@@ -300,7 +306,7 @@ export function PmsItemBody({ item, onChanged }: { item: PmsItemRef; onChanged: 
             </Button>
             <Button
               size="sm"
-              disabled={saving || (missing !== null && !pmsFieldsFilled(missing, missingValues))}
+              disabled={saving || (missing !== null && !pmsFieldsFilled(missing, required))}
               onClick={saveTicket}
             >
               {saving ? <Spinner /> : null}

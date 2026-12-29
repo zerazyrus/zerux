@@ -371,7 +371,20 @@
       "ticketseverities": "",
       "helpdesk_bug_type": "major",
       "helpdesk_customer_group": "",
-      "expected_date": ""
+      "expected_date": "",
+      "helpdesk_source": "Email",
+      "related_project": "7",
+      "related_cpinstance": "55",
+      "parent_id": "",
+      "contact_id": "",
+      "reception_user_id": "5678",
+      "verification_user_id": "",
+      "processing_user_id": "999",
+      "description": "Khi lưu popup\n\n- B1\n- B2 x",
+      "steps_to_reproduce": "",
+      "expected_result": "OK",
+      "actual_result": "",
+      "solution": ""
      },
      "options": {
       "ticketcategories": [
@@ -458,12 +471,12 @@
         "color": null
        }
       ],
-      "helpdesk_customer_group": []
+      "helpdesk_customer_group": [],
+      "helpdesk_source": []
      },
      "install": "shop.example.vn",
      "account": "XYZ",
      "contact": null,
-     "source": "Email",
      "reception": "Bùi Văn Mẫu",
      "verification": null,
      "processing": null,
@@ -493,7 +506,10 @@
        "by": "",
        "at": ""
       }
-     }
+     },
+     "formatted": [
+      "description"
+     ]
     }
    }
   },
@@ -657,6 +673,18 @@
     "method": "POST",
     "path": "/api/CloudWorkApi.php",
     "query": {}
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "metadata",
+     "module": "HelpDesk"
+    }
    }
   ]
  },
@@ -4144,7 +4172,20 @@
        "ticketseverities": "",
        "helpdesk_bug_type": "",
        "helpdesk_customer_group": "",
-       "expected_date": "2026-12-28"
+       "expected_date": "2026-12-28",
+       "helpdesk_source": "",
+       "related_project": "7",
+       "related_cpinstance": "",
+       "parent_id": "",
+       "contact_id": "",
+       "reception_user_id": "5678",
+       "verification_user_id": "5678",
+       "processing_user_id": "",
+       "description": "Import l&ocirc;i",
+       "steps_to_reproduce": "",
+       "expected_result": "",
+       "actual_result": "",
+       "solution": ""
       },
       "options": {
        "ticketcategories": [
@@ -4231,18 +4272,21 @@
          "color": null
         }
        ],
-       "helpdesk_customer_group": []
+       "helpdesk_customer_group": [],
+       "helpdesk_source": []
       },
       "install": null,
       "account": null,
       "contact": null,
-      "source": "",
       "reception": "Bùi Văn Mẫu",
       "verification": "Bùi Văn Mẫu",
       "processing": null,
       "followers": [],
       "images": [],
-      "steps": {}
+      "steps": {},
+      "formatted": [
+       "description"
+      ]
      }
     }
    }
@@ -4433,34 +4477,83 @@
   ]
  },
  {
-  "name": "take ticket",
+  "name": "ticket references",
+  "result": {
+   "ok": [
+    {
+     "id": "61",
+     "name": "Lan",
+     "detail": "XYZ"
+    },
+    {
+     "id": "62",
+     "name": "Minh",
+     "detail": ""
+    }
+   ]
+  },
+  "requests": [
+   {
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "body": null,
+    "query": {
+     "action": "list",
+     "module": "Contacts",
+     "filters": [
+      {
+       "name": "full_name",
+       "value": "lan",
+       "operator": "c"
+      }
+     ],
+     "offset": "0",
+     "max_rows": "30",
+     "sort_column": "modifiedtime",
+     "sort_order": "DESC"
+    }
+   }
+  ]
+ },
+ {
+  "name": "ticket references bad field",
+  "result": {
+   "err": "Invalid input at \"field\": Invalid option: expected one of \"related_project\"|\"related_cpinstance\"|\"parent_id\"|\"contact_id\""
+  },
+  "requests": []
+ },
+ {
+  "name": "save ticket text and references",
   "result": {
    "ok": {
     "needs": null,
     "detail": {
      "kind": "ticket",
-     "id": "27002",
-     "number": "#27002",
-     "title": "Hỗ trợ import",
-     "status": "In Progress",
-     "priority": "Normal",
+     "id": "27003",
+     "number": "#27003",
+     "title": "",
+     "status": "Open",
+     "priority": "",
      "projectId": "7",
      "projectLabel": null,
      "hours": 0,
-     "url": "{{BASE}}/index.php?module=HelpDesk&view=Detail&record=27002",
-     "sections": [
-      {
-       "key": "description",
-       "text": "Import l&ocirc;i"
-      }
-     ],
-     "category": "support",
+     "url": "{{BASE}}/index.php?module=HelpDesk&view=Detail&record=27003",
+     "sections": [],
+     "category": "Training",
      "createdTime": "",
      "nextStatuses": [
       {
        "value": "Assigned",
        "label": "Đã giao",
        "color": null
+      },
+      {
+       "value": "In Progress",
+       "label": "Đang xử lý",
+       "color": "#00f"
       },
       {
        "value": "Cancel",
@@ -4470,16 +4563,29 @@
      ],
      "ticket": {
       "values": {
-       "ticketcategories": "support",
-       "ticket_title": "Hỗ trợ import",
+       "ticketcategories": "Training",
        "helpdesk_project_type": "",
        "helpdesk_subcategory": "",
-       "ticketpriorities": "Normal",
+       "ticketpriorities": "",
        "importance_level": "",
        "ticketseverities": "",
        "helpdesk_bug_type": "",
        "helpdesk_customer_group": "",
-       "expected_date": "2026-12-28"
+       "helpdesk_source": "",
+       "ticket_title": "",
+       "expected_date": "",
+       "related_project": "7",
+       "related_cpinstance": "",
+       "parent_id": "",
+       "contact_id": "",
+       "reception_user_id": "",
+       "verification_user_id": "5678",
+       "processing_user_id": "1234",
+       "description": "",
+       "steps_to_reproduce": "",
+       "expected_result": "",
+       "actual_result": "",
+       "solution": ""
       },
       "options": {
        "ticketcategories": [
@@ -4566,18 +4672,272 @@
          "color": null
         }
        ],
-       "helpdesk_customer_group": []
+       "helpdesk_customer_group": [],
+       "helpdesk_source": []
+      },
+      "formatted": [],
+      "install": null,
+      "account": null,
+      "contact": null,
+      "reception": null,
+      "verification": "Bùi Văn Mẫu",
+      "processing": "tester",
+      "followers": [],
+      "images": [],
+      "steps": {}
+     }
+    }
+   }
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "retrieve",
+     "module": "HelpDesk",
+     "record": "27003"
+    }
+   },
+   {
+    "body": {
+     "Params": {
+      "id": 27003
+     },
+     "RequestAction": "retrieveTicket"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "Params": {
+      "ticketstatus": "Open"
+     },
+     "RequestAction": "getEnumListTicketStatus"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "__vtrftk": "csrf-1",
+     "action": "SaveAjax",
+     "description": "a <b và\nc",
+     "module": "HelpDesk",
+     "record": "27003"
+    },
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded",
+     "cookie": "PHPSESSID=sess1",
+     "referer": "{{BASE}}/index.php",
+     "x-requested-with": "XMLHttpRequest"
+    },
+    "method": "POST",
+    "path": "/index.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "data": {
+      "contact_id": "61",
+      "record": "27003",
+      "steps_to_reproduce": "B1"
+     },
+     "module": "HelpDesk",
+     "record": "27003"
+    },
+    "headers": {
+     "access-token": "oa-token",
+     "content-type": "application/json; charset=utf-8"
+    },
+    "method": "POST",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "update",
+     "module": "HelpDesk"
+    }
+   }
+  ]
+ },
+ {
+  "name": "take ticket",
+  "result": {
+   "ok": {
+    "needs": null,
+    "detail": {
+     "kind": "ticket",
+     "id": "27002",
+     "number": "#27002",
+     "title": "Hỗ trợ import",
+     "status": "In Progress",
+     "priority": "Normal",
+     "projectId": "7",
+     "projectLabel": null,
+     "hours": 0,
+     "url": "{{BASE}}/index.php?module=HelpDesk&view=Detail&record=27002",
+     "sections": [
+      {
+       "key": "description",
+       "text": "Import l&ocirc;i"
+      }
+     ],
+     "category": "support",
+     "createdTime": "",
+     "nextStatuses": [
+      {
+       "value": "Assigned",
+       "label": "Đã giao",
+       "color": null
+      },
+      {
+       "value": "Cancel",
+       "label": "Cancel",
+       "color": null
+      }
+     ],
+     "ticket": {
+      "values": {
+       "ticketcategories": "support",
+       "ticket_title": "Hỗ trợ import",
+       "helpdesk_project_type": "",
+       "helpdesk_subcategory": "",
+       "ticketpriorities": "Normal",
+       "importance_level": "",
+       "ticketseverities": "",
+       "helpdesk_bug_type": "",
+       "helpdesk_customer_group": "",
+       "expected_date": "2026-12-28",
+       "helpdesk_source": "",
+       "related_project": "7",
+       "related_cpinstance": "",
+       "parent_id": "",
+       "contact_id": "",
+       "reception_user_id": "5678",
+       "verification_user_id": "5678",
+       "processing_user_id": "",
+       "description": "Import l&ocirc;i",
+       "steps_to_reproduce": "",
+       "expected_result": "",
+       "actual_result": "",
+       "solution": ""
+      },
+      "options": {
+       "ticketcategories": [
+        {
+         "value": "Bug",
+         "label": "Lỗi",
+         "color": null
+        },
+        {
+         "value": "support",
+         "label": "Hỗ trợ",
+         "color": null
+        },
+        {
+         "value": "Change Request",
+         "label": "Thay đổi",
+         "color": null
+        }
+       ],
+       "helpdesk_project_type": [
+        {
+         "value": "crm",
+         "label": "CRM",
+         "color": "#123"
+        },
+        {
+         "value": "web",
+         "label": "Website",
+         "color": null
+        }
+       ],
+       "helpdesk_subcategory": [
+        {
+         "value": "s1",
+         "label": "Sub 1",
+         "color": null
+        }
+       ],
+       "ticketpriorities": [
+        {
+         "value": "Low",
+         "label": "Thấp",
+         "color": "#0f0"
+        },
+        {
+         "value": "Normal",
+         "label": "Bình thường",
+         "color": null
+        },
+        {
+         "value": "High",
+         "label": "Cao",
+         "color": "#f90"
+        },
+        {
+         "value": "Urgent",
+         "label": "Khẩn",
+         "color": "#f00"
+        }
+       ],
+       "importance_level": [
+        {
+         "value": "important",
+         "label": "Quan trọng",
+         "color": null
+        }
+       ],
+       "ticketseverities": [
+        {
+         "value": "minor",
+         "label": "Nhẹ",
+         "color": null
+        },
+        {
+         "value": "major",
+         "label": "Nặng",
+         "color": null
+        }
+       ],
+       "helpdesk_bug_type": [
+        {
+         "value": "ui",
+         "label": "UI",
+         "color": null
+        }
+       ],
+       "helpdesk_customer_group": [],
+       "helpdesk_source": []
       },
       "install": null,
       "account": null,
       "contact": null,
-      "source": "",
       "reception": "Bùi Văn Mẫu",
       "verification": "Bùi Văn Mẫu",
       "processing": null,
       "followers": [],
       "images": [],
-      "steps": {}
+      "steps": {},
+      "formatted": [
+       "description"
+      ]
      }
     },
     "taskId": "600"
@@ -4814,7 +5174,20 @@
        "ticketseverities": "",
        "helpdesk_bug_type": "",
        "helpdesk_customer_group": "",
-       "expected_date": ""
+       "expected_date": "",
+       "helpdesk_source": "",
+       "related_project": "7",
+       "related_cpinstance": "",
+       "parent_id": "",
+       "contact_id": "",
+       "reception_user_id": "",
+       "verification_user_id": "5678",
+       "processing_user_id": "1234",
+       "description": "",
+       "steps_to_reproduce": "",
+       "expected_result": "",
+       "actual_result": "",
+       "solution": ""
       },
       "options": {
        "ticketcategories": [
@@ -4901,18 +5274,19 @@
          "color": null
         }
        ],
-       "helpdesk_customer_group": []
+       "helpdesk_customer_group": [],
+       "helpdesk_source": []
       },
       "install": null,
       "account": null,
       "contact": null,
-      "source": "",
       "reception": null,
       "verification": "Bùi Văn Mẫu",
       "processing": "tester",
       "followers": [],
       "images": [],
-      "steps": {}
+      "steps": {},
+      "formatted": []
      }
     },
     "taskId": null
@@ -5068,7 +5442,20 @@
        "ticketseverities": "",
        "helpdesk_bug_type": "",
        "helpdesk_customer_group": "",
-       "expected_date": "2026-12-28"
+       "expected_date": "2026-12-28",
+       "helpdesk_source": "",
+       "related_project": "7",
+       "related_cpinstance": "",
+       "parent_id": "",
+       "contact_id": "",
+       "reception_user_id": "5678",
+       "verification_user_id": "5678",
+       "processing_user_id": "",
+       "description": "Import l&ocirc;i",
+       "steps_to_reproduce": "",
+       "expected_result": "",
+       "actual_result": "",
+       "solution": ""
       },
       "options": {
        "ticketcategories": [
@@ -5155,18 +5542,21 @@
          "color": null
         }
        ],
-       "helpdesk_customer_group": []
+       "helpdesk_customer_group": [],
+       "helpdesk_source": []
       },
       "install": null,
       "account": null,
       "contact": null,
-      "source": "",
       "reception": "Bùi Văn Mẫu",
       "verification": "Bùi Văn Mẫu",
       "processing": null,
       "followers": [],
       "images": [],
-      "steps": {}
+      "steps": {},
+      "formatted": [
+       "description"
+      ]
      }
     }
    }
