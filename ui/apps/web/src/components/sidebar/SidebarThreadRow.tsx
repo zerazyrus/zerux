@@ -1774,7 +1774,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
     // the 1px gap above the row. So an outline row skips its surface, not the whole item. The hint
     // sizes the content box, so the surface's hint leaves out its own block padding.
     const skipOffscreenClassName = cn(
-      "[content-visibility:auto]",
+      "skip-offscreen",
       metaLine !== null && multiline
         ? outline
           ? "[contain-intrinsic-size:auto_--spacing(10.5)]"
@@ -2065,7 +2065,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
       // The hints are the rendered heights inside py-0.5. Revealing the open thread measures rows
       // that have not rendered yet, so a hint off by a pixel lands it a pixel short per row above.
       className={cn(
-        "list-none py-0.5 [content-visibility:auto]",
+        "list-none py-0.5 skip-offscreen",
         sortable?.isDragging && "relative z-20",
         props.dragInGroup && "ps-5",
       )}

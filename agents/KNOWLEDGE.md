@@ -86,6 +86,9 @@
 ## Vỏ app
 - Chỉ trang của server trong app gọi được lệnh Tauri. Nút đóng chỉ ẩn cửa sổ, agent vẫn chạy.
 - CPU khi để yên 0,5-0,7% một nhân nhờ `keep_caret_steady` (`app/src/main.rs`): WebKit vẽ con trỏ nhấp nháy theo từng khung hình, bỏ hàm này là lên lại 5,6%.
+- WKWebView vẽ 60 khung/giây cả trên màn 120 Hz; `draw_at_display_rate` (`app/src/system/macos.rs`) tắt cờ riêng của WebKit để lên 120. CPU đo được không tăng.
+- Hàng sidebar dùng lớp `skip-offscreen` (`index.css`), trên WebKit vẽ mọi hàng: có lần hàng vừa vào Settled bị trống hơn một phút, chưa tái hiện được, nghi `content-visibility`.
+- Thử WebKit mà không hiện cửa sổ: WKWebView trong cửa sổ đặt ngoài màn hình, gọi `_setWindowOcclusionDetectionEnabled:` false, app `.prohibited`; vẫn vẽ đủ khung hình.
 - Trình duyệt trong app gửi chuột/phím bằng script, nên trang chỉ nhận `isTrusted` không phản ứng.
 
 ## Đã làm

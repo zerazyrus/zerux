@@ -407,6 +407,16 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(zerux-mo
    opening words. A `dir` on the element or above it decides instead. Code and monospace text, such
    as paths and commands, stay left to right. Firefox needs an ellipsis for each side; the other
    browsers do not know that syntax and skip it. */
+/* Skips rendering a row until it comes near the viewport. WebKit can leave a row that moved into view
+   blank, so it draws every row. Pair with contain-intrinsic-size. */
+@utility skip-offscreen {
+  content-visibility: auto;
+
+  @supports (font: -apple-system-body) {
+    content-visibility: visible;
+  }
+}
+
 @utility truncate {
   &:not([dir], code, pre, .font-mono, body :is([dir], code, pre, .font-mono) *) {
     unicode-bidi: plaintext;

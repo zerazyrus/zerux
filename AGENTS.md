@@ -29,7 +29,7 @@ Before you stop, when the user switches AI/machine, or says "handoff" / "lưu co
 - Vỏ mở cửa sổ vào server chạy cùng tiến trình trên cổng loopback; `app/src/bridge.js` dựng `window.desktopBridge` cho giao diện. Lệnh `zerux` là `app/src/cli_main.rs`.
 - Dữ liệu người dùng: `~/Library/Application Support/net.thezera.zerux` (`zerux.sqlite`, `settings.json`). Không chạy thử thẳng lên đó.
 ## Commands
-- Test server: `cargo test --workspace` (agent giả ở `crates/server/tests/fake_*.py`). Build app ký sẵn tại chỗ: `scripts/release.sh local`, ra `dist/release/`.
+- Test server: `cargo test --workspace`, trong thread Zerux phải chạy `env -u ZERUX_THREAD_ID cargo test --workspace` không thì test `preview` hỏng (agent giả ở `crates/server/tests/fake_*.py`). Build app ký sẵn tại chỗ: `scripts/release.sh local`, ra `dist/release/`.
 - Xem giao diện bằng trình duyệt: `pnpm build` trong `ui/apps/web`, rồi `cargo run -p zerux-server --example serve -- <thư mục dữ liệu>` và mở URL in ra (URL dùng một lần, mở lại phải chạy lại `serve`).
 - Bản thử chạy cạnh Zerux đang dùng: `pnpm build` ở `ui/apps/web`, nạp `.build.env`, rồi trong `app/` chạy `cargo tauri build --bundles app --config '{"productName":"Zerux Dev","identifier":"net.thezera.zerux.dev","bundle":{"macOS":{"signingIdentity":"<IDENTITY trong scripts/release.sh>"}}}'`, ra `target/release/bundle/macos/Zerux Dev.app`.
 - Trong Zerux Dev không bấm Update (tải bản chính thức về thay nó, từ đó mở dữ liệu thật) và không cài lệnh `zerux` (lệnh sẽ trỏ sang bản thử). OMP và đăng nhập Antigravity vẫn dùng chung cả máy. Tắt đúng tiến trình bản thử, không tắt mọi `zerux`.

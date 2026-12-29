@@ -3,12 +3,15 @@
 use std::path::Path;
 use std::sync::{Arc, LazyLock};
 
-use objc2::runtime::AnyObject;
-use objc2::{MainThreadMarker, sel};
+use objc2::rc::Retained;
+use objc2::runtime::{AnyObject, NSObjectProtocol};
+use objc2::{ClassType, MainThreadMarker, msg_send, sel};
 use objc2_app_kit::{NSApplication, NSPasteboard, NSPasteboardNameDrag, NSPasteboardTypeFileURL, NSPasteboardTypePNG};
 use objc2_foundation::{
-    NSArgumentDomain, NSBundle, NSData, NSLocale, NSMutableDictionary, NSNumber, NSURL, NSUserDefaults, ns_string,
+    NSArgumentDomain, NSArray, NSBundle, NSData, NSLocale, NSMutableDictionary, NSNumber, NSObject, NSString, NSURL, NSUserDefaults,
+    ns_string,
 };
+use objc2_web_kit::{WKPreferences, WKWebView};
 use tauri::{App, AppHandle, Builder, LogicalPosition, RunEvent, TitleBarStyle, WebviewWindow, WebviewWindowBuilder, Wry};
 use zerux_server::Server;
 
@@ -53,7 +56,37 @@ pub fn dress<'a>(window: WebviewWindowBuilder<'a, Wry, App>) -> WebviewWindowBui
 }
 
 pub fn opened(window: &WebviewWindow) -> tauri::Result<()> {
+    window.with_webview(|webview| {
+        // SAFETY: the window's own web view, on the main thread, alive for this call.
+        let web = unsafe { &*webview.inner().cast::<WKWebView>() };
+        let preferences = unsafe { web.configuration().preferences() };
+        draw_at_display_rate(&preferences);
+    })?;
     preview::start(window)
+}
+
+/// WebKit draws pages at 60 frames a second, also on a 120 Hz display, where the sidebar's short
+/// animations then look rough. Its switch for that has no public name, so a macOS without it keeps
+/// WebKit's own rate.
+fn draw_at_display_rate(preferences: &WKPreferences) {
+    let set = sel!(_setEnabled:forFeature:);
+    if !WKPreferences::class().metaclass().responds_to(sel!(_features)) || !preferences.respondsToSelector(set) {
+        return;
+    }
+    // SAFETY: both methods exist, and take and return these types.
+    unsafe {
+        let features: Retained<NSArray<NSObject>> = msg_send![WKPreferences::class(), _features];
+        for feature in &features {
+            if !feature.respondsToSelector(sel!(key)) {
+                return;
+            }
+            let key: Retained<NSString> = msg_send![&*feature, key];
+            if &*key == ns_string!("PreferPageRenderingUpdatesNear60FPSEnabled") {
+                let _: () = msg_send![preferences, _setEnabled: false, forFeature: &*feature];
+                return;
+            }
+        }
+    }
 }
 
 /// Whether a closed window can come back; the Dock icon brings it.
