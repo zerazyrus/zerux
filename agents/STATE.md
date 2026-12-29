@@ -2,39 +2,29 @@
 Updated: 2026-12-29 by omp (claude-opus) on Zeras-MacBook-Pro
 
 ## Goal
-Đem việc hằng ngày ở Codezera (PMS, git, SFTP) sang Zerux: `agents/DAILY.md`. Trước đó: dùng Zerux giữa các thiết bị (`agents/DEVICES.md`), đã xong phần làm được.
+Anh dùng Zerux làm app chính thay Codezera (PMS, git, SFTP: `agents/DAILY.md`; nhiều thiết bị: `agents/DEVICES.md`). Phần code đã xong và phát hành; giờ sửa theo góp ý khi anh dùng thật.
 
 ## Checklist
-- [x] Phát hành 0.5.0 (Mac, Windows, Linux): đăng nhập Google, thiết bị, nhiều máy, app iPhone, soát bảo mật
-- [x] Phát hành 0.5.1: thanh tiêu đề Windows
-- [x] Giai đoạn 2: anh dùng thấy ổn (29/12/2026), chỉ sửa khi anh góp ý
-- [x] PMS, `zerux pms`, Source Control, Git Graph, SFTP (29/12/2026): đã phát hành trong 0.6.0
-- [x] Góp ý lần 1 của anh (29/12/2026): nút Tasks ở chân thanh trái, popup lớn, Changes mở Source Control, nhãn PMS tiếng Anh, giao diện theo phong cách Zerux
-- [x] Góp ý lần 2 (29/12/2026): Settings > Integrations theo kiểu trang gốc, form ticket chia khung, sửa được gần hết các ô
-- [x] Công cụ dự án `zerux_project_*` cho agent và `zerux acp-mcp-call` cho agent ACP (29/12/2026): đã phát hành trong 0.6.0, đã thử với OMP thật (liệt kê, đọc, thêm, đổi, xoá; chưa thử clone)
-- [x] Skill `~/.agents/skills/zerux-identity` gọi các công cụ đó, bỏ ghép nối và `zerux.mjs` (29/12/2026): đã chạy thử với app thật
-- Gác lại (29/12/2026): giai đoạn 3, thông báo đẩy, tới khi anh có tài khoản Apple Developer trả phí. Không làm Web Push thay.
-- Anh bỏ (29/12/2026): 0.5.2 (siết `zerux-connect`), `scripts/dev-app.sh`, nhập phiên cho agent OMP có sẵn. Không đề nghị lại.
+- [x] Phát hành 0.6.0 (`8b473f27`) cho Mac, Windows, Linux: PMS, `zerux pms`, Source Control, Git Graph, SFTP, OMP viết tiêu đề và commit, `zerux_project_*`, `zerux acp-mcp-call`
+- [x] Công cụ dự án chạy đúng với OMP thật trên 0.6.0: liệt kê, đọc, thêm, đổi, xoá
+- [x] Skill `~/.agents/skills/zerux-identity` (ngoài repo) dùng các công cụ đó, không cần ghép nối; đã thử với app thật, trừ bước `ckit harness init`
+- [x] Workflow `release` còn một đường: chạy là công bố, không chạy test (`da0fb343`)
+- [x] Logo OMP và tên máy trên iPhone (`ba992638`): kiểm kiểu và test web, iPhone, client-runtime qua hết
+- [ ] Cài lại app iPhone để có phần trên
+- Gác lại: thông báo đẩy (giai đoạn 3), tới khi anh có tài khoản Apple Developer trả phí. Không làm Web Push thay.
+- Anh bỏ, không đề nghị lại: 0.5.2 (siết `zerux-connect`), `scripts/dev-app.sh`, nhập phiên cho agent OMP có sẵn.
 
 ## Current
-- 0.6.0 đã công bố (`8b473f27`, run 52465470876) đủ Mac, Windows, Linux: PMS, Source Control, Git Graph, SFTP, `zerux_project_*`, `acp-mcp-call`. Mac của anh đã lên 0.6.0. Logo OMP và tên máy trên iPhone không có trong bản này: đã lên `main`, chờ bản sau, iPhone phải cài lại bằng `scripts/mobile.sh`.
-- PMS và SFTP chờ anh thử với tài khoản PMS và server thật. Em mới thử với PMS giả và sshd trên máy; lưu các ô mới của ticket chưa thử trên PMS thật.
-- Sửa kèm: file trong worktree của thread trước đây không mở và không lưu được trong tab Files (`workspace::is_internal`, `Projects::folders`).
-- 0.5.1 đã công bố (`2b81820a`), `main` đã đẩy: Windows không còn thanh tiêu đề. Đã thử trên PC thật: kéo, bấm đúp, đổi cỡ cạnh trên, ba nút; chưa thử cập nhật từ bản cũ và kéo sát cạnh màn hình.
-- Workflow `release` chỉ còn một đường: chạy là công bố, không chạy test (`da0fb343`); lần phát hành tới là lần đầu chạy bản rút gọn này.
-- PC được chép bản thử `c35472dd` (mang số 0.4.0): cập nhật lên 0.6.0 ngay trong app. Dữ liệu Mac trước khi đổi app: `~/.zerux-backup-20261228-1833`.
-- Anh sắp dùng Zerux làm app chính và phát triển tiếp trên nó; quy trình đã hướng dẫn: worktree riêng cho mỗi việc, build thành app `Zerux Dev` (lệnh trong `AGENTS.md`), không chép đè `Zerux.app`.
-- Đã build và mở `Zerux Dev` cạnh Zerux đang chạy: khác cổng, khác database, tắt bản thử không ảnh hưởng bản chính. Chưa thử từng tính năng trong đó. Còn dữ liệu thử ở `~/Library/Application Support/net.thezera.zerux.dev`, xoá được.
-- Thanh trái: anh từng bật "Boring sidebar" (Settings > Labs) nên không có nhóm Working. Nhãn Done và chuyển động Working sang Done đã kiểm, giống mẫu gốc: thread đang mở thì hiện giờ, không hiện Done.
-- Nhập phiên OMP từ app khác: `omp acp` trả về đủ danh sách phiên của dự án này; chưa bấm Import trong Zerux.
-- iPhone: app `net.thezera.zerux.mobile` đã cài, bản thử đã gỡ. Chữ ký hết hạn 01/01/2027, sau đó cắm cáp chạy lại `scripts/mobile.sh`.
-- Anh nói thử thấy ổn nhưng chưa nói rõ đã thử những gì (Google thật, 4G, gõ tiếng Việt, khoá màn hình, PC và Mac tự thấy nhau).
-- Bản 0.5.0 dùng chung giao thức `zerux-connect` với dịch vụ đang chạy; không phải cập nhật server cho bản này.
+- Không có code dở. `main` trên máy và GitHub giống nhau tới `ba992638`. Sau 0.6.0 chỉ có thay đổi logo và iPhone, nằm ở mục Unreleased của `CHANGELOG.md`; chưa cần ra bản mới cho máy tính.
+- Mac của anh chạy 0.6.0. PC lần cuối ghi nhận vẫn là bản thử mang số 0.4.0: cập nhật ngay trong app.
+- Chưa thử thật: PMS với tài khoản thật (nhất là lưu các ô mới của ticket), SFTP với server thật, `zerux_project_clone` trong app, Import phiên OMP, logo và tên máy trên iPhone, workflow `release` bản rút gọn (lần phát hành tới là lần đầu chạy).
+- Anh nói dùng giữa các thiết bị thấy ổn nhưng chưa nói rõ đã thử gì (Google thật, 4G, gõ tiếng Việt, khoá màn hình, PC và Mac tự thấy nhau).
+- Có thể dọn khi anh đồng ý: `~/.zerux-backup-*` (6 bản, mới nhất `20261228-1833`), dữ liệu thử `~/Library/Application Support/net.thezera.zerux.dev`.
 
 ## Next
-1. Anh dùng thử 0.6.0; sửa theo góp ý, rồi hỏi anh trước khi phát hành bản sau.
-2. Trước 01/01/2027: anh cắm cáp iPhone, chạy `scripts/mobile.sh` để ký lại app (lặp lại mỗi 7 ngày).
-3. Còn lại: sửa theo góp ý; ngoài các việc anh yêu cầu thì giống mẫu gốc của giao diện là đủ.
+1. Trước 01/01/2027: anh cắm cáp iPhone, chạy `scripts/mobile.sh` để ký lại app (lặp lại mỗi 7 ngày), rồi mở một thread OMP xem đúng logo và có tên máy.
+2. Anh dùng thử PMS và SFTP thật; sửa theo góp ý. Ngoài các việc anh yêu cầu thì giống mẫu gốc của giao diện là đủ.
+3. Có thay đổi đáng ra bản mới: hỏi anh, chạy `cargo test --workspace`, rồi theo `RELEASING.md`.
 
 ## Blockers / open questions
 - Chưa có tài khoản Codex/Claude để thử.
