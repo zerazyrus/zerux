@@ -2,7 +2,7 @@
 
 The `- ` lines under a version are the notes the app shows with its update.
 
-## Unreleased
+## 0.6.2
 
 - OMP reaches the CloudGO AI Gateway outside the company network too. Enter the VPN key when you sign in to the gateway: only what OMP sends to the gateway takes the VPN, and only where the gateway does not answer directly.
 

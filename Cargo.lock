@@ -8020,7 +8020,7 @@ dependencies = [
 
 [[package]]
 name = "zerux-app"
-version = "0.6.1"
+version = "0.6.2"
 dependencies = [
  "arboard",
  "base64 0.22.1",
@@ -8064,7 +8064,7 @@ dependencies = [
 
 [[package]]
 name = "zerux-connect"
-version = "0.6.1"
+version = "0.6.2"
 dependencies = [
  "axum",
  "base64 0.22.1",
@@ -8086,7 +8086,7 @@ dependencies = [
 
 [[package]]
 name = "zerux-git-graph"
-version = "0.6.1"
+version = "0.6.2"
 dependencies = [
  "icu_collator",
  "indexmap 2.15.0",
@@ -8099,7 +8099,7 @@ dependencies = [
 
 [[package]]
 name = "zerux-pms"
-version = "0.6.1"
+version = "0.6.2"
 dependencies = [
  "axum",
  "chrono",
@@ -8118,7 +8118,7 @@ dependencies = [
 
 [[package]]
 name = "zerux-pms-cli"
-version = "0.6.1"
+version = "0.6.2"
 dependencies = [
  "chrono",
  "clap",
@@ -8130,7 +8130,7 @@ dependencies = [
 
 [[package]]
 name = "zerux-protocol"
-version = "0.6.1"
+version = "0.6.2"
 dependencies = [
  "jsonschema",
  "serde",
@@ -8139,7 +8139,7 @@ dependencies = [
 
 [[package]]
 name = "zerux-server"
-version = "0.6.1"
+version = "0.6.2"
 dependencies = [
  "axum",
  "base64 0.22.1",
@@ -8191,7 +8191,7 @@ dependencies = [
 
 [[package]]
 name = "zerux-sftp"
-version = "0.6.1"
+version = "0.6.2"
 dependencies = [
  "dirs 6.0.0",
  "futures",
@@ -8211,7 +8211,7 @@ dependencies = [
 
 [[package]]
 name = "zerux-tunnel"
-version = "0.6.1"
+version = "0.6.2"
 dependencies = [
  "bytes",
  "futures-util",
