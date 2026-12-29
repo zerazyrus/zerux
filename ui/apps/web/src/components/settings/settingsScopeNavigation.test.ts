@@ -81,7 +81,7 @@ describe("settings scope navigation", () => {
   it.each([
     ["/settings", "/settings/general"],
     ["/settings/", "/settings/general"],
-    ["/settings/integrations/", "/settings/browser"],
+    ["/settings/beta/", "/settings/labs"],
   ])("redirects %s to %s", (pathname, to) => {
     const location = { pathname, hash: "" } as ParsedLocation;
     expect(() => redirectSettingsEntry({ location })).toThrow(

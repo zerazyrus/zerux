@@ -16,6 +16,10 @@ const RIGHT_PANEL_KINDS = [
   "terminal",
   "subagents",
   "thread",
+  "changes",
+  "graph",
+  "sftp",
+  "task",
 ] as const;
 export type RightPanelKind = (typeof RIGHT_PANEL_KINDS)[number];
 
@@ -51,6 +55,10 @@ export type RightPanelSurface =
       folderTrail?: string;
     }
   | { id: "subagents"; kind: "subagents" }
+  | { id: "changes"; kind: "changes" }
+  | { id: "graph"; kind: "graph" }
+  | { id: "sftp"; kind: "sftp" }
+  | { id: "task"; kind: "task" }
   /**
    * A thread of the panel's environment shown beside it: a side chat or a subagent. Which one is
    * the thread's own lineage, so the surface only names it.
@@ -215,6 +223,14 @@ const singletonSurface = (
       return { id: "files", kind };
     case "subagents":
       return { id: "subagents", kind };
+    case "changes":
+      return { id: "changes", kind };
+    case "graph":
+      return { id: "graph", kind };
+    case "sftp":
+      return { id: "sftp", kind };
+    case "task":
+      return { id: "task", kind };
   }
 };
 

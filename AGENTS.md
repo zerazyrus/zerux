@@ -17,6 +17,7 @@ Before you stop, when the user switches AI/machine, or says "handoff" / "lưu co
 - `agents/STATE.md` — in-flight work (always read)
 - `agents/KNOWLEDGE.md` — thiết kế và lý do: giao thức, thread, agent, terminal, git, danh sách đã làm, chưa làm, cố ý không làm, chưa thử thật; đọc khi sửa server hoặc vỏ app
 - `agents/DEVICES.md` — kế hoạch dùng Zerux giữa các thiết bị (server riêng, điện thoại, thông báo đẩy, nhiều máy); đọc khi làm phần này
+- `agents/DAILY.md` — PMS, `zerux pms`, Source Control, Git Graph, SFTP: cách nối, khác Codezera, chưa thử; đọc khi sửa các phần này
 <!-- ctx-handoff:end -->
 
 <!-- ctx-pack:begin (durable project knowledge; edit freely) -->
@@ -37,6 +38,7 @@ Before you stop, when the user switches AI/machine, or says "handoff" / "lưu co
 - App iPhone (`ui/apps/mobile`, React Native): `scripts/mobile.sh` build và cài; kiểm kiểu `../web/node_modules/.bin/tsc --noEmit -p .`, test `../web/node_modules/.bin/vp test run --project unit --project react` trong thư mục đó.
 - Nhập phiên OMP chạy ở app khác: chỉ có ở agent ACP (Settings > agent > Native sessions, `crates/server/src/acp/manage.rs`), agent OMP có sẵn chưa có; phải thêm agent ACP kiểu Local command `omp` với tham số `acp`.
 - Bản dịch: `node ui/scripts/i18n-check.ts` báo khi file dịch lệch với mã nguồn.
+- Thử phần SFTP/SSH: chạy `serve` với `HOME=/tmp/x` và một `sshd` riêng trên cổng cao; test trình duyệt của giao diện hỏng sẵn 16 bài (Chrome 157), chỉ lo khi số này tăng.
 ## Conventions
 - Repo chỉ mang tên Zerux: không nhắc tên sản phẩm gốc của code giao diện ở code, tài liệu, giao diện hay trang tải; ngoại lệ duy nhất là dòng bản quyền trong giấy phép.
 - Commit tiếng Anh dạng `feat(scope): ...`, email `zerazyrus@gmail.com`. Trả lời anh bằng tiếng Việt.

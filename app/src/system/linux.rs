@@ -26,7 +26,7 @@ pub static INSTALLED: LazyLock<bool> =
 pub fn prepare() {
     let args = command::args();
     let from_shell = stdout().is_terminal() && !(args.is_empty() && cfg!(debug_assertions));
-    if from_shell || args.first().is_some_and(|arg| arg.starts_with('-')) {
+    if from_shell || args.first().is_some_and(|arg| arg.starts_with('-') || arg == "pms") {
         // An AppImage may run elsewhere than where it was called.
         if let Some(dir) = env::var_os("OWD").filter(|_| env::var_os("APPIMAGE").is_some()) {
             let _ = env::set_current_dir(dir);

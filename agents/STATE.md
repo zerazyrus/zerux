@@ -2,16 +2,19 @@
 Updated: 2026-12-29 by omp (claude-opus) on Zeras-MacBook-Pro
 
 ## Goal
-Dùng Zerux giữa các thiết bị. Kế hoạch đầy đủ và danh sách việc: `agents/DEVICES.md`.
+Đem việc hằng ngày ở Codezera (PMS, git, SFTP) sang Zerux: `agents/DAILY.md`. Trước đó: dùng Zerux giữa các thiết bị (`agents/DEVICES.md`), đã xong phần làm được.
 
 ## Checklist
 - [x] Phát hành 0.5.0 (Mac, Windows, Linux): đăng nhập Google, thiết bị, nhiều máy, app iPhone, soát bảo mật
 - [x] Phát hành 0.5.1: thanh tiêu đề Windows
 - [x] Giai đoạn 2: anh dùng thấy ổn (29/12/2026), chỉ sửa khi anh góp ý
+- [x] PMS, `zerux pms`, Source Control, Git Graph, SFTP (29/12/2026): code xong, đã commit, chưa đẩy, chưa phát hành
 - Gác lại (29/12/2026): giai đoạn 3, thông báo đẩy, tới khi anh có tài khoản Apple Developer trả phí. Không làm Web Push thay.
 - Anh bỏ (29/12/2026): 0.5.2 (siết `zerux-connect`), `scripts/dev-app.sh`, nhập phiên cho agent OMP có sẵn. Không đề nghị lại.
 
 ## Current
+- Bản thử có bốn phần mới: `target/release/bundle/macos/Zerux Dev.app`, chờ anh thử với tài khoản PMS và server thật. Em mới thử với PMS giả và sshd trên máy.
+- Sửa kèm: file trong worktree của thread trước đây không mở và không lưu được trong tab Files (`workspace::is_internal`, `Projects::folders`).
 - 0.5.1 đã công bố (`2b81820a`), `main` đã đẩy: Windows không còn thanh tiêu đề. Đã thử trên PC thật: kéo, bấm đúp, đổi cỡ cạnh trên, ba nút; chưa thử cập nhật từ bản cũ và kéo sát cạnh màn hình.
 - Mac của anh vẫn chạy bản thử `c35472dd` (mang số 0.4.0), PC cũng được chép bản thử đó: anh cập nhật lên 0.5.1 ngay trong app. Dữ liệu Mac trước khi đổi app: `~/.zerux-backup-20261228-1833`.
 - Anh sắp dùng Zerux làm app chính và phát triển tiếp trên nó; quy trình đã hướng dẫn: worktree riêng cho mỗi việc, build thành app `Zerux Dev` (lệnh trong `AGENTS.md`), không chép đè `Zerux.app`.
@@ -22,8 +25,9 @@ Dùng Zerux giữa các thiết bị. Kế hoạch đầy đủ và danh sách v
 - Bản 0.5.0 dùng chung giao thức `zerux-connect` với dịch vụ đang chạy; không phải cập nhật server cho bản này.
 
 ## Next
-1. Không có việc đang chờ làm. Sửa theo góp ý khi anh dùng thật; giống mẫu gốc của giao diện là đủ, không tự đề xuất thêm phần mẫu gốc không có.
+1. Anh thử bản Zerux Dev; sửa theo góp ý, rồi hỏi anh trước khi đẩy và phát hành.
 2. Trước 01/01/2027: anh cắm cáp iPhone, chạy `scripts/mobile.sh` để ký lại app (lặp lại mỗi 7 ngày).
+3. Còn lại: sửa theo góp ý; ngoài các việc anh yêu cầu thì giống mẫu gốc của giao diện là đủ.
 
 ## Blockers / open questions
 - Chưa có tài khoản Codex/Claude để thử.

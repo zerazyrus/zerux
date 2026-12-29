@@ -11,6 +11,7 @@ import { ThreadSubagentsPanel } from "./ThreadSubagentsPanel";
 import type { ComposerImageAttachment, DraftId } from "../../composerDraftStore";
 import type { ShortcutMatchContext } from "../../keybindings";
 import { lazyPanel } from "../../lib/lazyPanel";
+import { DailyPanel } from "../../daily/panel";
 import type { SideChatParentPanel } from "../../lib/sideChatPane";
 import {
   type FileTabMode,
@@ -37,6 +38,8 @@ type RightPanelTerminalProps = Omit<
 interface RightPanelFileProps {
   readonly onAttachFile?: ((readFile: () => Promise<File>) => Promise<void>) | undefined;
   readonly projectName: string | null;
+  readonly projectId: string | null;
+  readonly projectPath: string | undefined;
   readonly workspaceRoot: string | undefined;
   readonly availableEditors: ReadonlyArray<EditorId>;
   readonly pendingSurfaceIds: ReadonlySet<string>;
@@ -193,6 +196,24 @@ function SelectedSurface(props: RightPanelSurfaceContentProps) {
           }
         />
       );
+    case "changes":
+    case "graph":
+    case "sftp":
+    case "task": {
+      const { projectId, projectPath, workspaceRoot } = props.files;
+      if (!workspaceRoot) return null;
+      return (
+        <DailyPanel
+          kind={surface.kind}
+          environmentId={props.environmentId}
+          threadRef={threadRef}
+          projectId={projectId}
+          cwd={workspaceRoot}
+          projectPath={projectPath ?? workspaceRoot}
+          visible={visible}
+        />
+      );
+    }
     case "files":
     case "file":
       return null;

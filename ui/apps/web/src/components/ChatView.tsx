@@ -1,3 +1,4 @@
+import { usePmsLinks } from "../daily/pms/pms-task-links";
 import {
   composerRequiresModifier,
   composerShortcutEmpty,
@@ -1468,6 +1469,10 @@ export default function ChatView(props: ChatViewProps) {
     canPickEnvironment: hasMultipleEnvironments,
   });
 
+  const hasTask = usePmsLinks(
+    (links) =>
+      activeThreadRef !== null && links.byThread[scopedThreadKey(activeThreadRef)] !== undefined,
+  );
   const serverConfig = activeThread
     ? (activeEnvironment?.serverConfig ?? null)
     : (primaryEnvironment?.serverConfig ?? null);
@@ -2715,6 +2720,7 @@ export default function ChatView(props: ChatViewProps) {
     addDiffSurfaceStable,
     addFilesSurfaceStable,
     addSubagentsSurfaceStable,
+    addToolSurfaceStable,
     closePreviewPanelStable,
     copyRightPanelFilePathStable,
     createBrowserSurface,
@@ -3817,6 +3823,8 @@ export default function ChatView(props: ChatViewProps) {
       }}
       files={{
         projectName: activeProject?.title ?? null,
+        projectId: activeProject?.id ?? null,
+        projectPath: activeProjectCwd ?? undefined,
         workspaceRoot: activeWorkspaceRoot,
         availableEditors,
         pendingSurfaceIds: pendingFileSurfaceIds,
@@ -4615,6 +4623,8 @@ export default function ChatView(props: ChatViewProps) {
           onAddTerminal={addTerminalSurfaceStable}
           onAddDiff={addDiffSurfaceStable}
           onAddFiles={addFilesSurfaceStable}
+          hasTask={hasTask}
+          onAddTool={serverConfig?.dailyTools === true ? addToolSurfaceStable : undefined}
           onAddSubagents={isServerThread ? addSubagentsSurfaceStable : undefined}
           onAddSideChat={sideChatsOffered ? openSideChatStable : undefined}
           browserAvailable={canOperatePreview && browserAvailable}

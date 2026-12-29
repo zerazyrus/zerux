@@ -1,0 +1,2027 @@
+{
+ "login": {
+  "status": 1,
+  "data": {
+   "token": "cw-token",
+   "user_info": {
+    "id": 1234,
+    "first_name": "Hà",
+    "last_name": "Thử",
+    "report_to": [
+     "Users:5678",
+     "Users:77",
+     "Users:1234",
+     "x",
+     "5678"
+    ]
+   }
+  }
+ },
+ "rules": [
+  {
+   "api": "cloudwork",
+   "action": "getListTicket",
+   "contains": "\"offset\":30",
+   "response": {
+    "status": 1,
+    "data": {
+     "entry_list": [],
+     "paging": {
+      "next_offset": "0",
+      "total_count": ""
+     }
+    }
+   }
+  },
+  {
+   "api": "cloudwork",
+   "action": "getListTicket",
+   "response": {
+    "status": 1,
+    "data": {
+     "entry_list": [
+      {
+       "ticketid": "27001",
+       "ticket_no": "#27001",
+       "ticket_title": "",
+       "label": "Popup label",
+       "ticketstatus": "Assigned",
+       "ticketpriorities": "High",
+       "related_project": {
+        "value": "7",
+        "label": "XYZ 2024"
+       },
+       "hours": "2.5"
+      },
+      {
+       "ticketid": "27002",
+       "ticket_no": "#27002",
+       "ticket_title": "Hỗ trợ import",
+       "ticketstatus": "In Progress",
+       "related_project": "0",
+       "related_project_name": "ignored",
+       "hours": "x"
+      }
+     ],
+     "paging": {
+      "next_offset": "30",
+      "total_count": "45"
+     }
+    }
+   }
+  },
+  {
+   "api": "cloudwork",
+   "action": "getListProjectTask",
+   "response": {
+    "status": 1,
+    "data": {
+     "entry_list": [
+      {
+       "id": "501",
+       "projecttaskname": "Fix cron (list)",
+       "projecttaskstatus": "In Progress",
+       "projectid": "7",
+       "projectid_label": "Nova",
+       "projecttaskhours": "3.25"
+      },
+      {
+       "id": "502",
+       "projecttaskname": "Import task",
+       "projecttaskstatus": "Open",
+       "projectid": "9",
+       "projecttaskhours": "0"
+      },
+      {
+       "id": "503",
+       "projecttaskname": "Old",
+       "projecttaskstatus": "Completed",
+       "projectid": "9"
+      }
+     ],
+     "paging": {
+      "next_offset": 30,
+      "total_count": 3
+     }
+    }
+   }
+  },
+  {
+   "api": "cloudwork",
+   "action": "retrieveTicket",
+   "id": "27001",
+   "response": {
+    "status": 1,
+    "data": {
+     "success": "1",
+     "data": {
+      "id": "27001",
+      "ticket_no": "#27001",
+      "ticket_title": "[XYZ] Popup lỗi khi lưu",
+      "ticketstatus": "Assigned",
+      "ticketpriorities": "High",
+      "ticketcategories": "Bug",
+      "related_project": {
+       "value": "7",
+       "label": "XYZ 2024"
+      },
+      "hours": "2.50",
+      "description": "<p>Khi l&#432;u <b>popup</b></p><ul><li>B1</li><li>B2&nbsp;x</li></ul>",
+      "steps_to_reproduce": "",
+      "expected_result": "OK",
+      "solution": "",
+      "createdtime": "2026-12-01 08:00:00",
+      "related_cpinstance": "55",
+      "contact_id": "0",
+      "parent_name": "XYZ",
+      "helpdesk_source": "Email",
+      "reception_user_id": "5678",
+      "verification_user_id": "0",
+      "processing_user_id": "999",
+      "assigned_owners": [
+       {
+        "id": "Users:5678",
+        "name": "Bùi Văn Mẫu (mau.bui@example.vn)"
+       }
+      ],
+      "follower": [
+       {
+        "id": "Users:77",
+        "name": "Ánh Nguyễn (anh@example.vn)"
+       },
+       {
+        "id": "Users:5",
+        "name": ""
+       },
+       {
+        "id": "Users:1234",
+        "name": "Hà Thử"
+       }
+      ],
+      "imagename": [
+       {
+        "name": "shot.png",
+        "path": "https://files.example/shot%201.png"
+       },
+       {
+        "name": "local",
+        "path": "/tmp/x"
+       }
+      ],
+      "progress_data": {
+       "Open": {
+        "state": "finished",
+        "updated_by": "Mẫu",
+        "started_time": "01-12-2026 08:00:00"
+       },
+       "Assigned": {
+        "state": "in_progress"
+       },
+       "In Progress": {
+        "state": "weird"
+       }
+      },
+      "importance_level": "important",
+      "expected_date": "",
+      "ticketseverities": "",
+      "helpdesk_bug_type": "major"
+     }
+    }
+   }
+  },
+  {
+   "api": "cloudwork",
+   "action": "retrieveTicket",
+   "id": "27002",
+   "response": {
+    "status": 1,
+    "data": {
+     "id": "27002",
+     "ticket_no": "#27002",
+     "ticket_title": "Hỗ trợ import",
+     "ticketstatus": "In Progress",
+     "ticketpriorities": "Normal",
+     "ticketcategories": "support",
+     "related_project": "7",
+     "processing_user_id": "0",
+     "verification_user_id": "5678",
+     "reception_user_id": "5678",
+     "expected_doneline": "",
+     "expected_date": "2026-12-28",
+     "assigned_owners": [
+      {
+       "id": "Users:5678",
+       "name": "Bùi Văn Mẫu (mau.bui@example.vn)"
+      }
+     ],
+     "description": "<p>Import l&ocirc;i</p>",
+     "url": " https://crm.example ",
+     "trial_link": ""
+    }
+   }
+  },
+  {
+   "api": "cloudwork",
+   "action": "retrieveTicket",
+   "id": "27003",
+   "response": {
+    "status": 1,
+    "data": {
+     "id": "27003",
+     "ticket_no": "#27003",
+     "ticket_title": "",
+     "ticketstatus": "Open",
+     "ticketcategories": "Training",
+     "verification_user_id": "5678",
+     "processing_user_id": "1234",
+     "related_project": "7",
+     "expected_doneline": "2026-12-22",
+     "assigned_owners": [
+      {
+       "id": "Users:1234"
+      },
+      {
+       "id": "Users:5678"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "api": "cloudwork",
+   "action": "retrieveTicket",
+   "id": "27005",
+   "response": {
+    "status": 1,
+    "data": {
+     "ticketstatus": "Open",
+     "ticket_title": "Ảnh",
+     "ticket_no": "#27005",
+     "related_project": "7",
+     "id": "27005",
+     "imagename": [
+      {
+       "name": "Shot One.png",
+       "path": "{{BASE}}/files/shot%20one.png"
+      },
+      {
+       "name": "Sơ đồ",
+       "path": "{{BASE}}/files/s%C6%A1%20%C4%91%E1%BB%93(1).png"
+      },
+      {
+       "name": "blank",
+       "path": "{{BASE}}/files/"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "api": "cloudwork",
+   "action": "retrieveTicket",
+   "response": {
+    "status": 1,
+    "data": {
+     "success": "0",
+     "message": "not found"
+    }
+   }
+  },
+  {
+   "api": "cloudwork",
+   "action": "retrieveProjectTask",
+   "id": "501",
+   "response": {
+    "status": 1,
+    "data": {
+     "data": {
+      "projecttaskid": "501",
+      "projecttask_no": "PT501",
+      "projecttaskname": "[Nova] Fix cron",
+      "projecttaskstatus": "In Progress",
+      "projecttaskpriority": "high",
+      "projectid": {
+       "value": "7",
+       "label": "Nova"
+      },
+      "projecttaskhours": "3.25",
+      "totaltime": "",
+      "related_ticket": "27001",
+      "modifiedtime": "2026-12-10 09:00:00",
+      "description": "<div>Cron&nbsp;job</div><script>x()</script>",
+      "projecttasktype": "Coding",
+      "createdtime": "2026-12-01 10:00:00"
+     }
+    }
+   }
+  },
+  {
+   "api": "cloudwork",
+   "action": "retrieveProjectTask",
+   "id": "502",
+   "response": {
+    "status": 1,
+    "data": {
+     "data": {
+      "projecttaskid": "502",
+      "projecttask_no": "PT502",
+      "projecttaskname": "",
+      "projecttaskstatus": "Open",
+      "projectid": "9",
+      "related_ticket": "27002",
+      "modifiedtime": "2026-12-12 09:00:00",
+      "totaltime": "1.5",
+      "projecttaskhours": "9"
+     }
+    }
+   }
+  },
+  {
+   "api": "cloudwork",
+   "action": "retrieveProjectTask",
+   "id": "503",
+   "response": {
+    "status": 1,
+    "data": {
+     "data": {
+      "projecttaskid": "503",
+      "projecttask_no": "PT503",
+      "projecttaskname": "Old",
+      "projecttaskstatus": "Completed",
+      "projectid": "9",
+      "related_ticket": "27001",
+      "modifiedtime": "2026-12-15 09:00:00"
+     }
+    }
+   }
+  },
+  {
+   "api": "cloudwork",
+   "action": "getEnumListTicketStatus",
+   "response": {
+    "status": 1,
+    "data": {
+     "data": [
+      {
+       "value": "Assigned",
+       "label": "Đã giao"
+      },
+      {
+       "value": "In Progress",
+       "label": "Đang xử lý",
+       "color": "#00f"
+      },
+      {
+       "value": "Cancel"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "api": "cloudwork",
+   "action": "getListUser",
+   "response": {
+    "status": 1,
+    "data": {
+     "success": "1",
+     "entry_list": {
+      "5678": {
+       "id": "5678",
+       "full_name": "Bùi Văn Mẫu"
+      },
+      "77": {
+       "id": "77",
+       "first_name": "Ánh",
+       "last_name": "Nguyễn"
+      },
+      "1234": {
+       "id": "1234",
+       "first_name": "",
+       "last_name": "",
+       "user_name": "tester"
+      },
+      "42": {
+       "id": "42",
+       "full_name": "Zed Admin"
+      },
+      "x": {
+       "full_name": "No Id"
+      }
+     }
+    }
+   }
+  },
+  {
+   "api": "cloudwork",
+   "action": "getTotalTime",
+   "response": {
+    "status": 1,
+    "data": {
+     "total": "6.50"
+    }
+   }
+  },
+  {
+   "api": "cloudwork",
+   "action": "getRelatedListCommentById",
+   "response": {
+    "status": 1,
+    "data": {
+     "entry_list": [
+      {
+       "modcommentsid": "5",
+       "commentcontent": "Xin ch&agrave;o<br>b &amp; c",
+       "createdtime": "2026-12-02 10:00:00",
+       "assigned_owners": [
+        {
+         "id": "Users:5678",
+         "name": "Bùi Văn Mẫu (mau.bui@x)"
+        }
+       ],
+       "file": [
+        {
+         "name": "a.png",
+         "path": "https://f.example/a.png"
+        },
+        "junk",
+        {
+         "name": "b",
+         "path": "http://x"
+        }
+       ],
+       "child_comment_list": [
+        {
+         "modcommentsid": "6",
+         "commentcontent": "<p>reply</p>",
+         "userid": "77",
+         "assigned_owners": []
+        }
+       ]
+      }
+     ],
+     "paging": {
+      "total_count": "1"
+     }
+    }
+   }
+  },
+  {
+   "api": "cloudwork",
+   "action": "updateTicketStatus",
+   "response": {
+    "status": 1,
+    "data": {
+     "success": "1"
+    }
+   }
+  },
+  {
+   "api": "cloudwork",
+   "action": "create",
+   "response": {
+    "status": 1,
+    "data": {
+     "success": "1",
+     "record_id": "9"
+    }
+   }
+  },
+  {
+   "api": "openapi",
+   "action": "me",
+   "response": {
+    "success": 1,
+    "data": {
+     "id": "1234"
+    }
+   }
+  },
+  {
+   "api": "openapi",
+   "action": "metadata",
+   "module": "HelpDesk",
+   "response": {
+    "success": 1,
+    "metadata": {
+     "field_list": {
+      "ticket_title": {
+       "label_display": "Tiêu đề",
+       "field_type": "string",
+       "required": "1",
+       "readonly": "0"
+      },
+      "ticketpriorities": {
+       "label_en": "Priority",
+       "field_type": "picklist",
+       "required": 0
+      },
+      "2024": {
+       "field_type": "x"
+      }
+     },
+     "picklist_options": {
+      "ticketstatus": [
+       {
+        "value": "Open",
+        "label": "Mở",
+        "color": "#ccc"
+       },
+       {
+        "value": "Assigned"
+       },
+       {
+        "value": "In Progress",
+        "label": "Đang xử lý"
+       },
+       {
+        "value": ""
+       }
+      ],
+      "ticketcategories": [
+       {
+        "value": "Bug",
+        "label": "Lỗi"
+       },
+       {
+        "value": "support",
+        "label": "Hỗ trợ"
+       },
+       {
+        "value": "Change Request",
+        "label": "Thay đổi"
+       }
+      ],
+      "ticketpriorities": [
+       {
+        "value": "Low",
+        "label": "Thấp",
+        "color": "#0f0"
+       },
+       {
+        "value": "Normal",
+        "label": "Bình thường"
+       },
+       {
+        "value": "High",
+        "label": "Cao",
+        "color": "#f90"
+       },
+       {
+        "value": "Urgent",
+        "label": "Khẩn",
+        "color": "#f00"
+       }
+      ],
+      "helpdesk_project_type": [
+       {
+        "value": "crm",
+        "label": "CRM",
+        "color": "#123"
+       },
+       {
+        "value": "web",
+        "label": "Website"
+       }
+      ],
+      "helpdesk_subcategory": [
+       {
+        "value": "s1",
+        "label": "Sub 1"
+       }
+      ],
+      "importance_level": [
+       {
+        "value": "important",
+        "label": "Quan trọng"
+       }
+      ],
+      "ticketseverities": [
+       {
+        "value": "minor",
+        "label": "Nhẹ"
+       },
+       {
+        "value": "major",
+        "label": "Nặng"
+       }
+      ],
+      "helpdesk_bug_type": [
+       {
+        "value": "ui",
+        "label": "UI"
+       }
+      ],
+      "helpdesk_customer_group": "not a list",
+      "helpdesk_detection_phase": [
+       {
+        "value": "dp_uat",
+        "label": "UAT"
+       }
+      ],
+      "helpdesk_error_cause": [
+       {
+        "value": "ec_other",
+        "label": "Khác"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "api": "openapi",
+   "action": "metadata",
+   "module": "ProjectTask",
+   "response": {
+    "success": 1,
+    "metadata": {
+     "field_list": {},
+     "picklist_options": {
+      "projecttaskstatus": [
+       {
+        "value": "Open"
+       },
+       {
+        "value": "In Progress"
+       },
+       {
+        "value": "Completed",
+        "color": "#0a0"
+       },
+       {
+        "value": "Canceled ",
+        "label": "Hủy"
+       }
+      ],
+      "projecttasktype": [
+       {
+        "value": "Coding"
+       },
+       {
+        "value": "System Admin"
+       },
+       {
+        "value": "Meeting",
+        "label": "Họp"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "api": "openapi",
+   "action": "metadata",
+   "module": "CPTimeSheets",
+   "response": {
+    "success": 1,
+    "metadata": {
+     "field_list": {
+      "cptimesheets_task": {
+       "label_display": "Công việc",
+       "field_type": "picklist",
+       "required": "1"
+      }
+     },
+     "picklist_options": {
+      "cptimesheets_task": [
+       {
+        "value": "coding",
+        "label": "Coding"
+       },
+       {
+        "value": "meeting",
+        "label": "Họp",
+        "color": "#abc"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "api": "openapi",
+   "action": "metadata",
+   "response": {
+    "success": 1,
+    "metadata": []
+   }
+  },
+  {
+   "api": "openapi",
+   "action": "retrieve",
+   "module": "HelpDesk",
+   "record": "27001",
+   "response": {
+    "success": 1,
+    "data": {
+     "id": "17x27001",
+     "ticket_no": "#27001",
+     "ticket_title": "[XYZ] Popup lỗi khi lưu",
+     "ticketstatus": "Assigned",
+     "ticketpriorities": "High",
+     "ticketcategories": "Bug",
+     "related_project": "7",
+     "hours": "2.50",
+     "description": "<p>Khi l&#432;u <b>popup</b></p><ul><li>B1</li><li>B2&nbsp;x</li></ul>",
+     "steps_to_reproduce": "",
+     "expected_result": "OK",
+     "solution": "",
+     "createdtime": "2026-12-01 08:00:00",
+     "related_cpinstance": "55",
+     "contact_id": "0",
+     "parent_name": "XYZ",
+     "helpdesk_source": "Email",
+     "reception_user_id": "5678",
+     "verification_user_id": "0",
+     "processing_user_id": "999",
+     "assigned_owners": [
+      {
+       "id": "Users:5678",
+       "name": "Bùi Văn Mẫu (mau.bui@example.vn)"
+      }
+     ],
+     "follower": [
+      {
+       "id": "Users:77",
+       "name": "Ánh Nguyễn (anh@example.vn)"
+      },
+      {
+       "id": "Users:5",
+       "name": ""
+      },
+      {
+       "id": "Users:1234",
+       "name": "Hà Thử"
+      }
+     ],
+     "imagename": [
+      {
+       "name": "shot.png",
+       "path": "https://files.example/shot%201.png"
+      },
+      {
+       "name": "local",
+       "path": "/tmp/x"
+      }
+     ],
+     "progress_data": {
+      "Open": {
+       "state": "finished",
+       "updated_by": "Mẫu",
+       "started_time": "01-12-2026 08:00:00"
+      },
+      "Assigned": {
+       "state": "in_progress"
+      },
+      "In Progress": {
+       "state": "weird"
+      }
+     },
+     "importance_level": "important",
+     "expected_date": "",
+     "ticketseverities": "",
+     "helpdesk_bug_type": "major"
+    }
+   }
+  },
+  {
+   "api": "openapi",
+   "action": "retrieve",
+   "module": "HelpDesk",
+   "record": "27002",
+   "response": {
+    "success": 1,
+    "data": {
+     "id": "17x27002",
+     "ticket_no": "#27002",
+     "ticket_title": "Hỗ trợ import",
+     "ticketstatus": "In Progress",
+     "ticketpriorities": "Normal",
+     "ticketcategories": "support",
+     "related_project": "7",
+     "processing_user_id": "0",
+     "verification_user_id": "5678",
+     "reception_user_id": "5678",
+     "expected_doneline": "",
+     "expected_date": "2026-12-28",
+     "assigned_owners": [
+      {
+       "id": "Users:5678"
+      },
+      {
+       "id": "Users:77"
+      }
+     ],
+     "description": "<p>Import l&ocirc;i</p>",
+     "url": " https://crm.example ",
+     "trial_link": ""
+    }
+   }
+  },
+  {
+   "api": "openapi",
+   "action": "retrieve",
+   "module": "HelpDesk",
+   "record": "27003",
+   "response": {
+    "success": 1,
+    "data": {
+     "id": "17x27003",
+     "ticket_no": "#27003",
+     "ticket_title": "",
+     "ticketstatus": "Open",
+     "ticketcategories": "Training",
+     "verification_user_id": "5678",
+     "processing_user_id": "1234",
+     "related_project": "7",
+     "expected_doneline": "2026-12-22",
+     "assigned_owners": [
+      {
+       "id": "Users:1234"
+      },
+      {
+       "id": "Users:5678"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "api": "openapi",
+   "action": "retrieve",
+   "module": "CPInstance",
+   "record": "55",
+   "response": {
+    "success": 1,
+    "data": {
+     "label": "shop.example.vn"
+    }
+   }
+  },
+  {
+   "api": "openapi",
+   "action": "retrieve",
+   "module": "Project",
+   "record": "7",
+   "response": {
+    "success": 1,
+    "data": {
+     "projectname": "XYZ 2024"
+    }
+   }
+  },
+  {
+   "api": "openapi",
+   "action": "retrieve",
+   "module": "ProjectTask",
+   "record": "501",
+   "response": {
+    "success": 1,
+    "data": {
+     "projecttaskname": "[Nova] Fix cron",
+     "projecttaskstatus": "In Progress",
+     "startdate": "2026-12-01",
+     "enddate": "",
+     "start_date_plan": "2026-12-01",
+     "end_date_plan": ""
+    }
+   }
+  },
+  {
+   "api": "openapi",
+   "action": "retrieve",
+   "module": "CPTimeSheets",
+   "record": "777",
+   "response": {
+    "success": 1,
+    "data": {
+     "related_to": "501",
+     "related_to_label": "Fix cron",
+     "cptimesheets_hours": "1",
+     "cptimesheets_minutes": "30"
+    }
+   }
+  },
+  {
+   "api": "openapi",
+   "action": "retrieve",
+   "response": {
+    "success": 0,
+    "message": "Record not found"
+   }
+  },
+  {
+   "api": "openapi",
+   "action": "list",
+   "module": "CPTimeSheets",
+   "contains": "\"name\":\"related_to\"",
+   "response": {
+    "success": 1,
+    "entry_list": [
+     {
+      "id": "40x10",
+      "related_to": "501",
+      "related_toprojecttaskstatus_id": "501",
+      "apply_date": "2026-12-14"
+     },
+     {
+      "id": "40x11",
+      "related_to": "501",
+      "related_toprojecttaskstatus_id": "501",
+      "apply_date": "2026-12-01"
+     },
+     {
+      "id": "40x12",
+      "related_to": "777",
+      "apply_date": "2026-11-01"
+     }
+    ]
+   }
+  },
+  {
+   "api": "openapi",
+   "action": "list",
+   "module": "CPTimeSheets",
+   "contains": "\"operator\":\"bw\"",
+   "response": {
+    "success": 1,
+    "entry_list": [
+     {
+      "id": "40x3",
+      "apply_date": "2026-12-16",
+      "total_hours": "1.1",
+      "related_to": "88",
+      "related_to_label": "Họp",
+      "description": "Weekly"
+     },
+     {
+      "id": "40x1",
+      "apply_date": "2026-12-14",
+      "total_hours": "2.2",
+      "related_to": "27001",
+      "related_toticket_title_id": "27001",
+      "related_to_label": "Popup",
+      "related_project_label": "XYZ 2024"
+     },
+     {
+      "id": "40x2",
+      "apply_date": "2026-12-14",
+      "total_hours": "0.1",
+      "related_to": "501",
+      "related_toprojecttaskstatus_id": "501",
+      "related_to_label": "Fix cron",
+      "description": "cron"
+     }
+    ]
+   }
+  },
+  {
+   "api": "openapi",
+   "action": "list",
+   "module": "CPTimeSheets",
+   "contains": "\"value\":\"2026-12-14\"",
+   "response": {
+    "success": 1,
+    "entry_list": [
+     {
+      "id": "40x1",
+      "related_to": "501",
+      "related_toprojecttaskstatus_id": "501",
+      "total_hours": "1.5",
+      "related_project_label": "Shop NOVA - Plus",
+      "description": "Sửa cron"
+     },
+     {
+      "id": "40x2",
+      "related_to": "27001",
+      "related_toticket_title_id": "27001",
+      "total_hours": "2",
+      "related_project_label": "XYZ 2024",
+      "description": "Fix popup"
+     },
+     {
+      "id": "40x4",
+      "related_to": "",
+      "total_hours": "5"
+     },
+     {
+      "id": "40x5",
+      "related_to": "501",
+      "related_toprojecttaskstatus_id": "501",
+      "total_hours": "0.5",
+      "description": "Sửa cron"
+     },
+     {
+      "id": "40x6",
+      "related_to": "501",
+      "related_toprojecttaskstatus_id": "501",
+      "total_hours": "0.1",
+      "description": "Test"
+     }
+    ]
+   }
+  },
+  {
+   "api": "openapi",
+   "action": "list",
+   "module": "CPTimeSheets",
+   "contains": "\"value\":\"2026-12-15\"",
+   "response": {
+    "success": 1,
+    "entry_list": [
+     {
+      "id": "40x7",
+      "related_to": "88",
+      "total_hours": "0.25",
+      "description": "Họp",
+      "related_project_label": ""
+     },
+     {
+      "id": "40x8",
+      "related_to": "27001",
+      "related_toticket_title_id": "27001",
+      "total_hours": "0.2"
+     }
+    ]
+   }
+  },
+  {
+   "api": "openapi",
+   "action": "list",
+   "module": "CPTimeSheets",
+   "response": {
+    "success": 1,
+    "entry_list": []
+   }
+  },
+  {
+   "api": "openapi",
+   "action": "list",
+   "module": "CPReportTask",
+   "contains": "\"value\":\"2026-12-16\"",
+   "response": {
+    "success": 1,
+    "entry_list": [
+     {
+      "id": "45x900",
+      "cpreporttask_no": "",
+      "cpreporttask_status": "Reported"
+     }
+    ]
+   }
+  },
+  {
+   "api": "openapi",
+   "action": "list",
+   "module": "CPReportTask",
+   "response": {
+    "success": 1,
+    "entry_list": []
+   }
+  },
+  {
+   "api": "openapi",
+   "action": "list",
+   "module": "Project",
+   "response": {
+    "success": 1,
+    "entry_list": [
+     {
+      "id": "31x7",
+      "projectname": "Nova",
+      "projectstatus": "in progress"
+     },
+     {
+      "id": "9",
+      "projectname": "XYZ"
+     }
+    ]
+   }
+  },
+  {
+   "api": "openapi",
+   "action": "create",
+   "module": "CPTimeSheets",
+   "response": {
+    "success": 1,
+    "record_id": "777"
+   }
+  },
+  {
+   "api": "openapi",
+   "action": "create",
+   "module": "ProjectTask",
+   "response": {
+    "success": 1,
+    "data": {
+     "id": "600"
+    }
+   }
+  },
+  {
+   "api": "openapi",
+   "action": "create",
+   "module": "HelpDesk",
+   "response": {
+    "success": 1,
+    "data": {
+     "record_id": "31001"
+    }
+   }
+  },
+  {
+   "api": "openapi",
+   "action": "create",
+   "module": "CPReportTask",
+   "response": {
+    "success": "1",
+    "data": {
+     "record_id": "905"
+    }
+   }
+  },
+  {
+   "api": "openapi",
+   "action": "update",
+   "response": {
+    "success": 1
+   }
+  },
+  {
+   "api": "openapi",
+   "action": "delete",
+   "response": {
+    "success": 1
+   }
+  },
+  {
+   "api": "web",
+   "action": "SaveAjax",
+   "response": {
+    "_recordId": "31000"
+   }
+  },
+  {
+   "api": "web",
+   "mode": "getData",
+   "contains": "\"sections\":[\"detail\"]",
+   "response": {
+    "filters": {
+     "values": {
+      "company": [
+       "CloudGO"
+      ],
+      "project_types": {
+       "0": "crm",
+       "1": "web"
+      },
+      "project": [],
+      "department": []
+     },
+     "options": {
+      "companies": [
+       "CloudGO",
+       "Other"
+      ],
+      "project_types": [
+       "crm",
+       "web",
+       "other_type"
+      ],
+      "projects": [
+       "Nova",
+       "XYZ"
+      ],
+      "departments": {
+       "a": "Dev",
+       "b": "CS"
+      }
+     }
+    },
+    "detail": {
+     "people": {
+      "5678": {
+       "name": "Bùi Văn Mẫu"
+      },
+      "1234": {
+       "name": "Hà Thử"
+      },
+      "1": "bad"
+     },
+     "total": "45",
+     "page_size": 20,
+     "page": 2,
+     "statuses": [
+      "Open",
+      "In Progress",
+      5
+     ],
+     "quadrants": {
+      "do_now": {
+       "rows": [
+        {
+         "id": "27001",
+         "no": "#27001",
+         "ticket_title": "Popup",
+         "ticketstatus": "Assigned",
+         "ticketpriorities": "High",
+         "ticketcategories": "Bug",
+         "roles": [
+          "processing",
+          3
+         ],
+         "missing": [
+          "expected_doneline"
+         ],
+         "due": "2026-12-22",
+         "late": true,
+         "late_days": "2",
+         "soon": false,
+         "stale": 1,
+         "age_days": 5,
+         "project": "Nova",
+         "importance_level": "important",
+         "reception_user_id": "5678",
+         "processing_user_id": "1234",
+         "sla_total": 600,
+         "sla_left": "-30",
+         "sla_soon": false,
+         "sla_over": true
+        },
+        {
+         "id": "27002",
+         "no": "#27002",
+         "ticket_title": "Import",
+         "ticketstatus": "In Progress",
+         "roles": "x",
+         "reception_user_id": "1",
+         "processing_user_id": ""
+        }
+       ],
+       "total": "3",
+       "late": 1
+      },
+      "plan": {
+       "rows": []
+      },
+      "delegate": []
+     },
+     "groups": [
+      {
+       "key": "Nova",
+       "rows": [
+        {
+         "id": "27001",
+         "no": "#27001",
+         "ticket_title": "Popup",
+         "ticketstatus": "Assigned",
+         "ticketpriorities": "High",
+         "ticketcategories": "Bug",
+         "roles": [
+          "processing",
+          3
+         ],
+         "missing": [
+          "expected_doneline"
+         ],
+         "due": "2026-12-22",
+         "late": true,
+         "late_days": "2",
+         "soon": false,
+         "stale": 1,
+         "age_days": 5,
+         "project": "Nova",
+         "importance_level": "important",
+         "reception_user_id": "5678",
+         "processing_user_id": "1234",
+         "sla_total": 600,
+         "sla_left": "-30",
+         "sla_soon": false,
+         "sla_over": true
+        }
+       ],
+       "total": 2,
+       "late": "1"
+      },
+      {
+       "key": "__none__",
+       "rows": []
+      }
+     ],
+     "rows": [
+      {
+       "id": "27002",
+       "no": "#27002",
+       "ticket_title": "Import",
+       "ticketstatus": "In Progress",
+       "roles": "x",
+       "reception_user_id": "1",
+       "processing_user_id": ""
+      },
+      {
+       "id": "27001",
+       "no": "#27001",
+       "ticket_title": "Popup",
+       "ticketstatus": "Assigned",
+       "ticketpriorities": "High",
+       "ticketcategories": "Bug",
+       "roles": [
+        "processing",
+        3
+       ],
+       "missing": [
+        "expected_doneline"
+       ],
+       "due": "2026-12-22",
+       "late": true,
+       "late_days": "2",
+       "soon": false,
+       "stale": 1,
+       "age_days": 5,
+       "project": "Nova",
+       "importance_level": "important",
+       "reception_user_id": "5678",
+       "processing_user_id": "1234",
+       "sla_total": 600,
+       "sla_left": "-30",
+       "sla_soon": false,
+       "sla_over": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "api": "web",
+   "mode": "getData",
+   "contains": "\"view\":\"volume\"",
+   "response": {
+    "filters": {
+     "values": {
+      "company": [
+       "CloudGO"
+      ],
+      "project_types": {
+       "0": "crm",
+       "1": "web"
+      },
+      "project": [],
+      "department": []
+     },
+     "options": {
+      "companies": [
+       "CloudGO",
+       "Other"
+      ],
+      "project_types": [
+       "crm",
+       "web",
+       "other_type"
+      ],
+      "projects": [
+       "Nova",
+       "XYZ"
+      ],
+      "departments": {
+       "a": "Dev",
+       "b": "CS"
+      }
+     }
+    },
+    "report": {
+     "frame": {
+      "period": "month",
+      "buckets": [
+       "2026-10",
+       "2026-11",
+       "2026-12"
+      ],
+      "picked": "2026-12",
+      "previous": "2026-11",
+      "cutoff": "2026-11-17"
+     },
+     "inflow": {
+      "summary": {
+       "created": "10",
+       "previous_created": 8,
+       "open": 3,
+       "overdue": 1
+      },
+      "groups": {
+       "project": {
+        "Nova": {
+         "created": 5,
+         "done": 3,
+         "open": 2,
+         "overdue": 1
+        },
+        "2024": {
+         "created": 1
+        }
+       },
+       "category": {
+        "Bug": {
+         "created": 4
+        },
+        "support": {
+         "created": 6,
+         "done": "2"
+        },
+        "type": []
+       },
+       "type": {
+        "bug": {
+         "created": 4
+        }
+       }
+      },
+      "bugs": {
+       "error_origin": {
+        "": 2,
+        "o1": 5,
+        "o2": 5,
+        "o3": 7
+       },
+       "error_cause": [
+        "3",
+        "1"
+       ]
+      },
+      "labels": {
+       "error_origin": {
+        "o1": "Origin 1"
+       },
+       "error_cause": {
+        "0": "Zero"
+       }
+      },
+      "trend": {
+       "2026-10": 3,
+       "2026-11": "4",
+       "2026-12": 3
+      },
+      "types": {
+       "2026-12": {
+        "bug": 2,
+        "support": "1"
+       }
+      },
+      "priorities": {
+       "2026-12": {
+        "High": 2,
+        "Urgent": 1,
+        "Weird": 1
+       },
+       "2026-11": [
+        "5"
+       ]
+      }
+     },
+     "completed": {
+      "summary": {
+       "completed": 7,
+       "previous_completed": "6"
+      },
+      "groups": {
+       "project": {
+        "Nova": {
+         "completed": 4,
+         "previous": 3
+        },
+        "XYZ": {
+         "completed": 1
+        }
+       }
+      },
+      "trend": {
+       "2026-12": 7
+      },
+      "standing": [
+       [
+        "5678",
+        9
+       ],
+       [
+        "77",
+        5
+       ],
+       [
+        "1234",
+        5
+       ],
+       [
+        "42",
+        1
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "api": "web",
+   "mode": "getData",
+   "contains": "\"view\":\"sla\"",
+   "response": {
+    "filters": {
+     "values": {
+      "company": [
+       "CloudGO"
+      ],
+      "project_types": {
+       "0": "crm",
+       "1": "web"
+      },
+      "project": [],
+      "department": []
+     },
+     "options": {
+      "companies": [
+       "CloudGO",
+       "Other"
+      ],
+      "project_types": [
+       "crm",
+       "web",
+       "other_type"
+      ],
+      "projects": [
+       "Nova",
+       "XYZ"
+      ],
+      "departments": {
+       "a": "Dev",
+       "b": "CS"
+      }
+     }
+    },
+    "report": {
+     "frame": {
+      "period": "quarter",
+      "buckets": [
+       "2026-Q3",
+       "2026-Q4"
+      ],
+      "picked": "2026-Q4"
+     },
+     "sla": {
+      "summary": {
+       "total": 12,
+       "over": "3",
+       "previous_total": 9,
+       "stepped": 4,
+       "all_steps": 2,
+       "met_late": 1,
+       "over_stepped": 1
+      },
+      "groups": {
+       "sla_category": {
+        "c1": {
+         "total": 5,
+         "over": 1,
+         "stepped": 2,
+         "late": {
+          "reception": 1
+         }
+        },
+        "c2": {
+         "total": 5,
+         "over": 1
+        },
+        "c0": {
+         "total": 9,
+         "over": 0
+        }
+       },
+       "project": {
+        "Nova": {
+         "total": 3,
+         "over": 2
+        },
+        "__none__": {
+         "total": 9,
+         "over": 9
+        },
+        "XYZ": {
+         "total": 3,
+         "over": 2
+        },
+        "Alpha": {
+         "total": 3,
+         "over": 2
+        }
+       },
+       "reception": {
+        "1234": {
+         "total": 2,
+         "late": {
+          "reception": 1
+         },
+         "use_median": "55.5"
+        },
+        "": {
+         "total": 1
+        }
+       },
+       "verification": [],
+       "processing": {
+        "5678": {
+         "total": 4,
+         "late": {
+          "processing": 2
+         },
+         "use_median": null
+        },
+        "77": {
+         "total": 4,
+         "late": {
+          "processing": 2
+         },
+         "use_median": ""
+        }
+       }
+      },
+      "labels": {
+       "sla_category": {
+        "c1": "Gold"
+       },
+       "reason": {
+        "r1": "Customer"
+       }
+      },
+      "trend": {
+       "2026-Q4": {
+        "total": 7,
+        "over": 2,
+        "late": {
+         "verification": "1"
+        }
+       }
+      },
+      "reasons": {
+       "": 3,
+       "r1": 5,
+       "r2": 5,
+       "r3": 8
+      },
+      "stages": {
+       "reception": {
+        "total": 5,
+        "late": 1,
+        "use_percent": "80",
+        "past_median": ""
+       },
+       "processing": {
+        "total": 2,
+        "use_percent": 0
+       }
+      },
+      "over_steps": {
+       "reception": 2,
+       "": 1
+      },
+      "resolution": {
+       "bug": {
+        "total": 3,
+        "median": "2.5",
+        "within": {
+         "1": 1,
+         "3": "2",
+         "5": 3
+        }
+       },
+       "all": {
+        "total": 10,
+        "within": [
+         0,
+         4
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "api": "web",
+   "mode": "getData",
+   "contains": "\"view\":\"kpi\"",
+   "response": {
+    "filters": {
+     "values": {
+      "company": [
+       "CloudGO"
+      ],
+      "project_types": {
+       "0": "crm",
+       "1": "web"
+      },
+      "project": [],
+      "department": []
+     },
+     "options": {
+      "companies": [
+       "CloudGO",
+       "Other"
+      ],
+      "project_types": [
+       "crm",
+       "web",
+       "other_type"
+      ],
+      "projects": [
+       "Nova",
+       "XYZ"
+      ],
+      "departments": {
+       "a": "Dev",
+       "b": "CS"
+      }
+     }
+    },
+    "report": {
+     "frame": {
+      "period": "bogus",
+      "buckets": {
+       "a": "2026-11",
+       "b": "2026-12"
+      },
+      "picked": "2026-12"
+     },
+     "kpi": {
+      "picked": "2026-12",
+      "pays_reward": true,
+      "can_see_amounts": true,
+      "rows": [
+       {
+        "user_id": "5678",
+        "full_name": "Bùi Văn Mẫu",
+        "users_department": "cs",
+        "department_label": "CS",
+        "ticket_count": "5",
+        "total_turns": 10,
+        "excluded_turns": 1,
+        "threshold_turns": 4,
+        "paid_turns": 5,
+        "in_reception": 2,
+        "out_processing": "1",
+        "kpi_amount": "150000"
+       },
+       {
+        "user_id": "1234",
+        "full_name": "Hà Thử",
+        "paid_turns": 2,
+        "kpi_amount": null
+       },
+       {
+        "user_id": "77",
+        "full_name": "Ánh",
+        "paid_turns": 3,
+        "kpi_amount": "abc"
+       }
+      ],
+      "ranking": [
+       {
+        "user_id": "5678",
+        "full_name": "Bùi Văn Mẫu",
+        "paid_turns": 5,
+        "rank": 1,
+        "avatar": "//storage/a.png"
+       },
+       {
+        "user_id": "77",
+        "avatar": "https://cdn.example/x.png",
+        "rank": "2"
+       },
+       {
+        "user_id": "1234",
+        "avatar": "",
+        "rank": 3
+       }
+      ],
+      "me": {
+       "ticket_count": 2,
+       "paid_turns": 2,
+       "rank": "3",
+       "in_hours_turns": 1,
+       "out_hours_turns": 1,
+       "kpi_amount": 50000
+      }
+     }
+    }
+   }
+  },
+  {
+   "api": "web",
+   "mode": "getData",
+   "contains": "\"sections\":[\"overview\"]",
+   "response": {
+    "filters": {
+     "values": {
+      "company": [
+       "CloudGO"
+      ],
+      "project_types": {
+       "0": "crm",
+       "1": "web"
+      },
+      "project": [],
+      "department": []
+     },
+     "options": {
+      "companies": [
+       "CloudGO",
+       "Other"
+      ],
+      "project_types": [
+       "crm",
+       "web",
+       "other_type"
+      ],
+      "projects": [
+       "Nova",
+       "XYZ"
+      ],
+      "departments": {
+       "a": "Dev",
+       "b": "CS"
+      }
+     }
+    },
+    "overview": {
+     "kpis": {
+      "all": 12,
+      "late": "3",
+      "soon": null,
+      "sla_over": "x",
+      "missing": 2
+     },
+     "groups": {
+      "user": {
+       "rows": [
+        {
+         "key": "1234",
+         "counts": {
+          "all": 4
+         },
+         "chips": [
+          [
+           "Nova",
+           3
+          ],
+          [
+           "XYZ",
+           "2"
+          ],
+          [
+           null,
+           1
+          ]
+         ]
+        },
+        {
+         "key": "999",
+         "counts": {},
+         "chips": []
+        },
+        "junk"
+       ]
+      },
+      "project": {
+       "rows": [
+        {
+         "key": "Nova",
+         "counts": {
+          "all": 3,
+          "late": 1
+         }
+        },
+        {
+         "key": "__none__"
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "api": "web",
+   "mode": "getInflowTickets",
+   "response": {
+    "tickets": [
+     {
+      "id": "1",
+      "ticket_no": "#1",
+      "ticket_title": "T1",
+      "ticketstatus": "Open",
+      "project": "Nova"
+     },
+     {
+      "id": "2",
+      "title": "T2",
+      "status": "Closed"
+     }
+    ],
+    "total": "2"
+   }
+  },
+  {
+   "api": "web",
+   "mode": "getCompletedTickets",
+   "response": {
+    "tickets": [
+     {
+      "id": "3",
+      "ticket_no": "#3",
+      "title": "T3",
+      "status": "Closed",
+      "ticketcategories": "Bug",
+      "completed": "2026-12-01 10:00"
+     }
+    ],
+    "total": 1,
+    "page": 3
+   }
+  },
+  {
+   "api": "web",
+   "mode": "getSlaTickets",
+   "response": {
+    "tickets": [
+     {
+      "id": "4",
+      "ticket_no": "#4",
+      "title": "T4",
+      "status": "Closed",
+      "project": "Nova",
+      "company": "NOVA",
+      "ticketcategories": "support",
+      "completed": "2026-12-02 11:00",
+      "sla_category": "Gold",
+      "over_sla": "1",
+      "steps": {
+       "late": {
+        "reception": true,
+        "verification": "1",
+        "processing": 0
+       },
+       "used": {
+        "reception": "30"
+       },
+       "target": {
+        "reception": 60,
+        "verification": null,
+        "processing": ""
+       },
+       "past": {}
+      }
+     },
+     {
+      "id": "5",
+      "ticketcategories": "unknown",
+      "over_sla": 1,
+      "steps": null
+     }
+    ],
+    "total": "2"
+   }
+  },
+  {
+   "api": "web",
+   "mode": "getKpiTurns",
+   "response": {
+    "people": {
+     "5678": {
+      "name": "Bùi Văn Mẫu"
+     }
+    },
+    "tickets": [
+     {
+      "id": "7",
+      "ticket_no": "#7",
+      "title": "T7",
+      "user_id": "5678",
+      "role": "Xử lý",
+      "moment": "2026-12-03 20:00:00",
+      "is_out_hours": true,
+      "closed_at": "2026-12-04",
+      "price": "20000",
+      "result": "paid",
+      "result_label": "Tính"
+     },
+     {
+      "id": "8",
+      "user_id": "77",
+      "price": null,
+      "result": "weird",
+      "reason": "Trùng"
+     }
+    ],
+    "total": 2
+   }
+  }
+ ]
+}

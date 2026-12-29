@@ -2,6 +2,15 @@
 
 The `- ` lines under a version are the notes the app shows with its update.
 
+## Unreleased
+
+- Tasks in the sidebar shows your CloudGO PMS tickets and tasks, with the overview, SLA and KPI dashboards and daily and weekly reports. Take a task to start a thread for it; its Task tab changes the status, logs time and closes it. Connect your account in Settings > Integrations.
+- `zerux pms` does the same from a terminal, and Settings > Integrations installs the skill that teaches it to your agents.
+- Source Control in the right panel stages, discards, commits, pulls and pushes, compares files side by side, and finishes or stops a merge or rebase.
+- Git Graph in the right panel draws the branches and commits of the repository, with checkout, cherry-pick, revert, reset, tags and stashes in their menus.
+- SFTP in the right panel browses a project's server, uploads, downloads and compares files, uploads on save and opens an SSH terminal. It imports the settings of the VS Code SFTP extension.
+- Files of a thread that works in its own worktree open and save in the Files tab.
+
 ## 0.5.1
 
 - On Windows the separate title bar is gone: the minimize, maximize and close buttons are in the header of Zerux. Drag the header to move the window, and double-click it to maximize.

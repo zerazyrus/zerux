@@ -1,0 +1,806 @@
+[
+ {
+  "name": "connect from missing skill config",
+  "channel": "connectFromSkillConfig",
+  "arg": null
+ },
+ {
+  "name": "status before connect",
+  "channel": "getStatus",
+  "arg": null
+ },
+ {
+  "name": "connect bad account",
+  "channel": "connect",
+  "arg": {
+   "baseUrl": "ftp://x",
+   "username": "a",
+   "password": "b",
+   "accessKey": "c"
+  }
+ },
+ {
+  "name": "connect",
+  "channel": "connect",
+  "arg": {
+   "baseUrl": "{{BASE}}/",
+   "username": "tester",
+   "password": "pw",
+   "accessKey": "key"
+  }
+ },
+ {
+  "name": "status",
+  "channel": "getStatus",
+  "arg": null
+ },
+ {
+  "name": "list ticket by number",
+  "channel": "list",
+  "arg": {
+   "kind": "ticket",
+   "status": null,
+   "search": "#27001",
+   "offset": 0
+  }
+ },
+ {
+  "name": "list task filtered",
+  "channel": "list",
+  "arg": {
+   "kind": "task",
+   "status": "In Progress",
+   "search": " cron ",
+   "offset": 0,
+   "ownerId": "all",
+   "projectId": "7"
+  }
+ },
+ {
+  "name": "list ticket project page 2",
+  "channel": "list",
+  "arg": {
+   "kind": "ticket",
+   "status": "",
+   "search": "popup",
+   "offset": 30,
+   "ownerId": "77",
+   "projectId": "7"
+  }
+ },
+ {
+  "name": "list ticket missing project",
+  "channel": "list",
+  "arg": {
+   "kind": "ticket",
+   "status": null,
+   "search": "",
+   "offset": 0,
+   "projectId": "8"
+  }
+ },
+ {
+  "name": "get ticket",
+  "channel": "getItem",
+  "arg": {
+   "kind": "ticket",
+   "id": "27001"
+  }
+ },
+ {
+  "name": "get task",
+  "channel": "getItem",
+  "arg": {
+   "kind": "task",
+   "id": "501"
+  }
+ },
+ {
+  "name": "get missing ticket",
+  "channel": "getItem",
+  "arg": {
+   "kind": "ticket",
+   "id": "1"
+  }
+ },
+ {
+  "name": "status options",
+  "channel": "statusOptions",
+  "arg": "task"
+ },
+ {
+  "name": "log time categories",
+  "channel": "logTimeCategories",
+  "arg": null
+ },
+ {
+  "name": "users",
+  "channel": "users",
+  "arg": null
+ },
+ {
+  "name": "ticket field options",
+  "channel": "ticketFieldOptions",
+  "arg": "ticketseverities"
+ },
+ {
+  "name": "ticket field options bad",
+  "channel": "ticketFieldOptions",
+  "arg": "description"
+ },
+ {
+  "name": "queue eisenhower",
+  "channel": "queue",
+  "arg": {
+   "filters": {
+    "roles": [
+     "processing"
+    ],
+    "companies": [],
+    "projectTypes": [
+     "crm"
+    ],
+    "projects": [],
+    "departments": []
+   },
+   "layout": "eisenhower",
+   "keyword": "",
+   "status": "",
+   "page": 1,
+   "quadrantPages": {
+    "plan": 2
+   },
+   "pageSize": 20
+  }
+ },
+ {
+  "name": "queue list drill k",
+  "channel": "queue",
+  "arg": {
+   "filters": {
+    "roles": [
+     "processing"
+    ],
+    "companies": [],
+    "projectTypes": [
+     "crm"
+    ],
+    "projects": [],
+    "departments": [],
+    "user": ""
+   },
+   "layout": "list",
+   "keyword": "pop",
+   "status": "Open",
+   "page": 2,
+   "quadrantPages": {},
+   "pageSize": 50,
+   "drill": {
+    "type": "k",
+    "value": "late"
+   }
+  }
+ },
+ {
+  "name": "queue project drill g",
+  "channel": "queue",
+  "arg": {
+   "filters": {
+    "roles": [
+     "processing"
+    ],
+    "companies": [],
+    "projectTypes": [
+     "crm"
+    ],
+    "projects": [],
+    "departments": []
+   },
+   "layout": "project",
+   "keyword": "",
+   "status": "",
+   "page": 1,
+   "quadrantPages": {},
+   "pageSize": 5,
+   "drill": {
+    "type": "g",
+    "kind": "user",
+    "value": "1234",
+    "metric": "",
+    "exclude": [
+     "Nova"
+    ]
+   }
+  }
+ },
+ {
+  "name": "overview",
+  "channel": "dashboardOverview",
+  "arg": {
+   "roles": [
+    "processing"
+   ],
+   "companies": [],
+   "projectTypes": [
+    "crm"
+   ],
+   "projects": [],
+   "departments": []
+  }
+ },
+ {
+  "name": "report",
+  "channel": "dashboardReport",
+  "arg": {
+   "filters": {
+    "roles": [
+     "processing"
+    ],
+    "companies": [],
+    "projectTypes": [
+     "crm"
+    ],
+    "projects": [],
+    "departments": []
+   },
+   "period": "month",
+   "picked": ""
+  }
+ },
+ {
+  "name": "drill created",
+  "channel": "dashboardDrill",
+  "arg": {
+   "filters": {
+    "roles": [
+     "processing"
+    ],
+    "companies": [],
+    "projectTypes": [
+     "crm"
+    ],
+    "projects": [],
+    "departments": []
+   },
+   "source": "created",
+   "bucket": "2026-12",
+   "until": "",
+   "state": "open",
+   "group": "error_origin",
+   "key": "o1",
+   "page": 1
+  }
+ },
+ {
+  "name": "drill completed",
+  "channel": "dashboardDrill",
+  "arg": {
+   "filters": {
+    "roles": [
+     "processing"
+    ],
+    "companies": [],
+    "projectTypes": [
+     "crm"
+    ],
+    "projects": [],
+    "departments": []
+   },
+   "source": "completed",
+   "bucket": "2026-12",
+   "until": "2026-11-17",
+   "state": "",
+   "group": "project",
+   "key": "Nova",
+   "page": 3
+  }
+ },
+ {
+  "name": "sla",
+  "channel": "dashboardSla",
+  "arg": {
+   "filters": {
+    "roles": [
+     "processing"
+    ],
+    "companies": [],
+    "projectTypes": [
+     "crm"
+    ],
+    "projects": [],
+    "departments": [],
+    "user": ""
+   },
+   "period": "quarter",
+   "picked": "2026-Q4"
+  }
+ },
+ {
+  "name": "sla drill",
+  "channel": "dashboardSlaDrill",
+  "arg": {
+   "source": "sla",
+   "filters": {
+    "roles": [
+     "processing"
+    ],
+    "companies": [],
+    "projectTypes": [
+     "crm"
+    ],
+    "projects": [],
+    "departments": []
+   },
+   "bucket": "2026-Q4",
+   "result": "over",
+   "step": "",
+   "overSteps": "",
+   "group": "reason",
+   "key": "r1",
+   "page": 1
+  }
+ },
+ {
+  "name": "sla drill completed",
+  "channel": "dashboardSlaDrill",
+  "arg": {
+   "source": "completed",
+   "filters": {
+    "roles": [
+     "processing"
+    ],
+    "companies": [],
+    "projectTypes": [
+     "crm"
+    ],
+    "projects": [],
+    "departments": []
+   },
+   "bucket": "2026-Q4",
+   "group": "type",
+   "key": "bug",
+   "page": 2
+  }
+ },
+ {
+  "name": "kpi",
+  "channel": "dashboardKpi",
+  "arg": {
+   "filters": {
+    "roles": [
+     "processing"
+    ],
+    "companies": [],
+    "projectTypes": [
+     "crm"
+    ],
+    "projects": [],
+    "departments": []
+   },
+   "period": "month",
+   "picked": "2026-12"
+  }
+ },
+ {
+  "name": "kpi drill",
+  "channel": "dashboardKpiDrill",
+  "arg": {
+   "filters": {
+    "roles": [
+     "processing"
+    ],
+    "companies": [],
+    "projectTypes": [
+     "crm"
+    ],
+    "projects": [],
+    "departments": []
+   },
+   "bucket": "2026-12",
+   "page": 1,
+   "user": "5678",
+   "role": "processing",
+   "hours": "out",
+   "result": "",
+   "mine": true
+  }
+ },
+ {
+  "name": "kpi drill all",
+  "channel": "dashboardKpiDrill",
+  "arg": {
+   "filters": {
+    "roles": [
+     "processing"
+    ],
+    "companies": [],
+    "projectTypes": [
+     "crm"
+    ],
+    "projects": [],
+    "departments": []
+   },
+   "bucket": "2026-12",
+   "page": 1,
+   "user": "",
+   "role": "",
+   "hours": "",
+   "result": "paid",
+   "mine": false
+  }
+ },
+ {
+  "name": "logged hours",
+  "channel": "loggedHours",
+  "arg": "2026-12-14"
+ },
+ {
+  "name": "timesheets",
+  "channel": "timesheets",
+  "arg": {
+   "from": "2026-12-14",
+   "to": "2026-12-20"
+  }
+ },
+ {
+  "name": "report preview day",
+  "channel": "reportPreview",
+  "arg": {
+   "type": "day",
+   "date": "2026-12-14"
+  }
+ },
+ {
+  "name": "report preview week",
+  "channel": "reportPreview",
+  "arg": {
+   "type": "week",
+   "date": "2026-12-16"
+  }
+ },
+ {
+  "name": "comments",
+  "channel": "comments",
+  "arg": "27001"
+ },
+ {
+  "name": "projects",
+  "channel": "projects",
+  "arg": {
+   "search": " Nova ",
+   "status": "in progress",
+   "offset": 30
+  }
+ },
+ {
+  "name": "fields all",
+  "channel": "fields",
+  "arg": {
+   "kind": "ticket",
+   "field": null
+  }
+ },
+ {
+  "name": "fields one",
+  "channel": "fields",
+  "arg": {
+   "kind": "logtime",
+   "field": "cptimesheets_task"
+  }
+ },
+ {
+  "name": "fields missing",
+  "channel": "fields",
+  "arg": {
+   "kind": "task",
+   "field": "nope"
+  }
+ },
+ {
+  "name": "ticket tasks",
+  "channel": "ticketTasks",
+  "arg": "27001"
+ },
+ {
+  "name": "set status",
+  "channel": "setStatus",
+  "arg": {
+   "kind": "task",
+   "id": "501",
+   "status": "Completed"
+  }
+ },
+ {
+  "name": "save ticket needs fields",
+  "channel": "saveTicket",
+  "arg": {
+   "ticketId": "27001",
+   "status": "In Progress",
+   "fields": {}
+  }
+ },
+ {
+  "name": "save ticket testing",
+  "channel": "saveTicket",
+  "arg": {
+   "ticketId": "27002",
+   "status": "Testing",
+   "fields": {
+    "processing_user_id": "77",
+    "expected_doneline": "2026-12-27"
+   }
+  }
+ },
+ {
+  "name": "take ticket",
+  "channel": "takeTicket",
+  "arg": {
+   "ticketId": "27002",
+   "fields": {},
+   "taskType": null,
+   "createTask": true
+  }
+ },
+ {
+  "name": "take ticket needs type",
+  "channel": "takeTicket",
+  "arg": {
+   "ticketId": "27003",
+   "fields": {},
+   "taskType": null,
+   "createTask": true
+  }
+ },
+ {
+  "name": "take ticket no task",
+  "channel": "takeTicket",
+  "arg": {
+   "ticketId": "27003",
+   "fields": {
+    "verification_user_id": "77"
+   },
+   "taskType": null,
+   "createTask": false
+  }
+ },
+ {
+  "name": "finish ticket",
+  "channel": "finishTicket",
+  "arg": {
+   "ticketId": "27002",
+   "status": "Wait Close",
+   "cause": " lỗi cache ",
+   "solution": "clear",
+   "gitCommit": " abc123 ",
+   "fields": {
+    "processing_user_id": "1234",
+    "expected_doneline": "2026-12-27"
+   }
+  }
+ },
+ {
+  "name": "create ticket task",
+  "channel": "createTicketTask",
+  "arg": {
+   "ticketId": "27002",
+   "title": "",
+   "taskType": null
+  }
+ },
+ {
+  "name": "create ticket task typed",
+  "channel": "createTicketTask",
+  "arg": {
+   "ticketId": "27003",
+   "title": " Viết test ",
+   "taskType": "Meeting"
+  }
+ },
+ {
+  "name": "log time task",
+  "channel": "logTime",
+  "arg": {
+   "kind": "task",
+   "id": "501",
+   "hours": 1,
+   "minutes": 30,
+   "category": "coding",
+   "date": "2026-12-14",
+   "description": "  ",
+   "overtime": true
+  }
+ },
+ {
+  "name": "log time ticket",
+  "channel": "logTime",
+  "arg": {
+   "kind": "ticket",
+   "id": "27001",
+   "hours": 0,
+   "minutes": 45,
+   "category": "meeting",
+   "date": "2026-12-15",
+   "description": " họp "
+  }
+ },
+ {
+  "name": "update timesheet",
+  "channel": "updateTimesheet",
+  "arg": {
+   "id": "777",
+   "hours": 2,
+   "overtime": false
+  }
+ },
+ {
+  "name": "update timesheet zero",
+  "channel": "updateTimesheet",
+  "arg": {
+   "id": "777",
+   "hours": 0,
+   "minutes": 0
+  }
+ },
+ {
+  "name": "delete timesheet",
+  "channel": "deleteTimesheet",
+  "arg": "777"
+ },
+ {
+  "name": "create ticket web",
+  "channel": "createTicket",
+  "arg": {
+   "fields": {
+    "ticket_title": "New",
+    "processing_user_id": " Users:77 ",
+    "module": "Evil"
+   }
+  }
+ },
+ {
+  "name": "create ticket api",
+  "channel": "createTicket",
+  "arg": {
+   "fields": {
+    "ticket_title": "Plain",
+    "ticketcategories": "support"
+   }
+  }
+ },
+ {
+  "name": "create ticket untitled",
+  "channel": "createTicket",
+  "arg": {
+   "fields": {
+    "ticket_title": "  "
+   }
+  }
+ },
+ {
+  "name": "create task",
+  "channel": "createTask",
+  "arg": {
+   "projectId": "7",
+   "fields": {
+    "projecttaskname": "T",
+    "projecttasktype": "Coding",
+    "projecttaskstatus": "In Progress",
+    "projecttaskprogress": "20"
+   }
+  }
+ },
+ {
+  "name": "create task needs type",
+  "channel": "createTask",
+  "arg": {
+   "projectId": "7",
+   "fields": {
+    "projecttaskname": "T"
+   }
+  }
+ },
+ {
+  "name": "update task",
+  "channel": "updateTask",
+  "arg": {
+   "id": "501",
+   "fields": {
+    "projecttaskstatus": "Completed",
+    "enddate": "2026-12-10"
+   }
+  }
+ },
+ {
+  "name": "delete record",
+  "channel": "deleteRecord",
+  "arg": {
+   "kind": "ticket",
+   "id": "27009"
+  }
+ },
+ {
+  "name": "submit report",
+  "channel": "submitReport",
+  "arg": {
+   "type": "day",
+   "date": "2026-12-14",
+   "name": " Báo cáo ",
+   "description": " x ",
+   "recipientIds": [
+    "42",
+    "5678"
+   ],
+   "excludedManagerIds": [
+    "77"
+   ],
+   "draft": false
+  }
+ },
+ {
+  "name": "submit report week",
+  "channel": "submitReport",
+  "arg": {
+   "type": "week",
+   "date": "2026-12-17",
+   "name": "W",
+   "description": "d",
+   "recipientIds": [],
+   "draft": true
+  }
+ },
+ {
+  "name": "submit report existing",
+  "channel": "submitReport",
+  "arg": {
+   "type": "day",
+   "date": "2026-12-16",
+   "name": "x",
+   "description": "y",
+   "recipientIds": [],
+   "draft": true
+  }
+ },
+ {
+  "name": "submit report empty",
+  "channel": "submitReport",
+  "arg": {
+   "type": "day",
+   "date": "2026-12-18",
+   "name": "x",
+   "description": "y",
+   "recipientIds": [],
+   "draft": true
+  }
+ },
+ {
+  "name": "add comment",
+  "channel": "addComment",
+  "arg": {
+   "id": "27001",
+   "text": " a < b & c\r\nline2 ",
+   "parentId": "5"
+  }
+ },
+ {
+  "name": "download images skips non-https urls",
+  "channel": "downloadImages",
+  "arg": {
+   "id": "27005"
+  }
+ },
+ {
+  "name": "disconnect",
+  "channel": "disconnect",
+  "arg": null
+ },
+ {
+  "name": "list after disconnect",
+  "channel": "list",
+  "arg": {
+   "kind": "task",
+   "status": null,
+   "search": "",
+   "offset": 0
+  }
+ }
+]

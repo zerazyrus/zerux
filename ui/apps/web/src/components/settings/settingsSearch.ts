@@ -32,6 +32,7 @@ export type SettingsPath =
   | "/settings/threads"
   | "/settings/browser"
   | "/settings/scheduled-tasks"
+  | "/settings/integrations"
   | "/settings/source-control"
   | "/settings/worktrees"
   | "/settings/secrets"
@@ -100,6 +101,7 @@ export const SETTINGS_SECTION_LABELS: Readonly<Record<SettingsPath, string | Msg
   "/settings/threads": msg("Threads"),
   "/settings/browser": msg("Browser"),
   "/settings/scheduled-tasks": msg("Scheduled tasks"),
+  "/settings/integrations": msg("Integrations"),
   "/settings/tools": msg("Tools"),
   "/settings/source-control": msg("Source control & issues"),
   "/settings/worktrees": msg("Worktrees"),
@@ -155,7 +157,12 @@ const ALL_SETTINGS_NAV_GROUPS: ReadonlyArray<SettingsNavGroup> = [
   },
   {
     heading: msg("Connections"),
-    paths: ["/settings/connections", "/settings/access", "/settings/secrets"],
+    paths: [
+      "/settings/integrations",
+      "/settings/connections",
+      "/settings/access",
+      "/settings/secrets",
+    ],
   },
   {
     heading: msg("More"),
@@ -1089,6 +1096,12 @@ const SETTINGS_SEARCH_ITEMS = [
     ],
   },
   {
+    id: "integrations-pms",
+    title: "CloudGO PMS",
+    to: "/settings/integrations",
+    searchTerms: ["cloudgo pms ticket task log time report account"],
+  },
+  {
     id: "agent-browser-access",
     title: msg("Agent browser access"),
     to: "/settings/browser",
@@ -1358,6 +1371,7 @@ const SETTINGS_CATEGORY_SCOPES: Readonly<Record<SettingsPath, SettingsSearchScop
   "/settings/connections": null,
   "/settings/access": null,
   "/settings/scheduled-tasks": null,
+  "/settings/integrations": null,
   "/settings/tools": null,
   "/settings/maintenance": null,
   "/settings/labs": null,
@@ -1366,7 +1380,6 @@ const SETTINGS_CATEGORY_SCOPES: Readonly<Record<SettingsPath, SettingsSearchScop
 };
 
 const RENAMED_SETTINGS_PATHS: ReadonlyMap<string, SettingsPath> = new Map([
-  ["/settings/integrations", "/settings/browser"],
   ["/settings/storage", "/settings/maintenance"],
   ["/settings/beta", "/settings/labs"],
 ]);

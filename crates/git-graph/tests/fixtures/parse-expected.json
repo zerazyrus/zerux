@@ -1,0 +1,130 @@
+{
+  "input": {
+    "log": "\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nAnn\nann@x\n1700000000x\n1\nBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nHEAD -> refs/heads/main\u001frefs/remotes/origin/HEAD\u001frefs/remotes/origin/main\u001ftag: refs/tags/v1\u001frefs/heads/Zeta\u001frefs/heads/alpha\u001fHEAD\u001frefs/stash\u001frefs/heads/_x\u001frefs/heads/a-b\u001frefs/heads/ab\u001frefs/heads/Ä\u001frefs/heads/10\u001frefs/heads/9\nignored\n  Subject line  \r\nbody\n\n\u0000BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB\n\n\n\n\n\n%(decorate:prefix=,suffix=,separator=\u001f)\nrefs/heads/b, tag: refs/tags/t, refs/remotes/o/HEAD -> x\n\n\u0000not-a-hash\nx\u0000aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "remotes": "origin\thttps://a (fetch)\norigin\thttps://b (push)\n  up\tgit@x:y (push)\nbad line\nsp ace\tu (fetch)\nx\tu (pull)\ny\tu v (fetch)\n"
+  },
+  "log": [
+    {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "parentIds": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "subject": "Subject line",
+      "message": "  Subject line  \r\nbody\n",
+      "author": "Ann",
+      "authorEmail": "ann@x",
+      "displayId": "aaaaaaa",
+      "timestamp": 1700000000000,
+      "references": [
+        {
+          "id": "refs/heads/_x",
+          "name": "_x",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "category": "branches"
+        },
+        {
+          "id": "refs/heads/10",
+          "name": "10",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "category": "branches"
+        },
+        {
+          "id": "refs/heads/9",
+          "name": "9",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "category": "branches"
+        },
+        {
+          "id": "refs/heads/Ä",
+          "name": "Ä",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "category": "branches"
+        },
+        {
+          "id": "refs/heads/a-b",
+          "name": "a-b",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "category": "branches"
+        },
+        {
+          "id": "refs/heads/ab",
+          "name": "ab",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "category": "branches"
+        },
+        {
+          "id": "refs/heads/alpha",
+          "name": "alpha",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "category": "branches"
+        },
+        {
+          "id": "refs/heads/main",
+          "name": "main",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "category": "branches"
+        },
+        {
+          "id": "refs/heads/Zeta",
+          "name": "Zeta",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "category": "branches"
+        },
+        {
+          "id": "refs/remotes/origin/main",
+          "name": "origin/main",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "category": "remote branches"
+        },
+        {
+          "id": "refs/tags/v1",
+          "name": "v1",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "category": "tags"
+        }
+      ]
+    },
+    {
+      "id": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "parentIds": [],
+      "subject": "(no commit message)",
+      "message": "",
+      "displayId": "BBBBBBB",
+      "references": [
+        {
+          "id": "refs/heads/b",
+          "name": "b",
+          "revision": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "category": "branches"
+        },
+        {
+          "id": "refs/tags/t",
+          "name": "t",
+          "revision": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "category": "tags"
+        }
+      ]
+    },
+    {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "parentIds": [],
+      "subject": "(no commit message)",
+      "message": "",
+      "displayId": "aaaaaaa",
+      "references": []
+    }
+  ],
+  "remotes": [
+    {
+      "name": "origin",
+      "fetchUrl": "https://a",
+      "pushUrl": "https://b"
+    },
+    {
+      "name": "up",
+      "fetchUrl": null,
+      "pushUrl": "git@x:y"
+    }
+  ]
+}

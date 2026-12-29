@@ -36,7 +36,11 @@ toml = { version = "1", default-features = false, features = ["parse", "serde"] 
 tower-http = { version = "0.6", features = ["fs"] }
 uuid = { version = "1", features = ["v4", "v5"] }
 tokio-tungstenite = { version = "0.27", features = ["native-tls"] }
+zerux-git-graph = { path = "../git-graph" }
+zerux-pms = { path = "../pms" }
+zerux-pms-cli = { path = "../pms-cli" }
 zerux-protocol.workspace = true
+zerux-sftp = { path = "../sftp" }
 zerux-tunnel.workspace = true
 
 [target.'cfg(unix)'.dependencies]

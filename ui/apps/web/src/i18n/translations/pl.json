@@ -16738,6 +16738,10 @@
   "e656320ba55dca04": "Terminal",
   "e80ac53c256085a3": "Pliki",
   "40fbe6a49d8e0c2b": "Diff",
+  "d697d27fa9be4dbd": "Kontrola wersji",
+  "e9793891bbb9e7f8": "Git Graph",
+  "ab71cb5ed7ce653e": "SFTP",
+  "7bf80b0f25115d02": "Zadanie",
   "e00d3a5841d2ccdc": "Zadaj poboczne pytanie, podczas gdy ten wątek dalej pracuje.",
   "f95dc5670367329e": "wymaga zatwierdzenia",
   "89d8a5ccb300286d": "wymaga danych wejściowych",
@@ -23414,6 +23418,9 @@
   "b0e67819483ba238": "Nie udało się skopiować wzmianki",
   "95acc5776c80a51d": "Otwórz czat dla tego projektu i spróbuj ponownie.",
   "da538f16f19de0d3": "Wczytywanie…",
+  "9cfe03294a670a25": "Brak zmian.",
+  "272c31b916ebbf98": "Obok siebie",
+  "a8bf4c1ba1caf789": "Jedna kolumna",
   "4a60f865b23293c1": [
     "Szukaj plików ",
     [
@@ -31851,6 +31858,7 @@
   "057b5e3a90013be0": "Diffy i pull requesty",
   "6cc80e231e32f6d3": "Skróty klawiszowe",
   "c1d65ff684515b18": "Zaplanowane zadania",
+  "d35254d57d471af6": "Integracje",
   "6d094f19f872ffda": "Narzędzia",
   "d539069ef50b4453": "Kontrola wersji i zgłoszenia",
   "cb42df13dee0dc91": "Sekrety",
@@ -34426,6 +34434,1075 @@
   "31d67745f32ff01e": "7 dni",
   "034099202926ab1d": "30 dni",
   "c641e18bae73f231": "90 dni",
+  "3d4100a88648be13": [
+    "Zaznaczono: ",
+    [
+      "count"
+    ]
+  ],
+  "b149fb469599d6d0": "Wyczyść zaznaczenie",
+  "4a3cbc3451022bc8": [
+    "Dodaj do indeksu (",
+    [
+      "count"
+    ],
+    ")"
+  ],
+  "ab365fab0cfc58c5": [
+    "Usuń z indeksu (",
+    [
+      "count"
+    ],
+    ")"
+  ],
+  "005a6c864eab0195": "Oznacz wszystkie jako rozwiązane",
+  "f171888a73a42505": "Usuń wszystkie nieśledzone pliki",
+  "cbd0be47ef23cc78": "Odrzuć wszystkie zmiany w indeksie",
+  "5472060bd8dcec46": "Odrzuć wszystkie zmiany",
+  "5236f71e52c5637e": "Usuń wszystko z indeksu",
+  "c52b9ea8200ae289": "Dodaj wszystko do indeksu",
+  "b6cc5940e496cae7": "Usuń nieśledzone pliki w folderze",
+  "436587ded2f32508": "Odrzuć zmiany w folderze",
+  "8bd30b9c0e9419ff": "Dodaj folder do indeksu",
+  "0b5f17be2e2f085a": "Usuń folder z indeksu",
+  "a20247eea9cb188a": "Oznacz jako rozwiązane",
+  "682ec9c32072e827": "Nierozwiązany konflikt",
+  "d72744baae2c15cf": "Nierozwiązane",
+  "f2400695d816c069": "Usuń nieśledzony plik",
+  "4763fb9e227db815": "Przywróć plik",
+  "6d7e3d3216c79d3b": "Dodaj do indeksu",
+  "2be18591697ba058": "Usuń z indeksu",
+  "42944e7e5124528a": "Pokaż zmiany",
+  "72328d1e56f1f82e": "Nie udało się dodać do indeksu",
+  "4090411ab10a64df": "Nie udało się usunąć z indeksu",
+  "c8bf3c7f4ed29090": "Nie udało się odrzucić zmian",
+  "208832a1839d98c9": "Fetch nie powiódł się",
+  "7ee14cec719923e9": "Push nie powiódł się",
+  "cfab4492c4e1d9a2": "Synchronizacja nie powiodła się",
+  "1026bbc4ad680f8f": "Publikacja nie powiodła się",
+  "d3c470066731cb17": "Commit nie powiódł się",
+  "47b865defb8c2ece": "Nie udało się napisać komunikatu",
+  "3221101c38c16210": "Skopiowano ścieżkę",
+  "a648ff3ea5ccb1f3": "Nie udało się skopiować",
+  "16168a57b56cd61b": "Konflikty scalania",
+  "fccdac5d20c69899": "Zmiany w indeksie",
+  "69f6ce9b51f292b7": "Nieśledzone",
+  "0762ee1f2da944c3": "HEAD ↔ Indeks",
+  "87f3af658523cd64": "Bieżąca gałąź ↔ Drzewo robocze",
+  "008fed96f04c61b9": "Indeks ↔ Drzewo robocze",
+  "ed28bca2850738a9": "Nie udało się kontynuować",
+  "f63366430907a8af": "Nie udało się przerwać",
+  "2e97a2cda090abfd": "Brak plików pasujących do filtra.",
+  "b5933a178052c94a": "Brak niezcommitowanych zmian.",
+  "53c688f31e049505": "Commit i push",
+  "9322dcb35c688135": "Commit i synchronizacja",
+  "37604179c3f4d2d8": "Popraw ostatni commit",
+  "c5df36f6c251aba8": "Zcommituj wszystko",
+  "4fac91ae56ef609b": "Fetch",
+  "c2962c31553fea64": "Pull",
+  "52c75f1cba9a5ebc": "Push",
+  "1837d1f46613edf8": "Synchronizuj",
+  "8b2926073112d47a": "Opublikuj gałąź",
+  "ff4e8c7d16128c6c": "Trwa wykonywanie innego polecenia.",
+  "7e773d2107c8e424": "Rozwiąż konflikty przed commitem",
+  "c2a09fd94c6201e5": "Wpisz komunikat commita, aby zrobić commit",
+  "f7084451ce6b75e2": "Dodaj do indeksu co najmniej jeden plik, aby zrobić commit",
+  "7054006ac04fb8bd": "Przełącz się na gałąź przed opublikowaniem commitów.",
+  "935e78b53c979ed1": "Najpierw przełącz się na gałąź.",
+  "629eadeacd373326": "Najpierw opublikuj gałąź.",
+  "ae844979e694958c": "Brak zmian do commita.",
+  "42eaf5ff86285926": "Gałąź jest już opublikowana.",
+  "9d2b894cb8286161": "Brak zmian do commita. Gałąź jest aktualna.",
+  "faaf33a484421d26": "Dodaj wszystkie zmiany do indeksu",
+  "bf921768c05aa217": "Opublikuj tę gałąź w zdalnym repozytorium",
+  "2d0c6a7f1492f21d": [
+    "Pull ",
+    [
+      "behind"
+    ],
+    ", push ",
+    [
+      "ahead"
+    ]
+  ],
+  "ffe61961a2fd2a78": [
+    [
+      "behind",
+      "plural",
+      {
+        "one": [
+          "Pull: ",
+          [
+            "behind"
+          ],
+          " commit"
+        ],
+        "few": [
+          "Pull: ",
+          [
+            "behind"
+          ],
+          " commity"
+        ],
+        "many": [
+          "Pull: ",
+          [
+            "behind"
+          ],
+          " commitów"
+        ],
+        "other": [
+          "Pull: ",
+          [
+            "behind"
+          ],
+          " commitów"
+        ]
+      }
+    ]
+  ],
+  "b35a28eb01dcd80f": [
+    [
+      "ahead",
+      "plural",
+      {
+        "one": [
+          "Push: ",
+          [
+            "ahead"
+          ],
+          " commit"
+        ],
+        "few": [
+          "Push: ",
+          [
+            "ahead"
+          ],
+          " commity"
+        ],
+        "many": [
+          "Push: ",
+          [
+            "ahead"
+          ],
+          " commitów"
+        ],
+        "other": [
+          "Push: ",
+          [
+            "ahead"
+          ],
+          " commitów"
+        ]
+      }
+    ]
+  ],
+  "3af25db67bd51b56": "Zcommituj zmiany z indeksu",
+  "223b42d96bbfbadd": "Brak gałęzi",
+  "4388ba938d461633": "Ustawia upstream",
+  "224a180c09d52fab": "Brak zmian do opisania.",
+  "22138b1eb7873887": "Wyczyść komunikat, aby wygenerować go ponownie.",
+  "66e4f0d477947b8b": "Komunikat",
+  "ee97d9388a5da031": "Komunikat commita",
+  "bd804e8acb31968e": "Zatrzymaj generowanie komunikatu commita",
+  "ef2d21fc3fd48b06": "Generowanie komunikatu commita. Kliknij, aby zatrzymać.",
+  "fe22efb29a35b215": "Wygeneruj komunikat commita z AI",
+  "9c253ab3bca23adc": "Więcej akcji commita i zdalnego repozytorium",
+  "43516cdd199f8a82": [
+    [
+      "added",
+      "plural",
+      {
+        "one": [
+          "Dodano ",
+          [
+            "added"
+          ],
+          " linię"
+        ],
+        "few": [
+          "Dodano ",
+          [
+            "added"
+          ],
+          " linie"
+        ],
+        "many": [
+          "Dodano ",
+          [
+            "added"
+          ],
+          " linii"
+        ],
+        "other": [
+          "Dodano ",
+          [
+            "added"
+          ],
+          " linii"
+        ]
+      }
+    ]
+  ],
+  "ae6648d4ecb95cbf": [
+    [
+      "removed",
+      "plural",
+      {
+        "one": [
+          "Usunięto ",
+          [
+            "removed"
+          ],
+          " linię"
+        ],
+        "few": [
+          "Usunięto ",
+          [
+            "removed"
+          ],
+          " linie"
+        ],
+        "many": [
+          "Usunięto ",
+          [
+            "removed"
+          ],
+          " linii"
+        ],
+        "other": [
+          "Usunięto ",
+          [
+            "removed"
+          ],
+          " linii"
+        ]
+      }
+    ]
+  ],
+  "bfc965aab07a156e": "Usuń",
+  "857091dd39a47599": "Ten plik zostanie trwale usunięty. Tego działania nie można cofnąć.",
+  "e9bceb2389bf1219": [
+    "Przywrócić \"",
+    [
+      "name"
+    ],
+    "\"?"
+  ],
+  "3f8bd9fdba5b2f04": "Zostanie przywrócona ostatnia wersja z indeksu, a usunięcie zostanie odrzucone. Tego działania nie można cofnąć.",
+  "ed0afe050d5fdb21": "Przywróć",
+  "a427986141507e4b": [
+    "Odrzucić zmiany w \"",
+    [
+      "name"
+    ],
+    "\"?"
+  ],
+  "81fef708510e2288": "Zmiany w tym pliku, których nie ma w indeksie, zostaną cofnięte. Tego działania nie można cofnąć.",
+  "81200ec7c24ec2d2": "Odrzuć",
+  "c59dd1e312a60bfd": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " nieśledzony plik zostanie trwale usunięty. Tego działania nie można cofnąć."
+        ],
+        "few": [
+          "Te ",
+          [
+            "count"
+          ],
+          " nieśledzone pliki zostaną trwale usunięte. Tego działania nie można cofnąć."
+        ],
+        "many": [
+          "Tych ",
+          [
+            "count"
+          ],
+          " nieśledzonych plików zostanie trwale usuniętych. Tego działania nie można cofnąć."
+        ],
+        "other": [
+          "Tych ",
+          [
+            "count"
+          ],
+          " nieśledzonych plików zostanie trwale usuniętych. Tego działania nie można cofnąć."
+        ]
+      }
+    ]
+  ],
+  "bf59ec83c1727119": "Odrzucić wszystkie zmiany w indeksie?",
+  "7debd17f550f1063": "Zmiany w indeksie zostaną cofnięte, a nowe pliki dodane do indeksu usunięte. Pliki, które mają też zmiany poza indeksem, zostaną tylko usunięte z indeksu i zachowają te zmiany. Tego działania nie można cofnąć.",
+  "eec16ada898537be": "Odrzuć wszystko",
+  "cb6d6aa97e0cbfae": "Odrzucić wszystkie zmiany poza indeksem?",
+  "5ee01c028f3ff05f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "Zmiany poza indeksem w ",
+          [
+            "count"
+          ],
+          " pliku zostaną cofnięte. Tego działania nie można cofnąć."
+        ],
+        "few": [
+          "Zmiany poza indeksem w tych ",
+          [
+            "count"
+          ],
+          " plikach zostaną cofnięte. Tego działania nie można cofnąć."
+        ],
+        "many": [
+          "Zmiany poza indeksem w tych ",
+          [
+            "count"
+          ],
+          " plikach zostaną cofnięte. Tego działania nie można cofnąć."
+        ],
+        "other": [
+          "Zmiany poza indeksem w tych ",
+          [
+            "count"
+          ],
+          " plikach zostaną cofnięte. Tego działania nie można cofnąć."
+        ]
+      }
+    ]
+  ],
+  "79ffc779b271fe0b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " plik"
+        ],
+        "few": [
+          [
+            "count"
+          ],
+          " pliki"
+        ],
+        "many": [
+          [
+            "count"
+          ],
+          " plików"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " plików"
+        ]
+      }
+    ]
+  ],
+  "389ec26d538993a5": [
+    "Odłączony HEAD na ",
+    [
+      "commit"
+    ],
+    ". Nowe commity nie należą do żadnej gałęzi."
+  ],
+  "9fb8a172dd1218d9": [
+    "Odłączony HEAD na ",
+    [
+      "commit"
+    ]
+  ],
+  "79073ed58537a406": [
+    "Bieżąca gałąź: ",
+    [
+      "branch"
+    ]
+  ],
+  "c6d95913632d30f9": "Scalanie w toku",
+  "ef5d6d54b9e63d34": "Rebase w toku",
+  "848d1cefb60168e9": "Cherry-pick w toku",
+  "ab265ce18e009f78": "Revert w toku",
+  "3915a9732f006194": "Przerwij",
+  "dc5dd0b4499226d5": "Kontynuuj",
+  "316bf5a65bdc6f8f": [
+    "Commity, których nie ma jeszcze w ",
+    [
+      "upstream"
+    ],
+    ": ",
+    [
+      "ahead"
+    ]
+  ],
+  "5271fccd775482e1": [
+    "Commity do pobrania z ",
+    [
+      "upstream"
+    ],
+    ": ",
+    [
+      "behind"
+    ]
+  ],
+  "7b42d9af3374b44d": "Filtruj pliki…",
+  "3a28833ec03c70b4": "Wyczyść i zamknij filtr",
+  "0fc804153145f7a5": [
+    "Filtr: ",
+    [
+      "filter"
+    ]
+  ],
+  "82fdabf244154ca3": "Filtruj pliki według nazwy",
+  "c4d8adee6d4768fa": "Pokaż jako listę",
+  "f5cbc49721bcb862": "Pokaż jako drzewo",
+  "9906399f543d622a": "Polecenie Git zakończone",
+  "b5e26a23343d8f9d": "Polecenie Git nie powiodło się",
+  "641e2e996b428256": "To repozytorium nie ma obsługiwanego zdalnego repozytorium w sieci",
+  "85855994f4d418a1": "Dodano do Twojej wiadomości",
+  "966c626449d19893": "Wyślij ją, aby agent wyjaśnił zmiany.",
+  "54ad7eb0fe368378": "Skopiowano hash commita",
+  "457eace2bdb63b98": "Skopiowano komunikat commita",
+  "af52301cc40d02ae": [
+    [
+      "current"
+    ],
+    " z ",
+    [
+      "total"
+    ]
+  ],
+  "9a990718d43b3715": "Poprzedni plik",
+  "dc4c55cea73a717b": "Następny plik",
+  "493b7305669bf95e": "Pokaż zdalne gałęzie",
+  "6e37262b5af364c8": "Fetch ze zdalnych repozytoriów",
+  "b6b9ed207fc64da3": [
+    "Znajdź (",
+    [
+      "shortcut"
+    ],
+    ")"
+  ],
+  "36be56cad21ad810": "Ustawienia repozytorium",
+  "8f0c8624af8106af": [
+    "Niezcommitowane zmiany (",
+    [
+      "count"
+    ],
+    ")"
+  ],
+  "787fb99d707d9aae": "Wczytaj więcej commitów",
+  "0d57b651d5ba45a7": "Brak commitów.",
+  "746955d367123b6d": [
+    "Gałęzie: ",
+    [
+      "count"
+    ]
+  ],
+  "bf6f19082451b53e": "Szukaj gałęzi...",
+  "1f06095963bf9fa5": "Brak pasujących gałęzi.",
+  "ed33aad08c44de5b": "Rodzice",
+  "61de31c970e377fb": "Autor",
+  "65acb2ad23d2a8eb": "Data",
+  "b72d35988e14c9ba": "Otwórz wszystkie zmiany razem",
+  "04e2e1cd2f803c1a": "Zamknij szczegóły commita",
+  "843918f60b9e1b32": "Utwórz tutaj gałąź…",
+  "01362f0917aab155": "Przełącz się na commit",
+  "2b160c0ce5008e75": [
+    "Przełącza na ",
+    [
+      "commit"
+    ],
+    " jako odłączony HEAD."
+  ],
+  "e3fa37e6b1c1fc0b": "Checkout (odłączony HEAD)…",
+  "93a129c6218aa2a8": "Cherry-pick commita",
+  "a56e7cf71eae8678": "Cherry-pick…",
+  "bfefdc1a32977320": "Revert commita",
+  "48fe4a96aefeeeb2": [
+    "Tworzy na ",
+    [
+      "target"
+    ],
+    " commit, który cofa ",
+    [
+      "commit"
+    ],
+    "."
+  ],
+  "407c64a67382e652": "Revert…",
+  "c23dde146f4415a1": [
+    "Zresetuj ",
+    [
+      "target"
+    ],
+    " do tego commita"
+  ],
+  "cec7c78ecf9c8c5f": [
+    "Resetuj (",
+    [
+      "mode"
+    ],
+    ")"
+  ],
+  "d5f31b1a240badf8": [
+    "Przenosi ",
+    [
+      "target"
+    ],
+    " na ",
+    [
+      "commit"
+    ],
+    " i odrzuca wszystkie niezcommitowane zmiany."
+  ],
+  "7e18760ce7308c82": [
+    "Przenosi ",
+    [
+      "target"
+    ],
+    " na ",
+    [
+      "commit"
+    ],
+    " i zachowuje zmiany w drzewie roboczym."
+  ],
+  "23a1436854eca6ca": "Soft — zachowaj zmiany w indeksie",
+  "729d5b171befeb9b": "Mixed — zachowaj zmiany poza indeksem",
+  "11cb580aa5650a81": "Hard — odrzuć zmiany…",
+  "e1c471a787c97c85": "Kopiuj hash commita",
+  "18ddf40d01d18106": "Kopiuj komunikat commita",
+  "c49fa6edbf45543b": "Otwórz commit w przeglądarce",
+  "39c4f2e86076d55a": "Wyjaśnij zmiany",
+  "6a7d75f294b854fe": "Nieprawidłowy regex",
+  "5b7a10450b9b39b8": "Brak wyników",
+  "3ed005d05e9ef37e": "Znajdź komunikat commita, hash, autora, gałąź lub tag",
+  "54da5d8e6f453de5": "Uwzględniaj wielkość liter",
+  "84526b92e4760794": "Użyj wyrażenia regularnego",
+  "5b3ebef3896b169e": "Poprzednie dopasowanie (Shift+Enter)",
+  "89e13a3b320c711d": "Następne dopasowanie (Enter)",
+  "8cbc0555bb5c2e3a": "Zamknij (Escape)",
+  "b0d469df3c0d6047": "Data",
+  "60a65855e11d68fb": "Autor",
+  "db50bc52649a6aea": "Graf",
+  "43fd78982dfdb01f": "Opis",
+  "03d3469f628cef4a": [
+    "Zmień szerokość kolumny ",
+    [
+      "column"
+    ]
+  ],
+  "5fea93af765b546c": "Resetuj kolumny",
+  "cbef398b7ba02364": "Checkout jako lokalna gałąź",
+  "315c8f3db631fe01": "Scal gałąź",
+  "b3f152a3abb2ddbd": "Scal z bieżącą gałęzią…",
+  "5a17a3639b7b0090": "Checkout tagu (odłączony HEAD)",
+  "9de98815c43a9ec6": "Przełącz się na gałąź",
+  "24894c6827082fb9": "Usuń gałąź",
+  "206749f84e0d1d6f": "Usuwa lokalną gałąź. Gałąź z niescalonymi commitami nie zostanie usunięta bez wymuszenia.",
+  "4c981f6fc8a3b70c": "Usuń gałąź…",
+  "b88e0baf8a796d23": "Kliknij dwukrotnie, aby się przełączyć",
+  "9316663159b766d2": "URL fetch",
+  "8cb91eacfc8db7ff": "URL push",
+  "938db150b0b782e8": "Taki sam jak URL fetch",
+  "45839110eddec067": "Zapisz zdalne repozytorium",
+  "04c5c4c0fd5efeb7": "To repozytorium nie ma zdalnych repozytoriów.",
+  "dc118a6940499685": "fetch",
+  "50817d6ebf4e101f": "push",
+  "dda0b75fc5854fda": "Usuń",
+  "39b05ba1f3c7555e": "Fetch",
+  "3b0aded53fe6976b": "Wyczyść nieaktualne zdalne gałęzie",
+  "3b32e37a404db896": "Pokaż gałęzie na grafie",
+  "018d28ddb29d0dce": "Ukryj gałęzie na grafie",
+  "5209582fc8624f76": "Dodaj zdalne repozytorium",
+  "cf7e90c4873a6074": "Nie udało się odczytać ustawień repozytorium",
+  "99ebe36c594e55c2": "Zapisano ustawienia repozytorium",
+  "f2168963b32f8f1b": "Nie udało się zapisać ustawień repozytorium",
+  "2b190f9127cd587d": "Dane użytkownika",
+  "f242dfad85671384": "Graf",
+  "910d7c3e6471adcf": "Pokaż stashe",
+  "6465170c1d4c92cc": "Pokaż tagi",
+  "8f7acf418f3cdffd": "Uwzględnij commity wymienione tylko w reflogach",
+  "0c093d6304768eab": "Podążaj tylko za pierwszym rodzicem commitów",
+  "e28a22d7bbb08f79": "Gałęzie pokazywane po otwarciu",
+  "7090b827e5b16e8f": "Pokaż wszystkie",
+  "5f5254cb873899d4": "Użyj bieżącego wyboru",
+  "930a0ad9379a03a8": "Konfiguracja zdalnych repozytoriów",
+  "abd219b2d1f7e9e0": "Linki do zgłoszeń",
+  "5f906399845f916b": "E-mail",
+  "d290cf921347d28d": "Zakres",
+  "610f690897df98c1": "To repozytorium",
+  "74b6f11c6e563d9b": "Globalnie (wszystkie repozytoria)",
+  "8111f01a2e762778": "Zapisz użytkownika",
+  "7f1350ed5437f28b": "Użyj użytkownika globalnego",
+  "c7a4547afc76fc56": "Nieprawidłowe wyrażenie regularne",
+  "7e3a99de449105b5": "Regex zgłoszeń",
+  "6e2759235f5cc3b6": "URL zgłoszeń",
+  "f1058ef0f34d3ffa": "Zapisz linki do zgłoszeń",
+  "65484f4ca8af3727": "Utwórz gałąź",
+  "2038fc40e5910ed1": [
+    "Zaczyna się od ",
+    [
+      "commit"
+    ],
+    "."
+  ],
+  "0c004d986035b714": "Nazwa gałęzi",
+  "c75d9a17a47046b2": "Przełącz się na nową gałąź",
+  "ee314ea448cb74a1": "Zastosuj stash",
+  "22bd49fad45ccfbe": "Zastosuj i usuń stash",
+  "9891f310b3767113": "Usuń stash",
+  "8b6a2455fd9ea174": [
+    "Trwale usuwa ",
+    [
+      "selector"
+    ],
+    "."
+  ],
+  "3c1ba21579983b76": "Usuń stash…",
+  "5e6325189962fde5": "Otwórz Git Graph",
+  "65eb1e2f58b28e9b": "Nie można otworzyć terminala SSH",
+  "124d33dcd79ddf8b": "To połączenie nie ma uprawnień do korzystania z terminali.",
+  "1962562ba86a30a8": "Terminal jest zajęty innymi danymi wejściowymi.",
+  "6f892bbfddd8ea2e": "Nie można odświeżyć",
+  "faa4f03d018b9bf6": "Nie można przełączyć profilu",
+  "c0ab24951425762b": "Najpierw otwórz w edytorze plik z tego workspace",
+  "95c17a299ca315db": [
+    "Prześlij aktywny plik (",
+    [
+      "name"
+    ],
+    ")"
+  ],
+  "cb27880d3b9da8a6": [
+    "Porównaj aktywny plik z serwerem (",
+    [
+      "name"
+    ],
+    ")"
+  ],
+  "00a0d9d419faa226": "Otwórz terminal SSH",
+  "4eb32ad7f2aa72c7": "Profil",
+  "b2801a465aac6750": "Usunięto host SSH",
+  "17ef0717b46fa388": "Prześlij przy zapisie",
+  "47e976c33c0a8421": "Odczytywanie ustawień SFTP…",
+  "bc1eac2b530439f0": "Nie można odczytać ustawień SFTP",
+  "9577f988a354bfc4": [
+    "serwer (",
+    [
+      "profile"
+    ],
+    ")"
+  ],
+  "2849d560c48872fe": "serwer",
+  "bec3650f5ee8ebc3": [
+    "Przesyłanie ",
+    [
+      "name"
+    ],
+    ", cel: ",
+    [
+      "server"
+    ],
+    "…"
+  ],
+  "2ca4cbe271bf82ad": [
+    "Pobieranie ",
+    [
+      "name"
+    ],
+    ", źródło: ",
+    [
+      "server"
+    ],
+    "…"
+  ],
+  "4b77ac9403755ee9": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "Przesłano ",
+          [
+            "count"
+          ],
+          " plik, cel: ",
+          [
+            "server"
+          ]
+        ],
+        "few": [
+          "Przesłano ",
+          [
+            "count"
+          ],
+          " pliki, cel: ",
+          [
+            "server"
+          ]
+        ],
+        "many": [
+          "Przesłano ",
+          [
+            "count"
+          ],
+          " plików, cel: ",
+          [
+            "server"
+          ]
+        ],
+        "other": [
+          "Przesłano ",
+          [
+            "count"
+          ],
+          " plików, cel: ",
+          [
+            "server"
+          ]
+        ]
+      }
+    ]
+  ],
+  "5bfabfbe60853415": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "Pobrano ",
+          [
+            "count"
+          ],
+          " plik, źródło: ",
+          [
+            "server"
+          ]
+        ],
+        "few": [
+          "Pobrano ",
+          [
+            "count"
+          ],
+          " pliki, źródło: ",
+          [
+            "server"
+          ]
+        ],
+        "many": [
+          "Pobrano ",
+          [
+            "count"
+          ],
+          " plików, źródło: ",
+          [
+            "server"
+          ]
+        ],
+        "other": [
+          "Pobrano ",
+          [
+            "count"
+          ],
+          " plików, źródło: ",
+          [
+            "server"
+          ]
+        ]
+      }
+    ]
+  ],
+  "4dbcd8fe1c4e2657": [
+    [
+      "path"
+    ],
+    " · pominięto: ",
+    [
+      "ignored"
+    ]
+  ],
+  "3f7d6b9bdc5acc6c": "Pobieranie nie powiodło się",
+  "5ff761c84e1e2191": [
+    "Przesłano ",
+    [
+      "name"
+    ],
+    ", cel: ",
+    [
+      "server"
+    ]
+  ],
+  "019abbd5c8f5d27a": "Przesyłanie przy zapisie nie powiodło się",
+  "38abc5cbd3895ebe": "Nie udało się odczytać lokalnego pliku.",
+  "e43210cc14d0e579": "Ten plik jest zbyt duży, aby go porównać.",
+  "4979326284df7d4a": "Serwer ↔ Lokalnie",
+  "f73fdf99c320e6fa": [
+    "Serwer (",
+    [
+      "profile"
+    ],
+    ") ↔ Lokalnie"
+  ],
+  "f414260f6d68cad8": "Brak na serwerze",
+  "836d3045aa9437fd": "Brak na tym komputerze",
+  "2c5622ad987a41c0": "Prześlij kopię lokalną",
+  "f1051696bfa4e7e8": "Pobierz kopię z serwera",
+  "c2226f5606b1c9ca": "Wpisz nazwę profilu.",
+  "2e063b3ef5dcb85b": "Inny profil używa już tej nazwy.",
+  "03dc08d8179ceaef": "Wybierz host SSH.",
+  "f0e3683fe0cb6b6b": "Ścieżka zdalna musi być bezwzględna, np. /var/www/site.",
+  "dcc24dabe8013720": [
+    "W ~/.ssh/config nie ma już hosta ",
+    [
+      "alias"
+    ],
+    "."
+  ],
+  "9a36e79575424654": "Edytuj profil SFTP",
+  "240525e663bdb29f": "Dodaj połączenie SFTP",
+  "970b485c0df86bbd": "Nazwa profilu",
+  "0169120c1643c150": "np. dev, prod",
+  "e6a9445bccdf94d5": "Host SSH",
+  "9d54f844bb606efa": "Dodaj host SSH",
+  "d06d9dfbe4963e00": "Ścieżka zdalna",
+  "7a8431966473cc38": "Przesyłaj jako root (sudo)",
+  "bb386d765df38394": "Dla kont takich jak devops, które wymagają sudo su; pyta o hasło logowania raz na sesję",
+  "46e89179d17d08b9": "Ignoruj (jeden glob w wierszu)",
+  "06b6637bf34ded5e": "Polecenie terminala (opcjonalnie)",
+  "c57e3ea7ad9d01d1": "Zapisz",
+  "19993f1c0f4c3661": "SFTP: Prześlij",
+  "63c5afda97f78cdc": "SFTP: Pobierz",
+  "4819af6887ec70df": "SFTP: Porównaj z serwerem",
+  "c048d590d088a376": "Host lub alias z konfiguracji SSH jest wymagany",
+  "5410698587211d4c": "Port musi być z zakresu od 1 do 65535",
+  "e3ba3050025992f2": "Dodaj stały komputer, na który możesz zalogować się przez SSH.",
+  "bb2a6fca4059c911": "Etykieta",
+  "d88828049881c555": "Mój serwer",
+  "1ef6b1d95393b896": "Host lub alias *",
+  "3ca748208bfe1c51": "server, deploy@server:2222, ssh://server",
+  "97966254ef3a4df7": "Port",
+  "d0752907c2421fc5": "Plik tożsamości",
+  "17167d3057e6dfad": "~/.ssh/id_ed25519 (puste = agent SSH)",
+  "f4cf32930d1c3421": "Opcjonalnie. Domyślnie używany jest agent SSH.",
+  "63a8010a33e7ee97": "Dodaj host",
+  "6ea33385d0cc3e17": "Wybierz zapisany host SSH",
+  "fa99ead3a79ee653": "Szukaj hostów…",
+  "947d773308686c69": "Brak pasujących hostów.",
+  "c547af7e7745cbbc": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "Jeszcze ",
+          [
+            "count"
+          ],
+          " host. Wyszukaj po nazwie, aby go znaleźć."
+        ],
+        "few": [
+          "Jeszcze ",
+          [
+            "count"
+          ],
+          " hosty. Wyszukaj po nazwie, aby znaleźć właściwy."
+        ],
+        "many": [
+          "Jeszcze ",
+          [
+            "count"
+          ],
+          " hostów. Wyszukaj po nazwie, aby znaleźć właściwy."
+        ],
+        "other": [
+          "Jeszcze ",
+          [
+            "count"
+          ],
+          " hostów. Wyszukaj po nazwie, aby znaleźć właściwy."
+        ]
+      }
+    ]
+  ],
+  "947c0e3bb215bcf8": [
+    "Nowe hosty SSH: ",
+    [
+      "hosts"
+    ]
+  ],
+  "decb2f8bfe191f40": [
+    "Już skonfigurowane, pozostawione bez zmian: ",
+    [
+      "projects"
+    ]
+  ],
+  "ccae950da5d0aea2": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "Zaimportowano ustawienia SFTP ",
+          [
+            "count"
+          ],
+          " projektu"
+        ],
+        "few": [
+          "Zaimportowano ustawienia SFTP ",
+          [
+            "count"
+          ],
+          " projektów"
+        ],
+        "many": [
+          "Zaimportowano ustawienia SFTP ",
+          [
+            "count"
+          ],
+          " projektów"
+        ],
+        "other": [
+          "Zaimportowano ustawienia SFTP ",
+          [
+            "count"
+          ],
+          " projektów"
+        ]
+      }
+    ]
+  ],
+  "fe9dfd471352719c": [
+    "Użyte istniejące hosty SSH: ",
+    [
+      "hosts"
+    ]
+  ],
+  "7f6fd25404523b2d": [
+    "Hasła nie zostały skopiowane. Zaloguj się do ",
+    [
+      "hosts"
+    ],
+    " za pomocą klucza lub agenta SSH."
+  ],
+  "e38e2ad8ab261887": [
+    "Pominięto ",
+    [
+      "profile"
+    ],
+    ": ",
+    [
+      "reason"
+    ]
+  ],
+  "0009ed605d0be8b9": "Nie udało się zaimportować żadnego profilu",
+  "3969716d004ec0ce": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "Zaimportowano ",
+          [
+            "count"
+          ],
+          " profil z VS Code: ",
+          [
+            "names"
+          ]
+        ],
+        "few": [
+          "Zaimportowano ",
+          [
+            "count"
+          ],
+          " profile z VS Code: ",
+          [
+            "names"
+          ]
+        ],
+        "many": [
+          "Zaimportowano ",
+          [
+            "count"
+          ],
+          " profili z VS Code: ",
+          [
+            "names"
+          ]
+        ],
+        "other": [
+          "Zaimportowano ",
+          [
+            "count"
+          ],
+          " profili z VS Code: ",
+          [
+            "names"
+          ]
+        ]
+      }
+    ]
+  ],
+  "94434c4dbe46508c": "Nie udało się zaimportować z VS Code",
+  "0c683769137b246a": [
+    "Błąd w ",
+    [
+      "project"
+    ],
+    ": ",
+    [
+      "error"
+    ]
+  ],
+  "38095ef33cd5cae0": "Żaden projekt nie wymagał importu",
+  "6de55c55b8c2229c": "Nie udało się zaimportować połączeń",
+  "caaa42c3807bd84d": "Połącz ten workspace z folderem na serwerze, aby przeglądać, przesyłać, pobierać i porównywać pliki przez SFTP.",
+  "a2af3e48f485ad78": "Dodaj połączenie",
+  "99c181b8828e8042": "Importuj z VS Code",
+  "b78cdd513696f9fa": "Importuj z innej aplikacji na tym komputerze",
+  "eb231a8c95a3091c": "Nie udało się usunąć profilu",
+  "cf25ac2917f8c741": "Zarządzaj profilami",
+  "9da6536d88c81f79": "Dodaj profil",
+  "660af443e6ca1450": [
+    "Edytuj profil \"",
+    [
+      "name"
+    ],
+    "\""
+  ],
+  "93f76588840f8f30": [
+    "Usunąć profil \"",
+    [
+      "name"
+    ],
+    "\"?"
+  ],
+  "e900349b2c24e06a": "Usuwany jest tylko profil Zerux; pliki i host SSH pozostają.",
+  "3ebc806670605b11": "Usuń",
+  "308de70d6661ff66": "Usuń profil",
+  "b32d459fe96f94d1": "Zaimportować ponownie z VS Code?",
+  "810b29b21c8fa624": "Wszystkie profile SFTP tego workspace zostaną zastąpione profilami z .vscode/sftp.json.",
+  "cdc01c0a0c49dc84": "Importuj wszystkie projekty z VS Code",
+  "fa0645e2b9a726d7": "Pusty folder",
+  "1b4669f6fdbfeeed": "Porównaj z kopią lokalną",
+  "17989475c5a783c4": [
+    "Hasło sudo dla ",
+    [
+      "account"
+    ]
+  ],
+  "a2ecb8438570b484": "Przechowywane tylko do zamknięcia Zerux; nigdy nie jest zapisywane na dysku.",
+  "d463e2d3785b0c84": "Nieprawidłowe hasło, spróbuj ponownie.",
+  "cd8f4f434b14b8a7": "Prześlij",
   "7196a691b6f6f9c1": [
     "Żądanie do głównego środowiska nie powiodło się podczas ",
     [

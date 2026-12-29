@@ -1,0 +1,7258 @@
+{
+ "ignore": [
+  {
+   "patterns": [
+    ".git",
+    "node_modules",
+    ".DS_Store"
+   ],
+   "cases": [
+    [
+     ".git",
+     true,
+     true
+    ],
+    [
+     ".git/HEAD",
+     false,
+     true
+    ],
+    [
+     "modules/x/.DS_Store",
+     false,
+     true
+    ],
+    [
+     "lib/node_modules/pkg/index.js",
+     false,
+     true
+    ],
+    [
+     "src/git.php",
+     false,
+     false
+    ],
+    [
+     "",
+     true,
+     false
+    ],
+    [
+     "cache/a.php",
+     false,
+     false
+    ],
+    [
+     "modules/cache/a.php",
+     false,
+     false
+    ],
+    [
+     "storage/logs/today",
+     false,
+     false
+    ],
+    [
+     "app/storage/logs",
+     true,
+     false
+    ],
+    [
+     "deep/x/error.log",
+     false,
+     false
+    ],
+    [
+     "test/a.tmp",
+     false,
+     false
+    ],
+    [
+     "test/a/b/c.tmp",
+     false,
+     false
+    ],
+    [
+     "other/a.tmp",
+     false,
+     false
+    ],
+    [
+     "v1.txt",
+     false,
+     false
+    ],
+    [
+     "v10.txt",
+     false,
+     false
+    ],
+    [
+     "build",
+     false,
+     false
+    ],
+    [
+     "build",
+     true,
+     false
+    ],
+    [
+     "build/out.js",
+     false,
+     false
+    ],
+    [
+     "src/a.php",
+     false,
+     false
+    ],
+    [
+     "src/keep.php",
+     false,
+     false
+    ],
+    [
+     "a/x",
+     false,
+     false
+    ],
+    [
+     "a",
+     true,
+     false
+    ],
+    [
+     "q/b",
+     false,
+     false
+    ],
+    [
+     "b",
+     true,
+     false
+    ],
+    [
+     "c.(x)",
+     false,
+     false
+    ],
+    [
+     "cx",
+     false,
+     false
+    ],
+    [
+     "d+e",
+     false,
+     false
+    ],
+    [
+     "ddde",
+     false,
+     false
+    ],
+    [
+     "[x]",
+     false,
+     false
+    ],
+    [
+     "x",
+     false,
+     false
+    ],
+    [
+     "$y",
+     false,
+     false
+    ],
+    [
+     "{z}",
+     false,
+     false
+    ],
+    [
+     "f|g",
+     false,
+     false
+    ],
+    [
+     "f",
+     false,
+     false
+    ],
+    [
+     "^h",
+     false,
+     false
+    ],
+    [
+     "sp ace",
+     false,
+     false
+    ],
+    [
+     "x/y",
+     true,
+     false
+    ],
+    [
+     "x/1/2/y",
+     true,
+     false
+    ],
+    [
+     "x/y",
+     false,
+     false
+    ],
+    [
+     "docs/a.md",
+     false,
+     false
+    ],
+    [
+     "docs/README.md",
+     false,
+     false
+    ],
+    [
+     "docs/sub/a.md",
+     false,
+     false
+    ],
+    [
+     "vendor/keep",
+     false,
+     false
+    ],
+    [
+     "vendor/x",
+     false,
+     false
+    ],
+    [
+     "vendor",
+     true,
+     false
+    ],
+    [
+     "//a//b//",
+     false,
+     false
+    ],
+    [
+     "/x/",
+     true,
+     false
+    ],
+    [
+     "héllo.log",
+     false,
+     false
+    ],
+    [
+     "a b/c.log",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "patterns": [
+    "/cache",
+    "storage/logs",
+    "*.log",
+    "test/**/*.tmp",
+    "v?.txt"
+   ],
+   "cases": [
+    [
+     ".git",
+     true,
+     false
+    ],
+    [
+     ".git/HEAD",
+     false,
+     false
+    ],
+    [
+     "modules/x/.DS_Store",
+     false,
+     false
+    ],
+    [
+     "lib/node_modules/pkg/index.js",
+     false,
+     false
+    ],
+    [
+     "src/git.php",
+     false,
+     false
+    ],
+    [
+     "",
+     true,
+     false
+    ],
+    [
+     "cache/a.php",
+     false,
+     true
+    ],
+    [
+     "modules/cache/a.php",
+     false,
+     false
+    ],
+    [
+     "storage/logs/today",
+     false,
+     true
+    ],
+    [
+     "app/storage/logs",
+     true,
+     false
+    ],
+    [
+     "deep/x/error.log",
+     false,
+     true
+    ],
+    [
+     "test/a.tmp",
+     false,
+     true
+    ],
+    [
+     "test/a/b/c.tmp",
+     false,
+     true
+    ],
+    [
+     "other/a.tmp",
+     false,
+     false
+    ],
+    [
+     "v1.txt",
+     false,
+     true
+    ],
+    [
+     "v10.txt",
+     false,
+     false
+    ],
+    [
+     "build",
+     false,
+     false
+    ],
+    [
+     "build",
+     true,
+     false
+    ],
+    [
+     "build/out.js",
+     false,
+     false
+    ],
+    [
+     "src/a.php",
+     false,
+     false
+    ],
+    [
+     "src/keep.php",
+     false,
+     false
+    ],
+    [
+     "a/x",
+     false,
+     false
+    ],
+    [
+     "a",
+     true,
+     false
+    ],
+    [
+     "q/b",
+     false,
+     false
+    ],
+    [
+     "b",
+     true,
+     false
+    ],
+    [
+     "c.(x)",
+     false,
+     false
+    ],
+    [
+     "cx",
+     false,
+     false
+    ],
+    [
+     "d+e",
+     false,
+     false
+    ],
+    [
+     "ddde",
+     false,
+     false
+    ],
+    [
+     "[x]",
+     false,
+     false
+    ],
+    [
+     "x",
+     false,
+     false
+    ],
+    [
+     "$y",
+     false,
+     false
+    ],
+    [
+     "{z}",
+     false,
+     false
+    ],
+    [
+     "f|g",
+     false,
+     false
+    ],
+    [
+     "f",
+     false,
+     false
+    ],
+    [
+     "^h",
+     false,
+     false
+    ],
+    [
+     "sp ace",
+     false,
+     false
+    ],
+    [
+     "x/y",
+     true,
+     false
+    ],
+    [
+     "x/1/2/y",
+     true,
+     false
+    ],
+    [
+     "x/y",
+     false,
+     false
+    ],
+    [
+     "docs/a.md",
+     false,
+     false
+    ],
+    [
+     "docs/README.md",
+     false,
+     false
+    ],
+    [
+     "docs/sub/a.md",
+     false,
+     false
+    ],
+    [
+     "vendor/keep",
+     false,
+     false
+    ],
+    [
+     "vendor/x",
+     false,
+     false
+    ],
+    [
+     "vendor",
+     true,
+     false
+    ],
+    [
+     "//a//b//",
+     false,
+     false
+    ],
+    [
+     "/x/",
+     true,
+     false
+    ],
+    [
+     "héllo.log",
+     false,
+     true
+    ],
+    [
+     "a b/c.log",
+     false,
+     true
+    ]
+   ]
+  },
+  {
+   "patterns": [
+    "build/",
+    "*.php",
+    "!keep.php",
+    "# comment",
+    ""
+   ],
+   "cases": [
+    [
+     ".git",
+     true,
+     false
+    ],
+    [
+     ".git/HEAD",
+     false,
+     false
+    ],
+    [
+     "modules/x/.DS_Store",
+     false,
+     false
+    ],
+    [
+     "lib/node_modules/pkg/index.js",
+     false,
+     false
+    ],
+    [
+     "src/git.php",
+     false,
+     true
+    ],
+    [
+     "",
+     true,
+     false
+    ],
+    [
+     "cache/a.php",
+     false,
+     true
+    ],
+    [
+     "modules/cache/a.php",
+     false,
+     true
+    ],
+    [
+     "storage/logs/today",
+     false,
+     false
+    ],
+    [
+     "app/storage/logs",
+     true,
+     false
+    ],
+    [
+     "deep/x/error.log",
+     false,
+     false
+    ],
+    [
+     "test/a.tmp",
+     false,
+     false
+    ],
+    [
+     "test/a/b/c.tmp",
+     false,
+     false
+    ],
+    [
+     "other/a.tmp",
+     false,
+     false
+    ],
+    [
+     "v1.txt",
+     false,
+     false
+    ],
+    [
+     "v10.txt",
+     false,
+     false
+    ],
+    [
+     "build",
+     false,
+     false
+    ],
+    [
+     "build",
+     true,
+     true
+    ],
+    [
+     "build/out.js",
+     false,
+     true
+    ],
+    [
+     "src/a.php",
+     false,
+     true
+    ],
+    [
+     "src/keep.php",
+     false,
+     false
+    ],
+    [
+     "a/x",
+     false,
+     false
+    ],
+    [
+     "a",
+     true,
+     false
+    ],
+    [
+     "q/b",
+     false,
+     false
+    ],
+    [
+     "b",
+     true,
+     false
+    ],
+    [
+     "c.(x)",
+     false,
+     false
+    ],
+    [
+     "cx",
+     false,
+     false
+    ],
+    [
+     "d+e",
+     false,
+     false
+    ],
+    [
+     "ddde",
+     false,
+     false
+    ],
+    [
+     "[x]",
+     false,
+     false
+    ],
+    [
+     "x",
+     false,
+     false
+    ],
+    [
+     "$y",
+     false,
+     false
+    ],
+    [
+     "{z}",
+     false,
+     false
+    ],
+    [
+     "f|g",
+     false,
+     false
+    ],
+    [
+     "f",
+     false,
+     false
+    ],
+    [
+     "^h",
+     false,
+     false
+    ],
+    [
+     "sp ace",
+     false,
+     false
+    ],
+    [
+     "x/y",
+     true,
+     false
+    ],
+    [
+     "x/1/2/y",
+     true,
+     false
+    ],
+    [
+     "x/y",
+     false,
+     false
+    ],
+    [
+     "docs/a.md",
+     false,
+     false
+    ],
+    [
+     "docs/README.md",
+     false,
+     false
+    ],
+    [
+     "docs/sub/a.md",
+     false,
+     false
+    ],
+    [
+     "vendor/keep",
+     false,
+     false
+    ],
+    [
+     "vendor/x",
+     false,
+     false
+    ],
+    [
+     "vendor",
+     true,
+     false
+    ],
+    [
+     "//a//b//",
+     false,
+     false
+    ],
+    [
+     "/x/",
+     true,
+     false
+    ],
+    [
+     "héllo.log",
+     false,
+     false
+    ],
+    [
+     "a b/c.log",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "patterns": [
+    "**",
+    "!**/"
+   ],
+   "cases": [
+    [
+     ".git",
+     true,
+     false
+    ],
+    [
+     ".git/HEAD",
+     false,
+     true
+    ],
+    [
+     "modules/x/.DS_Store",
+     false,
+     true
+    ],
+    [
+     "lib/node_modules/pkg/index.js",
+     false,
+     true
+    ],
+    [
+     "src/git.php",
+     false,
+     true
+    ],
+    [
+     "",
+     true,
+     false
+    ],
+    [
+     "cache/a.php",
+     false,
+     true
+    ],
+    [
+     "modules/cache/a.php",
+     false,
+     true
+    ],
+    [
+     "storage/logs/today",
+     false,
+     true
+    ],
+    [
+     "app/storage/logs",
+     true,
+     false
+    ],
+    [
+     "deep/x/error.log",
+     false,
+     true
+    ],
+    [
+     "test/a.tmp",
+     false,
+     true
+    ],
+    [
+     "test/a/b/c.tmp",
+     false,
+     true
+    ],
+    [
+     "other/a.tmp",
+     false,
+     true
+    ],
+    [
+     "v1.txt",
+     false,
+     true
+    ],
+    [
+     "v10.txt",
+     false,
+     true
+    ],
+    [
+     "build",
+     false,
+     true
+    ],
+    [
+     "build",
+     true,
+     false
+    ],
+    [
+     "build/out.js",
+     false,
+     true
+    ],
+    [
+     "src/a.php",
+     false,
+     true
+    ],
+    [
+     "src/keep.php",
+     false,
+     true
+    ],
+    [
+     "a/x",
+     false,
+     true
+    ],
+    [
+     "a",
+     true,
+     false
+    ],
+    [
+     "q/b",
+     false,
+     true
+    ],
+    [
+     "b",
+     true,
+     false
+    ],
+    [
+     "c.(x)",
+     false,
+     true
+    ],
+    [
+     "cx",
+     false,
+     true
+    ],
+    [
+     "d+e",
+     false,
+     true
+    ],
+    [
+     "ddde",
+     false,
+     true
+    ],
+    [
+     "[x]",
+     false,
+     true
+    ],
+    [
+     "x",
+     false,
+     true
+    ],
+    [
+     "$y",
+     false,
+     true
+    ],
+    [
+     "{z}",
+     false,
+     true
+    ],
+    [
+     "f|g",
+     false,
+     true
+    ],
+    [
+     "f",
+     false,
+     true
+    ],
+    [
+     "^h",
+     false,
+     true
+    ],
+    [
+     "sp ace",
+     false,
+     true
+    ],
+    [
+     "x/y",
+     true,
+     false
+    ],
+    [
+     "x/1/2/y",
+     true,
+     false
+    ],
+    [
+     "x/y",
+     false,
+     true
+    ],
+    [
+     "docs/a.md",
+     false,
+     true
+    ],
+    [
+     "docs/README.md",
+     false,
+     true
+    ],
+    [
+     "docs/sub/a.md",
+     false,
+     true
+    ],
+    [
+     "vendor/keep",
+     false,
+     true
+    ],
+    [
+     "vendor/x",
+     false,
+     true
+    ],
+    [
+     "vendor",
+     true,
+     false
+    ],
+    [
+     "//a//b//",
+     false,
+     true
+    ],
+    [
+     "/x/",
+     true,
+     false
+    ],
+    [
+     "héllo.log",
+     false,
+     true
+    ],
+    [
+     "a b/c.log",
+     false,
+     true
+    ]
+   ]
+  },
+  {
+   "patterns": [
+    "a/**",
+    "**/b",
+    "c.(x)",
+    "d+e",
+    "[x]",
+    "$y",
+    "{z}",
+    "f|g",
+    "^h",
+    "  sp ace  ",
+    "!",
+    "/",
+    "//",
+    "x/**/y/"
+   ],
+   "cases": [
+    [
+     ".git",
+     true,
+     false
+    ],
+    [
+     ".git/HEAD",
+     false,
+     false
+    ],
+    [
+     "modules/x/.DS_Store",
+     false,
+     false
+    ],
+    [
+     "lib/node_modules/pkg/index.js",
+     false,
+     false
+    ],
+    [
+     "src/git.php",
+     false,
+     false
+    ],
+    [
+     "",
+     true,
+     false
+    ],
+    [
+     "cache/a.php",
+     false,
+     false
+    ],
+    [
+     "modules/cache/a.php",
+     false,
+     false
+    ],
+    [
+     "storage/logs/today",
+     false,
+     false
+    ],
+    [
+     "app/storage/logs",
+     true,
+     false
+    ],
+    [
+     "deep/x/error.log",
+     false,
+     false
+    ],
+    [
+     "test/a.tmp",
+     false,
+     false
+    ],
+    [
+     "test/a/b/c.tmp",
+     false,
+     true
+    ],
+    [
+     "other/a.tmp",
+     false,
+     false
+    ],
+    [
+     "v1.txt",
+     false,
+     false
+    ],
+    [
+     "v10.txt",
+     false,
+     false
+    ],
+    [
+     "build",
+     false,
+     false
+    ],
+    [
+     "build",
+     true,
+     false
+    ],
+    [
+     "build/out.js",
+     false,
+     false
+    ],
+    [
+     "src/a.php",
+     false,
+     false
+    ],
+    [
+     "src/keep.php",
+     false,
+     false
+    ],
+    [
+     "a/x",
+     false,
+     true
+    ],
+    [
+     "a",
+     true,
+     false
+    ],
+    [
+     "q/b",
+     false,
+     true
+    ],
+    [
+     "b",
+     true,
+     true
+    ],
+    [
+     "c.(x)",
+     false,
+     true
+    ],
+    [
+     "cx",
+     false,
+     false
+    ],
+    [
+     "d+e",
+     false,
+     true
+    ],
+    [
+     "ddde",
+     false,
+     false
+    ],
+    [
+     "[x]",
+     false,
+     true
+    ],
+    [
+     "x",
+     false,
+     false
+    ],
+    [
+     "$y",
+     false,
+     true
+    ],
+    [
+     "{z}",
+     false,
+     true
+    ],
+    [
+     "f|g",
+     false,
+     true
+    ],
+    [
+     "f",
+     false,
+     false
+    ],
+    [
+     "^h",
+     false,
+     true
+    ],
+    [
+     "sp ace",
+     false,
+     true
+    ],
+    [
+     "x/y",
+     true,
+     true
+    ],
+    [
+     "x/1/2/y",
+     true,
+     true
+    ],
+    [
+     "x/y",
+     false,
+     false
+    ],
+    [
+     "docs/a.md",
+     false,
+     false
+    ],
+    [
+     "docs/README.md",
+     false,
+     false
+    ],
+    [
+     "docs/sub/a.md",
+     false,
+     false
+    ],
+    [
+     "vendor/keep",
+     false,
+     false
+    ],
+    [
+     "vendor/x",
+     false,
+     false
+    ],
+    [
+     "vendor",
+     true,
+     false
+    ],
+    [
+     "//a//b//",
+     false,
+     true
+    ],
+    [
+     "/x/",
+     true,
+     false
+    ],
+    [
+     "héllo.log",
+     false,
+     false
+    ],
+    [
+     "a b/c.log",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "patterns": [
+    "docs/*.md",
+    "!docs/README.md",
+    "vendor",
+    "!vendor/keep"
+   ],
+   "cases": [
+    [
+     ".git",
+     true,
+     false
+    ],
+    [
+     ".git/HEAD",
+     false,
+     false
+    ],
+    [
+     "modules/x/.DS_Store",
+     false,
+     false
+    ],
+    [
+     "lib/node_modules/pkg/index.js",
+     false,
+     false
+    ],
+    [
+     "src/git.php",
+     false,
+     false
+    ],
+    [
+     "",
+     true,
+     false
+    ],
+    [
+     "cache/a.php",
+     false,
+     false
+    ],
+    [
+     "modules/cache/a.php",
+     false,
+     false
+    ],
+    [
+     "storage/logs/today",
+     false,
+     false
+    ],
+    [
+     "app/storage/logs",
+     true,
+     false
+    ],
+    [
+     "deep/x/error.log",
+     false,
+     false
+    ],
+    [
+     "test/a.tmp",
+     false,
+     false
+    ],
+    [
+     "test/a/b/c.tmp",
+     false,
+     false
+    ],
+    [
+     "other/a.tmp",
+     false,
+     false
+    ],
+    [
+     "v1.txt",
+     false,
+     false
+    ],
+    [
+     "v10.txt",
+     false,
+     false
+    ],
+    [
+     "build",
+     false,
+     false
+    ],
+    [
+     "build",
+     true,
+     false
+    ],
+    [
+     "build/out.js",
+     false,
+     false
+    ],
+    [
+     "src/a.php",
+     false,
+     false
+    ],
+    [
+     "src/keep.php",
+     false,
+     false
+    ],
+    [
+     "a/x",
+     false,
+     false
+    ],
+    [
+     "a",
+     true,
+     false
+    ],
+    [
+     "q/b",
+     false,
+     false
+    ],
+    [
+     "b",
+     true,
+     false
+    ],
+    [
+     "c.(x)",
+     false,
+     false
+    ],
+    [
+     "cx",
+     false,
+     false
+    ],
+    [
+     "d+e",
+     false,
+     false
+    ],
+    [
+     "ddde",
+     false,
+     false
+    ],
+    [
+     "[x]",
+     false,
+     false
+    ],
+    [
+     "x",
+     false,
+     false
+    ],
+    [
+     "$y",
+     false,
+     false
+    ],
+    [
+     "{z}",
+     false,
+     false
+    ],
+    [
+     "f|g",
+     false,
+     false
+    ],
+    [
+     "f",
+     false,
+     false
+    ],
+    [
+     "^h",
+     false,
+     false
+    ],
+    [
+     "sp ace",
+     false,
+     false
+    ],
+    [
+     "x/y",
+     true,
+     false
+    ],
+    [
+     "x/1/2/y",
+     true,
+     false
+    ],
+    [
+     "x/y",
+     false,
+     false
+    ],
+    [
+     "docs/a.md",
+     false,
+     true
+    ],
+    [
+     "docs/README.md",
+     false,
+     false
+    ],
+    [
+     "docs/sub/a.md",
+     false,
+     false
+    ],
+    [
+     "vendor/keep",
+     false,
+     true
+    ],
+    [
+     "vendor/x",
+     false,
+     true
+    ],
+    [
+     "vendor",
+     true,
+     true
+    ],
+    [
+     "//a//b//",
+     false,
+     false
+    ],
+    [
+     "/x/",
+     true,
+     false
+    ],
+    [
+     "héllo.log",
+     false,
+     false
+    ],
+    [
+     "a b/c.log",
+     false,
+     false
+    ]
+   ]
+  }
+ ],
+ "pathMapping": [
+  {
+   "fn": "localToRemotePath",
+   "args": [
+    "/Users/me/Projects/site",
+    "/var/www/site/public_html",
+    "/Users/me/Projects/site/modules/a.php"
+   ],
+   "ok": "/var/www/site/public_html/modules/a.php"
+  },
+  {
+   "fn": "localToRemotePath",
+   "args": [
+    "/Users/me/Projects/site",
+    "/var/www/site/public_html",
+    "/Users/me/Projects/site"
+   ],
+   "ok": "/var/www/site/public_html"
+  },
+  {
+   "fn": "localToRemotePath",
+   "args": [
+    "/Users/me/Projects/site",
+    "/",
+    "/Users/me/Projects/site/x"
+   ],
+   "ok": "/x"
+  },
+  {
+   "fn": "localToRemotePath",
+   "args": [
+    "/Users/me/Projects/site",
+    "/var/www/site/public_html",
+    "/Users/me/Projects/site2/a"
+   ],
+   "err": "/Users/me/Projects/site2/a is outside the SFTP folder /Users/me/Projects/site"
+  },
+  {
+   "fn": "localToRemotePath",
+   "args": [
+    "/Users/me/Projects/site",
+    "/var/www/site/public_html",
+    "/Users/me/Projects/site/../x"
+   ],
+   "err": "/Users/me/Projects/site/../x is outside the SFTP folder /Users/me/Projects/site"
+  },
+  {
+   "fn": "localToRemotePath",
+   "args": [
+    "/Users/me/Projects/site",
+    "/var/www/site/public_html",
+    "/Users/me/Projects/site/..hidden"
+   ],
+   "ok": "/var/www/site/public_html/..hidden"
+  },
+  {
+   "fn": "localToRemotePath",
+   "args": [
+    "/Users/me/Projects/site",
+    "/var/www/site/public_html",
+    "/Users/me/Projects/site/a/./b/../c/"
+   ],
+   "ok": "/var/www/site/public_html/a/c"
+  },
+  {
+   "fn": "localToRemotePath",
+   "args": [
+    "/Users/me/Projects/site/",
+    "/var/www/site/public_html",
+    "/Users/me/Projects/site/a"
+   ],
+   "ok": "/var/www/site/public_html/a"
+  },
+  {
+   "fn": "localToRemotePath",
+   "args": [
+    "/Users/me/Projects/site",
+    "/var/www/site/public_html",
+    "/Users/me/Projects/site//a//b"
+   ],
+   "ok": "/var/www/site/public_html/a/b"
+  },
+  {
+   "fn": "localToRemotePath",
+   "args": [
+    "/Users/me/Projects/site",
+    "/var/www/site/public_html",
+    "/"
+   ],
+   "err": "/ is outside the SFTP folder /Users/me/Projects/site"
+  },
+  {
+   "fn": "localToRemotePath",
+   "args": [
+    "/",
+    "/var/www/site/public_html",
+    "/etc/x"
+   ],
+   "ok": "/var/www/site/public_html/etc/x"
+  },
+  {
+   "fn": "remoteToLocalPath",
+   "args": [
+    "/Users/me/Projects/site",
+    "/var/www/site/public_html",
+    "/var/www/site/public_html/modules/a.php"
+   ],
+   "ok": "/Users/me/Projects/site/modules/a.php"
+  },
+  {
+   "fn": "remoteToLocalPath",
+   "args": [
+    "/Users/me/Projects/site",
+    "/var/www/site/public_html",
+    "/var/www/site/public_html/"
+   ],
+   "ok": "/Users/me/Projects/site"
+  },
+  {
+   "fn": "remoteToLocalPath",
+   "args": [
+    "/Users/me/Projects/site",
+    "/var/www/site/public_html",
+    "/var/www/site/config.php"
+   ],
+   "err": "/var/www/site/config.php is outside remotePath /var/www/site/public_html"
+  },
+  {
+   "fn": "remoteToLocalPath",
+   "args": [
+    "/Users/me/Projects/site",
+    "/var/www/site/public_html",
+    "/var/www/site/public_html/../../etc"
+   ],
+   "err": "/var/www/site/public_html/../../etc is outside remotePath /var/www/site/public_html"
+  },
+  {
+   "fn": "remoteToLocalPath",
+   "args": [
+    "/Users/me/Projects/site",
+    "/",
+    "/a/b"
+   ],
+   "ok": "/Users/me/Projects/site/a/b"
+  },
+  {
+   "fn": "remoteToLocalPath",
+   "args": [
+    "/Users/me/Projects/site",
+    "/var/www/site/public_html",
+    "/var/www/site/public_html//x/./y/.."
+   ],
+   "ok": "/Users/me/Projects/site/x"
+  },
+  {
+   "fn": "remoteToLocalPath",
+   "args": [
+    "/Users/me/Projects/site",
+    "/var/www/site/public_html",
+    "/var/www/site/public_html/..x"
+   ],
+   "ok": "/Users/me/Projects/site/..x"
+  },
+  {
+   "fn": "remoteToLocalPath",
+   "args": [
+    "/Users/me/Projects/site",
+    "/var/www/site/public_html",
+    "/var/www/site/public_html2/a"
+   ],
+   "err": "/var/www/site/public_html2/a is outside remotePath /var/www/site/public_html"
+  },
+  {
+   "fn": "localRelativePath",
+   "args": [
+    "/Users/me/Projects/site",
+    "/Users/me/Projects/site"
+   ],
+   "ok": ""
+  },
+  {
+   "fn": "localRelativePath",
+   "args": [
+    "/Users/me/Projects/site",
+    "/Users/me/Projects/site/a/b"
+   ],
+   "ok": "a/b"
+  },
+  {
+   "fn": "remoteRelativePath",
+   "args": [
+    "/var/www/site/public_html",
+    "/var/www/site/public_html"
+   ],
+   "ok": ""
+  },
+  {
+   "fn": "remoteRelativePath",
+   "args": [
+    "/var/www/site/public_html",
+    "/var/www/site/public_html/a/"
+   ],
+   "ok": "a"
+  },
+  {
+   "fn": "remoteRelativePath",
+   "args": [
+    "/",
+    "/"
+   ],
+   "ok": ""
+  },
+  {
+   "fn": "remoteRelativePath",
+   "args": [
+    "/",
+    "/a"
+   ],
+   "ok": "a"
+  }
+ ],
+ "vscodeJson": [
+  {
+   "text": "// natizyskunk.sftp accepts comments and trailing commas\n[\n  {\n    \"name\": \"AcmeShop\",\n    \"profiles\": {\n      \"uat\": { \"host\": \"WEB07\", \"remotePath\": \"/var/www/uat/public_html/\", \"username\": \"root\", \"password\": \"x\" },\n      \"prod\": { \"host\": \"WEB07\", \"remotePath\": \"/var/www/prod/public_html/\", \"privateKeyPath\": \"~/.ssh/id_web07\" },\n    },\n    \"uploadOnSave\": true,\n    \"defaultProfile\": \"prod\",\n    \"port\": 2200,\n    \"username\": \"deploy\",\n    \"ignore\": [\"node_modules\", \".git\"],\n    \"watcher\": { \"files\": \"**/*\" }\n  }\n]",
+   "names": [
+    "uat",
+    "prod"
+   ],
+   "profiles": [
+    {
+     "name": "uat",
+     "ok": {
+      "name": "uat",
+      "host": "WEB07",
+      "port": 2200,
+      "username": "root",
+      "usesSecret": true,
+      "privateKeyPath": null,
+      "remotePath": "/var/www/uat/public_html",
+      "context": "",
+      "uploadOnSave": true,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store",
+       "node_modules"
+      ]
+     }
+    },
+    {
+     "name": "prod",
+     "ok": {
+      "name": "prod",
+      "host": "WEB07",
+      "port": 2200,
+      "username": "deploy",
+      "usesSecret": false,
+      "privateKeyPath": "/home/fixture/.ssh/id_web07",
+      "remotePath": "/var/www/prod/public_html",
+      "context": "",
+      "uploadOnSave": true,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store",
+       "node_modules"
+      ]
+     }
+    },
+    {
+     "name": "missing",
+     "err": "no host"
+    }
+   ]
+  },
+  {
+   "text": "{\"host\":\"h\",\"remotePath\":\"/\"}",
+   "names": [
+    "default"
+   ],
+   "profiles": [
+    {
+     "name": "default",
+     "ok": {
+      "name": "default",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    },
+    {
+     "name": "missing",
+     "ok": {
+      "name": "missing",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "[{\"context\":\"sub\",\"host\":\"a\",\"remotePath\":\"/a\"},{\"context\":\"./\",\"host\":\"b\",\"remotePath\":\"/b\"}]",
+   "names": [
+    "default"
+   ],
+   "profiles": [
+    {
+     "name": "default",
+     "ok": {
+      "name": "default",
+      "host": "b",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/b",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    },
+    {
+     "name": "missing",
+     "ok": {
+      "name": "missing",
+      "host": "b",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/b",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "{\"remotePath\":\"/x\"}",
+   "names": [
+    "default"
+   ],
+   "profiles": [
+    {
+     "name": "default",
+     "err": "no host"
+    },
+    {
+     "name": "missing",
+     "err": "no host"
+    }
+   ]
+  },
+  {
+   "text": "{\"host\":\"h\",\"remotePath\":\"/x\",\"protocol\":\"ftp\"}",
+   "names": [
+    "default"
+   ],
+   "profiles": [
+    {
+     "name": "default",
+     "err": "protocol \"ftp\" is not supported; only sftp is"
+    },
+    {
+     "name": "missing",
+     "err": "protocol \"ftp\" is not supported; only sftp is"
+    }
+   ]
+  },
+  {
+   "text": "{\"host\": ",
+   "err": "sftp.json is not valid JSON (ValueExpected)"
+  },
+  {
+   "text": "{\"host\": 5}",
+   "err": "sftp.json: host: Invalid input: expected string, received number"
+  },
+  {
+   "text": "",
+   "err": "sftp.json is not valid JSON (ValueExpected)"
+  },
+  {
+   "text": "   ",
+   "err": "sftp.json is not valid JSON (ValueExpected)"
+  },
+  {
+   "text": "[]",
+   "err": "sftp.json: config: Too small: expected array to have >=1 items"
+  },
+  {
+   "text": "\"abc\"",
+   "err": "sftp.json: config: Invalid input: expected object, received string"
+  },
+  {
+   "text": "null",
+   "err": "sftp.json: config: Invalid input: expected object, received null"
+  },
+  {
+   "text": "5",
+   "err": "sftp.json: config: Invalid input: expected object, received number"
+  },
+  {
+   "text": "[1]",
+   "err": "sftp.json: 0: Invalid input: expected object, received number"
+  },
+  {
+   "text": "[{\"host\":\"a\"}, 5]",
+   "err": "sftp.json: 1: Invalid input: expected object, received number"
+  },
+  {
+   "text": "{\"port\": 1.5}",
+   "err": "sftp.json: port: Invalid input: expected int, received number"
+  },
+  {
+   "text": "{\"port\": 0}",
+   "err": "sftp.json: port: Too small: expected number to be >0"
+  },
+  {
+   "text": "{\"port\": -1.5}",
+   "err": "sftp.json: port: Invalid input: expected int, received number"
+  },
+  {
+   "text": "{\"port\": \"22\"}",
+   "err": "sftp.json: port: Invalid input: expected number, received string"
+  },
+  {
+   "text": "{\"port\": 1e300}",
+   "err": "sftp.json: port: Too big: expected int to be <=9007199254740991"
+  },
+  {
+   "text": "{\"passphrase\": 5}",
+   "err": "sftp.json: passphrase: Invalid input"
+  },
+  {
+   "text": "{\"ignore\": [\"a\", 3]}",
+   "err": "sftp.json: ignore.1: Invalid input: expected string, received number"
+  },
+  {
+   "text": "{\"ignore\": \"a\"}",
+   "err": "sftp.json: ignore: Invalid input: expected array, received string"
+  },
+  {
+   "text": "{\"profiles\": {\"a\": {\"host\": 1}}}",
+   "err": "sftp.json: profiles.a.host: Invalid input: expected string, received number"
+  },
+  {
+   "text": "{\"profiles\": []}",
+   "err": "sftp.json: profiles: Invalid input: expected record, received array"
+  },
+  {
+   "text": "{\"profiles\": 5}",
+   "err": "sftp.json: profiles: Invalid input: expected record, received number"
+  },
+  {
+   "text": "{\"uploadOnSave\": \"yes\"}",
+   "err": "sftp.json: uploadOnSave: Invalid input: expected boolean, received string"
+  },
+  {
+   "text": "{\"host\": null}",
+   "err": "sftp.json: host: Invalid input: expected string, received null"
+  },
+  {
+   "text": "{\"a\":1,}",
+   "names": [
+    "default"
+   ],
+   "profiles": [
+    {
+     "name": "default",
+     "err": "no host"
+    },
+    {
+     "name": "missing",
+     "err": "no host"
+    }
+   ]
+  },
+  {
+   "text": "[1,]",
+   "err": "sftp.json: 0: Invalid input: expected object, received number"
+  },
+  {
+   "text": "{\"a\" 1}",
+   "err": "sftp.json is not valid JSON (ColonExpected)"
+  },
+  {
+   "text": "{\"a\":1 \"b\":2}",
+   "err": "sftp.json is not valid JSON (CommaExpected)"
+  },
+  {
+   "text": "{a:1}",
+   "err": "sftp.json is not valid JSON (InvalidSymbol)"
+  },
+  {
+   "text": "{\"a\":tru}",
+   "err": "sftp.json is not valid JSON (InvalidSymbol)"
+  },
+  {
+   "text": "/* x",
+   "err": "sftp.json is not valid JSON (UnexpectedEndOfComment)"
+  },
+  {
+   "text": "{\"a\":\"x\n\"}",
+   "err": "sftp.json is not valid JSON (UnexpectedEndOfString)"
+  },
+  {
+   "text": "{\"a\":\"\\q\"}",
+   "err": "sftp.json is not valid JSON (InvalidEscapeCharacter)"
+  },
+  {
+   "text": "{\"a\":01}",
+   "err": "sftp.json is not valid JSON (CommaExpected)"
+  },
+  {
+   "text": "{\"a\":1.}",
+   "err": "sftp.json is not valid JSON (UnexpectedEndOfNumber)"
+  },
+  {
+   "text": "{\"a\":-}",
+   "err": "sftp.json is not valid JSON (InvalidSymbol)"
+  },
+  {
+   "text": "{} x",
+   "err": "sftp.json is not valid JSON (InvalidSymbol)"
+  },
+  {
+   "text": "{\"a\":[1 2]}",
+   "err": "sftp.json is not valid JSON (CommaExpected)"
+  },
+  {
+   "text": "{\"a\":",
+   "err": "sftp.json is not valid JSON (ValueExpected)"
+  },
+  {
+   "text": "{\"a\":\"unterminated",
+   "err": "sftp.json is not valid JSON (UnexpectedEndOfString)"
+  },
+  {
+   "text": "{\"a\":1e}",
+   "err": "sftp.json is not valid JSON (UnexpectedEndOfNumber)"
+  },
+  {
+   "text": "{\"a\":\"\\u12\"}",
+   "err": "sftp.json is not valid JSON (InvalidUnicode)"
+  },
+  {
+   "text": "{\"a\":1}}",
+   "err": "sftp.json is not valid JSON (EndOfFileExpected)"
+  },
+  {
+   "text": "]",
+   "err": "sftp.json is not valid JSON (ValueExpected)"
+  },
+  {
+   "text": "{\"a\":1,,\"b\":2}",
+   "err": "sftp.json is not valid JSON (PropertyNameExpected)"
+  },
+  {
+   "text": "{,}",
+   "err": "sftp.json is not valid JSON (ValueExpected)"
+  },
+  {
+   "text": "[,1]",
+   "err": "sftp.json is not valid JSON (ValueExpected)"
+  },
+  {
+   "text": "{\"a\":1",
+   "err": "sftp.json is not valid JSON (CloseBraceExpected)"
+  },
+  {
+   "text": "[1",
+   "err": "sftp.json is not valid JSON (CloseBracketExpected)"
+  },
+  {
+   "text": "{\"a\":\"b\"} // c",
+   "names": [
+    "default"
+   ],
+   "profiles": [
+    {
+     "name": "default",
+     "err": "no host"
+    },
+    {
+     "name": "missing",
+     "err": "no host"
+    }
+   ]
+  },
+  {
+   "text": "{'a':1}",
+   "err": "sftp.json is not valid JSON (InvalidSymbol)"
+  },
+  {
+   "text": "{\"a\":NaN}",
+   "err": "sftp.json is not valid JSON (InvalidSymbol)"
+  },
+  {
+   "text": "{\"a\":.5}",
+   "err": "sftp.json is not valid JSON (InvalidSymbol)"
+  },
+  {
+   "text": "{\"a\":+1}",
+   "err": "sftp.json is not valid JSON (InvalidSymbol)"
+  },
+  {
+   "text": "{\"a\": 0x10}",
+   "err": "sftp.json is not valid JSON (InvalidSymbol)"
+  },
+  {
+   "text": "{\"\\u00e9\":1, \"host\":\"h\\u00e9\\ud83d\\ude00\", \"remotePath\":\"/r\"}",
+   "names": [
+    "default"
+   ],
+   "profiles": [
+    {
+     "name": "default",
+     "ok": {
+      "name": "default",
+      "host": "hé😀",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    },
+    {
+     "name": "missing",
+     "ok": {
+      "name": "missing",
+      "host": "hé😀",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "{\"host\":\"h\",\"port\":2200,\"remotePath\":\"/a/b/\",\"defaultProfile\":5}",
+   "err": "sftp.json: defaultProfile: Invalid input: expected string, received number"
+  },
+  {
+   "text": "{\"context\": 5, \"host\": 5}",
+   "err": "sftp.json: context: Invalid input: expected string, received number"
+  },
+  {
+   "text": "[{\"host\":1},{\"host\":2}]",
+   "err": "sftp.json: 0.host: Invalid input: expected string, received number"
+  },
+  {
+   "text": "{\"a\":\"\t\"}",
+   "err": "sftp.json is not valid JSON (InvalidCharacter)"
+  },
+  {
+   "text": "{\"host\":\"h\",\"remotePath\":\"/r\"} /* trailing */",
+   "names": [
+    "default"
+   ],
+   "profiles": [
+    {
+     "name": "default",
+     "ok": {
+      "name": "default",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    },
+    {
+     "name": "missing",
+     "ok": {
+      "name": "missing",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "{\"host\":\"a\",\"host\":\"b\",\"remotePath\":\"/r\"}",
+   "names": [
+    "default"
+   ],
+   "profiles": [
+    {
+     "name": "default",
+     "ok": {
+      "name": "default",
+      "host": "b",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    },
+    {
+     "name": "missing",
+     "ok": {
+      "name": "missing",
+      "host": "b",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "{\"profiles\":{\"b\":{},\"2\":{},\"a\":{},\"1\":{}},\"host\":\"h\",\"remotePath\":\"/r\"}",
+   "names": [
+    "1",
+    "2",
+    "b",
+    "a"
+   ],
+   "profiles": [
+    {
+     "name": "1",
+     "ok": {
+      "name": "1",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    },
+    {
+     "name": "2",
+     "ok": {
+      "name": "2",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    },
+    {
+     "name": "b",
+     "ok": {
+      "name": "b",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    },
+    {
+     "name": "a",
+     "ok": {
+      "name": "a",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    },
+    {
+     "name": "missing",
+     "ok": {
+      "name": "missing",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "{\"name\":\"  \",\"host\":\"h\",\"remotePath\":\"/r\"}",
+   "names": [
+    "default"
+   ],
+   "profiles": [
+    {
+     "name": "default",
+     "ok": {
+      "name": "default",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    },
+    {
+     "name": "missing",
+     "ok": {
+      "name": "missing",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "{\"name\":\" site \",\"host\":\"h\",\"remotePath\":\"/r\"}",
+   "names": [
+    "site"
+   ],
+   "profiles": [
+    {
+     "name": "site",
+     "ok": {
+      "name": "site",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    },
+    {
+     "name": "missing",
+     "ok": {
+      "name": "missing",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "﻿{\"host\":\"h\",\"remotePath\":\"/r\"}",
+   "err": "sftp.json is not valid JSON (InvalidSymbol)"
+  },
+  {
+   "text": "{\"host\":\"h\",\"remotePath\":\"/r\",\"profiles\":{}}",
+   "names": [
+    "default"
+   ],
+   "profiles": [
+    {
+     "name": "default",
+     "ok": {
+      "name": "default",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    },
+    {
+     "name": "missing",
+     "ok": {
+      "name": "missing",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "{\"host\":\"  h  \",\"remotePath\":\"  /a//b/../c/  \",\"port\":22,\"username\":\"\",\"privateKeyPath\":\"~\",\"sshCustomParams\":\"\",\"ignore\":[\".git\",\"x\",\".git\"]}",
+   "names": [
+    "default"
+   ],
+   "profiles": [
+    {
+     "name": "default",
+     "ok": {
+      "name": "default",
+      "host": "h",
+      "port": 22,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": "/home/fixture",
+      "remotePath": "/a/c",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store",
+       "x"
+      ]
+     }
+    },
+    {
+     "name": "missing",
+     "ok": {
+      "name": "missing",
+      "host": "h",
+      "port": 22,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": "/home/fixture",
+      "remotePath": "/a/c",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store",
+       "x"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "{\"host\":\"h\",\"remotePath\":\"/r\",\"passphrase\":true}",
+   "names": [
+    "default"
+   ],
+   "profiles": [
+    {
+     "name": "default",
+     "ok": {
+      "name": "default",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    },
+    {
+     "name": "missing",
+     "ok": {
+      "name": "missing",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "{\"host\":\"h\",\"remotePath\":\"/r\",\"passphrase\":\"pp\"}",
+   "names": [
+    "default"
+   ],
+   "profiles": [
+    {
+     "name": "default",
+     "ok": {
+      "name": "default",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": true,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    },
+    {
+     "name": "missing",
+     "ok": {
+      "name": "missing",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": true,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "{\"host\":\"h\",\"remotePath\":\"/r\",\"password\":\"\"}",
+   "names": [
+    "default"
+   ],
+   "profiles": [
+    {
+     "name": "default",
+     "ok": {
+      "name": "default",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    },
+    {
+     "name": "missing",
+     "ok": {
+      "name": "missing",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "{\"host\":\"h\",\"remotePath\":\"/r\",\"protocol\":\"\"}",
+   "names": [
+    "default"
+   ],
+   "profiles": [
+    {
+     "name": "default",
+     "ok": {
+      "name": "default",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    },
+    {
+     "name": "missing",
+     "ok": {
+      "name": "missing",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "{\"host\":\"h\",\"remotePath\":\"/r\",\"protocol\":\"sftp\"}",
+   "names": [
+    "default"
+   ],
+   "profiles": [
+    {
+     "name": "default",
+     "ok": {
+      "name": "default",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    },
+    {
+     "name": "missing",
+     "ok": {
+      "name": "missing",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "{\"host\":\"h\",\"remotePath\":\"/r\",\"context\":\"web/\"}",
+   "names": [
+    "default"
+   ],
+   "profiles": [
+    {
+     "name": "default",
+     "ok": {
+      "name": "default",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "web",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    },
+    {
+     "name": "missing",
+     "ok": {
+      "name": "missing",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "web",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "{\"host\":\"h\",\"remotePath\":\"/r\",\"context\":\".hidden\"}",
+   "names": [
+    "default"
+   ],
+   "profiles": [
+    {
+     "name": "default",
+     "ok": {
+      "name": "default",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "hidden",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    },
+    {
+     "name": "missing",
+     "ok": {
+      "name": "missing",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "hidden",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "{\"host\":\"h\",\"remotePath\":\"/r\",\"context\":\"..\\\\x\"}",
+   "names": [
+    "default"
+   ],
+   "profiles": [
+    {
+     "name": "default",
+     "ok": {
+      "name": "default",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "./x",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    },
+    {
+     "name": "missing",
+     "ok": {
+      "name": "missing",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "./x",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "{\"host\":\"h\",\"remotePath\":\"r/\"}",
+   "names": [
+    "default"
+   ],
+   "profiles": [
+    {
+     "name": "default",
+     "ok": {
+      "name": "default",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "r",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    },
+    {
+     "name": "missing",
+     "ok": {
+      "name": "missing",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "r",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "[{\"context\":\"a\",\"host\":\"a\",\"remotePath\":\"/a\"},{\"context\":\"b\",\"host\":\"b\",\"remotePath\":\"/b\"}]",
+   "names": [
+    "default"
+   ],
+   "profiles": [
+    {
+     "name": "default",
+     "ok": {
+      "name": "default",
+      "host": "a",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/a",
+      "context": "a",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    },
+    {
+     "name": "missing",
+     "ok": {
+      "name": "missing",
+      "host": "a",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/a",
+      "context": "a",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "[{\"context\":\".\",\"host\":\"c\",\"remotePath\":\"/c\"}]",
+   "names": [
+    "default"
+   ],
+   "profiles": [
+    {
+     "name": "default",
+     "ok": {
+      "name": "default",
+      "host": "c",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/c",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    },
+    {
+     "name": "missing",
+     "ok": {
+      "name": "missing",
+      "host": "c",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/c",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "{\"host\":\"h\",\"remotePath\":\"/r\",\"profiles\":{\"p\":{\"host\":\"\",\"remotePath\":\"/q\"}},\"defaultProfile\":\"p\"}",
+   "names": [
+    "p"
+   ],
+   "profiles": [
+    {
+     "name": "p",
+     "err": "no host"
+    },
+    {
+     "name": "missing",
+     "ok": {
+      "name": "missing",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": null,
+      "remotePath": "/r",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "{\"host\":\"h\",\"remotePath\":\"/r\",\"privateKeyPath\":\"~/k\",\"profiles\":{\"p\":{\"privateKeyPath\":\"/abs\"}}}",
+   "names": [
+    "p"
+   ],
+   "profiles": [
+    {
+     "name": "p",
+     "ok": {
+      "name": "p",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": "/abs",
+      "remotePath": "/r",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    },
+    {
+     "name": "missing",
+     "ok": {
+      "name": "missing",
+      "host": "h",
+      "port": null,
+      "username": null,
+      "usesSecret": false,
+      "privateKeyPath": "/home/fixture/k",
+      "remotePath": "/r",
+      "context": "",
+      "uploadOnSave": false,
+      "sshCustomParams": null,
+      "ignore": [
+       ".vscode",
+       ".git",
+       ".DS_Store"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "{\"host\":\"h\",\"remotePath\":\"/r\",\"profiles\":{\"p\":{\"context\":5}}}",
+   "err": "sftp.json: profiles.p.context: Invalid input: expected string, received number"
+  },
+  {
+   "text": "{\"profiles\":{\"p\":5}}",
+   "err": "sftp.json: profiles.p: Invalid input: expected object, received number"
+  },
+  {
+   "text": "{\"profiles\":{\"p\":{\"ignore\":[1]}}}",
+   "err": "sftp.json: profiles.p.ignore.0: Invalid input: expected string, received number"
+  }
+ ],
+ "normalizeRemote": [
+  [
+   "/",
+   "/"
+  ],
+  [
+   "//",
+   "/"
+  ],
+  [
+   "/a/",
+   "/a"
+  ],
+  [
+   "/a//b/",
+   "/a/b"
+  ],
+  [
+   "/a/./b/../c",
+   "/a/c"
+  ],
+  [
+   "a/b/",
+   "a/b"
+  ],
+  [
+   "",
+   "."
+  ],
+  [
+   ".",
+   "."
+  ],
+  [
+   "..",
+   ".."
+  ],
+  [
+   "../x/",
+   "../x"
+  ],
+  [
+   "/..",
+   "/"
+  ],
+  [
+   "/a/b/../../..",
+   "/"
+  ]
+ ],
+ "editing": [
+  {
+   "op": "save",
+   "connections": null,
+   "name": null,
+   "profile": {
+    "name": " dev ",
+    "sshTargetId": "t1",
+    "remotePath": "/srv/",
+    "uploadOnSave": false,
+    "ignore": [
+     " .git ",
+     "",
+     ".git"
+    ]
+   },
+   "ok": {
+    "profiles": [
+     {
+      "name": "dev",
+      "sshTargetId": "t1",
+      "remotePath": "/srv",
+      "uploadOnSave": false,
+      "ignore": [
+       ".git"
+      ]
+     }
+    ],
+    "activeProfile": "dev"
+   }
+  },
+  {
+   "op": "save",
+   "connections": null,
+   "name": null,
+   "profile": {
+    "name": "dev",
+    "sshTargetId": "t1",
+    "remotePath": "/srv/",
+    "uploadOnSave": false,
+    "ignore": [
+     " .git ",
+     "",
+     ".git"
+    ],
+    "sudo": true
+   },
+   "ok": {
+    "profiles": [
+     {
+      "name": "dev",
+      "sshTargetId": "t1",
+      "remotePath": "/srv",
+      "uploadOnSave": false,
+      "ignore": [
+       ".git"
+      ],
+      "sudo": true
+     }
+    ],
+    "activeProfile": "dev"
+   }
+  },
+  {
+   "op": "save",
+   "connections": null,
+   "name": null,
+   "profile": {
+    "name": "dev",
+    "sshTargetId": "t1",
+    "remotePath": "/srv/",
+    "uploadOnSave": false,
+    "ignore": [
+     " .git ",
+     "",
+     ".git"
+    ],
+    "sudo": false
+   },
+   "ok": {
+    "profiles": [
+     {
+      "name": "dev",
+      "sshTargetId": "t1",
+      "remotePath": "/srv",
+      "uploadOnSave": false,
+      "ignore": [
+       ".git"
+      ]
+     }
+    ],
+    "activeProfile": "dev"
+   }
+  },
+  {
+   "op": "save",
+   "connections": {
+    "activeProfile": "dev",
+    "profiles": [
+     {
+      "name": "dev",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     },
+     {
+      "name": "prod",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     }
+    ]
+   },
+   "name": null,
+   "profile": {
+    "name": "prod",
+    "sshTargetId": "t1",
+    "remotePath": "/srv/",
+    "uploadOnSave": false,
+    "ignore": [
+     " .git ",
+     "",
+     ".git"
+    ]
+   },
+   "err": "A profile named \"prod\" already exists"
+  },
+  {
+   "op": "save",
+   "connections": {
+    "activeProfile": "dev",
+    "profiles": [
+     {
+      "name": "dev",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     },
+     {
+      "name": "prod",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     }
+    ]
+   },
+   "name": null,
+   "profile": {
+    "name": "x",
+    "sshTargetId": "gone",
+    "remotePath": "/srv/",
+    "uploadOnSave": false,
+    "ignore": [
+     " .git ",
+     "",
+     ".git"
+    ]
+   },
+   "err": "Choose an SSH host"
+  },
+  {
+   "op": "save",
+   "connections": {
+    "activeProfile": "dev",
+    "profiles": [
+     {
+      "name": "dev",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     },
+     {
+      "name": "prod",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     }
+    ]
+   },
+   "name": null,
+   "profile": {
+    "name": "x",
+    "sshTargetId": "t1",
+    "remotePath": "www",
+    "uploadOnSave": false,
+    "ignore": [
+     " .git ",
+     "",
+     ".git"
+    ]
+   },
+   "err": "Remote path must be absolute, e.g. /var/www/site"
+  },
+  {
+   "op": "save",
+   "connections": {
+    "activeProfile": "dev",
+    "profiles": [
+     {
+      "name": "dev",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     },
+     {
+      "name": "prod",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     }
+    ]
+   },
+   "name": "dev",
+   "profile": {
+    "name": "stage",
+    "sshTargetId": "t1",
+    "remotePath": "/srv/",
+    "uploadOnSave": false,
+    "ignore": [
+     " .git ",
+     "",
+     ".git"
+    ]
+   },
+   "ok": {
+    "profiles": [
+     {
+      "name": "stage",
+      "sshTargetId": "t1",
+      "remotePath": "/srv",
+      "uploadOnSave": false,
+      "ignore": [
+       ".git"
+      ]
+     },
+     {
+      "name": "prod",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     }
+    ],
+    "activeProfile": "stage"
+   }
+  },
+  {
+   "op": "save",
+   "connections": {
+    "activeProfile": "dev",
+    "profiles": [
+     {
+      "name": "dev",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     },
+     {
+      "name": "prod",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     }
+    ]
+   },
+   "name": "prod",
+   "profile": {
+    "name": "prod",
+    "sshTargetId": "t1",
+    "remotePath": "/srv/",
+    "uploadOnSave": false,
+    "ignore": [
+     " .git ",
+     "",
+     ".git"
+    ]
+   },
+   "ok": {
+    "profiles": [
+     {
+      "name": "dev",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     },
+     {
+      "name": "prod",
+      "sshTargetId": "t1",
+      "remotePath": "/srv",
+      "uploadOnSave": false,
+      "ignore": [
+       ".git"
+      ]
+     }
+    ],
+    "activeProfile": "dev"
+   }
+  },
+  {
+   "op": "save",
+   "connections": {
+    "activeProfile": "dev",
+    "profiles": [
+     {
+      "name": "dev",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     },
+     {
+      "name": "prod",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     }
+    ]
+   },
+   "name": "nope",
+   "profile": {
+    "name": "x",
+    "sshTargetId": "t1",
+    "remotePath": "/srv/",
+    "uploadOnSave": false,
+    "ignore": [
+     " .git ",
+     "",
+     ".git"
+    ]
+   },
+   "err": "No SFTP profile \"nope\""
+  },
+  {
+   "op": "save",
+   "connections": null,
+   "name": "dev",
+   "profile": {
+    "name": "x",
+    "sshTargetId": "t1",
+    "remotePath": "/srv/",
+    "uploadOnSave": false,
+    "ignore": [
+     " .git ",
+     "",
+     ".git"
+    ]
+   },
+   "err": "No SFTP profile \"dev\""
+  },
+  {
+   "op": "save",
+   "connections": {
+    "activeProfile": "dev",
+    "profiles": [
+     {
+      "name": "dev",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     },
+     {
+      "name": "prod",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     }
+    ]
+   },
+   "name": null,
+   "profile": {
+    "name": "  ",
+    "sshTargetId": "t1",
+    "remotePath": "/srv/",
+    "uploadOnSave": false,
+    "ignore": [
+     " .git ",
+     "",
+     ".git"
+    ]
+   },
+   "err": "Profile name is required"
+  },
+  {
+   "op": "save",
+   "connections": {
+    "activeProfile": "dev",
+    "profiles": [
+     {
+      "name": "dev",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     },
+     {
+      "name": "prod",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     }
+    ]
+   },
+   "name": null,
+   "profile": {
+    "name": "n",
+    "sshTargetId": "t1",
+    "remotePath": "  /a//b/  ",
+    "uploadOnSave": false,
+    "ignore": [
+     " .git ",
+     "",
+     ".git"
+    ],
+    "terminalCommand": "  ls  "
+   },
+   "ok": {
+    "profiles": [
+     {
+      "name": "dev",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     },
+     {
+      "name": "prod",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     },
+     {
+      "name": "n",
+      "sshTargetId": "t1",
+      "remotePath": "/a/b",
+      "uploadOnSave": false,
+      "ignore": [
+       ".git"
+      ],
+      "terminalCommand": "ls"
+     }
+    ],
+    "activeProfile": "dev"
+   }
+  },
+  {
+   "op": "save",
+   "connections": {
+    "activeProfile": "dev",
+    "profiles": [
+     {
+      "name": "dev",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     },
+     {
+      "name": "prod",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     }
+    ]
+   },
+   "name": null,
+   "profile": {
+    "name": "n",
+    "sshTargetId": "t1",
+    "remotePath": "/srv/",
+    "uploadOnSave": false,
+    "ignore": [
+     " .git ",
+     "",
+     ".git"
+    ],
+    "terminalCommand": "   "
+   },
+   "ok": {
+    "profiles": [
+     {
+      "name": "dev",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     },
+     {
+      "name": "prod",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     },
+     {
+      "name": "n",
+      "sshTargetId": "t1",
+      "remotePath": "/srv",
+      "uploadOnSave": false,
+      "ignore": [
+       ".git"
+      ]
+     }
+    ],
+    "activeProfile": "dev"
+   }
+  },
+  {
+   "op": "save",
+   "connections": {
+    "activeProfile": "dev",
+    "profiles": [
+     {
+      "name": "dev",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     },
+     {
+      "name": "prod",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     }
+    ]
+   },
+   "name": "prod",
+   "profile": {
+    "name": "dev",
+    "sshTargetId": "t1",
+    "remotePath": "/srv/",
+    "uploadOnSave": false,
+    "ignore": [
+     " .git ",
+     "",
+     ".git"
+    ]
+   },
+   "err": "A profile named \"dev\" already exists"
+  },
+  {
+   "op": "save",
+   "connections": {
+    "activeProfile": "dev",
+    "profiles": [
+     {
+      "name": "dev",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     },
+     {
+      "name": "prod",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     }
+    ]
+   },
+   "name": null,
+   "profile": {
+    "name": "n",
+    "sshTargetId": "t1",
+    "remotePath": "/srv/",
+    "uploadOnSave": false,
+    "ignore": [
+     "b",
+     " a",
+     "b ",
+     "a"
+    ]
+   },
+   "ok": {
+    "profiles": [
+     {
+      "name": "dev",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     },
+     {
+      "name": "prod",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     },
+     {
+      "name": "n",
+      "sshTargetId": "t1",
+      "remotePath": "/srv",
+      "uploadOnSave": false,
+      "ignore": [
+       "b",
+       "a"
+      ]
+     }
+    ],
+    "activeProfile": "dev"
+   }
+  },
+  {
+   "op": "without",
+   "connections": {
+    "activeProfile": "dev",
+    "profiles": [
+     {
+      "name": "dev",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     },
+     {
+      "name": "prod",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     }
+    ]
+   },
+   "name": "dev",
+   "profile": null,
+   "ok": {
+    "profiles": [
+     {
+      "name": "prod",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     }
+    ],
+    "activeProfile": "prod"
+   }
+  },
+  {
+   "op": "without",
+   "connections": {
+    "activeProfile": "dev",
+    "profiles": [
+     {
+      "name": "dev",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     },
+     {
+      "name": "prod",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     }
+    ]
+   },
+   "name": "prod",
+   "profile": null,
+   "ok": {
+    "profiles": [
+     {
+      "name": "dev",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     }
+    ],
+    "activeProfile": "dev"
+   }
+  },
+  {
+   "op": "without",
+   "connections": {
+    "activeProfile": "dev",
+    "profiles": [
+     {
+      "name": "dev",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     }
+    ]
+   },
+   "name": "dev",
+   "profile": null,
+   "ok": null
+  },
+  {
+   "op": "without",
+   "connections": {
+    "activeProfile": "dev",
+    "profiles": [
+     {
+      "name": "dev",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     },
+     {
+      "name": "prod",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     }
+    ]
+   },
+   "name": "x",
+   "profile": null,
+   "err": "No SFTP profile \"x\""
+  },
+  {
+   "op": "without",
+   "connections": null,
+   "name": "x",
+   "profile": null,
+   "err": "No SFTP profile \"x\""
+  },
+  {
+   "op": "without",
+   "connections": {
+    "activeProfile": "gone",
+    "profiles": [
+     {
+      "name": "a",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     },
+     {
+      "name": "b",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     }
+    ]
+   },
+   "name": "b",
+   "profile": null,
+   "ok": {
+    "profiles": [
+     {
+      "name": "a",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     }
+    ],
+    "activeProfile": "a"
+   }
+  },
+  {
+   "op": "active",
+   "connections": {
+    "activeProfile": "dev",
+    "profiles": [
+     {
+      "name": "dev",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     },
+     {
+      "name": "prod",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     }
+    ]
+   },
+   "name": "prod",
+   "profile": null,
+   "ok": {
+    "activeProfile": "prod",
+    "profiles": [
+     {
+      "name": "dev",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     },
+     {
+      "name": "prod",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "op": "active",
+   "connections": {
+    "activeProfile": "dev",
+    "profiles": [
+     {
+      "name": "dev",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     },
+     {
+      "name": "prod",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     }
+    ]
+   },
+   "name": "x",
+   "profile": null,
+   "err": "No SFTP profile \"x\""
+  },
+  {
+   "op": "active",
+   "connections": null,
+   "name": "x",
+   "profile": null,
+   "err": "No SFTP profile \"x\""
+  }
+ ],
+ "activeProfile": [
+  [
+   {
+    "activeProfile": "dev",
+    "profiles": [
+     {
+      "name": "dev",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     },
+     {
+      "name": "prod",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     }
+    ]
+   },
+   "dev"
+  ],
+  [
+   {
+    "activeProfile": "gone",
+    "profiles": [
+     {
+      "name": "a",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     },
+     {
+      "name": "b",
+      "sshTargetId": "t1",
+      "remotePath": "/srv/",
+      "uploadOnSave": false,
+      "ignore": [
+       " .git ",
+       "",
+       ".git"
+      ]
+     }
+    ]
+   },
+   "a"
+  ]
+ ],
+ "decide": [
+  {
+   "profile": {
+    "name": "dev",
+    "host": "AcmeWeb",
+    "port": null,
+    "username": null,
+    "usesSecret": false,
+    "privateKeyPath": null,
+    "remotePath": "/var/www",
+    "context": "",
+    "uploadOnSave": false,
+    "sshCustomParams": null,
+    "ignore": []
+   },
+   "targets": [
+    {
+     "id": "a",
+     "label": "other",
+     "host": "10.0.0.1",
+     "port": 22,
+     "username": "root",
+     "configHost": "acmeweb"
+    }
+   ],
+   "route": {
+    "hostname": "203.0.113.72",
+    "port": 2122,
+    "username": "root"
+   },
+   "ok": {
+    "kind": "reuse",
+    "target": {
+     "id": "a",
+     "label": "other",
+     "host": "10.0.0.1",
+     "port": 22,
+     "username": "root",
+     "configHost": "acmeweb"
+    },
+    "matchedBy": "alias"
+   }
+  },
+  {
+   "profile": {
+    "name": "dev",
+    "host": "AcmeWeb",
+    "port": null,
+    "username": null,
+    "usesSecret": false,
+    "privateKeyPath": null,
+    "remotePath": "/var/www",
+    "context": "",
+    "uploadOnSave": false,
+    "sshCustomParams": null,
+    "ignore": []
+   },
+   "targets": [
+    {
+     "id": "b",
+     "label": "AcmeWeb",
+     "host": "10.0.0.1",
+     "port": 22,
+     "username": "root"
+    }
+   ],
+   "route": null,
+   "ok": {
+    "kind": "reuse",
+    "target": {
+     "id": "b",
+     "label": "AcmeWeb",
+     "host": "10.0.0.1",
+     "port": 22,
+     "username": "root"
+    },
+    "matchedBy": "alias"
+   }
+  },
+  {
+   "profile": {
+    "name": "dev",
+    "host": "AcmeWeb",
+    "port": null,
+    "username": null,
+    "usesSecret": false,
+    "privateKeyPath": null,
+    "remotePath": "/var/www",
+    "context": "",
+    "uploadOnSave": false,
+    "sshCustomParams": null,
+    "ignore": []
+   },
+   "targets": [
+    {
+     "id": "c",
+     "label": "other",
+     "host": "203.0.113.72",
+     "port": 2122,
+     "username": "root"
+    }
+   ],
+   "route": {
+    "hostname": "203.0.113.72",
+    "port": 2122,
+    "username": "root"
+   },
+   "ok": {
+    "kind": "reuse",
+    "target": {
+     "id": "c",
+     "label": "other",
+     "host": "203.0.113.72",
+     "port": 2122,
+     "username": "root"
+    },
+    "matchedBy": "endpoint"
+   }
+  },
+  {
+   "profile": {
+    "name": "dev",
+    "host": "AcmeWeb",
+    "port": 22,
+    "username": null,
+    "usesSecret": false,
+    "privateKeyPath": null,
+    "remotePath": "/var/www",
+    "context": "",
+    "uploadOnSave": false,
+    "sshCustomParams": null,
+    "ignore": []
+   },
+   "targets": [
+    {
+     "id": "c",
+     "label": "other",
+     "host": "203.0.113.72",
+     "port": 2122,
+     "username": "root"
+    }
+   ],
+   "route": {
+    "hostname": "203.0.113.72",
+    "port": 2122,
+    "username": "root"
+   },
+   "ok": {
+    "kind": "create",
+    "input": {
+     "label": "AcmeWeb",
+     "configHost": "AcmeWeb",
+     "host": "203.0.113.72",
+     "port": 22,
+     "username": "root",
+     "source": "manual"
+    }
+   }
+  },
+  {
+   "profile": {
+    "name": "dev",
+    "host": "AcmeWeb",
+    "port": null,
+    "username": "deploy",
+    "usesSecret": false,
+    "privateKeyPath": "/k/id",
+    "remotePath": "/var/www",
+    "context": "",
+    "uploadOnSave": false,
+    "sshCustomParams": null,
+    "ignore": []
+   },
+   "targets": [
+    {
+     "id": "ssh-1",
+     "label": "other",
+     "host": "10.0.0.1",
+     "port": 22,
+     "username": "root"
+    }
+   ],
+   "route": {
+    "hostname": "203.0.113.72",
+    "port": 2122,
+    "username": "root"
+   },
+   "ok": {
+    "kind": "create",
+    "input": {
+     "label": "AcmeWeb",
+     "configHost": "AcmeWeb",
+     "host": "203.0.113.72",
+     "port": 2122,
+     "username": "deploy",
+     "identityFile": "/k/id",
+     "source": "manual"
+    }
+   }
+  },
+  {
+   "profile": {
+    "name": "dev",
+    "host": "example.com",
+    "port": null,
+    "username": null,
+    "usesSecret": false,
+    "privateKeyPath": null,
+    "remotePath": "/var/www",
+    "context": "",
+    "uploadOnSave": false,
+    "sshCustomParams": null,
+    "ignore": []
+   },
+   "targets": [],
+   "route": null,
+   "ok": {
+    "kind": "create",
+    "input": {
+     "label": "example.com",
+     "configHost": "example.com",
+     "host": "example.com",
+     "port": 22,
+     "username": "",
+     "source": "manual"
+    }
+   }
+  },
+  {
+   "profile": {
+    "name": "dev",
+    "host": " Example.COM ",
+    "port": null,
+    "username": null,
+    "usesSecret": false,
+    "privateKeyPath": null,
+    "remotePath": "/var/www",
+    "context": "",
+    "uploadOnSave": false,
+    "sshCustomParams": null,
+    "ignore": []
+   },
+   "targets": [
+    {
+     "id": "d",
+     "label": "example.com",
+     "host": "10.0.0.1",
+     "port": 22,
+     "username": "root"
+    }
+   ],
+   "route": null,
+   "ok": {
+    "kind": "reuse",
+    "target": {
+     "id": "d",
+     "label": "example.com",
+     "host": "10.0.0.1",
+     "port": 22,
+     "username": "root"
+    },
+    "matchedBy": "alias"
+   }
+  },
+  {
+   "profile": {
+    "name": "dev",
+    "host": "X",
+    "port": null,
+    "username": null,
+    "usesSecret": false,
+    "privateKeyPath": null,
+    "remotePath": "/var/www",
+    "context": "",
+    "uploadOnSave": false,
+    "sshCustomParams": null,
+    "ignore": []
+   },
+   "targets": [
+    {
+     "id": "e",
+     "label": "other",
+     "host": "x",
+     "port": 22,
+     "username": ""
+    }
+   ],
+   "route": null,
+   "ok": {
+    "kind": "reuse",
+    "target": {
+     "id": "e",
+     "label": "other",
+     "host": "x",
+     "port": 22,
+     "username": ""
+    },
+    "matchedBy": "endpoint"
+   }
+  },
+  {
+   "profile": {
+    "name": "dev",
+    "host": "X",
+    "port": 2200,
+    "username": "u",
+    "usesSecret": false,
+    "privateKeyPath": null,
+    "remotePath": "/var/www",
+    "context": "",
+    "uploadOnSave": false,
+    "sshCustomParams": null,
+    "ignore": []
+   },
+   "targets": [
+    {
+     "id": "f",
+     "label": "other",
+     "host": "X",
+     "port": 2200,
+     "username": "u"
+    }
+   ],
+   "route": null,
+   "ok": {
+    "kind": "reuse",
+    "target": {
+     "id": "f",
+     "label": "other",
+     "host": "X",
+     "port": 2200,
+     "username": "u"
+    },
+    "matchedBy": "endpoint"
+   }
+  }
+ ],
+ "terminal": [
+  [
+   "'cd \"${remotePath}\"; exec bash -l'",
+   "cd \"${remotePath}\"; exec bash -l"
+  ],
+  [
+   "'echo '\\''hi'\\'''",
+   "echo 'hi'"
+  ],
+  [
+   "cd /tmp",
+   "cd /tmp"
+  ],
+  [
+   "'a' 'b'",
+   "'a' 'b'"
+  ],
+  [
+   "  ",
+   null
+  ],
+  [
+   null,
+   null
+  ],
+  [
+   "''",
+   ""
+  ],
+  [
+   "'x'y'",
+   "'x'y'"
+  ],
+  [
+   " 'q' ",
+   "q"
+  ]
+ ],
+ "sudo": {
+  "scripts": [
+   {
+    "ops": [
+     {
+      "kind": "dir",
+      "path": "/srv/a'b"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-1",
+      "path": "/srv/$x y"
+     }
+    ],
+    "script": "cz_dir() { [ -d \"$1\" ] && return 0; cz_dir \"$(dirname \"$1\")\" || return; mkdir \"$1\" && chown --reference=\"$(dirname \"$1\")\" \"$1\" && chmod 755 \"$1\"; }\ncz_put() { if [ -e \"$2\" ]; then cat \"$1\" > \"$2\"; else cz_dir \"$(dirname \"$2\")\" && cat \"$1\" > \"$2\" && chown --reference=\"$(dirname \"$2\")\" \"$2\" && chmod 644 \"$2\"; fi; }\ncz_ops() {\ncz_dir '/srv/a'\\''b' || return\ncz_put '/tmp/.zerux-1' '/srv/$x y' || return\n}\ncz_ops; rc=$?\nrm -f -- '/tmp/.zerux-1'\nexit $rc",
+    "command": "LC_ALL=C sudo -S -p '' su root -c 'cz_dir() { [ -d \"$1\" ] && return 0; cz_dir \"$(dirname \"$1\")\" || return; mkdir \"$1\" && chown --reference=\"$(dirname \"$1\")\" \"$1\" && chmod 755 \"$1\"; }\ncz_put() { if [ -e \"$2\" ]; then cat \"$1\" > \"$2\"; else cz_dir \"$(dirname \"$2\")\" && cat \"$1\" > \"$2\" && chown --reference=\"$(dirname \"$2\")\" \"$2\" && chmod 644 \"$2\"; fi; }\ncz_ops() {\ncz_dir '\\''/srv/a'\\''\\'\\'''\\''b'\\'' || return\ncz_put '\\''/tmp/.zerux-1'\\'' '\\''/srv/$x y'\\'' || return\n}\ncz_ops; rc=$?\nrm -f -- '\\''/tmp/.zerux-1'\\''\nexit $rc'"
+   },
+   {
+    "ops": [],
+    "script": "cz_dir() { [ -d \"$1\" ] && return 0; cz_dir \"$(dirname \"$1\")\" || return; mkdir \"$1\" && chown --reference=\"$(dirname \"$1\")\" \"$1\" && chmod 755 \"$1\"; }\ncz_put() { if [ -e \"$2\" ]; then cat \"$1\" > \"$2\"; else cz_dir \"$(dirname \"$2\")\" && cat \"$1\" > \"$2\" && chown --reference=\"$(dirname \"$2\")\" \"$2\" && chmod 644 \"$2\"; fi; }\ncz_ops() {\n}\ncz_ops; rc=$?\nexit $rc",
+    "command": "LC_ALL=C sudo -S -p '' su root -c 'cz_dir() { [ -d \"$1\" ] && return 0; cz_dir \"$(dirname \"$1\")\" || return; mkdir \"$1\" && chown --reference=\"$(dirname \"$1\")\" \"$1\" && chmod 755 \"$1\"; }\ncz_put() { if [ -e \"$2\" ]; then cat \"$1\" > \"$2\"; else cz_dir \"$(dirname \"$2\")\" && cat \"$1\" > \"$2\" && chown --reference=\"$(dirname \"$2\")\" \"$2\" && chmod 644 \"$2\"; fi; }\ncz_ops() {\n}\ncz_ops; rc=$?\nexit $rc'"
+   },
+   {
+    "ops": [
+     {
+      "kind": "dir",
+      "path": "/a"
+     }
+    ],
+    "script": "cz_dir() { [ -d \"$1\" ] && return 0; cz_dir \"$(dirname \"$1\")\" || return; mkdir \"$1\" && chown --reference=\"$(dirname \"$1\")\" \"$1\" && chmod 755 \"$1\"; }\ncz_put() { if [ -e \"$2\" ]; then cat \"$1\" > \"$2\"; else cz_dir \"$(dirname \"$2\")\" && cat \"$1\" > \"$2\" && chown --reference=\"$(dirname \"$2\")\" \"$2\" && chmod 644 \"$2\"; fi; }\ncz_ops() {\ncz_dir '/a' || return\n}\ncz_ops; rc=$?\nexit $rc",
+    "command": "LC_ALL=C sudo -S -p '' su root -c 'cz_dir() { [ -d \"$1\" ] && return 0; cz_dir \"$(dirname \"$1\")\" || return; mkdir \"$1\" && chown --reference=\"$(dirname \"$1\")\" \"$1\" && chmod 755 \"$1\"; }\ncz_put() { if [ -e \"$2\" ]; then cat \"$1\" > \"$2\"; else cz_dir \"$(dirname \"$2\")\" && cat \"$1\" > \"$2\" && chown --reference=\"$(dirname \"$2\")\" \"$2\" && chmod 644 \"$2\"; fi; }\ncz_ops() {\ncz_dir '\\''/a'\\'' || return\n}\ncz_ops; rc=$?\nexit $rc'"
+   },
+   {
+    "ops": [
+     {
+      "kind": "dir",
+      "path": "/srv/x'é/0"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-1",
+      "path": "/srv/x'x'é/1"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-2",
+      "path": "/srv/x'x'x'é/2"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-3",
+      "path": "/srv/x'x'x'x'é/3"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-4",
+      "path": "/srv/x'x'x'x'x'é/4"
+     }
+    ],
+    "script": "cz_dir() { [ -d \"$1\" ] && return 0; cz_dir \"$(dirname \"$1\")\" || return; mkdir \"$1\" && chown --reference=\"$(dirname \"$1\")\" \"$1\" && chmod 755 \"$1\"; }\ncz_put() { if [ -e \"$2\" ]; then cat \"$1\" > \"$2\"; else cz_dir \"$(dirname \"$2\")\" && cat \"$1\" > \"$2\" && chown --reference=\"$(dirname \"$2\")\" \"$2\" && chmod 644 \"$2\"; fi; }\ncz_ops() {\ncz_dir '/srv/x'\\''é/0' || return\ncz_put '/tmp/.zerux-1' '/srv/x'\\''x'\\''é/1' || return\ncz_put '/tmp/.zerux-2' '/srv/x'\\''x'\\''x'\\''é/2' || return\ncz_put '/tmp/.zerux-3' '/srv/x'\\''x'\\''x'\\''x'\\''é/3' || return\ncz_put '/tmp/.zerux-4' '/srv/x'\\''x'\\''x'\\''x'\\''x'\\''é/4' || return\n}\ncz_ops; rc=$?\nrm -f -- '/tmp/.zerux-1' '/tmp/.zerux-2' '/tmp/.zerux-3' '/tmp/.zerux-4'\nexit $rc",
+    "command": "LC_ALL=C sudo -S -p '' su root -c 'cz_dir() { [ -d \"$1\" ] && return 0; cz_dir \"$(dirname \"$1\")\" || return; mkdir \"$1\" && chown --reference=\"$(dirname \"$1\")\" \"$1\" && chmod 755 \"$1\"; }\ncz_put() { if [ -e \"$2\" ]; then cat \"$1\" > \"$2\"; else cz_dir \"$(dirname \"$2\")\" && cat \"$1\" > \"$2\" && chown --reference=\"$(dirname \"$2\")\" \"$2\" && chmod 644 \"$2\"; fi; }\ncz_ops() {\ncz_dir '\\''/srv/x'\\''\\'\\'''\\''é/0'\\'' || return\ncz_put '\\''/tmp/.zerux-1'\\'' '\\''/srv/x'\\''\\'\\'''\\''x'\\''\\'\\'''\\''é/1'\\'' || return\ncz_put '\\''/tmp/.zerux-2'\\'' '\\''/srv/x'\\''\\'\\'''\\''x'\\''\\'\\'''\\''x'\\''\\'\\'''\\''é/2'\\'' || return\ncz_put '\\''/tmp/.zerux-3'\\'' '\\''/srv/x'\\''\\'\\'''\\''x'\\''\\'\\'''\\''x'\\''\\'\\'''\\''x'\\''\\'\\'''\\''é/3'\\'' || return\ncz_put '\\''/tmp/.zerux-4'\\'' '\\''/srv/x'\\''\\'\\'''\\''x'\\''\\'\\'''\\''x'\\''\\'\\'''\\''x'\\''\\'\\'''\\''x'\\''\\'\\'''\\''é/4'\\'' || return\n}\ncz_ops; rc=$?\nrm -f -- '\\''/tmp/.zerux-1'\\'' '\\''/tmp/.zerux-2'\\'' '\\''/tmp/.zerux-3'\\'' '\\''/tmp/.zerux-4'\\''\nexit $rc'"
+   }
+  ],
+  "batches": [
+   {
+    "ops": [
+     {
+      "kind": "dir",
+      "path": "/srv/x'é/0"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-1",
+      "path": "/srv/x'x'é/1"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-2",
+      "path": "/srv/x'x'x'é/2"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-3",
+      "path": "/srv/x'x'x'x'é/3"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-4",
+      "path": "/srv/x'x'x'x'x'é/4"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-5",
+      "path": "/srv/x'é/5"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-6",
+      "path": "/srv/x'x'é/6"
+     },
+     {
+      "kind": "dir",
+      "path": "/srv/x'x'x'é/7"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-8",
+      "path": "/srv/x'x'x'x'é/8"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-9",
+      "path": "/srv/x'x'x'x'x'é/9"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-10",
+      "path": "/srv/x'é/10"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-11",
+      "path": "/srv/x'x'é/11"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-12",
+      "path": "/srv/x'x'x'é/12"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-13",
+      "path": "/srv/x'x'x'x'é/13"
+     },
+     {
+      "kind": "dir",
+      "path": "/srv/x'x'x'x'x'é/14"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-15",
+      "path": "/srv/x'é/15"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-16",
+      "path": "/srv/x'x'é/16"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-17",
+      "path": "/srv/x'x'x'é/17"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-18",
+      "path": "/srv/x'x'x'x'é/18"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-19",
+      "path": "/srv/x'x'x'x'x'é/19"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-20",
+      "path": "/srv/x'é/20"
+     },
+     {
+      "kind": "dir",
+      "path": "/srv/x'x'é/21"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-22",
+      "path": "/srv/x'x'x'é/22"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-23",
+      "path": "/srv/x'x'x'x'é/23"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-24",
+      "path": "/srv/x'x'x'x'x'é/24"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-25",
+      "path": "/srv/x'é/25"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-26",
+      "path": "/srv/x'x'é/26"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-27",
+      "path": "/srv/x'x'x'é/27"
+     },
+     {
+      "kind": "dir",
+      "path": "/srv/x'x'x'x'é/28"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-29",
+      "path": "/srv/x'x'x'x'x'é/29"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-30",
+      "path": "/srv/x'é/30"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-31",
+      "path": "/srv/x'x'é/31"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-32",
+      "path": "/srv/x'x'x'é/32"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-33",
+      "path": "/srv/x'x'x'x'é/33"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-34",
+      "path": "/srv/x'x'x'x'x'é/34"
+     },
+     {
+      "kind": "dir",
+      "path": "/srv/x'é/35"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-36",
+      "path": "/srv/x'x'é/36"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-37",
+      "path": "/srv/x'x'x'é/37"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-38",
+      "path": "/srv/x'x'x'x'é/38"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-39",
+      "path": "/srv/x'x'x'x'x'é/39"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-40",
+      "path": "/srv/x'é/40"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-41",
+      "path": "/srv/x'x'é/41"
+     },
+     {
+      "kind": "dir",
+      "path": "/srv/x'x'x'é/42"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-43",
+      "path": "/srv/x'x'x'x'é/43"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-44",
+      "path": "/srv/x'x'x'x'x'é/44"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-45",
+      "path": "/srv/x'é/45"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-46",
+      "path": "/srv/x'x'é/46"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-47",
+      "path": "/srv/x'x'x'é/47"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-48",
+      "path": "/srv/x'x'x'x'é/48"
+     },
+     {
+      "kind": "dir",
+      "path": "/srv/x'x'x'x'x'é/49"
+     }
+    ],
+    "max": 2000,
+    "sizes": [
+     18,
+     17,
+     15
+    ]
+   },
+   {
+    "ops": [
+     {
+      "kind": "dir",
+      "path": "/srv/x'é/0"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-1",
+      "path": "/srv/x'x'é/1"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-2",
+      "path": "/srv/x'x'x'é/2"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-3",
+      "path": "/srv/x'x'x'x'é/3"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-4",
+      "path": "/srv/x'x'x'x'x'é/4"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-5",
+      "path": "/srv/x'é/5"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-6",
+      "path": "/srv/x'x'é/6"
+     },
+     {
+      "kind": "dir",
+      "path": "/srv/x'x'x'é/7"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-8",
+      "path": "/srv/x'x'x'x'é/8"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-9",
+      "path": "/srv/x'x'x'x'x'é/9"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-10",
+      "path": "/srv/x'é/10"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-11",
+      "path": "/srv/x'x'é/11"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-12",
+      "path": "/srv/x'x'x'é/12"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-13",
+      "path": "/srv/x'x'x'x'é/13"
+     },
+     {
+      "kind": "dir",
+      "path": "/srv/x'x'x'x'x'é/14"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-15",
+      "path": "/srv/x'é/15"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-16",
+      "path": "/srv/x'x'é/16"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-17",
+      "path": "/srv/x'x'x'é/17"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-18",
+      "path": "/srv/x'x'x'x'é/18"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-19",
+      "path": "/srv/x'x'x'x'x'é/19"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-20",
+      "path": "/srv/x'é/20"
+     },
+     {
+      "kind": "dir",
+      "path": "/srv/x'x'é/21"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-22",
+      "path": "/srv/x'x'x'é/22"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-23",
+      "path": "/srv/x'x'x'x'é/23"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-24",
+      "path": "/srv/x'x'x'x'x'é/24"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-25",
+      "path": "/srv/x'é/25"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-26",
+      "path": "/srv/x'x'é/26"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-27",
+      "path": "/srv/x'x'x'é/27"
+     },
+     {
+      "kind": "dir",
+      "path": "/srv/x'x'x'x'é/28"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-29",
+      "path": "/srv/x'x'x'x'x'é/29"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-30",
+      "path": "/srv/x'é/30"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-31",
+      "path": "/srv/x'x'é/31"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-32",
+      "path": "/srv/x'x'x'é/32"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-33",
+      "path": "/srv/x'x'x'x'é/33"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-34",
+      "path": "/srv/x'x'x'x'x'é/34"
+     },
+     {
+      "kind": "dir",
+      "path": "/srv/x'é/35"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-36",
+      "path": "/srv/x'x'é/36"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-37",
+      "path": "/srv/x'x'x'é/37"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-38",
+      "path": "/srv/x'x'x'x'é/38"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-39",
+      "path": "/srv/x'x'x'x'x'é/39"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-40",
+      "path": "/srv/x'é/40"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-41",
+      "path": "/srv/x'x'é/41"
+     },
+     {
+      "kind": "dir",
+      "path": "/srv/x'x'x'é/42"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-43",
+      "path": "/srv/x'x'x'x'é/43"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-44",
+      "path": "/srv/x'x'x'x'x'é/44"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-45",
+      "path": "/srv/x'é/45"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-46",
+      "path": "/srv/x'x'é/46"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-47",
+      "path": "/srv/x'x'x'é/47"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-48",
+      "path": "/srv/x'x'x'x'é/48"
+     },
+     {
+      "kind": "dir",
+      "path": "/srv/x'x'x'x'x'é/49"
+     }
+    ],
+    "max": 500,
+    "sizes": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     2
+    ]
+   },
+   {
+    "ops": [
+     {
+      "kind": "dir",
+      "path": "/srv/x'é/0"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-1",
+      "path": "/srv/x'x'é/1"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-2",
+      "path": "/srv/x'x'x'é/2"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-3",
+      "path": "/srv/x'x'x'x'é/3"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-4",
+      "path": "/srv/x'x'x'x'x'é/4"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-5",
+      "path": "/srv/x'é/5"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-6",
+      "path": "/srv/x'x'é/6"
+     },
+     {
+      "kind": "dir",
+      "path": "/srv/x'x'x'é/7"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-8",
+      "path": "/srv/x'x'x'x'é/8"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-9",
+      "path": "/srv/x'x'x'x'x'é/9"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-10",
+      "path": "/srv/x'é/10"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-11",
+      "path": "/srv/x'x'é/11"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-12",
+      "path": "/srv/x'x'x'é/12"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-13",
+      "path": "/srv/x'x'x'x'é/13"
+     },
+     {
+      "kind": "dir",
+      "path": "/srv/x'x'x'x'x'é/14"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-15",
+      "path": "/srv/x'é/15"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-16",
+      "path": "/srv/x'x'é/16"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-17",
+      "path": "/srv/x'x'x'é/17"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-18",
+      "path": "/srv/x'x'x'x'é/18"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-19",
+      "path": "/srv/x'x'x'x'x'é/19"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-20",
+      "path": "/srv/x'é/20"
+     },
+     {
+      "kind": "dir",
+      "path": "/srv/x'x'é/21"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-22",
+      "path": "/srv/x'x'x'é/22"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-23",
+      "path": "/srv/x'x'x'x'é/23"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-24",
+      "path": "/srv/x'x'x'x'x'é/24"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-25",
+      "path": "/srv/x'é/25"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-26",
+      "path": "/srv/x'x'é/26"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-27",
+      "path": "/srv/x'x'x'é/27"
+     },
+     {
+      "kind": "dir",
+      "path": "/srv/x'x'x'x'é/28"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-29",
+      "path": "/srv/x'x'x'x'x'é/29"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-30",
+      "path": "/srv/x'é/30"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-31",
+      "path": "/srv/x'x'é/31"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-32",
+      "path": "/srv/x'x'x'é/32"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-33",
+      "path": "/srv/x'x'x'x'é/33"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-34",
+      "path": "/srv/x'x'x'x'x'é/34"
+     },
+     {
+      "kind": "dir",
+      "path": "/srv/x'é/35"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-36",
+      "path": "/srv/x'x'é/36"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-37",
+      "path": "/srv/x'x'x'é/37"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-38",
+      "path": "/srv/x'x'x'x'é/38"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-39",
+      "path": "/srv/x'x'x'x'x'é/39"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-40",
+      "path": "/srv/x'é/40"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-41",
+      "path": "/srv/x'x'é/41"
+     },
+     {
+      "kind": "dir",
+      "path": "/srv/x'x'x'é/42"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-43",
+      "path": "/srv/x'x'x'x'é/43"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-44",
+      "path": "/srv/x'x'x'x'x'é/44"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-45",
+      "path": "/srv/x'é/45"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-46",
+      "path": "/srv/x'x'é/46"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-47",
+      "path": "/srv/x'x'x'é/47"
+     },
+     {
+      "kind": "file",
+      "temp": "/tmp/.zerux-48",
+      "path": "/srv/x'x'x'x'é/48"
+     },
+     {
+      "kind": "dir",
+      "path": "/srv/x'x'x'x'x'é/49"
+     }
+    ],
+    "max": 50,
+    "sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "ops": [],
+    "max": 100,
+    "sizes": []
+   }
+  ],
+  "classify": [
+   [
+    "[sudo] Sorry, try again.\nsudo: 1 incorrect password attempt",
+    "password-wrong"
+   ],
+   [
+    "sudo: no password was provided",
+    "password-wrong"
+   ],
+   [
+    "sudo: a password is required",
+    "password-required"
+   ],
+   [
+    "dev is not in the sudoers file.  This incident will be reported.",
+    "not-allowed"
+   ],
+   [
+    "cat: /srv/x: Is a directory",
+    "failed"
+   ],
+   [
+    "Sorry, user dev may not run sudo on web.",
+    "not-allowed"
+   ],
+   [
+    "",
+    "failed"
+   ],
+   [
+    "INCORRECT PASSWORD",
+    "password-wrong"
+   ]
+  ],
+  "meaningful": [
+   [
+    "sudo: unable to resolve host web01: Name or service not known\n\nboom\n",
+    "boom"
+   ],
+   [
+    "  a  \r\n b\r\n",
+    "a\nb"
+   ],
+   [
+    "",
+    ""
+   ],
+   [
+    "x\n y ",
+    "x\ny"
+   ]
+  ],
+  "failures": [
+   {
+    "exitCode": 1,
+    "stderr": "Sorry, try again.",
+    "account": "dev@web",
+    "message": "Wrong sudo password for dev@web (zerux-sftp-sudo-password-wrong)",
+    "code": "zerux-sftp-sudo-password-wrong"
+   },
+   {
+    "exitCode": 1,
+    "stderr": "sudo: a password is required",
+    "account": "dev@web",
+    "message": "Sudo password needed for dev@web (zerux-sftp-sudo-password-required)",
+    "code": "zerux-sftp-sudo-password-required"
+   },
+   {
+    "exitCode": 1,
+    "stderr": "sudo: unable to resolve host web\nmkdir: Permission denied",
+    "account": "dev@web",
+    "message": "Upload as root failed (exit 1): mkdir: Permission denied",
+    "code": null
+   },
+   {
+    "exitCode": null,
+    "stderr": "",
+    "account": "a@b",
+    "message": "Upload as root failed (exit signal)",
+    "code": null
+   },
+   {
+    "exitCode": 2,
+    "stderr": "u is not in the sudoers file",
+    "account": "u@h",
+    "message": "u@h is not allowed to run \"sudo su\" on the server",
+    "code": null
+   }
+  ]
+ },
+ "sshG": [
+  {
+   "stdout": "host web\nhostname 10.0.0.5\nuser deploy\nport 2222\nidentityfile ~/.ssh/id_web\nidentityfile %d/.ssh/%r@%h-%p\nidentityfile none\nidentityagent ~/agent.sock\nidentitiesonly yes\nforwardagent yes\nproxycommand none\nproxyjump bastion,jump2\n",
+   "ok": {
+    "hostname": "10.0.0.5",
+    "user": "deploy",
+    "port": 2222,
+    "identityFile": [
+     "/home/fixture/.ssh/id_web",
+     "/Users/me/.ssh/deploy@10.0.0.5-2222"
+    ],
+    "identityAgent": "/home/fixture/agent.sock",
+    "identitiesOnly": true,
+    "forwardAgent": true,
+    "proxyCommand": null,
+    "proxyJump": "bastion,jump2"
+   }
+  },
+  {
+   "stdout": "hostname h\nport abc\nproxycommand ssh -W %h:%p j\nidentityfile %C-key\nidentityfile ${NOPE_ENV_X}/k\nidentityfile ${HOME}/k\nidentityfile 100%%\nuser \n",
+   "ok": {
+    "hostname": "h",
+    "user": null,
+    "port": 0,
+    "identityFile": [
+     "%C-key",
+     "${NOPE_ENV_X}/k",
+     "/home/fixture/k",
+     "100%"
+    ],
+    "identityAgent": null,
+    "identitiesOnly": false,
+    "forwardAgent": false,
+    "proxyCommand": "ssh -W %h:%p j",
+    "proxyJump": null
+   }
+  },
+  {
+   "stdout": "",
+   "ok": {
+    "hostname": "",
+    "user": null,
+    "port": 22,
+    "identityFile": [],
+    "identityAgent": null,
+    "identitiesOnly": false,
+    "forwardAgent": false,
+    "proxyCommand": null,
+    "proxyJump": null
+   }
+  },
+  {
+   "stdout": "garbage\nHostName  Mixed.Case  \nPORT 22\n",
+   "ok": {
+    "hostname": "Mixed.Case",
+    "user": null,
+    "port": 22,
+    "identityFile": [],
+    "identityAgent": null,
+    "identitiesOnly": false,
+    "forwardAgent": false,
+    "proxyCommand": null,
+    "proxyJump": null
+   }
+  }
+ ],
+ "endpoint": [
+  {
+   "target": {
+    "id": "1",
+    "label": "Example",
+    "configHost": "Example",
+    "host": "10.10.1.99",
+    "port": 22,
+    "username": "root",
+    "identityFile": "/k",
+    "source": "ssh-config"
+   },
+   "resolved": 0,
+   "endpoint": {
+    "host": "10.10.1.99",
+    "port": 22,
+    "username": "root"
+   },
+   "proxy": null
+  },
+  {
+   "target": {
+    "id": "1",
+    "label": "Example",
+    "configHost": "Example",
+    "host": "10.10.1.99",
+    "port": 22,
+    "username": "root",
+    "identityFile": "/k",
+    "source": "ssh-config"
+   },
+   "resolved": 1,
+   "endpoint": {
+    "host": "10.9.9.9",
+    "port": 2201,
+    "username": "cfguser"
+   },
+   "proxy": {
+    "kind": "proxy-command",
+    "command": "nc %h %p"
+   }
+  },
+  {
+   "target": {
+    "id": "1",
+    "label": "Example",
+    "configHost": "Example",
+    "host": "10.10.1.99",
+    "port": 22,
+    "username": "root",
+    "identityFile": "/k",
+    "source": "ssh-config"
+   },
+   "resolved": 2,
+   "endpoint": {
+    "host": "jump-target",
+    "port": 22,
+    "username": "root"
+   },
+   "proxy": {
+    "kind": "jump-host",
+    "jumpHost": "b1, b2 ,b3"
+   }
+  },
+  {
+   "target": {
+    "id": "2",
+    "label": "m",
+    "configHost": "m",
+    "host": "m",
+    "port": 22,
+    "username": "",
+    "source": "manual"
+   },
+   "resolved": 0,
+   "endpoint": {
+    "host": "m",
+    "port": 22,
+    "username": ""
+   },
+   "proxy": null
+  },
+  {
+   "target": {
+    "id": "2",
+    "label": "m",
+    "configHost": "m",
+    "host": "m",
+    "port": 22,
+    "username": "",
+    "source": "manual"
+   },
+   "resolved": 1,
+   "endpoint": {
+    "host": "10.9.9.9",
+    "port": 2201,
+    "username": "cfguser"
+   },
+   "proxy": {
+    "kind": "proxy-command",
+    "command": "nc %h %p"
+   }
+  },
+  {
+   "target": {
+    "id": "2",
+    "label": "m",
+    "configHost": "m",
+    "host": "m",
+    "port": 22,
+    "username": "",
+    "source": "manual"
+   },
+   "resolved": 2,
+   "endpoint": {
+    "host": "jump-target",
+    "port": 22,
+    "username": ""
+   },
+   "proxy": {
+    "kind": "jump-host",
+    "jumpHost": "b1, b2 ,b3"
+   }
+  },
+  {
+   "target": {
+    "id": "3",
+    "label": "m2",
+    "host": "1.2.3.4",
+    "port": 2200,
+    "username": "u",
+    "identityFile": "/k 2",
+    "identityAgent": "/a",
+    "identitiesOnly": true,
+    "jumpHost": "j",
+    "proxyCommand": "nc %h %p",
+    "gssapiAuthentication": true,
+    "source": "manual"
+   },
+   "resolved": 0,
+   "endpoint": {
+    "host": "1.2.3.4",
+    "port": 2200,
+    "username": "u"
+   },
+   "proxy": {
+    "kind": "proxy-command",
+    "command": "nc %h %p"
+   }
+  },
+  {
+   "target": {
+    "id": "3",
+    "label": "m2",
+    "host": "1.2.3.4",
+    "port": 2200,
+    "username": "u",
+    "identityFile": "/k 2",
+    "identityAgent": "/a",
+    "identitiesOnly": true,
+    "jumpHost": "j",
+    "proxyCommand": "nc %h %p",
+    "gssapiAuthentication": true,
+    "source": "manual"
+   },
+   "resolved": 1,
+   "endpoint": {
+    "host": "1.2.3.4",
+    "port": 2200,
+    "username": "u"
+   },
+   "proxy": {
+    "kind": "proxy-command",
+    "command": "nc %h %p"
+   }
+  },
+  {
+   "target": {
+    "id": "3",
+    "label": "m2",
+    "host": "1.2.3.4",
+    "port": 2200,
+    "username": "u",
+    "identityFile": "/k 2",
+    "identityAgent": "/a",
+    "identitiesOnly": true,
+    "jumpHost": "j",
+    "proxyCommand": "nc %h %p",
+    "gssapiAuthentication": true,
+    "source": "manual"
+   },
+   "resolved": 2,
+   "endpoint": {
+    "host": "1.2.3.4",
+    "port": 2200,
+    "username": "u"
+   },
+   "proxy": {
+    "kind": "proxy-command",
+    "command": "nc %h %p"
+   }
+  },
+  {
+   "target": {
+    "id": "4",
+    "label": "legacy",
+    "configHost": "alias",
+    "host": "5.6.7.8",
+    "port": 22,
+    "username": "x"
+   },
+   "resolved": 0,
+   "endpoint": {
+    "host": "5.6.7.8",
+    "port": 22,
+    "username": "x"
+   },
+   "proxy": null
+  },
+  {
+   "target": {
+    "id": "4",
+    "label": "legacy",
+    "configHost": "alias",
+    "host": "5.6.7.8",
+    "port": 22,
+    "username": "x"
+   },
+   "resolved": 1,
+   "endpoint": {
+    "host": "10.9.9.9",
+    "port": 2201,
+    "username": "cfguser"
+   },
+   "proxy": {
+    "kind": "proxy-command",
+    "command": "nc %h %p"
+   }
+  },
+  {
+   "target": {
+    "id": "4",
+    "label": "legacy",
+    "configHost": "alias",
+    "host": "5.6.7.8",
+    "port": 22,
+    "username": "x"
+   },
+   "resolved": 2,
+   "endpoint": {
+    "host": "jump-target",
+    "port": 22,
+    "username": "x"
+   },
+   "proxy": {
+    "kind": "jump-host",
+    "jumpHost": "b1, b2 ,b3"
+   }
+  },
+  {
+   "target": {
+    "id": "5",
+    "label": "lbl",
+    "configHost": "",
+    "host": "",
+    "port": 0,
+    "username": ""
+   },
+   "resolved": 0,
+   "endpoint": {
+    "host": "lbl",
+    "port": 22,
+    "username": ""
+   },
+   "proxy": null
+  },
+  {
+   "target": {
+    "id": "5",
+    "label": "lbl",
+    "configHost": "",
+    "host": "",
+    "port": 0,
+    "username": ""
+   },
+   "resolved": 1,
+   "endpoint": {
+    "host": "10.9.9.9",
+    "port": 2201,
+    "username": "cfguser"
+   },
+   "proxy": {
+    "kind": "proxy-command",
+    "command": "nc %h %p"
+   }
+  },
+  {
+   "target": {
+    "id": "5",
+    "label": "lbl",
+    "configHost": "",
+    "host": "",
+    "port": 0,
+    "username": ""
+   },
+   "resolved": 2,
+   "endpoint": {
+    "host": "jump-target",
+    "port": 22,
+    "username": ""
+   },
+   "proxy": {
+    "kind": "jump-host",
+    "jumpHost": "b1, b2 ,b3"
+   }
+  },
+  {
+   "target": {
+    "id": "6",
+    "label": "none",
+    "host": "h",
+    "port": 22,
+    "username": "u",
+    "identityFileNone": true,
+    "source": "manual"
+   },
+   "resolved": 0,
+   "endpoint": {
+    "host": "h",
+    "port": 22,
+    "username": "u"
+   },
+   "proxy": null
+  },
+  {
+   "target": {
+    "id": "6",
+    "label": "none",
+    "host": "h",
+    "port": 22,
+    "username": "u",
+    "identityFileNone": true,
+    "source": "manual"
+   },
+   "resolved": 1,
+   "endpoint": {
+    "host": "h",
+    "port": 22,
+    "username": "u"
+   },
+   "proxy": {
+    "kind": "proxy-command",
+    "command": "nc %h %p"
+   }
+  },
+  {
+   "target": {
+    "id": "6",
+    "label": "none",
+    "host": "h",
+    "port": 22,
+    "username": "u",
+    "identityFileNone": true,
+    "source": "manual"
+   },
+   "resolved": 2,
+   "endpoint": {
+    "host": "h",
+    "port": 22,
+    "username": "u"
+   },
+   "proxy": {
+    "kind": "jump-host",
+    "jumpHost": "b1, b2 ,b3"
+   }
+  },
+  {
+   "target": {
+    "id": "7",
+    "label": "cfg-noalias",
+    "host": "h7",
+    "port": 2222,
+    "username": "u7",
+    "source": "ssh-config"
+   },
+   "resolved": 0,
+   "endpoint": {
+    "host": "h7",
+    "port": 2222,
+    "username": "u7"
+   },
+   "proxy": null
+  },
+  {
+   "target": {
+    "id": "7",
+    "label": "cfg-noalias",
+    "host": "h7",
+    "port": 2222,
+    "username": "u7",
+    "source": "ssh-config"
+   },
+   "resolved": 1,
+   "endpoint": {
+    "host": "10.9.9.9",
+    "port": 2201,
+    "username": "cfguser"
+   },
+   "proxy": {
+    "kind": "proxy-command",
+    "command": "nc %h %p"
+   }
+  },
+  {
+   "target": {
+    "id": "7",
+    "label": "cfg-noalias",
+    "host": "h7",
+    "port": 2222,
+    "username": "u7",
+    "source": "ssh-config"
+   },
+   "resolved": 2,
+   "endpoint": {
+    "host": "jump-target",
+    "port": 22,
+    "username": "u7"
+   },
+   "proxy": {
+    "kind": "jump-host",
+    "jumpHost": "b1, b2 ,b3"
+   }
+  }
+ ],
+ "sshArgs": [
+  {
+   "target": {
+    "id": "1",
+    "label": "Example",
+    "configHost": "Example",
+    "host": "10.10.1.99",
+    "port": 22,
+    "username": "root",
+    "identityFile": "/k",
+    "source": "ssh-config"
+   },
+   "args": [
+    "--",
+    "Example"
+   ]
+  },
+  {
+   "target": {
+    "id": "2",
+    "label": "m",
+    "configHost": "m",
+    "host": "m",
+    "port": 22,
+    "username": "",
+    "source": "manual"
+   },
+   "args": [
+    "--",
+    "m"
+   ]
+  },
+  {
+   "target": {
+    "id": "3",
+    "label": "m2",
+    "host": "1.2.3.4",
+    "port": 2200,
+    "username": "u",
+    "identityFile": "/k 2",
+    "identityAgent": "/a",
+    "identitiesOnly": true,
+    "jumpHost": "j",
+    "proxyCommand": "nc %h %p",
+    "gssapiAuthentication": true,
+    "source": "manual"
+   },
+   "args": [
+    "-p",
+    "2200",
+    "-i",
+    "/k 2",
+    "-o",
+    "IdentityAgent=/a",
+    "-o",
+    "IdentitiesOnly=yes",
+    "-o",
+    "GSSAPIAuthentication=yes",
+    "-J",
+    "j",
+    "-o",
+    "ProxyCommand=nc %h %p",
+    "--",
+    "u@1.2.3.4"
+   ]
+  },
+  {
+   "target": {
+    "id": "4",
+    "label": "legacy",
+    "configHost": "alias",
+    "host": "5.6.7.8",
+    "port": 22,
+    "username": "x"
+   },
+   "args": [
+    "--",
+    "alias"
+   ]
+  },
+  {
+   "target": {
+    "id": "5",
+    "label": "lbl",
+    "configHost": "",
+    "host": "",
+    "port": 0,
+    "username": ""
+   },
+   "args": [
+    "-p",
+    "0",
+    "--",
+    ""
+   ]
+  },
+  {
+   "target": {
+    "id": "6",
+    "label": "none",
+    "host": "h",
+    "port": 22,
+    "username": "u",
+    "identityFileNone": true,
+    "source": "manual"
+   },
+   "args": [
+    "-o",
+    "IdentityFile=none",
+    "--",
+    "u@h"
+   ]
+  },
+  {
+   "target": {
+    "id": "7",
+    "label": "cfg-noalias",
+    "host": "h7",
+    "port": 2222,
+    "username": "u7",
+    "source": "ssh-config"
+   },
+   "args": [
+    "-p",
+    "2222",
+    "--",
+    "u7@h7"
+   ]
+  }
+ ],
+ "quoting": [
+  [
+   "plain",
+   "'plain'",
+   "plain"
+  ],
+  [
+   "a b",
+   "'a b'",
+   "'a b'"
+  ],
+  [
+   "it's",
+   "'it'\\''s'",
+   "'it'\\''s'"
+  ],
+  [
+   "",
+   "''",
+   "''"
+  ],
+  [
+   "-flag",
+   "'-flag'",
+   "-flag"
+  ],
+  [
+   "user@h:22",
+   "'user@h:22'",
+   "user@h:22"
+  ],
+  [
+   "$x",
+   "'$x'",
+   "'$x'"
+  ],
+  [
+   "ünï",
+   "'ünï'",
+   "'ünï'"
+  ],
+  [
+   "a/b.c_d-e",
+   "'a/b.c_d-e'",
+   "a/b.c_d-e"
+  ]
+ ],
+ "collator": {
+  "names": [
+   "b",
+   "A",
+   "a",
+   "file10.txt",
+   "file2.txt",
+   "File1.txt",
+   "_x",
+   "-y",
+   ".env",
+   "é",
+   "e",
+   "z",
+   "10",
+   "9",
+   "Zeta",
+   "ä",
+   "a b",
+   "ab",
+   "a-b",
+   "a_b",
+   "a.b",
+   "#h",
+   "~t",
+   "Ω",
+   "ш",
+   "中",
+   "x1y10",
+   "x1y9",
+   "x01",
+   "x1"
+  ],
+  "sorted": [
+   "_x",
+   "-y",
+   ".env",
+   "#h",
+   "~t",
+   "9",
+   "10",
+   "A",
+   "a",
+   "ä",
+   "a b",
+   "a_b",
+   "a-b",
+   "a.b",
+   "ab",
+   "b",
+   "é",
+   "e",
+   "File1.txt",
+   "file2.txt",
+   "file10.txt",
+   "x01",
+   "x1",
+   "x1y9",
+   "x1y10",
+   "z",
+   "Zeta",
+   "Ω",
+   "ш",
+   "中"
+  ],
+  "pairs": [
+   [
+    "a",
+    "A",
+    0
+   ],
+   [
+    "é",
+    "e",
+    0
+   ],
+   [
+    "file2",
+    "file10",
+    -1
+   ],
+   [
+    "x01",
+    "x1",
+    0
+   ],
+   [
+    "_",
+    "-",
+    -1
+   ],
+   [
+    ".",
+    "_",
+    1
+   ]
+  ]
+ },
+ "store": [
+  {
+   "value": {},
+   "ok": {}
+  },
+  {
+   "value": [],
+   "err": "Invalid input: expected record, received array"
+  },
+  {
+   "value": "x",
+   "err": "Invalid input: expected record, received string"
+  },
+  {
+   "value": null,
+   "err": "Invalid input: expected record, received null"
+  },
+  {
+   "value": {
+    "/w": 5
+   },
+   "err": "Invalid input: expected object, received number"
+  },
+  {
+   "value": {
+    "/w": {
+     "profiles": [
+      {
+       "name": "p",
+       "sshTargetId": "t",
+       "remotePath": "/r",
+       "uploadOnSave": false,
+       "ignore": []
+      }
+     ]
+    }
+   },
+   "err": "Invalid input: expected string, received undefined"
+  },
+  {
+   "value": {
+    "/w": {
+     "activeProfile": "p",
+     "profiles": []
+    }
+   },
+   "err": "Too small: expected array to have >=1 items"
+  },
+  {
+   "value": {
+    "/w": {
+     "activeProfile": "p",
+     "profiles": [
+      {}
+     ]
+    }
+   },
+   "err": "Invalid input: expected string, received undefined"
+  },
+  {
+   "value": {
+    "/w": {
+     "activeProfile": "p",
+     "profiles": [
+      {
+       "name": "",
+       "sshTargetId": "t",
+       "remotePath": "/r",
+       "uploadOnSave": false,
+       "ignore": []
+      }
+     ]
+    }
+   },
+   "err": "Too small: expected string to have >=1 characters"
+  },
+  {
+   "value": {
+    "/w": {
+     "activeProfile": "p",
+     "profiles": [
+      {
+       "name": "p",
+       "sshTargetId": "t",
+       "remotePath": "/r",
+       "uploadOnSave": false,
+       "ignore": [
+        1
+       ]
+      }
+     ]
+    }
+   },
+   "err": "Invalid input: expected string, received number"
+  },
+  {
+   "value": {
+    "/w": {
+     "activeProfile": "p",
+     "profiles": [
+      {
+       "name": "p",
+       "sshTargetId": "t",
+       "remotePath": "/r",
+       "uploadOnSave": false,
+       "ignore": [],
+       "sudo": "yes"
+      }
+     ]
+    }
+   },
+   "err": "Invalid input: expected boolean, received string"
+  },
+  {
+   "value": {
+    "/w": {
+     "activeProfile": "p",
+     "profiles": [
+      {
+       "name": "p",
+       "sshTargetId": "t",
+       "remotePath": "/r",
+       "uploadOnSave": false,
+       "ignore": []
+      },
+      {
+       "name": "p",
+       "sshTargetId": "t",
+       "remotePath": "/r",
+       "uploadOnSave": 1,
+       "ignore": []
+      }
+     ]
+    }
+   },
+   "err": "Invalid input: expected boolean, received number"
+  },
+  {
+   "value": {
+    "/w": {
+     "activeProfile": "p",
+     "profiles": [
+      {
+       "name": "p",
+       "sshTargetId": "t",
+       "remotePath": "/r",
+       "uploadOnSave": false,
+       "ignore": [],
+       "extra": 1,
+       "sudo": false,
+       "terminalCommand": "ls"
+      }
+     ]
+    },
+    "/a": {
+     "activeProfile": "q",
+     "profiles": [
+      {
+       "name": "p",
+       "sshTargetId": "t",
+       "remotePath": "/r",
+       "uploadOnSave": false,
+       "ignore": []
+      }
+     ]
+    }
+   },
+   "ok": {
+    "/w": {
+     "activeProfile": "p",
+     "profiles": [
+      {
+       "name": "p",
+       "sshTargetId": "t",
+       "remotePath": "/r",
+       "uploadOnSave": false,
+       "ignore": [],
+       "terminalCommand": "ls",
+       "sudo": false
+      }
+     ]
+    },
+    "/a": {
+     "activeProfile": "q",
+     "profiles": [
+      {
+       "name": "p",
+       "sshTargetId": "t",
+       "remotePath": "/r",
+       "uploadOnSave": false,
+       "ignore": []
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "jsonParse": [
+  [
+   "",
+   "Unexpected end of JSON input"
+  ],
+  [
+   " ",
+   "Unexpected end of JSON input"
+  ],
+  [
+   "x",
+   "Unexpected token 'x', \"x\" is not valid JSON"
+  ],
+  [
+   "xyz",
+   "Unexpected token 'x', \"xyz\" is not valid JSON"
+  ],
+  [
+   "{",
+   "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+  ],
+  [
+   "[",
+   "Unexpected end of JSON input"
+  ],
+  [
+   "{\"a\":1",
+   "Expected ',' or '}' after property value in JSON at position 6 (line 1 column 7)"
+  ],
+  [
+   "[1",
+   "Expected ',' or ']' after array element in JSON at position 2 (line 1 column 3)"
+  ],
+  [
+   "[1,]",
+   "Unexpected token ']', \"[1,]\" is not valid JSON"
+  ],
+  [
+   "{\"a\":1,}",
+   "Expected double-quoted property name in JSON at position 7 (line 1 column 8)"
+  ],
+  [
+   "{,}",
+   "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+  ],
+  [
+   "{\"a\" 1}",
+   "Expected ':' after property name in JSON at position 5 (line 1 column 6)"
+  ],
+  [
+   "{\"a\":1 \"b\":2}",
+   "Expected ',' or '}' after property value in JSON at position 7 (line 1 column 8)"
+  ],
+  [
+   "{a:1}",
+   "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+  ],
+  [
+   "tru",
+   "Unexpected end of JSON input"
+  ],
+  [
+   "trux",
+   "Unexpected token 'x', \"trux\" is not valid JSON"
+  ],
+  [
+   "nul",
+   "Unexpected end of JSON input"
+  ],
+  [
+   "nulL",
+   "Unexpected token 'L', \"nulL\" is not valid JSON"
+  ],
+  [
+   "f",
+   "Unexpected end of JSON input"
+  ],
+  [
+   "\"abc",
+   "Unterminated string in JSON at position 4 (line 1 column 5)"
+  ],
+  [
+   "\"a\nb\"",
+   "Bad control character in string literal in JSON at position 2 (line 1 column 3)"
+  ],
+  [
+   "\"\\q\"",
+   "Bad escaped character in JSON at position 2 (line 1 column 3)"
+  ],
+  [
+   "\"\\u12\"",
+   "Bad Unicode escape in JSON at position 5 (line 1 column 6)"
+  ],
+  [
+   "\"\\u12G4\"",
+   "Bad Unicode escape in JSON at position 5 (line 1 column 6)"
+  ],
+  [
+   "01",
+   "Unexpected number in JSON at position 1 (line 1 column 2)"
+  ],
+  [
+   "-",
+   "No number after minus sign in JSON at position 1 (line 1 column 2)"
+  ],
+  [
+   "-a",
+   "No number after minus sign in JSON at position 1 (line 1 column 2)"
+  ],
+  [
+   "1.",
+   "Unterminated fractional number in JSON at position 2 (line 1 column 3)"
+  ],
+  [
+   "1.a",
+   "Unterminated fractional number in JSON at position 2 (line 1 column 3)"
+  ],
+  [
+   "1e",
+   "Exponent part is missing a number in JSON at position 2 (line 1 column 3)"
+  ],
+  [
+   "1e+",
+   "Exponent part is missing a number in JSON at position 3 (line 1 column 4)"
+  ],
+  [
+   "1E-x",
+   "Exponent part is missing a number in JSON at position 3 (line 1 column 4)"
+  ],
+  [
+   "{} x",
+   "Unexpected non-whitespace character after JSON at position 3 (line 1 column 4)"
+  ],
+  [
+   "{}}",
+   "Unexpected non-whitespace character after JSON at position 2 (line 1 column 3)"
+  ],
+  [
+   "[1 2]",
+   "Expected ',' or ']' after array element in JSON at position 3 (line 1 column 4)"
+  ],
+  [
+   "{\"a\":}",
+   "Unexpected token '}', \"{\"a\":}\" is not valid JSON"
+  ],
+  [
+   "[,1]",
+   "Unexpected token ',', \"[,1]\" is not valid JSON"
+  ],
+  [
+   "{\"a\":1,,\"b\":2}",
+   "Expected double-quoted property name in JSON at position 7 (line 1 column 8)"
+  ],
+  [
+   "undefined",
+   "\"undefined\" is not valid JSON"
+  ],
+  [
+   "NaN",
+   "\"NaN\" is not valid JSON"
+  ],
+  [
+   "[object Object]",
+   "\"[object Object]\" is not valid JSON"
+  ],
+  [
+   "Infinity",
+   "\"Infinity\" is not valid JSON"
+  ],
+  [
+   "﻿{}",
+   "Unexpected token '﻿', \"﻿{}\" is not valid JSON"
+  ],
+  [
+   "{\"aaaaaaaaaaaaaaaaaaaa\": x}",
+   "Unexpected token 'x', ...\"aaaaaaa\": x}\" is not valid JSON"
+  ],
+  [
+   "{\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\": 1, x}",
+   "Expected double-quoted property name in JSON at position 38 (line 1 column 39)"
+  ],
+  [
+   "{\"a\": 1}                    x",
+   "Unexpected non-whitespace character after JSON at position 28 (line 1 column 29)"
+  ],
+  [
+   "{\n  \"a\": 1,\n  x\n}",
+   "Expected double-quoted property name in JSON at position 14 (line 3 column 3)"
+  ],
+  [
+   "{\"é😀\":1,x}",
+   "Expected double-quoted property name in JSON at position 9 (line 1 column 10)"
+  ],
+  [
+   "[1,2,3",
+   "Expected ',' or ']' after array element in JSON at position 6 (line 1 column 7)"
+  ],
+  [
+   "{\"a\":[1,2}",
+   "Expected ',' or ']' after array element in JSON at position 9 (line 1 column 10)"
+  ],
+  [
+   "\"\t\"",
+   "Bad control character in string literal in JSON at position 1 (line 1 column 2)"
+  ],
+  [
+   "{\"a\":\"b\"}}",
+   "Unexpected non-whitespace character after JSON at position 9 (line 1 column 10)"
+  ],
+  [
+   "{\"a\":-}",
+   "No number after minus sign in JSON at position 6 (line 1 column 7)"
+  ],
+  [
+   "{\"a\":--1}",
+   "No number after minus sign in JSON at position 6 (line 1 column 7)"
+  ],
+  [
+   "{\"a\":1.5e3, \"b\":.5}",
+   "Unexpected token '.', \"{\"a\":1.5e3, \"b\":.5}\" is not valid JSON"
+  ],
+  [
+   "[+1]",
+   "Unexpected token '+', \"[+1]\" is not valid JSON"
+  ],
+  [
+   "{'a':1}",
+   "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+  ],
+  [
+   "{\"a\":01}",
+   "Unexpected number in JSON at position 6 (line 1 column 7)"
+  ],
+  [
+   "[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,x]",
+   "Unexpected token 'x', ...\",13,14,15,x]\" is not valid JSON"
+  ],
+  [
+   "{\"a\":tru}",
+   "Unexpected token '}', \"{\"a\":tru}\" is not valid JSON"
+  ],
+  [
+   "{\"a\":true",
+   "Expected ',' or '}' after property value in JSON at position 9 (line 1 column 10)"
+  ],
+  [
+   "[true false]",
+   "Expected ',' or ']' after array element in JSON at position 6 (line 1 column 7)"
+  ],
+  [
+   "0x10",
+   "Unexpected non-whitespace character after JSON at position 1 (line 1 column 2)"
+  ],
+  [
+   "1 2",
+   "Unexpected non-whitespace character after JSON at position 2 (line 1 column 3)"
+  ],
+  [
+   "{\"a\"",
+   "Expected ':' after property name in JSON at position 4 (line 1 column 5)"
+  ],
+  [
+   "{\"a\":",
+   "Unexpected end of JSON input"
+  ],
+  [
+   "{\"a\":1,",
+   "Expected double-quoted property name in JSON at position 7 (line 1 column 8)"
+  ],
+  [
+   "{\"a\":1,\"b\"",
+   "Expected ':' after property name in JSON at position 10 (line 1 column 11)"
+  ],
+  [
+   "\"\\",
+   "Unexpected end of JSON input"
+  ],
+  [
+   "\"\\u",
+   "Bad Unicode escape in JSON at position 3 (line 1 column 4)"
+  ],
+  [
+   "[-]",
+   "No number after minus sign in JSON at position 2 (line 1 column 3)"
+  ],
+  [
+   "{\"a\":1e5,\"b\":2E+}",
+   "Exponent part is missing a number in JSON at position 16 (line 1 column 17)"
+  ],
+  [
+   "{\"x\":\"\u0001\"}",
+   "Bad control character in string literal in JSON at position 6 (line 1 column 7)"
+  ],
+  [
+   "\n\n  x",
+   "Unexpected token 'x', \"\n\n  x\" is not valid JSON"
+  ],
+  [
+   "123abc",
+   "Unexpected non-whitespace character after JSON at position 3 (line 1 column 4)"
+  ],
+  [
+   "1.2.3",
+   "Unexpected non-whitespace character after JSON at position 3 (line 1 column 4)"
+  ],
+  [
+   "-0",
+   null
+  ],
+  [
+   "-01",
+   "Unexpected number in JSON at position 2 (line 1 column 3)"
+  ],
+  [
+   "{\"\":1}",
+   null
+  ],
+  [
+   "[]]",
+   "Unexpected non-whitespace character after JSON at position 2 (line 1 column 3)"
+  ],
+  [
+   "[[[[[[[[[[[[[[[[[[[[[[[[x",
+   "Unexpected token 'x', ...\"[[[[[[[[[[x\" is not valid JSON"
+  ],
+  [
+   "nullx",
+   "Unexpected non-whitespace character after JSON at position 4 (line 1 column 5)"
+  ],
+  [
+   "truefalse",
+   "Unexpected non-whitespace character after JSON at position 4 (line 1 column 5)"
+  ],
+  [
+   "tr1",
+   "Unexpected number in JSON at position 2 (line 1 column 3)"
+  ],
+  [
+   "nu\"",
+   "Unexpected string in JSON at position 2 (line 1 column 3)"
+  ],
+  [
+   "[1,\"a\" \"b\"]",
+   "Expected ',' or ']' after array element in JSON at position 7 (line 1 column 8)"
+  ],
+  [
+   "\"\\u00e9\"x",
+   "Unexpected non-whitespace character after JSON at position 8 (line 1 column 9)"
+  ],
+  [
+   "\r\n x",
+   "Unexpected token 'x', \"\r\n x\" is not valid JSON"
+  ],
+  [
+   "\r x",
+   "Unexpected token 'x', \"\r x\" is not valid JSON"
+  ],
+  [
+   "\r\r\nx",
+   "Unexpected token 'x', \"\r\r\nx\" is not valid JSON"
+  ],
+  [
+   "{\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\": x, \"bbbbbbbbbbbbbbbbbbbbbbbbbbbb\":1}",
+   "Unexpected token 'x', ...\"aaaaaaa\": x, \"bbbbbb\"... is not valid JSON"
+  ],
+  [
+   "{\"a\":1\"b\"}",
+   "Expected ',' or '}' after property value in JSON at position 6 (line 1 column 7)"
+  ],
+  [
+   "[\"a\"\n,\n x]",
+   "Unexpected token 'x', \"[\"a\"\n,\n x]\" is not valid JSON"
+  ],
+  [
+   " {}",
+   "Unexpected token ' ', \" {}\" is not valid JSON"
+  ],
+  [
+   "{\"a\" :1}",
+   "Expected ':' after property name in JSON at position 4 (line 1 column 5)"
+  ],
+  [
+   "{\"a\" : 1 , \"b\" : 2 }",
+   null
+  ],
+  [
+   "[1,\n\n2,\n x\n]",
+   "Unexpected token 'x', \"[1,\n\n2,\n x\n]\" is not valid JSON"
+  ],
+  [
+   "[trué]",
+   "Unexpected token 'é', \"[trué]\" is not valid JSON"
+  ],
+  [
+   "[1e5x]",
+   "Expected ',' or ']' after array element in JSON at position 4 (line 1 column 5)"
+  ],
+  [
+   "123456789012345678901234567890x",
+   "Unexpected non-whitespace character after JSON at position 30 (line 1 column 31)"
+  ],
+  [
+   "  \"abc\n",
+   "Bad control character in string literal in JSON at position 6 (line 1 column 7)"
+  ],
+  [
+   "-x0123456789012345678901234567890",
+   "No number after minus sign in JSON at position 1 (line 1 column 2)"
+  ],
+  [
+   "{\r\n\"a\" 1}",
+   "Expected ':' after property name in JSON at position 7 (line 2 column 5)"
+  ],
+  [
+   "{\r\"a\" 1}",
+   "Expected ':' after property name in JSON at position 6 (line 2 column 5)"
+  ],
+  [
+   "{\r\r\n\"a\" 1}",
+   "Expected ':' after property name in JSON at position 8 (line 3 column 5)"
+  ],
+  [
+   "{\n\r\"a\" 1}",
+   "Expected ':' after property name in JSON at position 7 (line 3 column 5)"
+  ],
+  [
+   "{\"é\nab\" 1}",
+   "Bad control character in string literal in JSON at position 3 (line 1 column 4)"
+  ],
+  [
+   "{\"a\":1,\n😀😀\"b\" 1}",
+   "Expected double-quoted property name in JSON at position 8 (line 2 column 1)"
+  ],
+  [
+   "x234567890123456789",
+   "Unexpected token 'x', \"x234567890123456789\" is not valid JSON"
+  ],
+  [
+   "x2345678901234567890",
+   "Unexpected token 'x', \"x2345678901234567890\" is not valid JSON"
+  ],
+  [
+   "x23456789012345678901",
+   "Unexpected token 'x', \"x234567890\"... is not valid JSON"
+  ],
+  [
+   "123456789x12345678901",
+   "Unexpected non-whitespace character after JSON at position 9 (line 1 column 10)"
+  ],
+  [
+   "1234567890x1234567890",
+   "Unexpected non-whitespace character after JSON at position 10 (line 1 column 11)"
+  ],
+  [
+   "12345678901x123456789012",
+   "Unexpected non-whitespace character after JSON at position 11 (line 1 column 12)"
+  ],
+  [
+   "{\"\\uD800\":1}",
+   null
+  ],
+  [
+   "\"\\/\\b\\f\\n\\r\\t\"",
+   null
+  ],
+  [
+   "[0, -0.5e-3, 10E+2, 1.25]",
+   null
+  ]
+ ]
+}

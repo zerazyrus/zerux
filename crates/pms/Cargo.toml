@@ -1,0 +1,23 @@
+[package]
+name = "zerux-pms"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+tokio = { version = "1", features = ["rt", "macros", "sync", "time", "process", "fs", "io-util"] }
+reqwest = { version = "0.12", default-features = false, features = ["native-tls"] }
+md-5 = "0.10"
+regex = "1"
+url = "2.5"
+chrono = "0.4"
+futures = "0.3"
+icu_collator = "2"
+dirs = "6"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net"] }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+tempfile = "3"

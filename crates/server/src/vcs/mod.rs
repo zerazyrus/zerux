@@ -4,6 +4,7 @@
 //! that want remote state also get a periodic `git fetch`, at the user's fetch interval.
 
 pub mod actions;
+pub mod changes;
 pub mod checkpoints;
 mod clone_url;
 pub mod git;

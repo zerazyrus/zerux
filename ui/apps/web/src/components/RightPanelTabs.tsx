@@ -38,7 +38,11 @@ import {
   ChevronRight,
   FileDiff,
   Files,
+  GitGraph,
+  GitPullRequestArrow,
   Globe2,
+  ListTodo,
+  Server,
   MessagesSquare,
   Plus,
   TerminalSquare,
@@ -145,6 +149,10 @@ export interface RightPanelTabsProps {
   onAddTerminal: () => void;
   onAddDiff: () => void;
   onAddFiles: () => void;
+  /** Absent where the server has no tools for daily work. */
+  onAddTool?: ((kind: "changes" | "graph" | "sftp" | "task") => void) | undefined;
+  /** The thread was started from a ticket or task. */
+  hasTask?: boolean;
   /** Absent where subagents are not offered (e.g. non-thread pages). */
   onAddSubagents?: (() => void) | undefined;
   /** Absent where side chats are not offered. */
@@ -313,6 +321,10 @@ function RightPanelEmptyState(props: {
   onAddTerminal: () => void;
   onAddDiff: () => void;
   onAddFiles: () => void;
+  /** Absent where the server has no tools for daily work. */
+  onAddTool?: ((kind: "changes" | "graph" | "sftp" | "task") => void) | undefined;
+  /** The thread was started from a ticket or task. */
+  hasTask?: boolean;
   /** Absent where subagents are not offered. */
   onAddSubagents?: (() => void) | undefined;
   /** Absent where side chats are not offered. */
@@ -329,6 +341,7 @@ function RightPanelEmptyState(props: {
   const messages = useMessages();
   const [highlight, setHighlight] = useState(-1);
 
+  const { onAddTool } = props;
   const actions = [
     {
       label: msg("Browser"),
@@ -362,6 +375,46 @@ function RightPanelEmptyState(props: {
       disabledReason: messages(SURFACE_UNAVAILABLE_HINTS.diff),
       onClick: props.onAddDiff,
     },
+    ...(onAddTool
+      ? [
+          {
+            label: msg("Source Control"),
+            icon: GitPullRequestArrow,
+            shortcut: "C",
+            available: props.diffAvailable,
+            disabledReason: messages(SURFACE_UNAVAILABLE_HINTS.diff),
+            onClick: () => onAddTool("changes"),
+          },
+          {
+            label: msg("Git Graph"),
+            icon: GitGraph,
+            shortcut: "G",
+            available: props.diffAvailable,
+            disabledReason: messages(SURFACE_UNAVAILABLE_HINTS.diff),
+            onClick: () => onAddTool("graph"),
+          },
+          {
+            label: msg("SFTP"),
+            icon: Server,
+            shortcut: "P",
+            available: props.filesAvailable,
+            disabledReason: messages(SURFACE_UNAVAILABLE_HINTS.files),
+            onClick: () => onAddTool("sftp"),
+          },
+          ...(props.hasTask
+            ? [
+                {
+                  label: msg("Task"),
+                  icon: ListTodo,
+                  shortcut: "K",
+                  available: true,
+                  disabledReason: "",
+                  onClick: () => onAddTool("task"),
+                },
+              ]
+            : []),
+        ]
+      : []),
     ...(props.onAddSubagents
       ? [
           {
@@ -583,6 +636,14 @@ function surfaceTitle(
       );
     case "subagents":
       return resolve(msg("Subagents"));
+    case "changes":
+      return resolve(msg("Source Control"));
+    case "graph":
+      return resolve(msg("Git Graph"));
+    case "sftp":
+      return resolve(msg("SFTP"));
+    case "task":
+      return resolve(msg("Task"));
     case "thread":
       // Until the thread's own title loads.
       return resolve(msg("Thread"));
@@ -679,6 +740,14 @@ function SurfaceIcon({
           ) : null}
         </>
       );
+    case "changes":
+      return <GitPullRequestArrow className="size-3 shrink-0" />;
+    case "graph":
+      return <GitGraph className="size-3 shrink-0" />;
+    case "sftp":
+      return <Server className="size-3 shrink-0" />;
+    case "task":
+      return <ListTodo className="size-3 shrink-0" />;
     case "thread":
       return <SideChatTabIcon environmentId={environmentId} threadId={surface.threadId} />;
   }
@@ -1077,6 +1146,7 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
     });
   };
 
+  const { onAddTool } = props;
   const addSurfaceActions = [
     {
       label: msg("Browser"),
@@ -1110,6 +1180,46 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
       disabledReason: messages(SURFACE_DISABLED_REASONS.diff),
       onClick: props.onAddDiff,
     },
+    ...(onAddTool
+      ? [
+          {
+            label: msg("Source Control"),
+            icon: GitPullRequestArrow,
+            shortcut: "C",
+            available: props.diffAvailable,
+            disabledReason: messages(SURFACE_DISABLED_REASONS.diff),
+            onClick: () => onAddTool("changes"),
+          },
+          {
+            label: msg("Git Graph"),
+            icon: GitGraph,
+            shortcut: "G",
+            available: props.diffAvailable,
+            disabledReason: messages(SURFACE_DISABLED_REASONS.diff),
+            onClick: () => onAddTool("graph"),
+          },
+          {
+            label: msg("SFTP"),
+            icon: Server,
+            shortcut: "P",
+            available: props.filesAvailable,
+            disabledReason: messages(SURFACE_DISABLED_REASONS.files),
+            onClick: () => onAddTool("sftp"),
+          },
+          ...(props.hasTask
+            ? [
+                {
+                  label: msg("Task"),
+                  icon: ListTodo,
+                  shortcut: "K",
+                  available: true,
+                  disabledReason: "",
+                  onClick: () => onAddTool("task"),
+                },
+              ]
+            : []),
+        ]
+      : []),
     ...(props.onAddSubagents
       ? [
           {
@@ -1661,6 +1771,8 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
             onAddTerminal={props.onAddTerminal}
             onAddDiff={props.onAddDiff}
             onAddFiles={props.onAddFiles}
+            onAddTool={props.onAddTool}
+            hasTask={props.hasTask ?? false}
             onAddSubagents={props.onAddSubagents}
             onAddSideChat={props.onAddSideChat}
             browserAvailable={props.browserAvailable}

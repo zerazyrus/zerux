@@ -1,0 +1,6818 @@
+[
+ {
+  "name": "connect from missing skill config",
+  "result": {
+   "err": "No /pms skill config found at ~/.omp/skills/pms/config.json."
+  },
+  "requests": []
+ },
+ {
+  "name": "status before connect",
+  "result": {
+   "ok": {
+    "state": "not-configured",
+    "skillConfigFound": false
+   }
+  },
+  "requests": []
+ },
+ {
+  "name": "connect bad account",
+  "result": {
+   "err": "Enter the PMS URL, username, password and OpenAPI access key."
+  },
+  "requests": []
+ },
+ {
+  "name": "connect",
+  "result": {
+   "ok": {
+    "state": "connected",
+    "baseUrl": "{{BASE}}",
+    "username": "tester",
+    "userId": "1234",
+    "userName": "Hà Thử"
+   }
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "me"
+    }
+   },
+   {
+    "body": null,
+    "headers": {},
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "access_key_md5": "3c6e0b8a9c15224a8228b9a98ca1531d",
+     "action": "auth",
+     "username": "tester"
+    }
+   },
+   {
+    "body": {
+     "Credentials": {
+      "password": "pw",
+      "username": "tester"
+     },
+     "RequestAction": "Login"
+    },
+    "headers": {
+     "content-type": "application/json"
+    },
+    "method": "POST",
+    "path": "/api/CloudGoAppApi.php",
+    "query": {}
+   }
+  ]
+ },
+ {
+  "name": "status",
+  "result": {
+   "ok": {
+    "state": "connected",
+    "baseUrl": "{{BASE}}",
+    "username": "tester",
+    "userId": "1234",
+    "userName": "Hà Thử"
+   }
+  },
+  "requests": []
+ },
+ {
+  "name": "list ticket by number",
+  "result": {
+   "ok": {
+    "items": [
+     {
+      "kind": "ticket",
+      "id": "27001",
+      "number": "#27001",
+      "title": "Popup label",
+      "status": "Assigned",
+      "priority": "High",
+      "projectId": "7",
+      "projectLabel": "XYZ 2024",
+      "hours": 2.5,
+      "url": "{{BASE}}/index.php?module=HelpDesk&view=Detail&record=27001"
+     },
+     {
+      "kind": "ticket",
+      "id": "27002",
+      "number": "#27002",
+      "title": "Hỗ trợ import",
+      "status": "In Progress",
+      "priority": "",
+      "projectId": null,
+      "projectLabel": "ignored",
+      "hours": 0,
+      "url": "{{BASE}}/index.php?module=HelpDesk&view=Detail&record=27002"
+     }
+    ],
+    "total": 45,
+    "nextOffset": null
+   }
+  },
+  "requests": [
+   {
+    "body": {
+     "Params": {
+      "filters": [
+       {
+        "name": "main_owner_id",
+        "operator": "e",
+        "value": "1234"
+       },
+       {
+        "name": "ticket_no",
+        "operator": "e",
+        "value": "#27001"
+       }
+      ],
+      "paging": {
+       "max_rows": 30,
+       "offset": 0
+      }
+     },
+     "RequestAction": "getListTicket"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   }
+  ]
+ },
+ {
+  "name": "list task filtered",
+  "result": {
+   "ok": {
+    "items": [
+     {
+      "kind": "task",
+      "id": "501",
+      "number": "",
+      "title": "Fix cron (list)",
+      "status": "In Progress",
+      "priority": "",
+      "projectId": "7",
+      "projectLabel": "Nova",
+      "hours": 3.25,
+      "url": "{{BASE}}/index.php?module=ProjectTask&view=Detail&record=501"
+     },
+     {
+      "kind": "task",
+      "id": "502",
+      "number": "",
+      "title": "Import task",
+      "status": "Open",
+      "priority": "",
+      "projectId": "9",
+      "projectLabel": null,
+      "hours": 0,
+      "url": "{{BASE}}/index.php?module=ProjectTask&view=Detail&record=502"
+     },
+     {
+      "kind": "task",
+      "id": "503",
+      "number": "",
+      "title": "Old",
+      "status": "Completed",
+      "priority": "",
+      "projectId": "9",
+      "projectLabel": null,
+      "hours": 0,
+      "url": "{{BASE}}/index.php?module=ProjectTask&view=Detail&record=503"
+     }
+    ],
+    "total": 3,
+    "nextOffset": null
+   }
+  },
+  "requests": [
+   {
+    "body": {
+     "Params": {
+      "filters": [
+       {
+        "name": "projecttaskstatus",
+        "operator": "e",
+        "value": "In Progress"
+       },
+       {
+        "name": "projectid",
+        "operator": "e",
+        "value": "7"
+       },
+       {
+        "name": "projecttaskname",
+        "operator": "c",
+        "value": "cron"
+       }
+      ],
+      "paging": {
+       "max_rows": 30,
+       "offset": 0
+      }
+     },
+     "RequestAction": "getListProjectTask"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   }
+  ]
+ },
+ {
+  "name": "list ticket project page 2",
+  "result": {
+   "ok": {
+    "items": [],
+    "total": 0,
+    "nextOffset": null
+   }
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "retrieve",
+     "module": "Project",
+     "record": "7"
+    }
+   },
+   {
+    "body": {
+     "Params": {
+      "filters": [
+       {
+        "name": "main_owner_id",
+        "operator": "e",
+        "value": "77"
+       },
+       {
+        "name": "related_project",
+        "operator": "e",
+        "value": "XYZ 2024"
+       },
+       {
+        "name": "ticket_title",
+        "operator": "c",
+        "value": "popup"
+       }
+      ],
+      "paging": {
+       "max_rows": 30,
+       "offset": 30
+      }
+     },
+     "RequestAction": "getListTicket"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   }
+  ]
+ },
+ {
+  "name": "list ticket missing project",
+  "result": {
+   "err": "PMS OpenAPI retrieve: Record not found"
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "retrieve",
+     "module": "Project",
+     "record": "8"
+    }
+   }
+  ]
+ },
+ {
+  "name": "get ticket",
+  "result": {
+   "ok": {
+    "kind": "ticket",
+    "id": "27001",
+    "number": "#27001",
+    "title": "[XYZ] Popup lỗi khi lưu",
+    "status": "Assigned",
+    "priority": "High",
+    "projectId": "7",
+    "projectLabel": "XYZ 2024",
+    "hours": 2.5,
+    "url": "{{BASE}}/index.php?module=HelpDesk&view=Detail&record=27001",
+    "sections": [
+     {
+      "key": "description",
+      "text": "Khi lưu popup\n\n- B1\n- B2 x"
+     },
+     {
+      "key": "expected",
+      "text": "OK"
+     }
+    ],
+    "category": "Bug",
+    "createdTime": "2026-12-01 08:00:00",
+    "nextStatuses": [
+     {
+      "value": "In Progress",
+      "label": "Đang xử lý",
+      "color": "#00f"
+     },
+     {
+      "value": "Cancel",
+      "label": "Cancel",
+      "color": null
+     }
+    ],
+    "ticket": {
+     "values": {
+      "ticketcategories": "Bug",
+      "ticket_title": "[XYZ] Popup lỗi khi lưu",
+      "helpdesk_project_type": "",
+      "helpdesk_subcategory": "",
+      "ticketpriorities": "High",
+      "importance_level": "important",
+      "ticketseverities": "",
+      "helpdesk_bug_type": "major",
+      "helpdesk_customer_group": "",
+      "expected_date": ""
+     },
+     "options": {
+      "ticketcategories": [
+       {
+        "value": "Bug",
+        "label": "Lỗi",
+        "color": null
+       },
+       {
+        "value": "support",
+        "label": "Hỗ trợ",
+        "color": null
+       },
+       {
+        "value": "Change Request",
+        "label": "Thay đổi",
+        "color": null
+       }
+      ],
+      "helpdesk_project_type": [
+       {
+        "value": "crm",
+        "label": "CRM",
+        "color": "#123"
+       },
+       {
+        "value": "web",
+        "label": "Website",
+        "color": null
+       }
+      ],
+      "helpdesk_subcategory": [
+       {
+        "value": "s1",
+        "label": "Sub 1",
+        "color": null
+       }
+      ],
+      "ticketpriorities": [
+       {
+        "value": "Low",
+        "label": "Thấp",
+        "color": "#0f0"
+       },
+       {
+        "value": "Normal",
+        "label": "Bình thường",
+        "color": null
+       },
+       {
+        "value": "High",
+        "label": "Cao",
+        "color": "#f90"
+       },
+       {
+        "value": "Urgent",
+        "label": "Khẩn",
+        "color": "#f00"
+       }
+      ],
+      "importance_level": [
+       {
+        "value": "important",
+        "label": "Quan trọng",
+        "color": null
+       }
+      ],
+      "ticketseverities": [
+       {
+        "value": "minor",
+        "label": "Nhẹ",
+        "color": null
+       },
+       {
+        "value": "major",
+        "label": "Nặng",
+        "color": null
+       }
+      ],
+      "helpdesk_bug_type": [
+       {
+        "value": "ui",
+        "label": "UI",
+        "color": null
+       }
+      ],
+      "helpdesk_customer_group": []
+     },
+     "install": "shop.example.vn",
+     "account": "XYZ",
+     "contact": null,
+     "source": "Email",
+     "reception": "Bùi Văn Mẫu",
+     "verification": null,
+     "processing": null,
+     "followers": [
+      "Ánh Nguyễn",
+      "Hà Thử"
+     ],
+     "images": [
+      {
+       "name": "shot.png",
+       "url": "https://files.example/shot%201.png"
+      }
+     ],
+     "steps": {
+      "Open": {
+       "state": "finished",
+       "by": "Mẫu",
+       "at": "01-12-2026 08:00:00"
+      },
+      "Assigned": {
+       "state": "in_progress",
+       "by": "",
+       "at": ""
+      },
+      "In Progress": {
+       "state": "not_yet",
+       "by": "",
+       "at": ""
+      }
+     }
+    }
+   }
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "metadata",
+     "module": "HelpDesk"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "metadata",
+     "module": "HelpDesk"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "metadata",
+     "module": "HelpDesk"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "metadata",
+     "module": "HelpDesk"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "metadata",
+     "module": "HelpDesk"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "metadata",
+     "module": "HelpDesk"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "metadata",
+     "module": "HelpDesk"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "metadata",
+     "module": "HelpDesk"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "retrieve",
+     "module": "CPInstance",
+     "record": "55"
+    }
+   },
+   {
+    "body": {
+     "Params": {
+      "id": 27001
+     },
+     "RequestAction": "retrieveTicket"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "Params": {
+      "paging": {
+       "max_rows": 100,
+       "offset": 0
+      }
+     },
+     "RequestAction": "getListUser"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "Params": {
+      "ticketstatus": "Assigned"
+     },
+     "RequestAction": "getEnumListTicketStatus"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   }
+  ]
+ },
+ {
+  "name": "get task",
+  "result": {
+   "ok": {
+    "kind": "task",
+    "id": "501",
+    "number": "PT501",
+    "title": "[Nova] Fix cron",
+    "status": "In Progress",
+    "priority": "high",
+    "projectId": "7",
+    "projectLabel": "Nova",
+    "hours": 3.25,
+    "url": "{{BASE}}/index.php?module=ProjectTask&view=Detail&record=501",
+    "sections": [
+     {
+      "key": "description",
+      "text": "Cron job"
+     }
+    ],
+    "category": "Coding",
+    "createdTime": "2026-12-01 10:00:00",
+    "nextStatuses": [
+     {
+      "value": "Open",
+      "label": "Open",
+      "color": null
+     },
+     {
+      "value": "Completed",
+      "label": "Completed",
+      "color": "#0a0"
+     },
+     {
+      "value": "Canceled ",
+      "label": "Hủy",
+      "color": null
+     }
+    ],
+    "ticket": null
+   }
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "metadata",
+     "module": "ProjectTask"
+    }
+   },
+   {
+    "body": {
+     "Params": {
+      "id": 501
+     },
+     "RequestAction": "retrieveProjectTask"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   }
+  ]
+ },
+ {
+  "name": "get missing ticket",
+  "result": {
+   "err": "PMS ticket 1 was not found or you cannot view it."
+  },
+  "requests": [
+   {
+    "body": {
+     "Params": {
+      "id": 1
+     },
+     "RequestAction": "retrieveTicket"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   }
+  ]
+ },
+ {
+  "name": "status options",
+  "result": {
+   "ok": [
+    {
+     "value": "Open",
+     "label": "Open",
+     "color": null
+    },
+    {
+     "value": "In Progress",
+     "label": "In Progress",
+     "color": null
+    },
+    {
+     "value": "Completed",
+     "label": "Completed",
+     "color": "#0a0"
+    },
+    {
+     "value": "Canceled ",
+     "label": "Hủy",
+     "color": null
+    }
+   ]
+  },
+  "requests": []
+ },
+ {
+  "name": "log time categories",
+  "result": {
+   "ok": [
+    {
+     "value": "coding",
+     "label": "Coding",
+     "color": null
+    },
+    {
+     "value": "meeting",
+     "label": "Họp",
+     "color": "#abc"
+    }
+   ]
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "metadata",
+     "module": "CPTimeSheets"
+    }
+   }
+  ]
+ },
+ {
+  "name": "users",
+  "result": {
+   "ok": [
+    {
+     "id": "77",
+     "name": "Ánh Nguyễn"
+    },
+    {
+     "id": "5678",
+     "name": "Bùi Văn Mẫu"
+    },
+    {
+     "id": "1234",
+     "name": "tester"
+    },
+    {
+     "id": "42",
+     "name": "Zed Admin"
+    }
+   ]
+  },
+  "requests": [
+   {
+    "body": {
+     "Params": {
+      "paging": {
+       "max_rows": 100,
+       "offset": 0
+      }
+     },
+     "RequestAction": "getListUser"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   }
+  ]
+ },
+ {
+  "name": "ticket field options",
+  "result": {
+   "ok": [
+    {
+     "value": "minor",
+     "label": "Nhẹ",
+     "color": null
+    },
+    {
+     "value": "major",
+     "label": "Nặng",
+     "color": null
+    }
+   ]
+  },
+  "requests": []
+ },
+ {
+  "name": "ticket field options bad",
+  "result": {
+   "err": "description is not a ticket picklist field."
+  },
+  "requests": []
+ },
+ {
+  "name": "queue eisenhower",
+  "result": {
+   "ok": {
+    "layout": "eisenhower",
+    "scope": {
+     "kept": {
+      "companies": [
+       "CloudGO"
+      ],
+      "projectTypes": [
+       "crm",
+       "web"
+      ],
+      "projects": [],
+      "departments": []
+     },
+     "companies": [
+      "CloudGO",
+      "Other"
+     ],
+     "projectTypes": [
+      {
+       "value": "crm",
+       "label": "CRM",
+       "color": "#123"
+      },
+      {
+       "value": "web",
+       "label": "Website",
+       "color": null
+      },
+      {
+       "value": "other_type",
+       "label": "other_type",
+       "color": null
+      }
+     ],
+     "projects": [
+      "Nova",
+      "XYZ"
+     ],
+     "departments": [
+      "Dev",
+      "CS"
+     ]
+    },
+    "statuses": [
+     "Open",
+     "In Progress",
+     "5"
+    ],
+    "total": 45,
+    "buckets": [
+     {
+      "key": "do_now",
+      "total": 3,
+      "late": 1,
+      "rows": [
+       {
+        "id": "27001",
+        "number": "#27001",
+        "title": "Popup",
+        "status": "Assigned",
+        "priority": "High",
+        "category": "Bug",
+        "roles": [
+         "processing",
+         "3"
+        ],
+        "missing": [
+         "expected_doneline"
+        ],
+        "due": "2026-12-22",
+        "late": true,
+        "lateDays": 2,
+        "soon": false,
+        "stale": false,
+        "ageDays": 5,
+        "project": "Nova",
+        "important": true,
+        "receptionName": "Bùi Văn Mẫu",
+        "processingName": "Hà Thử",
+        "slaTotal": 600,
+        "slaLeft": -30,
+        "slaSoon": false,
+        "slaOver": true
+       },
+       {
+        "id": "27002",
+        "number": "#27002",
+        "title": "Import",
+        "status": "In Progress",
+        "priority": "",
+        "category": "",
+        "roles": [],
+        "missing": [],
+        "due": "",
+        "late": false,
+        "lateDays": 0,
+        "soon": false,
+        "stale": false,
+        "ageDays": 0,
+        "project": "",
+        "important": false,
+        "receptionName": "",
+        "processingName": "",
+        "slaTotal": 0,
+        "slaLeft": 0,
+        "slaSoon": false,
+        "slaOver": false
+       }
+      ]
+     },
+     {
+      "key": "plan",
+      "total": 0,
+      "late": 0,
+      "rows": []
+     },
+     {
+      "key": "delegate",
+      "total": 0,
+      "late": 0,
+      "rows": []
+     },
+     {
+      "key": "limit",
+      "total": 0,
+      "late": 0,
+      "rows": []
+     }
+    ],
+    "page": 2,
+    "pageCount": 3,
+    "pageSize": 20
+   }
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "cookie": "",
+     "referer": "{{BASE}}/index.php"
+    },
+    "method": "GET",
+    "path": "/index.php",
+    "query": {
+     "module": "Users",
+     "view": "Login"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "cookie": "PHPSESSID=sess1",
+     "referer": "{{BASE}}/index.php"
+    },
+    "method": "GET",
+    "path": "/index.php",
+    "query": {
+     "module": "HelpDesk",
+     "view": "List"
+    }
+   },
+   {
+    "body": {
+     "__vtrftk": "csrf-1",
+     "action": "TicketDashboard",
+     "mode": "getData",
+     "module": "HelpDesk",
+     "params": {
+      "detail": {
+       "keyword": "",
+       "layout": "eisenhower",
+       "page": 1,
+       "page_size": 20,
+       "quadrant_pages": {
+        "plan": 2
+       },
+       "status": ""
+      },
+      "filters": {
+       "company": [],
+       "department": [],
+       "project": [],
+       "project_types": [
+        "crm"
+       ],
+       "roles": [
+        "processing"
+       ]
+      },
+      "sections": [
+       "detail"
+      ]
+     }
+    },
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded",
+     "cookie": "PHPSESSID=sess1",
+     "referer": "{{BASE}}/index.php",
+     "x-requested-with": "XMLHttpRequest"
+    },
+    "method": "POST",
+    "path": "/index.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "__vtrftk": "sid:login,1",
+     "action": "Login",
+     "language": "vn_vn",
+     "module": "Users",
+     "password": "pw",
+     "username": "tester"
+    },
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded",
+     "cookie": "PHPSESSID=pre",
+     "referer": "{{BASE}}/index.php",
+     "x-requested-with": "XMLHttpRequest"
+    },
+    "method": "POST",
+    "path": "/index.php",
+    "query": {}
+   }
+  ]
+ },
+ {
+  "name": "queue list drill k",
+  "result": {
+   "ok": {
+    "layout": "list",
+    "scope": {
+     "kept": {
+      "companies": [
+       "CloudGO"
+      ],
+      "projectTypes": [
+       "crm",
+       "web"
+      ],
+      "projects": [],
+      "departments": []
+     },
+     "companies": [
+      "CloudGO",
+      "Other"
+     ],
+     "projectTypes": [
+      {
+       "value": "crm",
+       "label": "CRM",
+       "color": "#123"
+      },
+      {
+       "value": "web",
+       "label": "Website",
+       "color": null
+      },
+      {
+       "value": "other_type",
+       "label": "other_type",
+       "color": null
+      }
+     ],
+     "projects": [
+      "Nova",
+      "XYZ"
+     ],
+     "departments": [
+      "Dev",
+      "CS"
+     ]
+    },
+    "statuses": [
+     "Open",
+     "In Progress",
+     "5"
+    ],
+    "total": 45,
+    "buckets": [
+     {
+      "key": "all",
+      "total": 45,
+      "late": 0,
+      "rows": [
+       {
+        "id": "27002",
+        "number": "#27002",
+        "title": "Import",
+        "status": "In Progress",
+        "priority": "",
+        "category": "",
+        "roles": [],
+        "missing": [],
+        "due": "",
+        "late": false,
+        "lateDays": 0,
+        "soon": false,
+        "stale": false,
+        "ageDays": 0,
+        "project": "",
+        "important": false,
+        "receptionName": "",
+        "processingName": "",
+        "slaTotal": 0,
+        "slaLeft": 0,
+        "slaSoon": false,
+        "slaOver": false
+       },
+       {
+        "id": "27001",
+        "number": "#27001",
+        "title": "Popup",
+        "status": "Assigned",
+        "priority": "High",
+        "category": "Bug",
+        "roles": [
+         "processing",
+         "3"
+        ],
+        "missing": [
+         "expected_doneline"
+        ],
+        "due": "2026-12-22",
+        "late": true,
+        "lateDays": 2,
+        "soon": false,
+        "stale": false,
+        "ageDays": 5,
+        "project": "Nova",
+        "important": true,
+        "receptionName": "Bùi Văn Mẫu",
+        "processingName": "Hà Thử",
+        "slaTotal": 600,
+        "slaLeft": -30,
+        "slaSoon": false,
+        "slaOver": true
+       }
+      ]
+     }
+    ],
+    "page": 2,
+    "pageCount": 3,
+    "pageSize": 20
+   }
+  },
+  "requests": [
+   {
+    "body": {
+     "__vtrftk": "csrf-1",
+     "action": "TicketDashboard",
+     "mode": "getData",
+     "module": "HelpDesk",
+     "params": {
+      "detail": {
+       "drill": {
+        "type": "k",
+        "value": "late"
+       },
+       "keyword": "pop",
+       "layout": "list",
+       "page": 2,
+       "page_size": 50,
+       "quadrant_pages": {},
+       "status": "Open"
+      },
+      "filters": {
+       "company": [],
+       "department": [],
+       "project": [],
+       "project_types": [
+        "crm"
+       ],
+       "roles": [
+        "processing"
+       ],
+       "user": ""
+      },
+      "sections": [
+       "detail"
+      ]
+     }
+    },
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded",
+     "cookie": "PHPSESSID=sess1",
+     "referer": "{{BASE}}/index.php",
+     "x-requested-with": "XMLHttpRequest"
+    },
+    "method": "POST",
+    "path": "/index.php",
+    "query": {}
+   }
+  ]
+ },
+ {
+  "name": "queue project drill g",
+  "result": {
+   "ok": {
+    "layout": "project",
+    "scope": {
+     "kept": {
+      "companies": [
+       "CloudGO"
+      ],
+      "projectTypes": [
+       "crm",
+       "web"
+      ],
+      "projects": [],
+      "departments": []
+     },
+     "companies": [
+      "CloudGO",
+      "Other"
+     ],
+     "projectTypes": [
+      {
+       "value": "crm",
+       "label": "CRM",
+       "color": "#123"
+      },
+      {
+       "value": "web",
+       "label": "Website",
+       "color": null
+      },
+      {
+       "value": "other_type",
+       "label": "other_type",
+       "color": null
+      }
+     ],
+     "projects": [
+      "Nova",
+      "XYZ"
+     ],
+     "departments": [
+      "Dev",
+      "CS"
+     ]
+    },
+    "statuses": [
+     "Open",
+     "In Progress",
+     "5"
+    ],
+    "total": 45,
+    "buckets": [
+     {
+      "key": "Nova",
+      "total": 2,
+      "late": 1,
+      "rows": [
+       {
+        "id": "27001",
+        "number": "#27001",
+        "title": "Popup",
+        "status": "Assigned",
+        "priority": "High",
+        "category": "Bug",
+        "roles": [
+         "processing",
+         "3"
+        ],
+        "missing": [
+         "expected_doneline"
+        ],
+        "due": "2026-12-22",
+        "late": true,
+        "lateDays": 2,
+        "soon": false,
+        "stale": false,
+        "ageDays": 5,
+        "project": "Nova",
+        "important": true,
+        "receptionName": "Bùi Văn Mẫu",
+        "processingName": "Hà Thử",
+        "slaTotal": 600,
+        "slaLeft": -30,
+        "slaSoon": false,
+        "slaOver": true
+       }
+      ]
+     },
+     {
+      "key": "__none__",
+      "total": 0,
+      "late": 0,
+      "rows": []
+     }
+    ],
+    "page": 2,
+    "pageCount": 3,
+    "pageSize": 20
+   }
+  },
+  "requests": [
+   {
+    "body": {
+     "__vtrftk": "csrf-1",
+     "action": "TicketDashboard",
+     "mode": "getData",
+     "module": "HelpDesk",
+     "params": {
+      "detail": {
+       "drill": {
+        "exclude": [
+         "Nova"
+        ],
+        "kind": "user",
+        "metric": "",
+        "type": "g",
+        "value": "1234"
+       },
+       "keyword": "",
+       "layout": "project",
+       "page": 1,
+       "page_size": 5,
+       "quadrant_pages": {},
+       "status": ""
+      },
+      "filters": {
+       "company": [],
+       "department": [],
+       "project": [],
+       "project_types": [
+        "crm"
+       ],
+       "roles": [
+        "processing"
+       ]
+      },
+      "sections": [
+       "detail"
+      ]
+     }
+    },
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded",
+     "cookie": "PHPSESSID=sess1",
+     "referer": "{{BASE}}/index.php",
+     "x-requested-with": "XMLHttpRequest"
+    },
+    "method": "POST",
+    "path": "/index.php",
+    "query": {}
+   }
+  ]
+ },
+ {
+  "name": "overview",
+  "result": {
+   "ok": {
+    "scope": {
+     "kept": {
+      "companies": [
+       "CloudGO"
+      ],
+      "projectTypes": [
+       "crm",
+       "web"
+      ],
+      "projects": [],
+      "departments": []
+     },
+     "companies": [
+      "CloudGO",
+      "Other"
+     ],
+     "projectTypes": [
+      {
+       "value": "crm",
+       "label": "CRM",
+       "color": "#123"
+      },
+      {
+       "value": "web",
+       "label": "Website",
+       "color": null
+      },
+      {
+       "value": "other_type",
+       "label": "other_type",
+       "color": null
+      }
+     ],
+     "projects": [
+      "Nova",
+      "XYZ"
+     ],
+     "departments": [
+      "Dev",
+      "CS"
+     ]
+    },
+    "kpis": {
+     "all": 12,
+     "late": 3,
+     "soon": 0,
+     "sla_over": 0,
+     "sla_soon": 0,
+     "stale": 0,
+     "missing": 2,
+     "waitcus": 0,
+     "parked": 0
+    },
+    "byUser": [
+     {
+      "key": "1234",
+      "label": "tester",
+      "counts": {
+       "all": 4,
+       "late": 0,
+       "soon": 0,
+       "sla_over": 0,
+       "sla_soon": 0,
+       "stale": 0,
+       "missing": 0,
+       "waitcus": 0,
+       "parked": 0
+      },
+      "chips": [
+       {
+        "project": "Nova",
+        "count": 3
+       },
+       {
+        "project": "XYZ",
+        "count": 2
+       },
+       {
+        "project": "",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "key": "999",
+      "label": "999",
+      "counts": {
+       "all": 0,
+       "late": 0,
+       "soon": 0,
+       "sla_over": 0,
+       "sla_soon": 0,
+       "stale": 0,
+       "missing": 0,
+       "waitcus": 0,
+       "parked": 0
+      },
+      "chips": []
+     },
+     {
+      "key": "",
+      "label": "",
+      "counts": {
+       "all": 0,
+       "late": 0,
+       "soon": 0,
+       "sla_over": 0,
+       "sla_soon": 0,
+       "stale": 0,
+       "missing": 0,
+       "waitcus": 0,
+       "parked": 0
+      },
+      "chips": []
+     }
+    ],
+    "byProject": [
+     {
+      "key": "Nova",
+      "label": "Nova",
+      "counts": {
+       "all": 3,
+       "late": 1,
+       "soon": 0,
+       "sla_over": 0,
+       "sla_soon": 0,
+       "stale": 0,
+       "missing": 0,
+       "waitcus": 0,
+       "parked": 0
+      }
+     },
+     {
+      "key": "__none__",
+      "label": "__none__",
+      "counts": {
+       "all": 0,
+       "late": 0,
+       "soon": 0,
+       "sla_over": 0,
+       "sla_soon": 0,
+       "stale": 0,
+       "missing": 0,
+       "waitcus": 0,
+       "parked": 0
+      }
+     }
+    ]
+   }
+  },
+  "requests": [
+   {
+    "body": {
+     "Params": {
+      "paging": {
+       "max_rows": 100,
+       "offset": 0
+      }
+     },
+     "RequestAction": "getListUser"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "__vtrftk": "csrf-1",
+     "action": "TicketDashboard",
+     "mode": "getData",
+     "module": "HelpDesk",
+     "params": {
+      "filters": {
+       "company": [],
+       "department": [],
+       "project": [],
+       "project_types": [
+        "crm"
+       ],
+       "roles": [
+        "processing"
+       ]
+      },
+      "sections": [
+       "overview"
+      ]
+     }
+    },
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded",
+     "cookie": "PHPSESSID=sess1",
+     "referer": "{{BASE}}/index.php",
+     "x-requested-with": "XMLHttpRequest"
+    },
+    "method": "POST",
+    "path": "/index.php",
+    "query": {}
+   }
+  ]
+ },
+ {
+  "name": "report",
+  "result": {
+   "ok": {
+    "scope": {
+     "kept": {
+      "companies": [
+       "CloudGO"
+      ],
+      "projectTypes": [
+       "crm",
+       "web"
+      ],
+      "projects": [],
+      "departments": []
+     },
+     "companies": [
+      "CloudGO",
+      "Other"
+     ],
+     "projectTypes": [
+      {
+       "value": "crm",
+       "label": "CRM",
+       "color": "#123"
+      },
+      {
+       "value": "web",
+       "label": "Website",
+       "color": null
+      },
+      {
+       "value": "other_type",
+       "label": "other_type",
+       "color": null
+      }
+     ],
+     "projects": [
+      "Nova",
+      "XYZ"
+     ],
+     "departments": [
+      "Dev",
+      "CS"
+     ]
+    },
+    "frame": {
+     "period": "month",
+     "buckets": [
+      "2026-10",
+      "2026-11",
+      "2026-12"
+     ],
+     "picked": "2026-12",
+     "previous": "2026-11",
+     "cutoff": "2026-11-17"
+    },
+    "created": 10,
+    "previousCreated": 8,
+    "open": 3,
+    "overdue": 1,
+    "completed": 7,
+    "previousCompleted": 6,
+    "trend": [
+     {
+      "bucket": "2026-10",
+      "created": 3,
+      "completed": 0,
+      "types": {
+       "bug": 0,
+       "support": 0,
+       "request": 0,
+       "other": 0
+      },
+      "priorities": {}
+     },
+     {
+      "bucket": "2026-11",
+      "created": 4,
+      "completed": 0,
+      "types": {
+       "bug": 0,
+       "support": 0,
+       "request": 0,
+       "other": 0
+      },
+      "priorities": {
+       "0": 5
+      }
+     },
+     {
+      "bucket": "2026-12",
+      "created": 3,
+      "completed": 7,
+      "types": {
+       "bug": 2,
+       "support": 1,
+       "request": 0,
+       "other": 0
+      },
+      "priorities": {
+       "High": 2,
+       "Urgent": 1,
+       "Weird": 1
+      }
+     }
+    ],
+    "priorities": [
+     {
+      "value": "Urgent",
+      "label": "Khẩn",
+      "color": "#f00"
+     },
+     {
+      "value": "High",
+      "label": "Cao",
+      "color": "#f90"
+     },
+     {
+      "value": "0",
+      "label": "0",
+      "color": null
+     },
+     {
+      "value": "Weird",
+      "label": "Weird",
+      "color": null
+     }
+    ],
+    "groups": {
+     "project": [
+      {
+       "key": "2024",
+       "label": "2024",
+       "created": 1,
+       "done": 0,
+       "open": 0,
+       "overdue": 0,
+       "completed": 0,
+       "previousCompleted": 0
+      },
+      {
+       "key": "Nova",
+       "label": "Nova",
+       "created": 5,
+       "done": 3,
+       "open": 2,
+       "overdue": 1,
+       "completed": 4,
+       "previousCompleted": 3
+      },
+      {
+       "key": "XYZ",
+       "label": "XYZ",
+       "created": 0,
+       "done": 0,
+       "open": 0,
+       "overdue": 0,
+       "completed": 1,
+       "previousCompleted": 0
+      }
+     ],
+     "category": [
+      {
+       "key": "Bug",
+       "label": "Lỗi",
+       "created": 4,
+       "done": 0,
+       "open": 0,
+       "overdue": 0,
+       "completed": 0,
+       "previousCompleted": 0
+      },
+      {
+       "key": "support",
+       "label": "Hỗ trợ",
+       "created": 6,
+       "done": 2,
+       "open": 0,
+       "overdue": 0,
+       "completed": 0,
+       "previousCompleted": 0
+      },
+      {
+       "key": "type",
+       "label": "type",
+       "created": 0,
+       "done": 0,
+       "open": 0,
+       "overdue": 0,
+       "completed": 0,
+       "previousCompleted": 0
+      }
+     ],
+     "type": [
+      {
+       "key": "bug",
+       "label": "bug",
+       "created": 4,
+       "done": 0,
+       "open": 0,
+       "overdue": 0,
+       "completed": 0,
+       "previousCompleted": 0
+      }
+     ]
+    },
+    "bugs": {
+     "error_origin": [
+      {
+       "value": "o3",
+       "label": "o3",
+       "count": 7
+      },
+      {
+       "value": "o1",
+       "label": "Origin 1",
+       "count": 5
+      },
+      {
+       "value": "o2",
+       "label": "o2",
+       "count": 5
+      },
+      {
+       "value": "",
+       "label": "",
+       "count": 2
+      }
+     ],
+     "error_cause": [
+      {
+       "value": "0",
+       "label": "Zero",
+       "count": 3
+      },
+      {
+       "value": "1",
+       "label": "1",
+       "count": 1
+      }
+     ]
+    },
+    "standing": {
+     "top": false,
+     "name": "Bùi Văn Mẫu",
+     "rank": 1,
+     "behind": 4,
+     "behindTop3": null
+    }
+   }
+  },
+  "requests": [
+   {
+    "body": {
+     "Params": {
+      "paging": {
+       "max_rows": 100,
+       "offset": 0
+      }
+     },
+     "RequestAction": "getListUser"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "__vtrftk": "csrf-1",
+     "action": "TicketDashboard",
+     "mode": "getData",
+     "module": "HelpDesk",
+     "params": {
+      "filters": {
+       "company": [],
+       "department": [],
+       "project": [],
+       "project_types": [
+        "crm"
+       ],
+       "roles": [
+        "processing"
+       ]
+      },
+      "report": {
+       "period": "month",
+       "picked": "",
+       "view": "volume"
+      },
+      "sections": [
+       "overview",
+       "report"
+      ]
+     }
+    },
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded",
+     "cookie": "PHPSESSID=sess1",
+     "referer": "{{BASE}}/index.php",
+     "x-requested-with": "XMLHttpRequest"
+    },
+    "method": "POST",
+    "path": "/index.php",
+    "query": {}
+   }
+  ]
+ },
+ {
+  "name": "drill created",
+  "result": {
+   "ok": {
+    "rows": [
+     {
+      "id": "1",
+      "number": "#1",
+      "title": "T1",
+      "status": "Open",
+      "project": "Nova"
+     },
+     {
+      "id": "2",
+      "number": "",
+      "title": "T2",
+      "status": "Closed",
+      "project": ""
+     }
+    ],
+    "total": 2,
+    "page": 1,
+    "pageSize": 20
+   }
+  },
+  "requests": [
+   {
+    "body": {
+     "__vtrftk": "csrf-1",
+     "action": "TicketDashboard",
+     "mode": "getInflowTickets",
+     "module": "HelpDesk",
+     "params": {
+      "drill": {
+       "bucket": "2026-12",
+       "group": "error_origin",
+       "key": "o1",
+       "page": 1,
+       "state": "open",
+       "until": ""
+      },
+      "filters": {
+       "company": [],
+       "department": [],
+       "project": [],
+       "project_types": [
+        "crm"
+       ],
+       "roles": [
+        "processing"
+       ]
+      }
+     }
+    },
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded",
+     "cookie": "PHPSESSID=sess1",
+     "referer": "{{BASE}}/index.php",
+     "x-requested-with": "XMLHttpRequest"
+    },
+    "method": "POST",
+    "path": "/index.php",
+    "query": {}
+   }
+  ]
+ },
+ {
+  "name": "drill completed",
+  "result": {
+   "ok": {
+    "rows": [
+     {
+      "id": "3",
+      "number": "#3",
+      "title": "T3",
+      "status": "Closed",
+      "project": ""
+     }
+    ],
+    "total": 1,
+    "page": 3,
+    "pageSize": 20
+   }
+  },
+  "requests": [
+   {
+    "body": {
+     "__vtrftk": "csrf-1",
+     "action": "TicketDashboard",
+     "mode": "getCompletedTickets",
+     "module": "HelpDesk",
+     "params": {
+      "drill": {
+       "bucket": "2026-12",
+       "group": "project",
+       "key": "Nova",
+       "page": 3,
+       "state": "",
+       "until": "2026-11-17"
+      },
+      "filters": {
+       "company": [],
+       "department": [],
+       "project": [],
+       "project_types": [
+        "crm"
+       ],
+       "roles": [
+        "processing"
+       ]
+      }
+     }
+    },
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded",
+     "cookie": "PHPSESSID=sess1",
+     "referer": "{{BASE}}/index.php",
+     "x-requested-with": "XMLHttpRequest"
+    },
+    "method": "POST",
+    "path": "/index.php",
+    "query": {}
+   }
+  ]
+ },
+ {
+  "name": "sla",
+  "result": {
+   "ok": {
+    "scope": {
+     "kept": {
+      "companies": [
+       "CloudGO"
+      ],
+      "projectTypes": [
+       "crm",
+       "web"
+      ],
+      "projects": [],
+      "departments": []
+     },
+     "companies": [
+      "CloudGO",
+      "Other"
+     ],
+     "projectTypes": [
+      {
+       "value": "crm",
+       "label": "CRM",
+       "color": "#123"
+      },
+      {
+       "value": "web",
+       "label": "Website",
+       "color": null
+      },
+      {
+       "value": "other_type",
+       "label": "other_type",
+       "color": null
+      }
+     ],
+     "projects": [
+      "Nova",
+      "XYZ"
+     ],
+     "departments": [
+      "Dev",
+      "CS"
+     ]
+    },
+    "frame": {
+     "period": "quarter",
+     "buckets": [
+      "2026-Q3",
+      "2026-Q4"
+     ],
+     "picked": "2026-Q4",
+     "previous": "",
+     "cutoff": ""
+    },
+    "summary": {
+     "total": 12,
+     "over": 3,
+     "previousTotal": 9,
+     "previousOver": 0,
+     "stepped": 4,
+     "allSteps": 2,
+     "metLate": 1,
+     "overStepped": 1
+    },
+    "trend": [
+     {
+      "bucket": "2026-Q3",
+      "total": 0,
+      "over": 0,
+      "late": {
+       "reception": 0,
+       "verification": 0,
+       "processing": 0
+      }
+     },
+     {
+      "bucket": "2026-Q4",
+      "total": 7,
+      "over": 2,
+      "late": {
+       "reception": 0,
+       "verification": 1,
+       "processing": 0
+      }
+     }
+    ],
+    "groups": {
+     "sla_category": [
+      {
+       "key": "c2",
+       "label": "c2",
+       "total": 5,
+       "over": 1,
+       "stepped": 0,
+       "late": {
+        "reception": 0,
+        "verification": 0,
+        "processing": 0
+       },
+       "useMedian": null
+      },
+      {
+       "key": "c1",
+       "label": "Gold",
+       "total": 5,
+       "over": 1,
+       "stepped": 2,
+       "late": {
+        "reception": 1,
+        "verification": 0,
+        "processing": 0
+       },
+       "useMedian": null
+      },
+      {
+       "key": "c0",
+       "label": "c0",
+       "total": 9,
+       "over": 0,
+       "stepped": 0,
+       "late": {
+        "reception": 0,
+        "verification": 0,
+        "processing": 0
+       },
+       "useMedian": null
+      }
+     ],
+     "project": [
+      {
+       "key": "Alpha",
+       "label": "Alpha",
+       "total": 3,
+       "over": 2,
+       "stepped": 0,
+       "late": {
+        "reception": 0,
+        "verification": 0,
+        "processing": 0
+       },
+       "useMedian": null
+      },
+      {
+       "key": "Nova",
+       "label": "Nova",
+       "total": 3,
+       "over": 2,
+       "stepped": 0,
+       "late": {
+        "reception": 0,
+        "verification": 0,
+        "processing": 0
+       },
+       "useMedian": null
+      },
+      {
+       "key": "XYZ",
+       "label": "XYZ",
+       "total": 3,
+       "over": 2,
+       "stepped": 0,
+       "late": {
+        "reception": 0,
+        "verification": 0,
+        "processing": 0
+       },
+       "useMedian": null
+      },
+      {
+       "key": "__none__",
+       "label": "__none__",
+       "total": 9,
+       "over": 9,
+       "stepped": 0,
+       "late": {
+        "reception": 0,
+        "verification": 0,
+        "processing": 0
+       },
+       "useMedian": null
+      }
+     ],
+     "reception": [
+      {
+       "key": "1234",
+       "label": "tester",
+       "total": 2,
+       "over": 0,
+       "stepped": 0,
+       "late": {
+        "reception": 1,
+        "verification": 0,
+        "processing": 0
+       },
+       "useMedian": 55.5
+      },
+      {
+       "key": "",
+       "label": "",
+       "total": 1,
+       "over": 0,
+       "stepped": 0,
+       "late": {
+        "reception": 0,
+        "verification": 0,
+        "processing": 0
+       },
+       "useMedian": null
+      }
+     ],
+     "verification": [],
+     "processing": [
+      {
+       "key": "77",
+       "label": "Ánh Nguyễn",
+       "total": 4,
+       "over": 0,
+       "stepped": 0,
+       "late": {
+        "reception": 0,
+        "verification": 0,
+        "processing": 2
+       },
+       "useMedian": null
+      },
+      {
+       "key": "5678",
+       "label": "Bùi Văn Mẫu",
+       "total": 4,
+       "over": 0,
+       "stepped": 0,
+       "late": {
+        "reception": 0,
+        "verification": 0,
+        "processing": 2
+       },
+       "useMedian": null
+      }
+     ]
+    },
+    "reasons": [
+     {
+      "key": "r3",
+      "label": "r3",
+      "count": 8
+     },
+     {
+      "key": "r1",
+      "label": "Customer",
+      "count": 5
+     },
+     {
+      "key": "r2",
+      "label": "r2",
+      "count": 5
+     },
+     {
+      "key": "",
+      "label": "",
+      "count": 3
+     }
+    ],
+    "stages": {
+     "reception": {
+      "total": 5,
+      "late": 1,
+      "usePercent": 80,
+      "pastMedian": null
+     },
+     "verification": {
+      "total": 0,
+      "late": 0,
+      "usePercent": null,
+      "pastMedian": null
+     },
+     "processing": {
+      "total": 2,
+      "late": 0,
+      "usePercent": 0,
+      "pastMedian": null
+     }
+    },
+    "overSteps": {
+     "late": {
+      "reception": 2,
+      "verification": 0,
+      "processing": 0
+     },
+     "none": 1
+    },
+    "resolution": [
+     {
+      "type": "bug",
+      "total": 3,
+      "median": 2.5,
+      "within": [
+       {
+        "days": 1,
+        "count": 1
+       },
+       {
+        "days": 3,
+        "count": 2
+       },
+       {
+        "days": 5,
+        "count": 3
+       }
+      ]
+     },
+     {
+      "type": "support",
+      "total": 0,
+      "median": null,
+      "within": []
+     },
+     {
+      "type": "request",
+      "total": 0,
+      "median": null,
+      "within": []
+     },
+     {
+      "type": "other",
+      "total": 0,
+      "median": null,
+      "within": []
+     },
+     {
+      "type": "all",
+      "total": 10,
+      "median": null,
+      "within": [
+       {
+        "days": 0,
+        "count": 0
+       },
+       {
+        "days": 1,
+        "count": 4
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "requests": [
+   {
+    "body": {
+     "Params": {
+      "paging": {
+       "max_rows": 100,
+       "offset": 0
+      }
+     },
+     "RequestAction": "getListUser"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "__vtrftk": "csrf-1",
+     "action": "TicketDashboard",
+     "mode": "getData",
+     "module": "HelpDesk",
+     "params": {
+      "filters": {
+       "company": [],
+       "department": [],
+       "project": [],
+       "project_types": [
+        "crm"
+       ],
+       "roles": [
+        "processing"
+       ],
+       "user": ""
+      },
+      "report": {
+       "period": "quarter",
+       "picked": "2026-Q4",
+       "view": "sla"
+      },
+      "sections": [
+       "overview",
+       "report"
+      ]
+     }
+    },
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded",
+     "cookie": "PHPSESSID=sess1",
+     "referer": "{{BASE}}/index.php",
+     "x-requested-with": "XMLHttpRequest"
+    },
+    "method": "POST",
+    "path": "/index.php",
+    "query": {}
+   }
+  ]
+ },
+ {
+  "name": "sla drill",
+  "result": {
+   "ok": {
+    "rows": [
+     {
+      "id": "4",
+      "number": "#4",
+      "title": "T4",
+      "status": "Closed",
+      "project": "Nova",
+      "company": "NOVA",
+      "category": "Hỗ trợ",
+      "completed": "2026-12-02 11:00",
+      "slaCategory": "Gold",
+      "over": true,
+      "steps": {
+       "late": {
+        "reception": true,
+        "verification": true,
+        "processing": false
+       },
+       "used": {
+        "reception": 30,
+        "verification": 0,
+        "processing": 0
+       },
+       "target": {
+        "reception": 60,
+        "verification": null,
+        "processing": null
+       },
+       "past": {
+        "reception": 0,
+        "verification": 0,
+        "processing": 0
+       }
+      }
+     },
+     {
+      "id": "5",
+      "number": "",
+      "title": "",
+      "status": "",
+      "project": "",
+      "company": "",
+      "category": "unknown",
+      "completed": "",
+      "slaCategory": "",
+      "over": true,
+      "steps": null
+     }
+    ],
+    "total": 2,
+    "page": 1,
+    "pageSize": 20
+   }
+  },
+  "requests": [
+   {
+    "body": {
+     "__vtrftk": "csrf-1",
+     "action": "TicketDashboard",
+     "mode": "getSlaTickets",
+     "module": "HelpDesk",
+     "params": {
+      "drill": {
+       "bucket": "2026-Q4",
+       "group": "reason",
+       "key": "r1",
+       "over_steps": "",
+       "page": 1,
+       "result": "over",
+       "step": ""
+      },
+      "filters": {
+       "company": [],
+       "department": [],
+       "project": [],
+       "project_types": [
+        "crm"
+       ],
+       "roles": [
+        "processing"
+       ]
+      }
+     }
+    },
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded",
+     "cookie": "PHPSESSID=sess1",
+     "referer": "{{BASE}}/index.php",
+     "x-requested-with": "XMLHttpRequest"
+    },
+    "method": "POST",
+    "path": "/index.php",
+    "query": {}
+   }
+  ]
+ },
+ {
+  "name": "sla drill completed",
+  "result": {
+   "ok": {
+    "rows": [
+     {
+      "id": "3",
+      "number": "#3",
+      "title": "T3",
+      "status": "Closed",
+      "project": "",
+      "company": "",
+      "category": "Lỗi",
+      "completed": "2026-12-01 10:00",
+      "slaCategory": "",
+      "over": false,
+      "steps": null
+     }
+    ],
+    "total": 1,
+    "page": 3,
+    "pageSize": 20
+   }
+  },
+  "requests": [
+   {
+    "body": {
+     "__vtrftk": "csrf-1",
+     "action": "TicketDashboard",
+     "mode": "getCompletedTickets",
+     "module": "HelpDesk",
+     "params": {
+      "drill": {
+       "bucket": "2026-Q4",
+       "group": "type",
+       "key": "bug",
+       "page": 2
+      },
+      "filters": {
+       "company": [],
+       "department": [],
+       "project": [],
+       "project_types": [
+        "crm"
+       ],
+       "roles": [
+        "processing"
+       ]
+      }
+     }
+    },
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded",
+     "cookie": "PHPSESSID=sess1",
+     "referer": "{{BASE}}/index.php",
+     "x-requested-with": "XMLHttpRequest"
+    },
+    "method": "POST",
+    "path": "/index.php",
+    "query": {}
+   }
+  ]
+ },
+ {
+  "name": "kpi",
+  "result": {
+   "ok": {
+    "scope": {
+     "kept": {
+      "companies": [
+       "CloudGO"
+      ],
+      "projectTypes": [
+       "crm",
+       "web"
+      ],
+      "projects": [],
+      "departments": []
+     },
+     "companies": [
+      "CloudGO",
+      "Other"
+     ],
+     "projectTypes": [
+      {
+       "value": "crm",
+       "label": "CRM",
+       "color": "#123"
+      },
+      {
+       "value": "web",
+       "label": "Website",
+       "color": null
+      },
+      {
+       "value": "other_type",
+       "label": "other_type",
+       "color": null
+      }
+     ],
+     "projects": [
+      "Nova",
+      "XYZ"
+     ],
+     "departments": [
+      "Dev",
+      "CS"
+     ]
+    },
+    "frame": {
+     "period": "month",
+     "buckets": [
+      "2026-11",
+      "2026-12"
+     ],
+     "picked": "2026-12",
+     "previous": "",
+     "cutoff": ""
+    },
+    "picked": "2026-12",
+    "meId": "1234",
+    "paysReward": true,
+    "canSeeAmounts": true,
+    "rows": [
+     {
+      "ticketCount": 5,
+      "totalTurns": 10,
+      "excludedTurns": 1,
+      "thresholdTurns": 4,
+      "paidTurns": 5,
+      "userId": "5678",
+      "name": "Bùi Văn Mẫu",
+      "department": "cs",
+      "departmentLabel": "CS",
+      "paid": {
+       "in": {
+        "reception": 2,
+        "verification": 0,
+        "processing": 0
+       },
+       "out": {
+        "reception": 0,
+        "verification": 0,
+        "processing": 1
+       }
+      },
+      "kpiAmount": 150000
+     },
+     {
+      "ticketCount": 0,
+      "totalTurns": 0,
+      "excludedTurns": 0,
+      "thresholdTurns": 0,
+      "paidTurns": 2,
+      "userId": "1234",
+      "name": "Hà Thử",
+      "department": "",
+      "departmentLabel": "",
+      "paid": {
+       "in": {
+        "reception": 0,
+        "verification": 0,
+        "processing": 0
+       },
+       "out": {
+        "reception": 0,
+        "verification": 0,
+        "processing": 0
+       }
+      },
+      "kpiAmount": null
+     },
+     {
+      "ticketCount": 0,
+      "totalTurns": 0,
+      "excludedTurns": 0,
+      "thresholdTurns": 0,
+      "paidTurns": 3,
+      "userId": "77",
+      "name": "Ánh",
+      "department": "",
+      "departmentLabel": "",
+      "paid": {
+       "in": {
+        "reception": 0,
+        "verification": 0,
+        "processing": 0
+       },
+       "out": {
+        "reception": 0,
+        "verification": 0,
+        "processing": 0
+       }
+      },
+      "kpiAmount": 0
+     }
+    ],
+    "ranking": [
+     {
+      "userId": "5678",
+      "name": "Bùi Văn Mẫu",
+      "departmentLabel": "",
+      "paidTurns": 5,
+      "rank": 1,
+      "avatar": "{{BASE}}/storage/a.png"
+     },
+     {
+      "userId": "77",
+      "name": "",
+      "departmentLabel": "",
+      "paidTurns": 0,
+      "rank": 2,
+      "avatar": "https://cdn.example/x.png"
+     },
+     {
+      "userId": "1234",
+      "name": "",
+      "departmentLabel": "",
+      "paidTurns": 0,
+      "rank": 3,
+      "avatar": ""
+     }
+    ],
+    "me": {
+     "ticketCount": 2,
+     "totalTurns": 0,
+     "excludedTurns": 0,
+     "thresholdTurns": 0,
+     "paidTurns": 2,
+     "rank": 3,
+     "behind": 1,
+     "inHoursTurns": 1,
+     "outHoursTurns": 1,
+     "kpiAmount": 50000
+    }
+   }
+  },
+  "requests": [
+   {
+    "body": {
+     "__vtrftk": "csrf-1",
+     "action": "TicketDashboard",
+     "mode": "getData",
+     "module": "HelpDesk",
+     "params": {
+      "filters": {
+       "company": [],
+       "department": [],
+       "project": [],
+       "project_types": [
+        "crm"
+       ],
+       "roles": [
+        "processing"
+       ]
+      },
+      "report": {
+       "period": "month",
+       "picked": "2026-12",
+       "view": "kpi"
+      },
+      "sections": [
+       "overview",
+       "report"
+      ]
+     }
+    },
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded",
+     "cookie": "PHPSESSID=sess1",
+     "referer": "{{BASE}}/index.php",
+     "x-requested-with": "XMLHttpRequest"
+    },
+    "method": "POST",
+    "path": "/index.php",
+    "query": {}
+   }
+  ]
+ },
+ {
+  "name": "kpi drill",
+  "result": {
+   "ok": {
+    "rows": [
+     {
+      "id": "7",
+      "number": "#7",
+      "title": "T7",
+      "status": "",
+      "project": "",
+      "company": "",
+      "userId": "5678",
+      "personName": "Bùi Văn Mẫu",
+      "role": "Xử lý",
+      "moment": "2026-12-03 20:00:00",
+      "outOfHours": true,
+      "closedAt": "2026-12-04",
+      "price": 20000,
+      "result": "paid",
+      "resultLabel": "Tính",
+      "reason": ""
+     },
+     {
+      "id": "8",
+      "number": "",
+      "title": "",
+      "status": "",
+      "project": "",
+      "company": "",
+      "userId": "77",
+      "personName": "",
+      "role": "",
+      "moment": "",
+      "outOfHours": false,
+      "closedAt": "",
+      "price": null,
+      "result": "excluded",
+      "resultLabel": "",
+      "reason": "Trùng"
+     }
+    ],
+    "total": 2,
+    "page": 1,
+    "pageSize": 20
+   }
+  },
+  "requests": [
+   {
+    "body": {
+     "__vtrftk": "csrf-1",
+     "action": "TicketDashboard",
+     "mode": "getKpiTurns",
+     "module": "HelpDesk",
+     "params": {
+      "drill": {
+       "bucket": "2026-12",
+       "hours": "out",
+       "mine": 1,
+       "page": 1,
+       "result": "",
+       "role": "processing",
+       "user": 5678
+      },
+      "filters": {
+       "company": [],
+       "department": [],
+       "project": [],
+       "project_types": [
+        "crm"
+       ],
+       "roles": [
+        "processing"
+       ]
+      }
+     }
+    },
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded",
+     "cookie": "PHPSESSID=sess1",
+     "referer": "{{BASE}}/index.php",
+     "x-requested-with": "XMLHttpRequest"
+    },
+    "method": "POST",
+    "path": "/index.php",
+    "query": {}
+   }
+  ]
+ },
+ {
+  "name": "kpi drill all",
+  "result": {
+   "ok": {
+    "rows": [
+     {
+      "id": "7",
+      "number": "#7",
+      "title": "T7",
+      "status": "",
+      "project": "",
+      "company": "",
+      "userId": "5678",
+      "personName": "Bùi Văn Mẫu",
+      "role": "Xử lý",
+      "moment": "2026-12-03 20:00:00",
+      "outOfHours": true,
+      "closedAt": "2026-12-04",
+      "price": 20000,
+      "result": "paid",
+      "resultLabel": "Tính",
+      "reason": ""
+     },
+     {
+      "id": "8",
+      "number": "",
+      "title": "",
+      "status": "",
+      "project": "",
+      "company": "",
+      "userId": "77",
+      "personName": "",
+      "role": "",
+      "moment": "",
+      "outOfHours": false,
+      "closedAt": "",
+      "price": null,
+      "result": "excluded",
+      "resultLabel": "",
+      "reason": "Trùng"
+     }
+    ],
+    "total": 2,
+    "page": 1,
+    "pageSize": 20
+   }
+  },
+  "requests": [
+   {
+    "body": {
+     "__vtrftk": "csrf-1",
+     "action": "TicketDashboard",
+     "mode": "getKpiTurns",
+     "module": "HelpDesk",
+     "params": {
+      "drill": {
+       "bucket": "2026-12",
+       "hours": "",
+       "page": 1,
+       "result": "paid",
+       "role": "",
+       "user": 0
+      },
+      "filters": {
+       "company": [],
+       "department": [],
+       "project": [],
+       "project_types": [
+        "crm"
+       ],
+       "roles": [
+        "processing"
+       ]
+      }
+     }
+    },
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded",
+     "cookie": "PHPSESSID=sess1",
+     "referer": "{{BASE}}/index.php",
+     "x-requested-with": "XMLHttpRequest"
+    },
+    "method": "POST",
+    "path": "/index.php",
+    "query": {}
+   }
+  ]
+ },
+ {
+  "name": "logged hours",
+  "result": {
+   "ok": 6.5
+  },
+  "requests": [
+   {
+    "body": {
+     "Params": {
+      "filters": [
+       {
+        "name": "apply_date",
+        "operator": "between",
+        "value": "2026-12-14,2026-12-14"
+       },
+       {
+        "name": "main_owner_id",
+        "operator": "e",
+        "value": "1234"
+       }
+      ]
+     },
+     "RequestAction": "getTotalTime"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   }
+  ]
+ },
+ {
+  "name": "timesheets",
+  "result": {
+   "ok": {
+    "from": "2026-12-14",
+    "to": "2026-12-20",
+    "totalHours": 3.4,
+    "entries": [
+     {
+      "id": "1",
+      "date": "2026-12-14",
+      "hours": 2.2,
+      "recordId": "27001",
+      "recordKind": "ticket",
+      "recordLabel": "Popup",
+      "projectLabel": "XYZ 2024",
+      "description": ""
+     },
+     {
+      "id": "2",
+      "date": "2026-12-14",
+      "hours": 0.1,
+      "recordId": "501",
+      "recordKind": "task",
+      "recordLabel": "Fix cron",
+      "projectLabel": "",
+      "description": "cron"
+     },
+     {
+      "id": "3",
+      "date": "2026-12-16",
+      "hours": 1.1,
+      "recordId": "88",
+      "recordKind": "other",
+      "recordLabel": "Họp",
+      "projectLabel": "",
+      "description": "Weekly"
+     }
+    ]
+   }
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "list",
+     "filters": [
+      {
+       "name": "apply_date",
+       "operator": "bw",
+       "value": "2026-12-14,2026-12-20"
+      },
+      {
+       "name": "main_owner_id",
+       "operator": "e",
+       "value": "1234"
+      }
+     ],
+     "max_rows": "100",
+     "module": "CPTimeSheets",
+     "offset": "0",
+     "sort_column": "createdtime",
+     "sort_order": "ASC"
+    }
+   }
+  ]
+ },
+ {
+  "name": "report preview day",
+  "result": {
+   "ok": {
+    "type": "day",
+    "start": "2026-12-14",
+    "end": "2026-12-14",
+    "week": 51,
+    "totalHours": 4.1,
+    "perDay": {
+     "2026-12-14": 4.1
+    },
+    "entries": [
+     {
+      "module": "ProjectTask",
+      "recordId": "501",
+      "hours": 2.1,
+      "projectLabel": "Shop NOVA - Plus",
+      "notes": [
+       "Sửa cron",
+       "Test"
+      ],
+      "name": "[Nova] Fix cron",
+      "status": "In Progress"
+     },
+     {
+      "module": "HelpDesk",
+      "recordId": "27001",
+      "hours": 2,
+      "projectLabel": "XYZ 2024",
+      "notes": [
+       "Fix popup"
+      ],
+      "name": "[XYZ] Popup lỗi khi lưu",
+      "status": "Assigned"
+     }
+    ],
+    "existing": [],
+    "managerIds": [
+     "5678",
+     "77"
+    ],
+    "name": "Hà Thử - Báo cáo 14/12/2026",
+    "description": "- [Nova] Fix cron\n\n- [XYZ] Popup lỗi khi lưu"
+   }
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "list",
+     "filters": [
+      {
+       "name": "main_owner_id",
+       "operator": "e",
+       "value": "1234"
+      },
+      {
+       "name": "apply_date",
+       "operator": "e",
+       "value": "2026-12-14"
+      },
+      {
+       "name": "cpreporttask_type",
+       "operator": "e",
+       "value": "day"
+      }
+     ],
+     "max_rows": "5",
+     "module": "CPReportTask"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "list",
+     "filters": [
+      {
+       "name": "main_owner_id",
+       "operator": "e",
+       "value": "1234"
+      },
+      {
+       "name": "apply_date",
+       "operator": "e",
+       "value": "2026-12-14"
+      }
+     ],
+     "max_rows": "100",
+     "module": "CPTimeSheets"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "retrieve",
+     "module": "HelpDesk",
+     "record": "27001"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "retrieve",
+     "module": "ProjectTask",
+     "record": "501"
+    }
+   }
+  ]
+ },
+ {
+  "name": "report preview week",
+  "result": {
+   "ok": {
+    "type": "week",
+    "start": "2026-12-14",
+    "end": "2026-12-20",
+    "week": 51,
+    "totalHours": 4.55,
+    "perDay": {
+     "2026-12-14": 4.1,
+     "2026-12-15": 0.45,
+     "2026-12-16": 0,
+     "2026-12-17": 0,
+     "2026-12-18": 0,
+     "2026-12-19": 0,
+     "2026-12-20": 0
+    },
+    "entries": [
+     {
+      "module": "HelpDesk",
+      "recordId": "27001",
+      "hours": 2.2,
+      "projectLabel": "XYZ 2024",
+      "notes": [
+       "Fix popup"
+      ],
+      "name": "[XYZ] Popup lỗi khi lưu",
+      "status": "Assigned"
+     },
+     {
+      "module": "ProjectTask",
+      "recordId": "501",
+      "hours": 2.1,
+      "projectLabel": "Shop NOVA - Plus",
+      "notes": [
+       "Sửa cron",
+       "Test"
+      ],
+      "name": "[Nova] Fix cron",
+      "status": "In Progress"
+     },
+     {
+      "module": "Calendar",
+      "recordId": "88",
+      "hours": 0.25,
+      "projectLabel": "",
+      "notes": [
+       "Họp"
+      ],
+      "name": "#88",
+      "status": ""
+     }
+    ],
+    "existing": [],
+    "managerIds": [
+     "5678",
+     "77"
+    ],
+    "name": "Hà Thử - Báo cáo tuần 51 (14/12/2026 - 20/12/2026)",
+    "description": "Đã thực hiện\n- [XYZ] Popup lỗi khi lưu\n\n- [Nova] Fix cron\n\n- [Khác] #88\n\nDự kiến tuần sau\n- "
+   }
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "list",
+     "filters": [
+      {
+       "name": "main_owner_id",
+       "operator": "e",
+       "value": "1234"
+      },
+      {
+       "name": "apply_date",
+       "operator": "e",
+       "value": "2026-12-14"
+      }
+     ],
+     "max_rows": "100",
+     "module": "CPTimeSheets"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "list",
+     "filters": [
+      {
+       "name": "main_owner_id",
+       "operator": "e",
+       "value": "1234"
+      },
+      {
+       "name": "apply_date",
+       "operator": "e",
+       "value": "2026-12-15"
+      }
+     ],
+     "max_rows": "100",
+     "module": "CPTimeSheets"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "list",
+     "filters": [
+      {
+       "name": "main_owner_id",
+       "operator": "e",
+       "value": "1234"
+      },
+      {
+       "name": "apply_date",
+       "operator": "e",
+       "value": "2026-12-16"
+      }
+     ],
+     "max_rows": "100",
+     "module": "CPTimeSheets"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "list",
+     "filters": [
+      {
+       "name": "main_owner_id",
+       "operator": "e",
+       "value": "1234"
+      },
+      {
+       "name": "apply_date",
+       "operator": "e",
+       "value": "2026-12-17"
+      }
+     ],
+     "max_rows": "100",
+     "module": "CPTimeSheets"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "list",
+     "filters": [
+      {
+       "name": "main_owner_id",
+       "operator": "e",
+       "value": "1234"
+      },
+      {
+       "name": "apply_date",
+       "operator": "e",
+       "value": "2026-12-18"
+      }
+     ],
+     "max_rows": "100",
+     "module": "CPTimeSheets"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "list",
+     "filters": [
+      {
+       "name": "main_owner_id",
+       "operator": "e",
+       "value": "1234"
+      },
+      {
+       "name": "apply_date",
+       "operator": "e",
+       "value": "2026-12-19"
+      }
+     ],
+     "max_rows": "100",
+     "module": "CPTimeSheets"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "list",
+     "filters": [
+      {
+       "name": "main_owner_id",
+       "operator": "e",
+       "value": "1234"
+      },
+      {
+       "name": "apply_date",
+       "operator": "e",
+       "value": "2026-12-20"
+      }
+     ],
+     "max_rows": "100",
+     "module": "CPTimeSheets"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "list",
+     "filters": [
+      {
+       "name": "main_owner_id",
+       "operator": "e",
+       "value": "1234"
+      },
+      {
+       "name": "start_date",
+       "operator": "e",
+       "value": "2026-12-14"
+      },
+      {
+       "name": "cpreporttask_type",
+       "operator": "e",
+       "value": "week"
+      }
+     ],
+     "max_rows": "5",
+     "module": "CPReportTask"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "retrieve",
+     "module": "Calendar",
+     "record": "88"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "retrieve",
+     "module": "HelpDesk",
+     "record": "27001"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "retrieve",
+     "module": "ProjectTask",
+     "record": "501"
+    }
+   }
+  ]
+ },
+ {
+  "name": "comments",
+  "result": {
+   "ok": [
+    {
+     "id": "5",
+     "author": "Bùi Văn Mẫu",
+     "createdTime": "2026-12-02 10:00:00",
+     "text": "Xin ch&agrave;o\nb & c",
+     "files": [
+      {
+       "name": "a.png",
+       "url": "https://f.example/a.png"
+      }
+     ],
+     "replies": [
+      {
+       "id": "6",
+       "author": "77",
+       "createdTime": "",
+       "text": "reply",
+       "files": [],
+       "replies": []
+      }
+     ]
+    }
+   ]
+  },
+  "requests": [
+   {
+    "body": {
+     "Params": {
+      "id": 27001,
+      "paging": {
+       "max_rows": 50,
+       "offset": 0
+      }
+     },
+     "RequestAction": "getRelatedListCommentById"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   }
+  ]
+ },
+ {
+  "name": "projects",
+  "result": {
+   "ok": {
+    "projects": [
+     {
+      "id": "7",
+      "name": "Nova",
+      "status": "in progress",
+      "url": "{{BASE}}/index.php?module=Project&view=Detail&record=7"
+     },
+     {
+      "id": "9",
+      "name": "XYZ",
+      "status": "",
+      "url": "{{BASE}}/index.php?module=Project&view=Detail&record=9"
+     }
+    ],
+    "nextOffset": null
+   }
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "list",
+     "filters": [
+      {
+       "name": "projectname",
+       "operator": "c",
+       "value": "Nova"
+      },
+      {
+       "name": "projectstatus",
+       "operator": "e",
+       "value": "in progress"
+      }
+     ],
+     "max_rows": "30",
+     "module": "Project",
+     "offset": "30",
+     "sort_column": "modifiedtime",
+     "sort_order": "DESC"
+    }
+   }
+  ]
+ },
+ {
+  "name": "fields all",
+  "result": {
+   "ok": [
+    {
+     "name": "2024",
+     "label": "2024",
+     "type": "x",
+     "required": false,
+     "readonly": false,
+     "options": []
+    },
+    {
+     "name": "ticket_title",
+     "label": "Tiêu đề",
+     "type": "string",
+     "required": true,
+     "readonly": false,
+     "options": []
+    },
+    {
+     "name": "ticketpriorities",
+     "label": "Priority",
+     "type": "picklist",
+     "required": false,
+     "readonly": false,
+     "options": [
+      {
+       "value": "Low",
+       "label": "Thấp",
+       "color": "#0f0"
+      },
+      {
+       "value": "Normal",
+       "label": "Bình thường",
+       "color": null
+      },
+      {
+       "value": "High",
+       "label": "Cao",
+       "color": "#f90"
+      },
+      {
+       "value": "Urgent",
+       "label": "Khẩn",
+       "color": "#f00"
+      }
+     ]
+    }
+   ]
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "metadata",
+     "module": "HelpDesk"
+    }
+   }
+  ]
+ },
+ {
+  "name": "fields one",
+  "result": {
+   "ok": [
+    {
+     "name": "cptimesheets_task",
+     "label": "Công việc",
+     "type": "picklist",
+     "required": true,
+     "readonly": false,
+     "options": [
+      {
+       "value": "coding",
+       "label": "Coding",
+       "color": null
+      },
+      {
+       "value": "meeting",
+       "label": "Họp",
+       "color": "#abc"
+      }
+     ]
+    }
+   ]
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "metadata",
+     "module": "CPTimeSheets"
+    }
+   }
+  ]
+ },
+ {
+  "name": "fields missing",
+  "result": {
+   "err": "ProjectTask has no field \"nope\"."
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "metadata",
+     "module": "ProjectTask"
+    }
+   }
+  ]
+ },
+ {
+  "name": "ticket tasks",
+  "result": {
+   "ok": [
+    {
+     "id": "501",
+     "number": "PT501",
+     "title": "[Nova] Fix cron",
+     "status": "In Progress",
+     "hours": 3.25
+    }
+   ]
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "retrieve",
+     "module": "HelpDesk",
+     "record": "27001"
+    }
+   },
+   {
+    "body": {
+     "Params": {
+      "filters": [
+       {
+        "name": "main_owner_id",
+        "operator": "e",
+        "value": "1234"
+       }
+      ],
+      "paging": {
+       "max_rows": 100,
+       "offset": 0
+      }
+     },
+     "RequestAction": "getListProjectTask"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "Params": {
+      "id": 501
+     },
+     "RequestAction": "retrieveProjectTask"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   }
+  ]
+ },
+ {
+  "name": "set status",
+  "result": {
+   "ok": {
+    "kind": "task",
+    "id": "501",
+    "number": "PT501",
+    "title": "[Nova] Fix cron",
+    "status": "In Progress",
+    "priority": "high",
+    "projectId": "7",
+    "projectLabel": "Nova",
+    "hours": 3.25,
+    "url": "{{BASE}}/index.php?module=ProjectTask&view=Detail&record=501",
+    "sections": [
+     {
+      "key": "description",
+      "text": "Cron job"
+     }
+    ],
+    "category": "Coding",
+    "createdTime": "2026-12-01 10:00:00",
+    "nextStatuses": [
+     {
+      "value": "Open",
+      "label": "Open",
+      "color": null
+     },
+     {
+      "value": "Completed",
+      "label": "Completed",
+      "color": "#0a0"
+     },
+     {
+      "value": "Canceled ",
+      "label": "Hủy",
+      "color": null
+     }
+    ],
+    "ticket": null
+   }
+  },
+  "requests": [
+   {
+    "body": {
+     "Params": {
+      "id": 501
+     },
+     "RequestAction": "retrieveProjectTask"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "data": {
+      "end_date_plan": "{{TODAY}}",
+      "enddate": "{{TODAY}}",
+      "projecttaskprogress": "100%",
+      "projecttaskstatus": "Completed",
+      "record": "501"
+     },
+     "module": "ProjectTask",
+     "record": "501"
+    },
+    "headers": {
+     "access-token": "oa-token",
+     "content-type": "application/json; charset=utf-8"
+    },
+    "method": "POST",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "update",
+     "module": "ProjectTask"
+    }
+   }
+  ]
+ },
+ {
+  "name": "save ticket needs fields",
+  "result": {
+   "ok": {
+    "needs": "fields",
+    "fields": [
+     {
+      "field": "ticketseverities",
+      "label": "Mức độ nghiêm trọng",
+      "kind": "picklist",
+      "options": [
+       {
+        "value": "minor",
+        "label": "Nhẹ",
+        "color": null
+       },
+       {
+        "value": "major",
+        "label": "Nặng",
+        "color": null
+       }
+      ]
+     },
+     {
+      "field": "steps_to_reproduce",
+      "label": "Các bước lặp case",
+      "kind": "textarea"
+     },
+     {
+      "field": "actual_result",
+      "label": "Kết quả thực tế",
+      "kind": "textarea"
+     },
+     {
+      "field": "expected_date",
+      "label": "Ngày mong muốn hoàn thành",
+      "kind": "date"
+     },
+     {
+      "field": "helpdesk_detection_phase",
+      "label": "Giai đoạn phát hiện",
+      "kind": "picklist",
+      "options": [
+       {
+        "value": "dp_uat",
+        "label": "UAT",
+        "color": null
+       }
+      ]
+     },
+     {
+      "field": "helpdesk_error_cause",
+      "label": "Nguyên nhân vấn đề",
+      "kind": "picklist",
+      "options": [
+       {
+        "value": "ec_other",
+        "label": "Khác",
+        "color": null
+       }
+      ]
+     },
+     {
+      "field": "verification_user_id",
+      "label": "Người xác minh",
+      "kind": "user"
+     },
+     {
+      "field": "expected_doneline",
+      "label": "Ngày dự kiến hoàn thành",
+      "kind": "date"
+     }
+    ]
+   }
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "metadata",
+     "module": "HelpDesk"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "metadata",
+     "module": "HelpDesk"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "retrieve",
+     "module": "HelpDesk",
+     "record": "27001"
+    }
+   }
+  ]
+ },
+ {
+  "name": "save ticket testing",
+  "result": {
+   "ok": {
+    "needs": null,
+    "detail": {
+     "kind": "ticket",
+     "id": "27002",
+     "number": "#27002",
+     "title": "Hỗ trợ import",
+     "status": "In Progress",
+     "priority": "Normal",
+     "projectId": "7",
+     "projectLabel": null,
+     "hours": 0,
+     "url": "{{BASE}}/index.php?module=HelpDesk&view=Detail&record=27002",
+     "sections": [
+      {
+       "key": "description",
+       "text": "Import l&ocirc;i"
+      }
+     ],
+     "category": "support",
+     "createdTime": "",
+     "nextStatuses": [
+      {
+       "value": "Assigned",
+       "label": "Đã giao",
+       "color": null
+      },
+      {
+       "value": "Cancel",
+       "label": "Cancel",
+       "color": null
+      }
+     ],
+     "ticket": {
+      "values": {
+       "ticketcategories": "support",
+       "ticket_title": "Hỗ trợ import",
+       "helpdesk_project_type": "",
+       "helpdesk_subcategory": "",
+       "ticketpriorities": "Normal",
+       "importance_level": "",
+       "ticketseverities": "",
+       "helpdesk_bug_type": "",
+       "helpdesk_customer_group": "",
+       "expected_date": "2026-12-28"
+      },
+      "options": {
+       "ticketcategories": [
+        {
+         "value": "Bug",
+         "label": "Lỗi",
+         "color": null
+        },
+        {
+         "value": "support",
+         "label": "Hỗ trợ",
+         "color": null
+        },
+        {
+         "value": "Change Request",
+         "label": "Thay đổi",
+         "color": null
+        }
+       ],
+       "helpdesk_project_type": [
+        {
+         "value": "crm",
+         "label": "CRM",
+         "color": "#123"
+        },
+        {
+         "value": "web",
+         "label": "Website",
+         "color": null
+        }
+       ],
+       "helpdesk_subcategory": [
+        {
+         "value": "s1",
+         "label": "Sub 1",
+         "color": null
+        }
+       ],
+       "ticketpriorities": [
+        {
+         "value": "Low",
+         "label": "Thấp",
+         "color": "#0f0"
+        },
+        {
+         "value": "Normal",
+         "label": "Bình thường",
+         "color": null
+        },
+        {
+         "value": "High",
+         "label": "Cao",
+         "color": "#f90"
+        },
+        {
+         "value": "Urgent",
+         "label": "Khẩn",
+         "color": "#f00"
+        }
+       ],
+       "importance_level": [
+        {
+         "value": "important",
+         "label": "Quan trọng",
+         "color": null
+        }
+       ],
+       "ticketseverities": [
+        {
+         "value": "minor",
+         "label": "Nhẹ",
+         "color": null
+        },
+        {
+         "value": "major",
+         "label": "Nặng",
+         "color": null
+        }
+       ],
+       "helpdesk_bug_type": [
+        {
+         "value": "ui",
+         "label": "UI",
+         "color": null
+        }
+       ],
+       "helpdesk_customer_group": []
+      },
+      "install": null,
+      "account": null,
+      "contact": null,
+      "source": "",
+      "reception": "Bùi Văn Mẫu",
+      "verification": "Bùi Văn Mẫu",
+      "processing": null,
+      "followers": [],
+      "images": [],
+      "steps": {}
+     }
+    }
+   }
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "retrieve",
+     "module": "HelpDesk",
+     "record": "27002"
+    }
+   },
+   {
+    "body": {
+     "Params": {
+      "filters": [
+       {
+        "name": "main_owner_id",
+        "operator": "e",
+        "value": "1234"
+       }
+      ],
+      "paging": {
+       "max_rows": 100,
+       "offset": 0
+      }
+     },
+     "RequestAction": "getListProjectTask"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "Params": {
+      "id": 27002
+     },
+     "RequestAction": "retrieveTicket"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "Params": {
+      "id": 501
+     },
+     "RequestAction": "retrieveProjectTask"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "Params": {
+      "id": 502
+     },
+     "RequestAction": "retrieveProjectTask"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "Params": {
+      "ticket_id": 27002,
+      "ticketstatus": "Testing"
+     },
+     "RequestAction": "updateTicketStatus"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "Params": {
+      "ticketstatus": "In Progress"
+     },
+     "RequestAction": "getEnumListTicketStatus"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "__vtrftk": "csrf-1",
+     "action": "SaveAjax",
+     "module": "HelpDesk",
+     "processing_user_id": "77",
+     "record": "27002"
+    },
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded",
+     "cookie": "PHPSESSID=sess1",
+     "referer": "{{BASE}}/index.php",
+     "x-requested-with": "XMLHttpRequest"
+    },
+    "method": "POST",
+    "path": "/index.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "data": {
+      "assigned_user_id": "Users:77,Users:5678",
+      "expected_doneline": "2026-12-27",
+      "record": "27002"
+     },
+     "module": "HelpDesk",
+     "record": "27002"
+    },
+    "headers": {
+     "access-token": "oa-token",
+     "content-type": "application/json; charset=utf-8"
+    },
+    "method": "POST",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "update",
+     "module": "HelpDesk"
+    }
+   },
+   {
+    "body": {
+     "data": {
+      "end_date_plan": "{{TODAY}}",
+      "enddate": "{{TODAY}}",
+      "projecttaskprogress": "100%",
+      "projecttaskstatus": "Completed",
+      "record": "502"
+     },
+     "module": "ProjectTask",
+     "record": "502"
+    },
+    "headers": {
+     "access-token": "oa-token",
+     "content-type": "application/json; charset=utf-8"
+    },
+    "method": "POST",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "update",
+     "module": "ProjectTask"
+    }
+   }
+  ]
+ },
+ {
+  "name": "take ticket",
+  "result": {
+   "ok": {
+    "needs": null,
+    "detail": {
+     "kind": "ticket",
+     "id": "27002",
+     "number": "#27002",
+     "title": "Hỗ trợ import",
+     "status": "In Progress",
+     "priority": "Normal",
+     "projectId": "7",
+     "projectLabel": null,
+     "hours": 0,
+     "url": "{{BASE}}/index.php?module=HelpDesk&view=Detail&record=27002",
+     "sections": [
+      {
+       "key": "description",
+       "text": "Import l&ocirc;i"
+      }
+     ],
+     "category": "support",
+     "createdTime": "",
+     "nextStatuses": [
+      {
+       "value": "Assigned",
+       "label": "Đã giao",
+       "color": null
+      },
+      {
+       "value": "Cancel",
+       "label": "Cancel",
+       "color": null
+      }
+     ],
+     "ticket": {
+      "values": {
+       "ticketcategories": "support",
+       "ticket_title": "Hỗ trợ import",
+       "helpdesk_project_type": "",
+       "helpdesk_subcategory": "",
+       "ticketpriorities": "Normal",
+       "importance_level": "",
+       "ticketseverities": "",
+       "helpdesk_bug_type": "",
+       "helpdesk_customer_group": "",
+       "expected_date": "2026-12-28"
+      },
+      "options": {
+       "ticketcategories": [
+        {
+         "value": "Bug",
+         "label": "Lỗi",
+         "color": null
+        },
+        {
+         "value": "support",
+         "label": "Hỗ trợ",
+         "color": null
+        },
+        {
+         "value": "Change Request",
+         "label": "Thay đổi",
+         "color": null
+        }
+       ],
+       "helpdesk_project_type": [
+        {
+         "value": "crm",
+         "label": "CRM",
+         "color": "#123"
+        },
+        {
+         "value": "web",
+         "label": "Website",
+         "color": null
+        }
+       ],
+       "helpdesk_subcategory": [
+        {
+         "value": "s1",
+         "label": "Sub 1",
+         "color": null
+        }
+       ],
+       "ticketpriorities": [
+        {
+         "value": "Low",
+         "label": "Thấp",
+         "color": "#0f0"
+        },
+        {
+         "value": "Normal",
+         "label": "Bình thường",
+         "color": null
+        },
+        {
+         "value": "High",
+         "label": "Cao",
+         "color": "#f90"
+        },
+        {
+         "value": "Urgent",
+         "label": "Khẩn",
+         "color": "#f00"
+        }
+       ],
+       "importance_level": [
+        {
+         "value": "important",
+         "label": "Quan trọng",
+         "color": null
+        }
+       ],
+       "ticketseverities": [
+        {
+         "value": "minor",
+         "label": "Nhẹ",
+         "color": null
+        },
+        {
+         "value": "major",
+         "label": "Nặng",
+         "color": null
+        }
+       ],
+       "helpdesk_bug_type": [
+        {
+         "value": "ui",
+         "label": "UI",
+         "color": null
+        }
+       ],
+       "helpdesk_customer_group": []
+      },
+      "install": null,
+      "account": null,
+      "contact": null,
+      "source": "",
+      "reception": "Bùi Văn Mẫu",
+      "verification": "Bùi Văn Mẫu",
+      "processing": null,
+      "followers": [],
+      "images": [],
+      "steps": {}
+     }
+    },
+    "taskId": "600"
+   }
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "retrieve",
+     "module": "HelpDesk",
+     "record": "27002"
+    }
+   },
+   {
+    "body": {
+     "Params": {
+      "id": 27002
+     },
+     "RequestAction": "retrieveTicket"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "Params": {
+      "ticket_id": 27002,
+      "ticketstatus": "In Progress"
+     },
+     "RequestAction": "updateTicketStatus"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "Params": {
+      "ticketstatus": "In Progress"
+     },
+     "RequestAction": "getEnumListTicketStatus"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "__vtrftk": "csrf-1",
+     "action": "SaveAjax",
+     "module": "HelpDesk",
+     "processing_user_id": "1234",
+     "record": "27002"
+    },
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded",
+     "cookie": "PHPSESSID=sess1",
+     "referer": "{{BASE}}/index.php",
+     "x-requested-with": "XMLHttpRequest"
+    },
+    "method": "POST",
+    "path": "/index.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "data": {
+      "assigned_user_id": "Users:1234",
+      "description": "Nguồn: Ticket #27002 — Hỗ trợ import\n\nLink/Nơi gặp: https://crm.example\n\nMô tả vấn đề:\nImport l&ocirc;i",
+      "end_date_plan": "2026-12-28",
+      "projectid": "7",
+      "projecttaskname": "Hỗ trợ import",
+      "projecttaskpriority": "normal",
+      "projecttaskprogress": "0%",
+      "projecttaskstatus": "In Progress",
+      "projecttasktype": "System Admin",
+      "related_ticket": "27002",
+      "start_date_plan": "{{TODAY}}"
+     },
+     "module": "ProjectTask"
+    },
+    "headers": {
+     "access-token": "oa-token",
+     "content-type": "application/json; charset=utf-8"
+    },
+    "method": "POST",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "create",
+     "module": "ProjectTask"
+    }
+   },
+   {
+    "body": {
+     "data": {
+      "assigned_user_id": "Users:1234,Users:5678,Users:77",
+      "expected_doneline": "2026-12-28",
+      "record": "27002"
+     },
+     "module": "HelpDesk",
+     "record": "27002"
+    },
+    "headers": {
+     "access-token": "oa-token",
+     "content-type": "application/json; charset=utf-8"
+    },
+    "method": "POST",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "update",
+     "module": "HelpDesk"
+    }
+   }
+  ]
+ },
+ {
+  "name": "take ticket needs type",
+  "result": {
+   "ok": {
+    "needs": "taskType",
+    "options": [
+     {
+      "value": "Coding",
+      "label": "Coding",
+      "color": null
+     },
+     {
+      "value": "System Admin",
+      "label": "System Admin",
+      "color": null
+     },
+     {
+      "value": "Meeting",
+      "label": "Họp",
+      "color": null
+     }
+    ]
+   }
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "metadata",
+     "module": "ProjectTask"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "retrieve",
+     "module": "HelpDesk",
+     "record": "27003"
+    }
+   }
+  ]
+ },
+ {
+  "name": "take ticket no task",
+  "result": {
+   "ok": {
+    "needs": null,
+    "detail": {
+     "kind": "ticket",
+     "id": "27003",
+     "number": "#27003",
+     "title": "",
+     "status": "Open",
+     "priority": "",
+     "projectId": "7",
+     "projectLabel": null,
+     "hours": 0,
+     "url": "{{BASE}}/index.php?module=HelpDesk&view=Detail&record=27003",
+     "sections": [],
+     "category": "Training",
+     "createdTime": "",
+     "nextStatuses": [
+      {
+       "value": "Assigned",
+       "label": "Đã giao",
+       "color": null
+      },
+      {
+       "value": "In Progress",
+       "label": "Đang xử lý",
+       "color": "#00f"
+      },
+      {
+       "value": "Cancel",
+       "label": "Cancel",
+       "color": null
+      }
+     ],
+     "ticket": {
+      "values": {
+       "ticketcategories": "Training",
+       "ticket_title": "",
+       "helpdesk_project_type": "",
+       "helpdesk_subcategory": "",
+       "ticketpriorities": "",
+       "importance_level": "",
+       "ticketseverities": "",
+       "helpdesk_bug_type": "",
+       "helpdesk_customer_group": "",
+       "expected_date": ""
+      },
+      "options": {
+       "ticketcategories": [
+        {
+         "value": "Bug",
+         "label": "Lỗi",
+         "color": null
+        },
+        {
+         "value": "support",
+         "label": "Hỗ trợ",
+         "color": null
+        },
+        {
+         "value": "Change Request",
+         "label": "Thay đổi",
+         "color": null
+        }
+       ],
+       "helpdesk_project_type": [
+        {
+         "value": "crm",
+         "label": "CRM",
+         "color": "#123"
+        },
+        {
+         "value": "web",
+         "label": "Website",
+         "color": null
+        }
+       ],
+       "helpdesk_subcategory": [
+        {
+         "value": "s1",
+         "label": "Sub 1",
+         "color": null
+        }
+       ],
+       "ticketpriorities": [
+        {
+         "value": "Low",
+         "label": "Thấp",
+         "color": "#0f0"
+        },
+        {
+         "value": "Normal",
+         "label": "Bình thường",
+         "color": null
+        },
+        {
+         "value": "High",
+         "label": "Cao",
+         "color": "#f90"
+        },
+        {
+         "value": "Urgent",
+         "label": "Khẩn",
+         "color": "#f00"
+        }
+       ],
+       "importance_level": [
+        {
+         "value": "important",
+         "label": "Quan trọng",
+         "color": null
+        }
+       ],
+       "ticketseverities": [
+        {
+         "value": "minor",
+         "label": "Nhẹ",
+         "color": null
+        },
+        {
+         "value": "major",
+         "label": "Nặng",
+         "color": null
+        }
+       ],
+       "helpdesk_bug_type": [
+        {
+         "value": "ui",
+         "label": "UI",
+         "color": null
+        }
+       ],
+       "helpdesk_customer_group": []
+      },
+      "install": null,
+      "account": null,
+      "contact": null,
+      "source": "",
+      "reception": null,
+      "verification": "Bùi Văn Mẫu",
+      "processing": "tester",
+      "followers": [],
+      "images": [],
+      "steps": {}
+     }
+    },
+    "taskId": null
+   }
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "retrieve",
+     "module": "HelpDesk",
+     "record": "27003"
+    }
+   },
+   {
+    "body": {
+     "Params": {
+      "id": 27003
+     },
+     "RequestAction": "retrieveTicket"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "Params": {
+      "ticket_id": 27003,
+      "ticketstatus": "In Progress"
+     },
+     "RequestAction": "updateTicketStatus"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "Params": {
+      "ticketstatus": "Open"
+     },
+     "RequestAction": "getEnumListTicketStatus"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "__vtrftk": "csrf-1",
+     "action": "SaveAjax",
+     "module": "HelpDesk",
+     "record": "27003",
+     "verification_user_id": "77"
+    },
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded",
+     "cookie": "PHPSESSID=sess1",
+     "referer": "{{BASE}}/index.php",
+     "x-requested-with": "XMLHttpRequest"
+    },
+    "method": "POST",
+    "path": "/index.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "data": {
+      "assigned_user_id": "Users:1234,Users:77",
+      "record": "27003"
+     },
+     "module": "HelpDesk",
+     "record": "27003"
+    },
+    "headers": {
+     "access-token": "oa-token",
+     "content-type": "application/json; charset=utf-8"
+    },
+    "method": "POST",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "update",
+     "module": "HelpDesk"
+    }
+   }
+  ]
+ },
+ {
+  "name": "finish ticket",
+  "result": {
+   "ok": {
+    "needs": null,
+    "detail": {
+     "kind": "ticket",
+     "id": "27002",
+     "number": "#27002",
+     "title": "Hỗ trợ import",
+     "status": "In Progress",
+     "priority": "Normal",
+     "projectId": "7",
+     "projectLabel": null,
+     "hours": 0,
+     "url": "{{BASE}}/index.php?module=HelpDesk&view=Detail&record=27002",
+     "sections": [
+      {
+       "key": "description",
+       "text": "Import l&ocirc;i"
+      }
+     ],
+     "category": "support",
+     "createdTime": "",
+     "nextStatuses": [
+      {
+       "value": "Assigned",
+       "label": "Đã giao",
+       "color": null
+      },
+      {
+       "value": "Cancel",
+       "label": "Cancel",
+       "color": null
+      }
+     ],
+     "ticket": {
+      "values": {
+       "ticketcategories": "support",
+       "ticket_title": "Hỗ trợ import",
+       "helpdesk_project_type": "",
+       "helpdesk_subcategory": "",
+       "ticketpriorities": "Normal",
+       "importance_level": "",
+       "ticketseverities": "",
+       "helpdesk_bug_type": "",
+       "helpdesk_customer_group": "",
+       "expected_date": "2026-12-28"
+      },
+      "options": {
+       "ticketcategories": [
+        {
+         "value": "Bug",
+         "label": "Lỗi",
+         "color": null
+        },
+        {
+         "value": "support",
+         "label": "Hỗ trợ",
+         "color": null
+        },
+        {
+         "value": "Change Request",
+         "label": "Thay đổi",
+         "color": null
+        }
+       ],
+       "helpdesk_project_type": [
+        {
+         "value": "crm",
+         "label": "CRM",
+         "color": "#123"
+        },
+        {
+         "value": "web",
+         "label": "Website",
+         "color": null
+        }
+       ],
+       "helpdesk_subcategory": [
+        {
+         "value": "s1",
+         "label": "Sub 1",
+         "color": null
+        }
+       ],
+       "ticketpriorities": [
+        {
+         "value": "Low",
+         "label": "Thấp",
+         "color": "#0f0"
+        },
+        {
+         "value": "Normal",
+         "label": "Bình thường",
+         "color": null
+        },
+        {
+         "value": "High",
+         "label": "Cao",
+         "color": "#f90"
+        },
+        {
+         "value": "Urgent",
+         "label": "Khẩn",
+         "color": "#f00"
+        }
+       ],
+       "importance_level": [
+        {
+         "value": "important",
+         "label": "Quan trọng",
+         "color": null
+        }
+       ],
+       "ticketseverities": [
+        {
+         "value": "minor",
+         "label": "Nhẹ",
+         "color": null
+        },
+        {
+         "value": "major",
+         "label": "Nặng",
+         "color": null
+        }
+       ],
+       "helpdesk_bug_type": [
+        {
+         "value": "ui",
+         "label": "UI",
+         "color": null
+        }
+       ],
+       "helpdesk_customer_group": []
+      },
+      "install": null,
+      "account": null,
+      "contact": null,
+      "source": "",
+      "reception": "Bùi Văn Mẫu",
+      "verification": "Bùi Văn Mẫu",
+      "processing": null,
+      "followers": [],
+      "images": [],
+      "steps": {}
+     }
+    }
+   }
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "retrieve",
+     "module": "HelpDesk",
+     "record": "27002"
+    }
+   },
+   {
+    "body": {
+     "Params": {
+      "filters": [
+       {
+        "name": "main_owner_id",
+        "operator": "e",
+        "value": "1234"
+       }
+      ],
+      "paging": {
+       "max_rows": 100,
+       "offset": 0
+      }
+     },
+     "RequestAction": "getListProjectTask"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "Params": {
+      "id": 27002
+     },
+     "RequestAction": "retrieveTicket"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "Params": {
+      "id": 501
+     },
+     "RequestAction": "retrieveProjectTask"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "Params": {
+      "id": 502
+     },
+     "RequestAction": "retrieveProjectTask"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "Params": {
+      "ticket_id": 27002,
+      "ticketstatus": "Wait Close"
+     },
+     "RequestAction": "updateTicketStatus"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "Params": {
+      "ticketstatus": "In Progress"
+     },
+     "RequestAction": "getEnumListTicketStatus"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "__vtrftk": "csrf-1",
+     "action": "SaveAjax",
+     "module": "HelpDesk",
+     "processing_user_id": "1234",
+     "record": "27002"
+    },
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded",
+     "cookie": "PHPSESSID=sess1",
+     "referer": "{{BASE}}/index.php",
+     "x-requested-with": "XMLHttpRequest"
+    },
+    "method": "POST",
+    "path": "/index.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "data": {
+      "assigned_user_id": "Users:1234,Users:5678,Users:77",
+      "expected_doneline": "2026-12-27",
+      "git_commit": "abc123",
+      "record": "27002",
+      "solution": "Nguyên nhân:\nlỗi cache\n\nGiải pháp:\nclear"
+     },
+     "module": "HelpDesk",
+     "record": "27002"
+    },
+    "headers": {
+     "access-token": "oa-token",
+     "content-type": "application/json; charset=utf-8"
+    },
+    "method": "POST",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "update",
+     "module": "HelpDesk"
+    }
+   },
+   {
+    "body": {
+     "data": {
+      "end_date_plan": "{{TODAY}}",
+      "enddate": "{{TODAY}}",
+      "projecttaskprogress": "100%",
+      "projecttaskstatus": "Completed",
+      "record": "502"
+     },
+     "module": "ProjectTask",
+     "record": "502"
+    },
+    "headers": {
+     "access-token": "oa-token",
+     "content-type": "application/json; charset=utf-8"
+    },
+    "method": "POST",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "update",
+     "module": "ProjectTask"
+    }
+   }
+  ]
+ },
+ {
+  "name": "create ticket task",
+  "result": {
+   "ok": {
+    "needs": null,
+    "taskId": "600"
+   }
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "retrieve",
+     "module": "HelpDesk",
+     "record": "27002"
+    }
+   },
+   {
+    "body": {
+     "data": {
+      "assigned_user_id": "Users:1234",
+      "description": "Nguồn: Ticket #27002 — Hỗ trợ import\n\nLink/Nơi gặp: https://crm.example\n\nMô tả vấn đề:\nImport l&ocirc;i",
+      "end_date_plan": "{{TODAY+1}}",
+      "projectid": "7",
+      "projecttaskname": "Hỗ trợ import",
+      "projecttaskpriority": "normal",
+      "projecttaskprogress": "0%",
+      "projecttaskstatus": "In Progress",
+      "projecttasktype": "System Admin",
+      "related_ticket": "27002",
+      "start_date_plan": "{{TODAY}}"
+     },
+     "module": "ProjectTask"
+    },
+    "headers": {
+     "access-token": "oa-token",
+     "content-type": "application/json; charset=utf-8"
+    },
+    "method": "POST",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "create",
+     "module": "ProjectTask"
+    }
+   }
+  ]
+ },
+ {
+  "name": "create ticket task typed",
+  "result": {
+   "ok": {
+    "needs": null,
+    "taskId": "600"
+   }
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "retrieve",
+     "module": "HelpDesk",
+     "record": "27003"
+    }
+   },
+   {
+    "body": {
+     "data": {
+      "assigned_user_id": "Users:1234",
+      "description": "Nguồn: Ticket #27003 —",
+      "end_date_plan": "2026-12-22",
+      "projectid": "7",
+      "projecttaskname": "Viết test",
+      "projecttaskpriority": "normal",
+      "projecttaskprogress": "0%",
+      "projecttaskstatus": "In Progress",
+      "projecttasktype": "Meeting",
+      "related_ticket": "27003",
+      "start_date_plan": "{{TODAY}}"
+     },
+     "module": "ProjectTask"
+    },
+    "headers": {
+     "access-token": "oa-token",
+     "content-type": "application/json; charset=utf-8"
+    },
+    "method": "POST",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "create",
+     "module": "ProjectTask"
+    }
+   }
+  ]
+ },
+ {
+  "name": "log time task",
+  "result": {
+   "ok": {
+    "id": "777",
+    "taskDates": {
+     "start": "2026-12-01",
+     "end": "2026-12-14"
+    }
+   }
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "list",
+     "filters": [
+      {
+       "name": "related_to",
+       "operator": "e",
+       "value": "[Nova] Fix cron"
+      }
+     ],
+     "max_rows": "100",
+     "module": "CPTimeSheets",
+     "offset": "0",
+     "sort_column": "createdtime",
+     "sort_order": "ASC"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "retrieve",
+     "module": "ProjectTask",
+     "record": "501"
+    }
+   },
+   {
+    "body": {
+     "Params": {
+      "id": 501
+     },
+     "RequestAction": "retrieveProjectTask"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "data": {
+      "apply_date": "2026-12-14",
+      "assigned_user_id": "Users:1234",
+      "cptimesheets_hours": "1",
+      "cptimesheets_minutes": "30",
+      "cptimesheets_task": "coding",
+      "description": "[Nova] Fix cron",
+      "is_overtime": "1",
+      "name": "Log 2026-12-14",
+      "related_project": "7",
+      "related_to": "501"
+     },
+     "module": "CPTimeSheets"
+    },
+    "headers": {
+     "access-token": "oa-token",
+     "content-type": "application/json; charset=utf-8"
+    },
+    "method": "POST",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "create",
+     "module": "CPTimeSheets"
+    }
+   },
+   {
+    "body": {
+     "data": {
+      "end_date_plan": "2026-12-14",
+      "enddate": "2026-12-14",
+      "record": "501",
+      "start_date_plan": "2026-12-01",
+      "startdate": "2026-12-01"
+     },
+     "module": "ProjectTask",
+     "record": "501"
+    },
+    "headers": {
+     "access-token": "oa-token",
+     "content-type": "application/json; charset=utf-8"
+    },
+    "method": "POST",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "update",
+     "module": "ProjectTask"
+    }
+   }
+  ]
+ },
+ {
+  "name": "log time ticket",
+  "result": {
+   "ok": {
+    "id": "777",
+    "taskDates": null
+   }
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "retrieve",
+     "module": "CPInstance",
+     "record": "55"
+    }
+   },
+   {
+    "body": {
+     "Params": {
+      "id": 27001
+     },
+     "RequestAction": "retrieveTicket"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "Params": {
+      "ticketstatus": "Assigned"
+     },
+     "RequestAction": "getEnumListTicketStatus"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "data": {
+      "apply_date": "2026-12-15",
+      "assigned_user_id": "Users:1234",
+      "cptimesheets_hours": "0",
+      "cptimesheets_minutes": "45",
+      "cptimesheets_task": "meeting",
+      "description": "họp",
+      "name": "Log 2026-12-15",
+      "related_project": "7",
+      "related_to": "27001"
+     },
+     "module": "CPTimeSheets"
+    },
+    "headers": {
+     "access-token": "oa-token",
+     "content-type": "application/json; charset=utf-8"
+    },
+    "method": "POST",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "create",
+     "module": "CPTimeSheets"
+    }
+   }
+  ]
+ },
+ {
+  "name": "update timesheet",
+  "result": {
+   "ok": {
+    "id": "777",
+    "taskDates": {
+     "start": "2026-12-01",
+     "end": "2026-12-14"
+    }
+   }
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "list",
+     "filters": [
+      {
+       "name": "related_to",
+       "operator": "e",
+       "value": "Fix cron"
+      }
+     ],
+     "max_rows": "100",
+     "module": "CPTimeSheets",
+     "offset": "0",
+     "sort_column": "createdtime",
+     "sort_order": "ASC"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "retrieve",
+     "module": "CPTimeSheets",
+     "record": "777"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "retrieve",
+     "module": "ProjectTask",
+     "record": "501"
+    }
+   },
+   {
+    "body": {
+     "data": {
+      "cptimesheets_hours": "2",
+      "is_overtime": "0",
+      "record": "777"
+     },
+     "module": "CPTimeSheets",
+     "record": "777"
+    },
+    "headers": {
+     "access-token": "oa-token",
+     "content-type": "application/json; charset=utf-8"
+    },
+    "method": "POST",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "update",
+     "module": "CPTimeSheets"
+    }
+   },
+   {
+    "body": {
+     "data": {
+      "end_date_plan": "2026-12-14",
+      "enddate": "2026-12-14",
+      "record": "501",
+      "start_date_plan": "2026-12-01",
+      "startdate": "2026-12-01"
+     },
+     "module": "ProjectTask",
+     "record": "501"
+    },
+    "headers": {
+     "access-token": "oa-token",
+     "content-type": "application/json; charset=utf-8"
+    },
+    "method": "POST",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "update",
+     "module": "ProjectTask"
+    }
+   }
+  ]
+ },
+ {
+  "name": "update timesheet zero",
+  "result": {
+   "err": "A timesheet needs at least one minute; delete it instead."
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "retrieve",
+     "module": "CPTimeSheets",
+     "record": "777"
+    }
+   }
+  ]
+ },
+ {
+  "name": "delete timesheet",
+  "result": {
+   "ok": {
+    "id": "777",
+    "taskDates": {
+     "start": "2026-12-01",
+     "end": "2026-12-14"
+    }
+   }
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "list",
+     "filters": [
+      {
+       "name": "related_to",
+       "operator": "e",
+       "value": "Fix cron"
+      }
+     ],
+     "max_rows": "100",
+     "module": "CPTimeSheets",
+     "offset": "0",
+     "sort_column": "createdtime",
+     "sort_order": "ASC"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "retrieve",
+     "module": "CPTimeSheets",
+     "record": "777"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "retrieve",
+     "module": "ProjectTask",
+     "record": "501"
+    }
+   },
+   {
+    "body": {
+     "data": {
+      "end_date_plan": "2026-12-14",
+      "enddate": "2026-12-14",
+      "record": "501",
+      "start_date_plan": "2026-12-01",
+      "startdate": "2026-12-01"
+     },
+     "module": "ProjectTask",
+     "record": "501"
+    },
+    "headers": {
+     "access-token": "oa-token",
+     "content-type": "application/json; charset=utf-8"
+    },
+    "method": "POST",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "update",
+     "module": "ProjectTask"
+    }
+   },
+   {
+    "body": {
+     "module": "CPTimeSheets",
+     "record": "777"
+    },
+    "headers": {
+     "access-token": "oa-token",
+     "content-type": "application/json; charset=utf-8"
+    },
+    "method": "POST",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "delete",
+     "module": "CPTimeSheets"
+    }
+   }
+  ]
+ },
+ {
+  "name": "create ticket web",
+  "result": {
+   "ok": {
+    "id": "31000",
+    "url": "{{BASE}}/index.php?module=HelpDesk&view=Detail&record=31000"
+   }
+  },
+  "requests": [
+   {
+    "body": {
+     "__vtrftk": "csrf-1",
+     "action": "SaveAjax",
+     "assigned_user_id": "Users:77",
+     "module": "Evil",
+     "processing_user_id": "77",
+     "record": "",
+     "ticket_title": "New"
+    },
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded",
+     "cookie": "PHPSESSID=sess1",
+     "referer": "{{BASE}}/index.php",
+     "x-requested-with": "XMLHttpRequest"
+    },
+    "method": "POST",
+    "path": "/index.php",
+    "query": {}
+   }
+  ]
+ },
+ {
+  "name": "create ticket api",
+  "result": {
+   "ok": {
+    "id": "31001",
+    "url": "{{BASE}}/index.php?module=HelpDesk&view=Detail&record=31001"
+   }
+  },
+  "requests": [
+   {
+    "body": {
+     "data": {
+      "ticket_title": "Plain",
+      "ticketcategories": "support"
+     },
+     "module": "HelpDesk"
+    },
+    "headers": {
+     "access-token": "oa-token",
+     "content-type": "application/json; charset=utf-8"
+    },
+    "method": "POST",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "create",
+     "module": "HelpDesk"
+    }
+   }
+  ]
+ },
+ {
+  "name": "create ticket untitled",
+  "result": {
+   "err": "A ticket needs a title (ticket_title)."
+  },
+  "requests": []
+ },
+ {
+  "name": "create task",
+  "result": {
+   "ok": {
+    "needs": null,
+    "taskId": "600"
+   }
+  },
+  "requests": [
+   {
+    "body": {
+     "data": {
+      "assigned_user_id": "Users:1234",
+      "projectid": "7",
+      "projecttaskname": "T",
+      "projecttaskpriority": "normal",
+      "projecttaskprogress": "20%",
+      "projecttaskstatus": "In Progress",
+      "projecttasktype": "Coding",
+      "start_date_plan": "{{TODAY}}",
+      "startdate": "{{TODAY}}"
+     },
+     "module": "ProjectTask"
+    },
+    "headers": {
+     "access-token": "oa-token",
+     "content-type": "application/json; charset=utf-8"
+    },
+    "method": "POST",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "create",
+     "module": "ProjectTask"
+    }
+   }
+  ]
+ },
+ {
+  "name": "create task needs type",
+  "result": {
+   "ok": {
+    "needs": "taskType",
+    "options": [
+     {
+      "value": "Coding",
+      "label": "Coding",
+      "color": null
+     },
+     {
+      "value": "System Admin",
+      "label": "System Admin",
+      "color": null
+     },
+     {
+      "value": "Meeting",
+      "label": "Họp",
+      "color": null
+     }
+    ]
+   }
+  },
+  "requests": []
+ },
+ {
+  "name": "update task",
+  "result": {
+   "ok": {
+    "kind": "task",
+    "id": "501",
+    "number": "PT501",
+    "title": "[Nova] Fix cron",
+    "status": "In Progress",
+    "priority": "high",
+    "projectId": "7",
+    "projectLabel": "Nova",
+    "hours": 3.25,
+    "url": "{{BASE}}/index.php?module=ProjectTask&view=Detail&record=501",
+    "sections": [
+     {
+      "key": "description",
+      "text": "Cron job"
+     }
+    ],
+    "category": "Coding",
+    "createdTime": "2026-12-01 10:00:00",
+    "nextStatuses": [
+     {
+      "value": "Open",
+      "label": "Open",
+      "color": null
+     },
+     {
+      "value": "Completed",
+      "label": "Completed",
+      "color": "#0a0"
+     },
+     {
+      "value": "Canceled ",
+      "label": "Hủy",
+      "color": null
+     }
+    ],
+    "ticket": null
+   }
+  },
+  "requests": [
+   {
+    "body": {
+     "Params": {
+      "id": 501
+     },
+     "RequestAction": "retrieveProjectTask"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "data": {
+      "end_date_plan": "2026-12-10",
+      "enddate": "2026-12-10",
+      "projecttaskprogress": "100%",
+      "projecttaskstatus": "Completed",
+      "record": "501"
+     },
+     "module": "ProjectTask",
+     "record": "501"
+    },
+    "headers": {
+     "access-token": "oa-token",
+     "content-type": "application/json; charset=utf-8"
+    },
+    "method": "POST",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "update",
+     "module": "ProjectTask"
+    }
+   }
+  ]
+ },
+ {
+  "name": "delete record",
+  "result": {
+   "ok": {
+    "id": "27009"
+   }
+  },
+  "requests": [
+   {
+    "body": {
+     "module": "HelpDesk",
+     "record": "27009"
+    },
+    "headers": {
+     "access-token": "oa-token",
+     "content-type": "application/json; charset=utf-8"
+    },
+    "method": "POST",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "delete",
+     "module": "HelpDesk"
+    }
+   }
+  ]
+ },
+ {
+  "name": "submit report",
+  "result": {
+   "ok": {
+    "id": "905",
+    "url": "{{BASE}}/index.php?module=CPReportTask&view=Detail&record=905"
+   }
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "list",
+     "filters": [
+      {
+       "name": "main_owner_id",
+       "operator": "e",
+       "value": "1234"
+      },
+      {
+       "name": "apply_date",
+       "operator": "e",
+       "value": "2026-12-14"
+      },
+      {
+       "name": "cpreporttask_type",
+       "operator": "e",
+       "value": "day"
+      }
+     ],
+     "max_rows": "5",
+     "module": "CPReportTask"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "list",
+     "filters": [
+      {
+       "name": "main_owner_id",
+       "operator": "e",
+       "value": "1234"
+      },
+      {
+       "name": "apply_date",
+       "operator": "e",
+       "value": "2026-12-14"
+      }
+     ],
+     "max_rows": "100",
+     "module": "CPTimeSheets"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "retrieve",
+     "module": "HelpDesk",
+     "record": "27001"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "retrieve",
+     "module": "ProjectTask",
+     "record": "501"
+    }
+   },
+   {
+    "body": {
+     "data": {
+      "apply_date": "2026-12-14",
+      "assigned_user_id": "Users:1234,Users:5678,Users:42",
+      "cpreporttask_group_by": "taskstatus",
+      "cpreporttask_status": "Reported",
+      "cpreporttask_task_current": [
+       {
+        "mode": "current",
+        "module": "ProjectTask",
+        "record_id": "501"
+       },
+       {
+        "mode": "current",
+        "module": "HelpDesk",
+        "record_id": "27001"
+       }
+      ],
+      "cpreporttask_task_up_coming": [],
+      "cpreporttask_type": "day",
+      "description": "x",
+      "end_date": "2026-12-14",
+      "name": "Báo cáo",
+      "start_date": "2026-12-14"
+     },
+     "module": "CPReportTask"
+    },
+    "headers": {
+     "access-token": "oa-token",
+     "content-type": "application/json; charset=utf-8"
+    },
+    "method": "POST",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "create",
+     "module": "CPReportTask"
+    }
+   }
+  ]
+ },
+ {
+  "name": "submit report week",
+  "result": {
+   "ok": {
+    "id": "905",
+    "url": "{{BASE}}/index.php?module=CPReportTask&view=Detail&record=905"
+   }
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "list",
+     "filters": [
+      {
+       "name": "main_owner_id",
+       "operator": "e",
+       "value": "1234"
+      },
+      {
+       "name": "apply_date",
+       "operator": "e",
+       "value": "2026-12-14"
+      }
+     ],
+     "max_rows": "100",
+     "module": "CPTimeSheets"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "list",
+     "filters": [
+      {
+       "name": "main_owner_id",
+       "operator": "e",
+       "value": "1234"
+      },
+      {
+       "name": "apply_date",
+       "operator": "e",
+       "value": "2026-12-15"
+      }
+     ],
+     "max_rows": "100",
+     "module": "CPTimeSheets"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "list",
+     "filters": [
+      {
+       "name": "main_owner_id",
+       "operator": "e",
+       "value": "1234"
+      },
+      {
+       "name": "apply_date",
+       "operator": "e",
+       "value": "2026-12-16"
+      }
+     ],
+     "max_rows": "100",
+     "module": "CPTimeSheets"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "list",
+     "filters": [
+      {
+       "name": "main_owner_id",
+       "operator": "e",
+       "value": "1234"
+      },
+      {
+       "name": "apply_date",
+       "operator": "e",
+       "value": "2026-12-17"
+      }
+     ],
+     "max_rows": "100",
+     "module": "CPTimeSheets"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "list",
+     "filters": [
+      {
+       "name": "main_owner_id",
+       "operator": "e",
+       "value": "1234"
+      },
+      {
+       "name": "apply_date",
+       "operator": "e",
+       "value": "2026-12-18"
+      }
+     ],
+     "max_rows": "100",
+     "module": "CPTimeSheets"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "list",
+     "filters": [
+      {
+       "name": "main_owner_id",
+       "operator": "e",
+       "value": "1234"
+      },
+      {
+       "name": "apply_date",
+       "operator": "e",
+       "value": "2026-12-19"
+      }
+     ],
+     "max_rows": "100",
+     "module": "CPTimeSheets"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "list",
+     "filters": [
+      {
+       "name": "main_owner_id",
+       "operator": "e",
+       "value": "1234"
+      },
+      {
+       "name": "apply_date",
+       "operator": "e",
+       "value": "2026-12-20"
+      }
+     ],
+     "max_rows": "100",
+     "module": "CPTimeSheets"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "list",
+     "filters": [
+      {
+       "name": "main_owner_id",
+       "operator": "e",
+       "value": "1234"
+      },
+      {
+       "name": "start_date",
+       "operator": "e",
+       "value": "2026-12-14"
+      },
+      {
+       "name": "cpreporttask_type",
+       "operator": "e",
+       "value": "week"
+      }
+     ],
+     "max_rows": "5",
+     "module": "CPReportTask"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "retrieve",
+     "module": "Calendar",
+     "record": "88"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "retrieve",
+     "module": "HelpDesk",
+     "record": "27001"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "retrieve",
+     "module": "ProjectTask",
+     "record": "501"
+    }
+   },
+   {
+    "body": {
+     "data": {
+      "apply_date": "2026-12-14",
+      "assigned_user_id": "Users:1234,Users:5678,Users:77",
+      "cpreporttask_group_by": "taskstatus",
+      "cpreporttask_status": "Draft",
+      "cpreporttask_task_current": [
+       {
+        "mode": "current",
+        "module": "HelpDesk",
+        "record_id": "27001"
+       },
+       {
+        "mode": "current",
+        "module": "ProjectTask",
+        "record_id": "501"
+       },
+       {
+        "mode": "current",
+        "module": "Calendar",
+        "record_id": "88"
+       }
+      ],
+      "cpreporttask_task_up_coming": [],
+      "cpreporttask_type": "week",
+      "description": "d",
+      "end_date": "2026-12-20",
+      "name": "W",
+      "start_date": "2026-12-14"
+     },
+     "module": "CPReportTask"
+    },
+    "headers": {
+     "access-token": "oa-token",
+     "content-type": "application/json; charset=utf-8"
+    },
+    "method": "POST",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "create",
+     "module": "CPReportTask"
+    }
+   }
+  ]
+ },
+ {
+  "name": "submit report existing",
+  "result": {
+   "err": "Already reported: 900."
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "list",
+     "filters": [
+      {
+       "name": "main_owner_id",
+       "operator": "e",
+       "value": "1234"
+      },
+      {
+       "name": "apply_date",
+       "operator": "e",
+       "value": "2026-12-16"
+      },
+      {
+       "name": "cpreporttask_type",
+       "operator": "e",
+       "value": "day"
+      }
+     ],
+     "max_rows": "5",
+     "module": "CPReportTask"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "list",
+     "filters": [
+      {
+       "name": "main_owner_id",
+       "operator": "e",
+       "value": "1234"
+      },
+      {
+       "name": "apply_date",
+       "operator": "e",
+       "value": "2026-12-16"
+      }
+     ],
+     "max_rows": "100",
+     "module": "CPTimeSheets"
+    }
+   }
+  ]
+ },
+ {
+  "name": "submit report empty",
+  "result": {
+   "err": "No time logged in this period."
+  },
+  "requests": [
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "list",
+     "filters": [
+      {
+       "name": "main_owner_id",
+       "operator": "e",
+       "value": "1234"
+      },
+      {
+       "name": "apply_date",
+       "operator": "e",
+       "value": "2026-12-18"
+      },
+      {
+       "name": "cpreporttask_type",
+       "operator": "e",
+       "value": "day"
+      }
+     ],
+     "max_rows": "5",
+     "module": "CPReportTask"
+    }
+   },
+   {
+    "body": null,
+    "headers": {
+     "access-token": "oa-token"
+    },
+    "method": "GET",
+    "path": "/api/OpenAPI/Endpoint.php",
+    "query": {
+     "action": "list",
+     "filters": [
+      {
+       "name": "main_owner_id",
+       "operator": "e",
+       "value": "1234"
+      },
+      {
+       "name": "apply_date",
+       "operator": "e",
+       "value": "2026-12-18"
+      }
+     ],
+     "max_rows": "100",
+     "module": "CPTimeSheets"
+    }
+   }
+  ]
+ },
+ {
+  "name": "add comment",
+  "result": {
+   "ok": [
+    {
+     "id": "5",
+     "author": "Bùi Văn Mẫu",
+     "createdTime": "2026-12-02 10:00:00",
+     "text": "Xin ch&agrave;o\nb & c",
+     "files": [
+      {
+       "name": "a.png",
+       "url": "https://f.example/a.png"
+      }
+     ],
+     "replies": [
+      {
+       "id": "6",
+       "author": "77",
+       "createdTime": "",
+       "text": "reply",
+       "files": [],
+       "replies": []
+      }
+     ]
+    }
+   ]
+  },
+  "requests": [
+   {
+    "body": {
+     "Data": {
+      "assigned_user_id": 1234,
+      "commentcontent": "a &lt; b &amp; c<br>line2",
+      "parent_comments": 5,
+      "related_to": 27001
+     },
+     "Module": "ModComments",
+     "RequestAction": "create"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "Params": {
+      "id": 27001,
+      "paging": {
+       "max_rows": 50,
+       "offset": 0
+      }
+     },
+     "RequestAction": "getRelatedListCommentById"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   }
+  ]
+ },
+ {
+  "name": "download images skips non-https urls",
+  "result": {
+   "ok": []
+  },
+  "requests": [
+   {
+    "body": {
+     "Params": {
+      "id": 27005
+     },
+     "RequestAction": "retrieveTicket"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   },
+   {
+    "body": {
+     "Params": {
+      "ticketstatus": "Open"
+     },
+     "RequestAction": "getEnumListTicketStatus"
+    },
+    "headers": {
+     "content-type": "application/json",
+     "token": "cw-token",
+     "x-api-version": "2"
+    },
+    "method": "POST",
+    "path": "/api/CloudWorkApi.php",
+    "query": {}
+   }
+  ]
+ },
+ {
+  "name": "disconnect",
+  "result": {
+   "ok": {
+    "state": "not-configured",
+    "skillConfigFound": false
+   }
+  },
+  "requests": []
+ },
+ {
+  "name": "list after disconnect",
+  "result": {
+   "err": "PMS is not connected. Connect it in Settings → Integrations."
+  },
+  "requests": []
+ }
+]

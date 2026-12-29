@@ -10,6 +10,7 @@ On Windows and Linux there is no browser inside the app yet; on Windows there is
 
 - `app/`: the desktop app (Tauri v2) and the `zerux` command
 - `crates/server`: the local server: threads, agents, terminals, git, settings
+- `crates/pms`, `crates/pms-cli`: CloudGO PMS and its `zerux pms` commands; `crates/git-graph`: the commit graph; `crates/sftp`: SFTP
 - `crates/protocol`: the WebSocket protocol between the UI and the server
 - `ui/`: the web UI (React), served by the server
 - `ui/apps/mobile`: the native iPhone app (React Native)

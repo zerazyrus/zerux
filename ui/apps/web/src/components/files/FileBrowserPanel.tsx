@@ -11,6 +11,7 @@ import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import type { ContextMenuSource } from "@zerux/contracts/ipc";
 import type { ProjectEntry } from "@zerux/contracts/project";
 import { FileTree, useFileTree, useFileTreeSearch, useFileTreeSelector } from "@pierre/trees/react";
+import { useAtomValue } from "@effect/atom-react";
 import { settlePromise } from "@zerux/client-runtime/state/runtime";
 import { serializeComposerFileLink } from "@zerux/shared/composerTrigger";
 import { resolveEventKeys } from "@zerux/shared/keybindingMatching";
@@ -54,7 +55,14 @@ import { loadFileAncestors } from "./loadFileAncestors";
 import { useDirectoryEntries } from "./useDirectoryEntries";
 import { useFileCopy } from "./useFileCopy";
 import { useFileDownload } from "./useFileDownload";
+import {
+  isSftpMenuAction,
+  readConnectedSftpWorkspace,
+  runSftpMenuAction,
+  sftpMenuItems,
+} from "~/daily/sftp/sftp-explorer-menu";
 import { useProjectPathSearch } from "~/state/queries";
+import { serverEnvironment } from "~/state/server";
 import type { FileTabMode } from "~/rightPanelStore";
 import { isMacPlatform } from "~/lib/utils";
 import { useOwnerWindow } from "~/lib/ownerWindow";
@@ -206,6 +214,15 @@ export default function FileBrowserPanel({
   const fileContextMenu = useFileContextMenu(environmentId);
   const downloadFile = useFileDownload(environmentId);
   const copyFile = useFileCopy(environmentId);
+  const hasSftp =
+    useAtomValue(
+      serverEnvironment.configValueAtom(environmentId),
+      (config) => config?.dailyTools === true,
+    ) && !hostFolder;
+  // oxlint-disable-next-line zerux/no-unreasoned-state-sync -- reads the project's connections once, so the first menu already has the SFTP items
+  useEffect(() => {
+    if (hasSftp) readConnectedSftpWorkspace(environmentId, cwd);
+  }, [hasSftp, environmentId, cwd]);
   const {
     entries: directoryEntries,
     load,
@@ -271,6 +288,7 @@ export default function FileBrowserPanel({
       const selectedFiles = selectedFilesRef.current;
       const downloadPaths = selectedFiles.includes(item.path) ? selectedFiles : [item.path];
       const count = downloadPaths.length;
+      const sftpWorkspace = hasSftp ? readConnectedSftpWorkspace(environmentId, cwd) : null;
       const canOpenPreview =
         onOpenFilePreview !== undefined && isFile && isMarkdownPreviewFile(relativePath);
       // The app menu owns focus; the tree's outside-click handler would dismiss it before click.
@@ -298,6 +316,7 @@ export default function FileBrowserPanel({
             { id: "copy-path", label: gt`Copy path` },
             { id: "copy-mention", label: gt`Copy mention` },
             { id: "add-to-chat", label: gt`Add to chat` },
+            ...(sftpWorkspace ? sftpMenuItems(item.kind === "directory", messages) : []),
           ],
           position,
           pointerIsFresh ? pointer.source : undefined,
@@ -308,6 +327,10 @@ export default function FileBrowserPanel({
           fileMenuItems.some((entry) => entry.id === clicked) || clicked.startsWith("editor:");
         if (isFileMenuAction) {
           await fileContextMenu.activate(clicked as FileContextMenuAction, fileTarget);
+          return;
+        }
+        if (sftpWorkspace && isSftpMenuAction(clicked)) {
+          runSftpMenuAction(clicked, sftpWorkspace, joinHostPath(cwd, relativePath));
           return;
         }
         if (clicked === "open-in-new-tab") {

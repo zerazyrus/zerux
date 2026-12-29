@@ -16,6 +16,7 @@ import { getMessages, msg } from "gt-react";
 import { useEffect } from "react";
 
 import { toastManager } from "~/components/ui/toast";
+import { uploadSavedFile } from "~/daily/sftp/sftp-actions";
 
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { projectEnvironment } from "~/state/projects";
@@ -264,8 +265,11 @@ const fileSaveSessions = createFileSaveSessions({
     }
     return result;
   },
-  confirm: ({ environmentId, cwd, relativePath }, contents) =>
-    confirmProjectFileQueryData(environmentId, cwd, relativePath, contents),
+  confirm: (target, contents) => {
+    void uploadSavedFile(target);
+    const { environmentId, cwd, relativePath } = target;
+    return confirmProjectFileQueryData(environmentId, cwd, relativePath, contents);
+  },
   reportFailure: ({ relativePath }, result, onDismissed) => {
     let closed = false;
     let dismiss: (() => void) | undefined;

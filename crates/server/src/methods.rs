@@ -64,6 +64,7 @@ pub async fn dispatch(state: Arc<State>, session: Session, tag: &str, payload: V
         "git.runStackedAction" => crate::vcs::actions::run(&state, payload, reply).await,
         "git.resolvePullRequest" | "git.preparePullRequestThread" => crate::vcs::pulls::command(&state, tag, &payload).await,
         "server.discoverSourceControl" => Exit::Success { value: crate::vcs::host::discover(&state).await },
+        "daily.call" => crate::daily::call(&state, &payload).await,
         "review.getDiffPreview" | "review.getBranchCommits" | "review.getDiffFileContents" => crate::vcs::review::command(tag, &payload).await,
         "orchestration.getTurnDiff" | "orchestration.getFullThreadDiff" => crate::vcs::checkpoints::turn_diff(&state, tag, &payload).await,
         "attachments.createUploadUrl" | "attachments.delete" | "assets.persistChatAttachments" => attachments::command(state, tag, payload).await,
@@ -375,6 +376,7 @@ const FEATURES: &[&str] = &[
     "threadFind",
     "threadFindProgressive",
     "pastedSecretFiles",
+    "dailyTools",
 ];
 
 /// The config snapshot. `sparse` sends settings as changes from the defaults and

@@ -151,6 +151,10 @@ export function useRightPanelActions(input: RightPanelActionsInput) {
     useRightPanelStore.getState().open(activeThreadRef, "files");
   };
   const addFilesSurfaceStable = useStableCallback(addFilesSurface);
+  const addToolSurface = (kind: "changes" | "graph" | "sftp" | "task") => {
+    if (activeThreadRef) useRightPanelStore.getState().open(activeThreadRef, kind);
+  };
+  const addToolSurfaceStable = useStableCallback(addToolSurface);
   const addSubagentsSurface = () => {
     if (!activeThreadRef || !subagentsSurfaceAvailable) return;
     useRightPanelStore.getState().open(activeThreadRef, "subagents");
@@ -325,6 +329,7 @@ export function useRightPanelActions(input: RightPanelActionsInput) {
     addDiffSurfaceStable,
     addFilesSurfaceStable,
     addSubagentsSurfaceStable,
+    addToolSurfaceStable,
     closePreviewPanelStable,
     copyRightPanelFilePathStable,
     createBrowserSurface,

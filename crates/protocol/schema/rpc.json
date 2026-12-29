@@ -6319,6 +6319,9 @@
     "threadFindProgressive": {
      "type": "boolean"
     },
+    "dailyTools": {
+     "type": "boolean"
+    },
     "threadFindServerSkills": {
      "type": "boolean"
     },
@@ -32421,6 +32424,25 @@
      "$ref": "#/$defs/VcsUnsupportedOperationErrorEncoded"
     }
    ]
+  },
+  "DailyToolErrorEncoded": {
+   "type": "object",
+   "properties": {
+    "_tag": {
+     "type": "string",
+     "enum": [
+      "DailyToolError"
+     ]
+    },
+    "message": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "_tag",
+    "message"
+   ],
+   "additionalProperties": true
   },
   "Shared790": {
    "anyOf": [
@@ -61830,6 +61852,46 @@
     ]
    }
   },
+  "daily.call": {
+   "stream": false,
+   "payload": {
+    "type": "object",
+    "properties": {
+     "tool": {
+      "type": "string",
+      "enum": [
+       "pms",
+       "gitGraph",
+       "sftp",
+       "changes"
+      ]
+     },
+     "action": {
+      "type": "string"
+     },
+     "args": {
+      "type": "array"
+     }
+    },
+    "required": [
+     "tool",
+     "action",
+     "args"
+    ],
+    "additionalProperties": true
+   },
+   "success": {},
+   "error": {
+    "anyOf": [
+     {
+      "$ref": "#/$defs/DailyToolErrorEncoded"
+     },
+     {
+      "$ref": "#/$defs/EnvironmentAuthorizationErrorEncoded"
+     }
+    ]
+   }
+  },
   "review.getBranchCommits": {
    "stream": false,
    "payload": {
@@ -64593,6 +64655,9 @@
           "type": "boolean"
          },
          "threadFindProgressive": {
+          "type": "boolean"
+         },
+         "dailyTools": {
           "type": "boolean"
          },
          "threadFindServerSkills": {

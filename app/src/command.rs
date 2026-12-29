@@ -1,6 +1,7 @@
-//! `zerux [path]`: opens a folder as a project in the Zerux app this command ships in.
+//! `zerux [path]`: opens a folder as a project in the Zerux app this command ships in; `zerux pms`
+//! works with CloudGO PMS.
 //!
-//! It works whether or not the app is running, and the app never becomes a child of the terminal:
+//! Opening works whether or not the app is running, and the app never becomes a child of the terminal:
 //! macOS hands the folder over (`open -a`); elsewhere the app is started apart from this command,
 //! and gives the folder to the copy that already runs.
 
@@ -11,8 +12,9 @@ const HELP: &str = "Open a folder as a project in Zerux.
 
 Usage: zerux [path]
        zerux open [path]
+       zerux pms <command>
 
-Without a path, opens the current folder.
+Without a path, opens the current folder. `zerux pms --help` lists the PMS commands.
 
 Options:
   -h, --help     Show this help
@@ -96,8 +98,16 @@ pub fn args() -> Vec<String> {
     std::env::args_os().skip(1).map(|arg| arg.to_string_lossy().into_owned()).collect()
 }
 
+/// Where the app this command ships in keeps its data.
+fn data_dir() -> PathBuf {
+    std::env::var_os("ZERUX_DATA_DIR").map_or_else(|| dirs::data_dir().unwrap_or_default().join(env!("ZERUX_IDENTIFIER")), PathBuf::from)
+}
+
 /// Does what `args` ask and says so; the exit code.
 pub fn run(args: &[String]) -> u8 {
+    if args.first().is_some_and(|arg| arg == "pms") {
+        return zerux_pms_cli::run(args, || zerux_server::daily::pms(&data_dir()));
+    }
     let said = parse(args).and_then(|ask| match ask {
         Ask::Help => Ok(HELP.into()),
         Ask::Version => Ok(format!("zerux {}", env!("CARGO_PKG_VERSION"))),
