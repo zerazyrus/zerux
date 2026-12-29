@@ -48,6 +48,9 @@ async fn a_thread_works_in_its_own_worktree_once_its_setup_ran() {
     let done = until(&mut ws, "t1", "the run ends", |p| run(p, 0) == "completed").await;
     let folder = PathBuf::from(done["thread"]["worktreePath"].as_str().unwrap());
     assert_eq!(std::fs::read_to_string(folder.join("made.txt")).unwrap().trim_end(), format!("it's {}", repo.display()));
+    // Its files open and save, though the folder is among the server's own.
+    ok(&mut ws, 8, "projects.writeFile", json!({ "cwd": folder, "relativePath": "saved.txt", "contents": "kept" })).await;
+    assert_eq!(ok(&mut ws, 9, "projects.readFile", json!({ "cwd": folder, "relativePath": "saved.txt" })).await["contents"], "kept");
     // The stand-in branch got the name the model gave.
     let branch = git_in(&folder, &["branch", "--show-current"]);
     assert_eq!((done["thread"]["branch"].as_str(), branch.trim().contains("written")), (Some(branch.trim()), true), "{branch}: {}", done["turnItems"]);

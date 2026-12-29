@@ -432,6 +432,12 @@ fn read_target(input: &ReadInput, server_cwd: &Path) -> Result<ReadTarget, FileF
     Ok(ReadTarget { relative_path, real: exists.then_some(real), outside_root })
 }
 
+/// One of the server's own files. The folders its threads work in are in its data folder too, but
+/// hold the user's files.
+pub fn is_internal(path: &Path, data_dir: &Path) -> bool {
+    path.starts_with(data_dir) && !["worktrees", "scratch"].iter().any(|work| path.starts_with(data_dir.join(work)))
+}
+
 /// `projects.readFile`: up to 1 MiB of a UTF-8 text file. A link out of the project reads
 /// read-only; the server's own files are refused.
 pub fn read_file(input: &ReadInput, server_cwd: &Path, data_dir: &Path) -> Result<Value, Value> {
@@ -440,7 +446,7 @@ pub fn read_file(input: &ReadInput, server_cwd: &Path, data_dir: &Path) -> Resul
     let absent = || json!({ "relativePath": target.relative_path, "contents": "", "byteLength": 0, "truncated": false, "exists": false });
     let Some(real) = &target.real else { return Ok(absent()) };
     let internal = dunce::canonicalize(data_dir).unwrap_or_else(|_| data_dir.to_path_buf());
-    if real.starts_with(&internal) {
+    if is_internal(real, &internal) {
         return Err(fail(FileFailure::new("workspace_path_outside_root")));
     }
     let meta = match fs::metadata(real) {
@@ -653,6 +659,10 @@ mod tests {
         assert_eq!(read("bin", false).unwrap_err()["failure"], "binary_file");
         fs::write(data.join("secret"), "s").unwrap();
         assert_eq!(read(&paths::text(&data.join("secret")), false).unwrap_err()["failure"], "workspace_path_outside_root");
+        let worktree = data.join("worktrees/app/x.rs");
+        fs::create_dir_all(worktree.parent().unwrap()).unwrap();
+        fs::write(&worktree, "w").unwrap();
+        assert_eq!(read(&paths::text(&worktree), false).unwrap()["contents"], "w");
         // Cut at the limit inside a two-byte character: the half is dropped, the size is the file's.
         let big = format!("{}é", "a".repeat(READ_MAX_BYTES as usize - 1));
         fs::write(root.join("big.txt"), &big).unwrap();

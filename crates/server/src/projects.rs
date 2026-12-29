@@ -400,7 +400,8 @@ impl Projects {
         }
     }
 
-    /// The folders of active projects: each project's own and the ones it tracks.
+    /// The folders work goes on in: each active project's own, the ones it tracks and its threads'
+    /// worktrees.
     pub fn folders(&self) -> rusqlite::Result<Vec<String>> {
         let mut folders = Vec::new();
         for project in self.store.projects()? {
@@ -408,6 +409,8 @@ impl Projects {
             folders.extend(tracked.into_iter().map(|folder| folder.path));
             folders.push(project.workspace_root);
         }
+        let threads = self.store.worktree_threads()?;
+        folders.extend(threads.iter().filter(|thread| thread["deletedAt"].is_null()).filter_map(|thread| Some(thread["worktreePath"].as_str()?.to_owned())));
         Ok(folders)
     }
 }

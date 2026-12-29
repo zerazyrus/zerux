@@ -155,7 +155,7 @@ pub fn header_mime_type(bytes: &[u8]) -> Option<&'static str> {
 pub fn metadata(paths_in: &[String], data_dir: &Path) -> Value {
     let one = |requested: &str| -> Value {
         let path = expand_home(requested);
-        if !path.is_absolute() || path.starts_with(data_dir) {
+        if !path.is_absolute() || crate::workspace::is_internal(&path, data_dir) {
             return Value::Null;
         }
         let Ok(meta) = fs::metadata(&path) else { return Value::Null };
