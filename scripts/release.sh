@@ -7,6 +7,9 @@
 #   scripts/release.sh package   bundle and sign the macOS apps, sign the Windows and Linux updates
 #                                in dist/desktop/ if there are any, and write latest.json
 #   scripts/release.sh local     build the UI, compile and package the macOS apps on this Mac
+#   scripts/release.sh publish   release the pushed commit: test, build and sign on this Mac, with the
+#                                Windows and Linux installers of a GitHub run
+#   scripts/release.sh try       the same without publishing
 #
 # Signing keys: UPDATER_KEY and UPDATER_KEY_PASSWORD, else ~/.config/zerux/updater.key with its
 # password in the keychain (service net.thezera.zerux.updater-key); the certificate is in the keychain.
@@ -131,11 +134,77 @@ package() {
   (cd "$OUT" && ls -l | awk 'NR > 1 {printf "  %-36s %6.1f MB\n", $9, $5 / 1048576}')
 }
 
+# Prints the GitHub run that builds this commit; starts one unless there is a good one already.
+github_run() {
+  local found
+  found=$(gh run list -R $REPO --workflow release.yml --commit "$commit" --json databaseId,status,conclusion \
+    --jq 'map(select(.status != "completed" or .conclusion == "success"))[0].databaseId // empty')
+  if [ -z "$found" ]; then
+    found=$(gh workflow run release.yml -R $REPO --ref main | grep -oE '[0-9]+$') || die "the GitHub run did not start"
+    [ "$(gh run view "$found" -R $REPO --json headSha --jq .headSha)" = "$commit" ] || die "main moved, run $found builds another commit"
+  fi
+  echo "$found"
+}
+
+# Waits for artifact $1 of the GitHub run and puts its files into directory $2.
+fetch() {
+  local ended
+  until
+    ended=$(gh run view "$run" -R $REPO --json status --jq .status || true)
+    rm -rf "$2"
+    gh run download "$run" -R $REPO -n "$1" -D "$2" 2>/dev/null
+  do
+    [ "$ended" != completed ] || die "run $run has no '$1': https://github.com/$REPO/actions/runs/$run"
+    sleep 15
+  done
+}
+
+# Tests, builds and signs the pushed commit in $tree, a clean checkout: no .build.env, no unfinished
+# edits. It stays in target/, so the next release compiles only what changed.
+build_release() {
+  commit=$(git rev-parse HEAD)
+  git fetch -q origin main
+  [ "$commit" = "$(git rev-parse origin/main)" ] || die "HEAD is not the pushed main"
+  run=$(github_run)
+  step "Zerux $v, $commit, https://github.com/$REPO/actions/runs/$run"
+
+  tree=$PWD/target/release-tree
+  git worktree prune
+  [ -e "$tree/.git" ] || git worktree add -q --detach "$tree"
+  git -C "$tree" checkout -q --detach --force "$commit"
+  git -C "$tree" clean -fdxq
+  export CARGO_TARGET_DIR=$PWD/target/release-build
+  unset ZERUX_CONNECT_URL
+  fetch ui "$tree/ui/apps/web/dist"
+
+  step "test"
+  # A server started inside a Zerux thread counts as that thread's own, which one test would trip over.
+  (cd "$tree" && env -u ZERUX_THREAD_ID cargo test --workspace --quiet)
+  "$tree/scripts/release.sh" compile
+  step "wait for Windows and Linux"
+  fetch build-windows "$tree/dist/windows"
+  fetch build-linux "$tree/$DESKTOP"
+  mv "$tree"/dist/windows/* "$tree/$DESKTOP/"
+  "$tree/scripts/release.sh" package
+}
+
+publish() {
+  [ "$(gh release view "v$v" -R $REPO --json isDraft --jq .isDraft 2>/dev/null)" != false ] || die "Zerux $v is already released"
+  build_release
+  step "publish"
+  # A failed earlier attempt leaves a draft.
+  if gh release view "v$v" -R $REPO >/dev/null 2>&1; then gh release delete "v$v" -R $REPO --yes; fi
+  notes >"$tree/dist/notes.md"
+  gh release create "v$v" "$tree/$OUT"/* -R $REPO --target "$commit" --title "Zerux $v" --notes-file "$tree/dist/notes.md" --latest
+}
+
 case "${1:-}" in
   version) echo "$v" ;;
   notes) notes ;;
   compile) compile ;;
   package) package ;;
+  publish) publish ;;
+  try) build_release ;;
   local)
     step "build the UI"
     (cd ui && pnpm install --frozen-lockfile >/dev/null && cd apps/web && ZERUX_WEB_SOURCEMAP=0 pnpm build >/dev/null)
@@ -144,5 +213,5 @@ case "${1:-}" in
     compile
     package
     ;;
-  *) echo "usage: scripts/release.sh version | notes | compile | package | local" >&2; exit 2 ;;
+  *) echo "usage: scripts/release.sh version | notes | compile | package | local | publish | try" >&2; exit 2 ;;
 esac

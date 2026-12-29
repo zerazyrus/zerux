@@ -1,8 +1,5 @@
-# Actions > release > Run workflow. How a release works: RELEASING.md.
-#
-# The signing keys are secrets of the environment "release", open to the branch main only and read
-# by the job "publish" alone. That job compiles nothing, so no dependency's build script runs beside
-# a key.
+# Builds the UI and the Windows and Linux installers. It signs and publishes nothing:
+# `scripts/release.sh publish` starts it, then does the rest on a Mac. See RELEASING.md.
 name: release
 run-name: zerux-release
 
@@ -14,31 +11,17 @@ permissions:
   contents: read
 
 env:
-  GH_REPO: ${{ github.repository }}
   TAURI_CLI: npx --yes @tauri-apps/cli@2.12.6
 
 jobs:
   prepare:
     runs-on: ubuntu-22.04
     timeout-minutes: 30
-    outputs:
-      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Check the version
-        id: version
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          version=$(scripts/release.sh version)
-          echo "version=$version" >>"$GITHUB_OUTPUT"
-          echo "## Zerux $version" >>"$GITHUB_STEP_SUMMARY"
-          if gh api "repos/$GH_REPO/git/ref/tags/v$version" >/dev/null 2>&1; then
-            echo "::error::Zerux $version is already released. Raise the version first, see RELEASING.md."
-            exit 1
-          fi
+      - run: scripts/release.sh version
       - uses: actions/setup-node@v4
         with:
           node-version: 26.14.0
@@ -62,7 +45,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { system: macos, os: macos-15 }
           - { system: windows, os: windows-latest }
           # The oldest Ubuntu there is: what is built on it runs on every newer system.
           - { system: linux, os: ubuntu-22.04 }
@@ -86,22 +68,12 @@ jobs:
             target
           key: release-${{ matrix.system }}-${{ hashFiles('Cargo.lock') }}
 
-      - name: Compile
-        if: matrix.system == 'macos'
-        run: |
-          rustup target add aarch64-apple-darwin x86_64-apple-darwin
-          scripts/release.sh compile
-          # Bundled and signed in "publish". An archive keeps the programs executable.
-          mkdir out
-          tar -czf out/macos-programs.tgz target/*-apple-darwin/release/{zerux,zerux-cli}
-
       - name: Install the system libraries
         if: matrix.system == 'linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev patchelf xvfb imagemagick dbus-x11 libfuse2
       - name: Build the installers
-        if: matrix.system != 'macos'
         run: |
           rm -rf target/release/bundle
           (cd app && $TAURI_CLI build --features custom-protocol)
@@ -114,10 +86,9 @@ jobs:
             cp deb/*.deb "$GITHUB_WORKSPACE/out/Zerux-linux-x64.deb"
           fi
       - name: Install and start the app
-        if: matrix.system != 'macos'
         run: scripts/smoke-installed.sh out shots
       - uses: actions/upload-artifact@v4
-        if: always() && matrix.system != 'macos'
+        if: always()
         with:
           name: screenshots-${{ matrix.system }}
           path: shots
@@ -128,61 +99,3 @@ jobs:
           name: build-${{ matrix.system }}
           path: out
           retention-days: 3
-
-  publish:
-    needs: [prepare, build]
-    runs-on: macos-15
-    timeout-minutes: 30
-    environment: release
-    permissions:
-      contents: write
-    env:
-      GH_TOKEN: ${{ github.token }}
-      TAG: v${{ needs.prepare.outputs.version }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/download-artifact@v4
-        with:
-          name: ui
-          path: ui/apps/web/dist
-      - uses: actions/download-artifact@v4
-        with:
-          name: build-macos
-          path: dist
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: build-{windows,linux}
-          merge-multiple: true
-          path: dist/desktop
-      - name: Load the signing certificate
-        env:
-          MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
-          MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
-        run: |
-          keychain="$RUNNER_TEMP/release.keychain-db"
-          password=$(openssl rand -hex 24)
-          security create-keychain -p "$password" "$keychain"
-          security set-keychain-settings -t 7200 "$keychain"
-          security unlock-keychain -p "$password" "$keychain"
-          base64 -D <<<"$MACOS_CERTIFICATE" >"$RUNNER_TEMP/certificate.p12"
-          security import "$RUNNER_TEMP/certificate.p12" -k "$keychain" -P "$MACOS_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
-          rm "$RUNNER_TEMP/certificate.p12"
-          security set-key-partition-list -S apple-tool:,apple: -s -k "$password" "$keychain" >/dev/null
-          security list-keychains -d user -s "$keychain" login.keychain-db
-      - name: Bundle, sign and check
-        env:
-          UPDATER_KEY: ${{ secrets.UPDATER_KEY }}
-          UPDATER_KEY_PASSWORD: ${{ secrets.UPDATER_KEY_PASSWORD }}
-        run: |
-          tar -xzf dist/macos-programs.tgz
-          scripts/release.sh package
-          scripts/release.sh notes | tee dist/notes.md >>"$GITHUB_STEP_SUMMARY"
-      - name: Publish the release
-        run: |
-          # A failed earlier attempt leaves a draft.
-          if [ "$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null)" = true ]; then
-            gh release delete "$TAG" --yes
-          fi
-          gh release create "$TAG" dist/release/* --target "$GITHUB_SHA" --title "Zerux ${TAG#v}" --notes-file dist/notes.md --latest
