@@ -15,7 +15,7 @@ Mỗi giai đoạn phát hành được riêng. Hết mỗi giai đoạn dừng 
 - Giao diện và quy trình theo mẫu gốc của giao diện (anh chốt 28/12/2026): đăng nhập ở cuối thanh Settings, trang Environments và Sharing & access, máy cùng tài khoản tự nối. Duyệt thiết bị mới là công tắc theo từng máy, mặc định tắt.
 - Địa chỉ server do người dùng nhập, hoặc đóng sẵn lúc build bằng `ZERUX_CONNECT_URL` trong `.build.env` (git bỏ qua); không ghi vào repo.
 - Điện thoại dùng app iPhone ký lại mỗi 7 ngày (anh chốt), không thay bằng web app. Máy tính thứ hai là Windows.
-- Chưa chốt đường thông báo: app ký miễn phí không nhận được thông báo đẩy của Apple. Web Push cần thêm web app ở màn hình chính, dùng riêng để nhận thông báo; cách khác là tài khoản Apple Developer trả phí. Hỏi anh trước giai đoạn 3.
+- Thông báo đẩy gác lại (anh chốt 29/12/2026): app ký miễn phí không nhận được thông báo của Apple, chờ tài khoản Apple Developer trả phí rồi làm qua APNs. Không làm Web Push thay.
 
 ## Giai đoạn 1: đường qua server riêng (code xong, chờ anh thử trên iPhone)
 Cách dựng server ở `docs/own-server.md`, thiết kế và bẫy ở `agents/KNOWLEDGE.md`. Đã chạy thật qua server của anh bằng trình duyệt khổ iPhone: ghép, từ chối, duyệt, chat, rớt đường hầm rồi tự nối lại (khoảng 2 giây), độ trễ khoảng 165 ms.
@@ -30,7 +30,7 @@ Thay hẳn khung web trước đây; `scripts/mobile.sh` build và cài. `device
 - [x] Phần 3: Usage, Settings, nhiều máy, Sharing & access, duyệt thiết bị, tài khoản (dịch vụ thật với Google giả)
 Không có: xem trước trình duyệt (server không truyền trang), thông báo đẩy, widget, chia sẻ từ app khác (Apple ID miễn phí không ký được).
 
-## Giai đoạn 2: dùng tốt trên điện thoại
+## Giai đoạn 2: dùng tốt trên điện thoại (anh dùng thấy ổn 29/12/2026; các mục dưới chưa kiểm từng cái)
 - [ ] Chat: bàn phím không che ô nhập, tai thỏ và thanh dưới, gõ tiếng Việt, đính kèm ảnh từ máy ảnh, nút bấm từ 44 px.
 - [ ] Duyệt quyền và trả lời câu hỏi bằng một tay; nút dừng luôn thấy.
 - [ ] Diff và file một cột; terminal có hàng phím Esc, Tab, Ctrl, mũi tên.
@@ -38,7 +38,7 @@ Không có: xem trước trình duyệt (server không truyền trang), thông b
 - [ ] Ẩn trên điện thoại những nút chỉ chạy được trên máy tính (mở Finder, trình soạn thảo).
 Kiểm trên iPhone thật.
 
-## Giai đoạn 3: thông báo đẩy
+## Giai đoạn 3: thông báo đẩy (gác lại, xem Quyết định; các mục dưới viết cho Web Push, phải viết lại cho APNs)
 - [ ] Server: khoá VAPID, bảng đăng ký theo thiết bị, gửi Web Push mã hoá. Gỡ thiết bị thì xoá đăng ký.
 - [ ] Báo khi agent xin quyền, hỏi, chạy xong hoặc lỗi. Dùng cùng luật với `ThreadNotificationCoordinator.logic.ts`, chuyển sang server vì điện thoại đang tắt màn hình.
 - [ ] Không gửi khi đang xem thread đó ở một thiết bị khác. Bấm vào mở đúng thread.
@@ -62,7 +62,7 @@ Cách dựng ở `docs/account-server.md`, thiết kế ở `agents/KNOWLEDGE.md
 - [ ] Tuỳ chọn mở cùng máy và chạy khi đóng cửa sổ; tuỳ chọn giữ máy thức khi bật truy cập từ xa (hiện chỉ giữ thức khi agent đang chạy).
 - [ ] Nhật ký ghép, duyệt, gỡ thiết bị trong Settings > Sharing & access.
 - [x] Soát bảo mật phần đăng nhập và đường hầm trước 0.5.0.
-- [ ] Dịch vụ `zerux-connect` (đổi giao thức, phải cập nhật server cùng lúc với app): tên máy lấy từ một bí mật riêng của mỗi bản cài thay vì mã máy; giới hạn số luồng mở trong `crates/tunnel`; giới hạn lượt đăng nhập dở theo từng địa chỉ.
+- Bỏ (29/12/2026): siết thêm `zerux-connect` (tên máy từ bí mật riêng, giới hạn luồng, giới hạn đăng nhập theo địa chỉ). Chỉ xem lại nếu mở dịch vụ cho người ngoài.
 - [ ] Đo RAM, độ trễ, dữ liệu 4G; thử Windows và Linux qua workflow `release`.
 - [x] README, CHANGELOG, phát hành (0.5.0).
 
