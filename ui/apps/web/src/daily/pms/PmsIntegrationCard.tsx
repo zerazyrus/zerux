@@ -275,6 +275,7 @@ export function PmsIntegrationCard() {
     <>
       <SettingsSection {...searchableSetting("integrations-pms")} title={pmsText("Services")}>
         <PmsServiceRow status={status} />
+        {status?.state === "connected" ? <PmsAgentSkillSetting /> : null}
       </SettingsSection>
       {status?.state === "connected" ? (
         <>
@@ -282,7 +283,6 @@ export function PmsIntegrationCard() {
             <ViewOthersSetting />
           </SettingsSection>
           <SettingsSection title={pmsText("Agents")}>
-            <PmsAgentSkillSetting />
             <WorkflowSetting />
           </SettingsSection>
         </>

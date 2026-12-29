@@ -38,7 +38,7 @@ export function PmsAgentSkillSetting() {
         </>
       }
       description={pmsText(
-        "Lets Claude, Codex, omp and other agents read and update PMS tickets and tasks with this account through the zerux pms command, even in a chat not started from a ticket. Replaces the /pms skill.",
+        "Agents read this skill to learn the zerux pms command, so Claude, Codex, omp and others can work with PMS tickets and tasks from any chat. Replaces the /pms skill.",
       )}
       status={error ? <span className="text-destructive-foreground">{error}</span> : null}
       control={
