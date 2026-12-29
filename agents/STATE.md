@@ -11,12 +11,13 @@ Updated: 2026-12-29 by omp (claude-opus) on Zeras-MacBook-Pro
 - [x] PMS, `zerux pms`, Source Control, Git Graph, SFTP (29/12/2026): code xong, đã đẩy `main`, chưa phát hành
 - [x] Góp ý lần 1 của anh (29/12/2026): nút Tasks ở chân thanh trái, popup lớn, Changes mở Source Control, nhãn PMS tiếng Anh, giao diện theo phong cách Zerux
 - [x] Góp ý lần 2 (29/12/2026): Settings > Integrations theo kiểu trang gốc, form ticket chia khung, sửa được gần hết các ô
-- [x] Công cụ dự án `zerux_project_*` cho agent và `zerux acp-mcp-call` cho agent ACP (29/12/2026): code và test xong, chưa đẩy, chưa có trong bản đang cài
+- [x] Công cụ dự án `zerux_project_*` cho agent và `zerux acp-mcp-call` cho agent ACP (29/12/2026): code và test xong, đã đẩy `main`, chưa có trong bản đang cài
 - [ ] Chuyển skill `~/.agents/skills/zerux-identity` sang gọi các công cụ đó, bỏ ghép nối và `zerux.mjs`: chỉ làm sau khi cài bản Zerux có hai phần trên
 - Gác lại (29/12/2026): giai đoạn 3, thông báo đẩy, tới khi anh có tài khoản Apple Developer trả phí. Không làm Web Push thay.
 - Anh bỏ (29/12/2026): 0.5.2 (siết `zerux-connect`), `scripts/dev-app.sh`, nhập phiên cho agent OMP có sẵn. Không đề nghị lại.
 
 ## Current
+- Bản thử dựng trên GitHub từ `6c1ea365` (run 52454112868, vẫn mang số 0.5.1, chưa phát hành) nằm ở `dist/trial/6c1ea365/`: đủ Mac, Windows, Linux, đã ký. Có `zerux_project_*` và `acp-mcp-call`. Chờ anh cài đè lên Zerux; app cũ và mới cùng số bản, phân biệt bằng công cụ `zerux_project_list`.
 - Bản thử có bốn phần mới: `target/release/bundle/macos/Zerux Dev.app`, chờ anh thử với tài khoản PMS và server thật. Em mới thử với PMS giả và sshd trên máy; lưu các ô mới của ticket chưa thử trên PMS thật.
 - Sửa kèm: file trong worktree của thread trước đây không mở và không lưu được trong tab Files (`workspace::is_internal`, `Projects::folders`).
 - 0.5.1 đã công bố (`2b81820a`), `main` đã đẩy: Windows không còn thanh tiêu đề. Đã thử trên PC thật: kéo, bấm đúp, đổi cỡ cạnh trên, ba nút; chưa thử cập nhật từ bản cũ và kéo sát cạnh màn hình.
@@ -31,7 +32,7 @@ Updated: 2026-12-29 by omp (claude-opus) on Zeras-MacBook-Pro
 
 ## Next
 1. Anh thử bản Zerux Dev; sửa theo góp ý, rồi hỏi anh trước khi phát hành.
-2. Hỏi anh trước khi cài bản có `zerux_project_*`, rồi sửa skill `zerux-identity` theo mẫu skill identity cùng loại (`lib.sh`: `has_zerux`, `zerux_call`, `zerux_project_id`; `apply.sh`: in `NOT APPLIED` khi không có kết nối) và chạy thử script của nó.
+2. Khi anh đã cài bản thử trên (thread có công cụ `zerux_project_list`), sửa skill `zerux-identity` theo mẫu skill identity cùng loại (`lib.sh`: `has_zerux`, `zerux_call`, `zerux_project_id`; `apply.sh`: in `NOT APPLIED` khi không có kết nối) và chạy thử script của nó.
 3. Trước 01/01/2027: anh cắm cáp iPhone, chạy `scripts/mobile.sh` để ký lại app (lặp lại mỗi 7 ngày).
 4. Còn lại: sửa theo góp ý; ngoài các việc anh yêu cầu thì giống mẫu gốc của giao diện là đủ.
 
