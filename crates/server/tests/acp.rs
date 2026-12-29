@@ -403,6 +403,14 @@ async fn omp_signs_in_by_its_own_command_and_shows_its_plan() {
     valid("orchestration.getThreadProjection", &done);
     assert_eq!((&item(&done, "proposed_plan")["markdown"], &item(&done, "command_execution")["status"]), (&json!("1. Do it"), &json!("completed")));
     assert!(asked(&done).is_none(), "the plan is not a question too");
+
+    // With no other agent on, OMP writes the titles.
+    let off = |driver: &str| json!({ "driver": driver, "enabled": false });
+    ok(&mut ws, 4, "server.updateSettings", json!({ "patch": { "providerInstances": { "omp": own, "codex": off("codex"), "claudeAgent": off("claudeAgent") } } })).await;
+    let mut titled = launch("titled", "hello", "full-access", "default");
+    titled["generateTitle"] = json!(true);
+    ok(&mut ws, 20, "orchestration.launchThread", titled).await;
+    until(&mut ws, "titled", "titled", |p| p["thread"]["title"] == "title by @smol").await;
 }
 
 /// A gateway that takes the key "good" only: its address.

@@ -228,6 +228,7 @@ pub fn dress(state: &State, id: &str, driver: &str, mut entry: Value) -> Value {
     let config = &instance["config"];
     entry["instanceId"] = json!(id);
     entry["driver"] = json!(driver);
+    entry["supportsTextGeneration"] = json!(crate::text::writes(Some(driver)));
     entry["displayName"] = json!(instance["displayName"].as_str().unwrap_or_else(|| label(driver)));
     if let Some(color) = text(&instance, "accentColor") {
         entry["accentColor"] = json!(color);

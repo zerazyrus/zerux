@@ -402,7 +402,7 @@ impl Action {
         }
         let patch = read(&["diff", "--cached", "--no-color", "--no-ext-diff", "-M"], Some(MAX_PATCH_BYTES)).await?;
         let writer = Writer::new(&self.state, &self.root, self.input["projectId"].as_str())
-            .ok_or_else(|| self.error("No signed-in agent can write the commit message. Type one, or sign in to Codex or Claude in Settings → Providers."))?;
+            .ok_or_else(|| self.error("No signed-in agent can write the commit message. Type one, or sign in to Codex, Claude or OMP in Settings → Providers."))?;
         let written = writer.commit_message(branch, &files, &patch, with_branch).await.map_err(|detail| json!({ "_tag": "TextGenerationError", "operation": "generateCommitMessage", "detail": detail }))?;
         Ok(Some(Suggestion {
             subject: clean_subject(written["subject"].as_str().unwrap_or_default()),

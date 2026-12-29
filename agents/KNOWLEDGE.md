@@ -49,6 +49,7 @@
 - Claude: nói stream-json thẳng với CLI `claude`, mỗi lượt một tiến trình (`--session-id`, rồi `--resume`), hoàn tác bằng `--resume-session-at`. Sau lần dùng cuối của ứng dụng MCP, tiến trình chỉ được giữ 5 phút.
 - Antigravity: `agy acp`, mặc định tắt. `agy` ghi vào `$TMPDIR` không hỏi quyền, nên thử xin quyền phải dùng repo nằm ngoài đó. Agent ACP không chạy được ứng dụng MCP trong chat.
 - Tài khoản Antigravity (`acp/accounts.rs`, `keyring.rs`): `agy` chỉ có một chỗ lưu đăng nhập cho cả máy, đổi tài khoản là ghi đăng nhập khác vào đó, lượt sau mới dùng. Tài khoản đang dùng luôn đọc từ chỗ lưu của `agy`, không nhớ riêng.
+- OMP viết tiêu đề, tên nhánh, commit, báo cáo bằng `omp -p --output-schema` (`crates/server/src/text/cli.rs`), mặc định model `@smol`. Không dùng `--no-tools` hay `--no-extensions`: mất luôn model do extension nạp; công cụ bị chặn bằng `always-ask`, bộ nhớ tắt bằng `--config` phụ.
 - `authenticate` của `agy` trả về ngay khi đang đăng nhập, nên thêm tài khoản phải chạy với `--gemini-dir` tạm và `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1`. Lượt cũ còn chạy có thể ghi lại đăng nhập cũ: `settle` ghi lại tài khoản đã chọn. Chưa thử với hai tài khoản Google thật, keyring Linux và Windows.
 - Test có Antigravity phải đặt `HOME`, `USERPROFILE` tạm và `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1`, nếu không sẽ đọc Keychain thật.
 - OMP: `omp acp`, mặc định tắt; phần riêng ở `acp/omp.rs`. Đăng nhập là `omp auth-broker login` trong terminal của Settings. OMP đổi model theo chế độ, nên luôn đặt chế độ trước rồi mới đặt model.

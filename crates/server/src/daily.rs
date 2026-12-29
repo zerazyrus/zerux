@@ -68,7 +68,7 @@ impl Daily {
                 let Some(state) = state else { return failed("Zerux is closing.".to_owned()) };
                 let selection = text::setting(&state.settings.full(), None, "textGenerationModelSelection");
                 let Some(model) = text::choose(&state, &selection) else {
-                    return failed("No signed-in agent can write the report. Sign in to Codex or Claude in Settings → Providers.".to_owned());
+                    return failed("No signed-in agent can write the report. Sign in to Codex, Claude or OMP in Settings → Providers.".to_owned());
                 };
                 match text::ask(&state, &model, &cwd, &prompt, &["report"]).await {
                     Ok(answer) => Generation::Success { raw_output: answer["report"].as_str().unwrap_or_default().to_owned(), agent_label: None },

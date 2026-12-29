@@ -3,6 +3,7 @@ import type { ProjectId } from "@zerux/contracts/baseSchemas";
 import {
   DEFAULT_TEXT_GENERATION_MODEL,
   DEFAULT_TEXT_GENERATION_MODEL_BY_PROVIDER,
+  OMP_SMALL_MODEL,
 } from "@zerux/contracts/model";
 import type { ModelSelection } from "@zerux/contracts/modelSelection";
 import {
@@ -396,9 +397,15 @@ function getTextGenerationModelOptionsForInstance(
       .map((model) => model.slug),
   );
   // Filter after custom entries are rebuilt so a display-name override cannot restore a model.
-  return getAppModelOptionsForInstance(settings, entry, selectedModel).filter(
+  const options = getAppModelOptionsForInstance(settings, entry, selectedModel).filter(
     (option) => !unsupported.has(option.slug),
   );
+  if (entry.driverKind !== "omp") return options;
+  // OMP does not list it among its models, so a saved choice of it would look unavailable.
+  return [
+    { slug: OMP_SMALL_MODEL, name: "Smol", isCustom: false },
+    ...options.filter((option) => option.slug !== OMP_SMALL_MODEL),
+  ];
 }
 
 export function getTextGenerationModelOptionsByInstance(

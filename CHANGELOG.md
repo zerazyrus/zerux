@@ -9,6 +9,7 @@ The `- ` lines under a version are the notes the app shows with its update.
 - Source Control in the right panel stages, discards, commits, pulls and pushes, compares files side by side, and finishes or stops a merge or rebase.
 - Git Graph in the right panel draws the branches and commits of the repository, with checkout, cherry-pick, revert, reset, tags and stashes in their menus.
 - SFTP in the right panel browses a project's server, uploads, downloads and compares files, uploads on save and opens an SSH terminal. It imports the settings of the VS Code SFTP extension.
+- OMP writes thread titles, branch names, commit messages and reports, with the small model of its own settings. Settings > Text generation picks another.
 - Files of a thread that works in its own worktree open and save in the Files tab.
 
 ## 0.5.1

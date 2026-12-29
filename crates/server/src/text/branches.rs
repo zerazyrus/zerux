@@ -55,7 +55,7 @@ pub async fn name(state: &State, project_id: &str, cwd: &Path, message: &str, at
     let settings = state.settings.full();
     let own = setting(&settings, Some(project_id), "sourceControlWriterModelSelection");
     let selection = if own.is_null() { setting(&settings, Some(project_id), "textGenerationModelSelection") } else { own };
-    let model = super::choose(state, &selection).ok_or("No agent is signed in to name the branch.")?;
+    let model = super::choose(state, &selection).ok_or("No signed-in agent can name the branch. Sign in to Codex, Claude or OMP, or add a text generator, in Settings → Providers.")?;
     let answer = tokio::time::timeout(TIMEOUT, super::ask(state, &model, cwd, &prompt(&naming, message, attachments), &["branch"])).await;
     let answer = answer.map_err(|_| "Naming the branch took too long.".to_owned())??;
     Some(naming.format(answer["branch"].as_str().unwrap_or_default())).filter(|name| !name.is_empty()).ok_or_else(|| "The model gave no branch name.".to_owned())

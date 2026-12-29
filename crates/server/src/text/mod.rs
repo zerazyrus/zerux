@@ -2,7 +2,7 @@
 //! titles. The model is the one of the settings; when its agent cannot answer, another agent that
 //! can.
 //!
-//! - [`cli`]: asking the `codex` or `claude` CLI.
+//! - [`cli`]: asking the `codex`, `claude` or `omp` CLI.
 //! - [`generators`]: asking a model API the user added.
 //! - [`titles`] and [`branches`]: thread titles and the branches of new worktrees.
 
@@ -17,13 +17,17 @@ use std::time::Duration;
 use serde_json::{Map, Value, json};
 
 use crate::settings::Object;
-use crate::{State, agent, claude, codex, instances, providers};
+use crate::{State, acp, agent, claude, codex, instances, providers};
 
 const TIMEOUT: Duration = Duration::from_secs(180);
 
 /// The model an agent writes with when the chosen one cannot.
 fn default_model(driver: &str) -> &'static str {
-    if driver == codex::INSTANCE_ID { "gpt-6-luna" } else { "haiku" }
+    match driver {
+        codex::INSTANCE_ID => "gpt-6-luna",
+        acp::OMP => cli::OMP_SMALL_MODEL,
+        _ => "haiku",
+    }
 }
 
 /// Setting `key` for a project: its own value, else everyone's.
@@ -44,8 +48,9 @@ pub struct Model {
 /// What an answer has to look like: an object of these strings.
 pub type Keys<'a> = &'a [&'a str];
 
-fn writes(driver: Option<&str>) -> bool {
-    matches!(driver, Some(codex::INSTANCE_ID | claude::INSTANCE_ID))
+/// Whether Zerux can ask the agent for a text.
+pub fn writes(driver: Option<&str>) -> bool {
+    matches!(driver, Some(codex::INSTANCE_ID | claude::INSTANCE_ID | acp::OMP))
 }
 
 /// Whether instance `id` is known to be unable to answer. One not checked yet may still.
@@ -65,7 +70,12 @@ pub fn choose(state: &State, selection: &Value) -> Option<Model> {
     }
     if !unusable(state, id) {
         let driver = instances::driver(state, id);
-        let effort = agent::option(selection, if driver == Some(codex::INSTANCE_ID) { "reasoningEffort" } else { "effort" });
+        let option = match driver {
+            Some(codex::INSTANCE_ID) => "reasoningEffort",
+            Some(acp::OMP) => "thinking",
+            _ => "effort",
+        };
+        let effort = agent::option(selection, option);
         return Some(of(id, driver, model, effort));
     }
     let other = instances::all(state).into_iter().find(|(other, driver)| other != id && writes(Some(driver)) && providers::ready(state, other))?;
@@ -82,7 +92,11 @@ pub async fn ask(state: &State, model: &Model, cwd: &Path, prompt: &str, keys: K
             let schema = json!({ "type": "object", "properties": properties, "required": keys, "additionalProperties": false }).to_string();
             let program = instances::program(state, &model.instance).await?;
             let question = cli::Question { program: &program, model: &model.model, effort: model.effort.as_deref(), cwd, prompt, schema: &schema };
-            if driver == codex::INSTANCE_ID { question.codex().await? } else { question.claude().await? }
+            match driver {
+                codex::INSTANCE_ID => question.codex().await?,
+                acp::OMP => question.omp().await?,
+                _ => question.claude().await?,
+            }
         }
     };
     if keys.iter().all(|key| answer[*key].is_string()) { Ok(answer) } else { Err("The model's answer was not in the form asked for.".to_owned()) }

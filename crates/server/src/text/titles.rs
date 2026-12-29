@@ -168,7 +168,7 @@ async fn title(state: &State, thread_id: &str, kind: &Kind) -> Result<Option<Str
         fork: source.as_deref().map(|title| (title, inherited.as_str())),
         instructions: setting(&settings, Some(project_id), "threadTitleInstructions").as_str().unwrap_or_default().trim(),
     });
-    let model = super::choose(state, &setting(&settings, Some(project_id), "textGenerationModelSelection")).ok_or("No agent is signed in to write the title.")?;
+    let model = super::choose(state, &setting(&settings, Some(project_id), "textGenerationModelSelection")).ok_or("No signed-in agent can write the title. Sign in to Codex, Claude or OMP, or add a text generator, in Settings → Providers.")?;
     // A cleaned-up worktree keeps its path, but nothing can run there.
     let cwd = thread["worktreePath"].as_str().map(PathBuf::from).filter(|path| path.is_dir()).unwrap_or_else(|| Path::new(&project.workspace_root).to_owned());
     let answer = super::ask(state, &model, &cwd, &prompt, &["title"]).await?;

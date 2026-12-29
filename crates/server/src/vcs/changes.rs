@@ -315,7 +315,7 @@ async fn message(state: &State, cwd: &Path, request: &Map<String, Value>) -> Res
         return Err("There are no changes to describe. Stage new files first.".to_owned());
     }
     let patch = exec(cwd, &["diff", base, "--no-color", "--no-ext-diff", "-M"], Some(MAX_PATCH)).await?.stdout;
-    let writer = Writer::new(state, cwd, optional_str(request, "projectId")?).ok_or("No signed-in agent can write the commit message. Sign in to Codex or Claude in Settings → Providers.")?;
+    let writer = Writer::new(state, cwd, optional_str(request, "projectId")?).ok_or("No signed-in agent can write the commit message. Sign in to Codex, Claude or OMP in Settings → Providers.")?;
     let branch = current_branch(cwd).await?;
     let written = writer.commit_message(branch.as_deref(), &files, &patch, false).await?;
     let part = |key: &str| written[key].as_str().unwrap_or_default().trim().to_owned();

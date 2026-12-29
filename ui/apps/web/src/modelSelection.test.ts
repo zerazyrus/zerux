@@ -13,6 +13,7 @@ import { resolveModelPickerSelectedModel } from "./components/chat/ModelPickerCo
 import { deriveProviderInstanceEntries } from "./providerInstances";
 import {
   getAppModelOptionsForInstance,
+  getTextGenerationModelOptionsByInstance,
   resolveAppModelSelectionForInstance,
   resolveAppModelSelectionState,
   resolveEffectiveDefaultModelSelection,
@@ -492,6 +493,31 @@ describe("instance-scoped model selection", () => {
     });
 
     expect(state.selectedModel).toBe(kimiModel);
+  });
+
+  it("writes with OMP's small model unless another one is chosen", () => {
+    const omp = provider({
+      provider: ProviderDriverKind.make("omp"),
+      instanceId: "omp",
+      models: ["vendor/large"],
+    });
+    const chosen = (model: string) => ({
+      ...settingsWithProviderInstances(),
+      textGenerationModelSelection: createModelSelection(omp.instanceId, model),
+    });
+    const resolved = (settings: UnifiedSettings) =>
+      resolveAppModelSelectionState(settings, [omp]).model;
+
+    expect(resolved(settingsWithProviderInstances())).toBe("@smol");
+    expect(resolved(chosen("@smol"))).toBe("@smol");
+    expect(resolved(chosen("vendor/large"))).toBe("vendor/large");
+    const options = getTextGenerationModelOptionsByInstance(
+      chosen("@smol"),
+      [omp],
+      omp.instanceId,
+      "@smol",
+    ).get(omp.instanceId);
+    expect(options?.map((option) => option.slug)).toEqual(["@smol", "vendor/large"]);
   });
 
   it("does not select a provider that cannot generate system text", () => {

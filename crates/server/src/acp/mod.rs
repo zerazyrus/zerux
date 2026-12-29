@@ -376,7 +376,7 @@ impl Approval {
 fn entry(status: &str, message: Option<&str>, checked_at: &str) -> Value {
     let mut entry = json!({
         "enabled": status != "disabled", "installed": false, "version": null, "status": status, "auth": { "status": "unknown" }, "checkedAt": checked_at,
-        "models": config::Setup::default().shown_models(), "slashCommands": [], "skills": [], "supportsTextGeneration": false,
+        "models": config::Setup::default().shown_models(), "slashCommands": [], "skills": [],
         "setup": { "canAuthenticate": false, "canInstall": false },
     });
     if let Some(message) = message {

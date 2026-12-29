@@ -53,6 +53,15 @@ if sys.argv[1:] == ["auth", "export"]:
         print(json.dumps({"credentials": [{"provider": p, "credential": {"type": "api_key", "key": k}} for p, k in json.load(file).items()]}))
     sys.exit(0)
 
+if sys.argv[1:2] == ["-p"]:
+    # One question answered as JSON of the schema asked for, as long as no tool can run.
+    given = lambda flag: open(sys.argv[sys.argv.index(flag) + 1]).read()
+    if "always-ask" not in given("--config") or "User message:" not in sys.stdin.read():
+        sys.exit(1)
+    model = next(arg for arg in sys.argv if arg.startswith("--model="))
+    print(json.dumps({key: "%s by %s" % (key, model[8:]) for key in json.loads(given("--output-schema"))["required"]}))
+    sys.exit(0)
+
 calls = 0
 
 
