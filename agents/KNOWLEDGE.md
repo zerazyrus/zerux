@@ -98,6 +98,7 @@
 - Dự án: worktree cho mỗi thread, dự án nhiều repo, clone, tạo mới, xem/sửa/tìm file, mở bằng trình sửa ngoài.
 - Git: diff từng lượt, commit, push, mở PR/MR, hoàn tác. Terminal: chia đôi, giữ lịch sử.
 - MCP: khai báo máy chủ, bật/tắt, ứng dụng trong chat, công cụ của app cho agent. Trình duyệt trong app, nhập cookie. Việc định kỳ và webhook.
+- Dock hiện hai icon sau cập nhật: do `app.restart()` của Tauri mở bản mới khi bản cũ còn chạy, không phải do thay thư mục app. Phải đợi tiến trình cũ thoát rồi mới mở (`system::restart` ở `app/src/system/macos.rs`).
 - App: menu, thông báo, tự cập nhật (đã thử thật 0.2.0 lên 0.2.1), lệnh `zerux [thư mục]`, thống kê dùng, chẩn đoán, dọn dữ liệu.
 
 ## Chưa làm

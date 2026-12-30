@@ -1,6 +1,8 @@
 //! What only macOS does, or does its own way. `other.rs` has the same interface.
 
+use std::os::unix::process::CommandExt;
 use std::path::Path;
+use std::process::{Command, Stdio};
 use std::sync::{Arc, LazyLock};
 
 use objc2::rc::Retained;
@@ -107,6 +109,29 @@ pub fn on_run(app: &AppHandle, event: RunEvent) {
     }
 }
 
+/// Quits, and opens the app again once this process is gone. Tauri's own restart opens the new copy
+/// while the old one still runs, and the Dock then gives it an icon beside the one the user pinned.
+/// Not for the main thread, which has to stay free to quit.
+pub fn restart(app: &AppHandle) -> ! {
+    const REOPEN: &str = r#"while kill -0 "$0" 2>/dev/null; do sleep 0.1; done; exec open -n "$1""#;
+    let bundle = NSBundle::mainBundle().bundlePath().to_string();
+    let waiting = Command::new("/bin/sh")
+        .args(["-c", REOPEN, &std::process::id().to_string(), &bundle])
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .process_group(0)
+        .spawn();
+    if let Err(error) = waiting {
+        eprintln!("[update] cannot wait to reopen: {error}");
+        app.restart();
+    }
+    app.exit(0);
+    loop {
+        std::thread::park();
+    }
+}
+
 /// Whether the `zerux` command can be put on PATH.
 pub fn has_command() -> bool {
     true
@@ -128,7 +153,7 @@ pub fn badge(window: &WebviewWindow, count: Option<i64>, _image: Option<String>)
 }
 
 pub fn open_url(url: &str) -> bool {
-    std::process::Command::new("open").arg(url).status().is_ok_and(|status| status.success())
+    Command::new("open").arg(url).status().is_ok_and(|status| status.success())
 }
 
 pub fn write_clipboard_png(png: &[u8]) -> Result<(), String> {

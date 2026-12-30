@@ -278,7 +278,7 @@ async fn install(app: &AppHandle) {
     let Some((update, bytes)) = update.zip(updates.bytes.lock().unwrap().take()) else { return };
     let (result, bytes) = tauri::async_runtime::spawn_blocking(move || (update.install(&bytes), bytes)).await.expect("install");
     match result {
-        Ok(()) => app.restart(),
+        Ok(()) => system::restart(app),
         Err(error) => {
             eprintln!("[update] install failed: {error}");
             *updates.bytes.lock().unwrap() = Some(bytes);

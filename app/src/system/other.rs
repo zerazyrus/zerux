@@ -47,6 +47,10 @@ pub fn started_again(app: &AppHandle, args: Vec<String>, cwd: &Path) {
 
 pub fn on_run(_app: &AppHandle, _event: RunEvent) {}
 
+pub fn restart(app: &AppHandle) -> ! {
+    app.restart()
+}
+
 /// The page reads its locale and languages itself.
 pub fn locale() -> Option<String> {
     None
