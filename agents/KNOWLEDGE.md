@@ -99,6 +99,7 @@
 - Git: diff từng lượt, commit, push, mở PR/MR, hoàn tác. Terminal: chia đôi, giữ lịch sử.
 - MCP: khai báo máy chủ, bật/tắt, ứng dụng trong chat, công cụ của app cho agent. Trình duyệt trong app, nhập cookie. Việc định kỳ và webhook.
 - Dock hiện hai icon sau cập nhật: do `app.restart()` của Tauri mở bản mới khi bản cũ còn chạy, không phải do thay thư mục app. Phải đợi tiến trình cũ thoát rồi mới mở (`system::restart` ở `app/src/system/macos.rs`).
+- Đang gõ mà ô chat mất bàn phím: trang trong tab trình duyệt (kể cả tab ẩn) gọi `focus()` thì WebKit chuyển bàn phím sang tab. Chặn bằng `_setShouldSuppressFirstResponderChanges:` (`app/src/preview.rs`), `agent.js` bù `focus`/`blur`. Dấu hiệu trong log WebKit: `pageProxyID=7` đổi trạng thái `31 to 29`.
 - App: menu, thông báo, tự cập nhật (đã thử thật 0.2.0 lên 0.2.1), lệnh `zerux [thư mục]`, thống kê dùng, chẩn đoán, dọn dữ liệu.
 
 ## Chưa làm

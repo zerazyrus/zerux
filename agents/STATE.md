@@ -20,6 +20,7 @@ Anh dùng Zerux làm app chính thay Codezera (PMS, git, SFTP: `agents/DAILY.md`
 ## Current
 - Đã phát hành 0.6.2 (`1d114461`) bằng `scripts/release.sh publish`, cả lượt 15 phút 37 giây. Không có code dở, `main` đã đẩy.
 - Chưa phát hành: sửa lỗi Dock hiện hai icon sau khi cập nhật (`system::restart`, mục 0.6.3 trong `CHANGELOG.md`, chưa nâng số bản). Lần cập nhật từ 0.6.2 vẫn chạy code cũ nên còn có thể bị một lần nữa.
+- Chưa phát hành: tab trình duyệt không còn giành bàn phím của ô chat khi agent thao tác (cũng ở mục 0.6.3). Đã thử bằng `WKWebView` thật và `agent.js` thật, chưa thử trọn trong app.
 - Hàng trống trong Settled chưa tái hiện được, bản sửa là theo nghi ngờ (`agents/KNOWLEDGE.md`, mục Vỏ app): nếu anh gặp lại trên 0.6.1 thì xem ngay lúc hàng còn trống.
 - Mac của anh lần cuối ghi nhận chạy 0.6.0, cập nhật lên 0.6.1 trong app. PC lần cuối ghi nhận vẫn là bản thử mang số 0.4.0: cập nhật ngay trong app.
 - Chưa thử thật: PMS với tài khoản thật (nhất là lưu các ô mới của ticket), SFTP với server thật, `zerux_project_clone` trong app, Import phiên OMP, logo và tên máy trên iPhone.

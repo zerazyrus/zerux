@@ -413,6 +413,11 @@ impl Tab {
             if available!(macos = 13.3) {
                 web.setInspectable(true);
             }
+            // A page that focuses one of its fields would take the keyboard from the chat, also from
+            // a hidden tab. Clicks, Tab and `focus` still give it.
+            if web.respondsToSelector(sel!(_setShouldSuppressFirstResponderChanges:)) {
+                let _: () = msg_send![&*web, _setShouldSuppressFirstResponderChanges: true];
+            }
         }
         let clip = ClipView::new(main);
         clip.setHidden(true);

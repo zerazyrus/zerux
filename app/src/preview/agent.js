@@ -22,6 +22,21 @@ const everyRoot = () => {
   return roots;
 };
 const viewOf = (element) => element.ownerDocument.defaultView ?? window;
+// A page without the keyboard moves its focus with focusin and focusout only. Forms also wait for
+// focus and blur, which come before those, so they are made up where WebKit left them out.
+for (const { defaultView: view } of documentsIn(document)) {
+  if (!view || view.__zeruxFocus) continue;
+  view.__zeruxFocus = true;
+  let told = null;
+  for (const [type, after] of [["focus", "focusin"], ["blur", "focusout"]]) {
+    view.addEventListener(type, (event) => (told = event.composedPath()[0]), true);
+    view.addEventListener(after, (event) => {
+      const element = event.composedPath()[0];
+      if (told !== element) element.dispatchEvent(new view.FocusEvent(type, { composed: true, relatedTarget: event.relatedTarget }));
+      told = null;
+    }, true);
+  }
+}
 const isShown = (element) => {
   const style = viewOf(element).getComputedStyle(element);
   if (style.visibility !== "visible" || style.display === "none") return false;

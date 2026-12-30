@@ -5,6 +5,7 @@ The `- ` lines under a version are the notes the app shows with its update.
 ## 0.6.3
 
 - On a Mac, Zerux keeps its one icon in the Dock after an update, instead of showing a second one beside the icon you pinned.
+- On a Mac, typing in the chat is no longer cut off when an agent clicks or types in a browser tab, or when a page there focuses a field by itself.
 
 ## 0.6.2
 
