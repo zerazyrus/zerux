@@ -12,7 +12,8 @@ tool() {
     curl -fsSL --retry 5 -o "$folder.archive" "$1"
     [ "$(openssl dgst -sha256 -r "$folder.archive" | cut -d' ' -f1)" = "$2" ] || { echo "$1 is not the file it was" >&2; return 1; }
     case $1 in
-      *.tar.gz) tar xzf "$folder.archive" -C "$folder.new" ;;
+      # Not as the app it is: macOS lets nobody change one that has run, not even the next build.
+      *.tar.gz) tar xzf "$folder.archive" --strip-components 2 -C "$folder.new" ;;
       *) unzip -q "$folder.archive" -d "$folder.new" ;;
     esac
     rm "$folder.archive"
@@ -45,7 +46,7 @@ case $TARGET in
     cp -f "$(command -v python)" "$(dirname "$(command -v python)")/python3.exe"
     ;;
   *-apple-*)
-    tool $cmake-macos-universal.tar.gz 55d0cc30ab949dfa074a84cce5b90b45554ed035e032cd6470bc8dae09e86778 cmake-4.5.2-macos-universal/CMake.app/Contents/bin
+    tool $cmake-macos-universal.tar.gz 55d0cc30ab949dfa074a84cce5b90b45554ed035e032cd6470bc8dae09e86778 Contents/bin
     # The app cannot be signed around an unsigned `zerux-cli`, and only arm64 links come signed.
     export CARGO_TARGET_X86_64_APPLE_DARWIN_RUSTFLAGS="-C link-arg=-Wl,-adhoc_codesign"
     ;;
