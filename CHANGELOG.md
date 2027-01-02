@@ -2,7 +2,7 @@
 
 The `- ` lines under a version are the notes the app shows with its update.
 
-## Unreleased
+## 0.7.0
 
 - Install this version by hand: download it from the release page and put it over the one you have. Zerux 0.6.2 and older cannot update to it by themselves, because the key that signs updates is new. Your chats and settings stay, and later updates install by themselves again.
 - This version is for Macs with Apple Silicon and for Windows. On Intel Macs and on Linux, stay on 0.6.2 for now.
