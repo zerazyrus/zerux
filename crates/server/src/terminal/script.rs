@@ -67,7 +67,7 @@ fn contents(command: &str) -> String {
 }
 
 /// `line` as the user reads it: without escapes, and what the last redraw left.
-fn plain(line: &str) -> String {
+pub fn plain(line: &str) -> String {
     static CONTROL: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\x1b\[[0-?]*[ -/]*[@-~]|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\x1b[ -/]*[0-~]").expect("a valid pattern"));
     let text = CONTROL.replace_all(line, "");
     let last = text.split('\r').rev().find(|part| !part.trim().is_empty()).unwrap_or_default();

@@ -25,12 +25,22 @@ const CHECK_WAIT: Duration = Duration::from_secs(20);
 const IMPORT_WAIT: Duration = Duration::from_secs(30);
 
 /// Installs or updates ckit, then sets OMP up unless an earlier run did: the hook is
-/// what `ckit harness global` leaves. ckit fetches with git, which a new Mac only has a stub of.
+/// what `ckit harness global` leaves. ckit fetches with git, which a new computer does not have:
+/// a Mac has a stub of it until the Command Line Tools are installed. On Windows `ckit.exe` also
+/// needs the Visual C++ runtime, without which it ends with no word, and gets codegraph with Bun
+/// or npm. The last line printed before a failure is what the user is told.
 #[cfg(unix)]
 const SET_UP: &str = r#"set -e
-if [ "$(uname)" = Darwin ] && ! xcode-select -p >/dev/null 2>&1; then
-  xcode-select --install || true
-  echo "Install the Command Line Tools in the dialog that opened, then sign in again."
+if [ "$(uname)" = Darwin ]; then
+  has_git() { tools=$(xcode-select -p 2>/dev/null) && [ -x "$tools/usr/bin/git" ]; }
+  if ! has_git; then
+    xcode-select --install || true
+    echo "Git is missing. Install the Command Line Tools in the dialog that opened on this Mac."
+    echo "Sign-in goes on by itself once they are installed."
+    until has_git; do sleep 3; done
+  fi
+elif ! command -v git >/dev/null 2>&1; then
+  echo "Git is missing. Install it with your package manager (sudo apt install git), then sign in again."
   exit 1
 fi
 if command -v ckit >/dev/null 2>&1; then
@@ -49,17 +59,60 @@ fi
 
 #[cfg(windows)]
 const SET_UP: &str = r#"$ErrorActionPreference = 'Stop'
+trap { Write-Host $_.Exception.Message; exit 1 }
 function Run { & $args[0] @($args | Select-Object -Skip 1); if ($LASTEXITCODE) { exit $LASTEXITCODE } }
-if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
-  Write-Host 'Install Git for Windows from https://git-scm.com, then sign in again.'
-  exit 1
+# Zerux still has the PATH from before an installer changed it.
+function Find-Git {
+  $env:Path = (@($env:Path) + ('Machine', 'User' | ForEach-Object { [Environment]::GetEnvironmentVariable('Path', $_) }) | Where-Object { $_ }) -join ';'
+  [bool](Get-Command git -ErrorAction SilentlyContinue)
 }
-if (Get-Command ckit -ErrorAction SilentlyContinue) {
-  Run ckit up
-} else {
+if (-not (Find-Git)) {
+  Write-Host 'Git is missing. Downloading Git for Windows...'
+  $kind = if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') { 'arm64' } else { '64-bit' }
+  $release = Invoke-RestMethod https://api.github.com/repos/git-for-windows/git/releases/latest -UseBasicParsing
+  $asset = $release.assets | Where-Object { $_.name -match "^Git-[\d.]+-$kind\.exe$" } | Select-Object -First 1
+  if (-not $asset) { throw 'Could not find the Git installer. Install Git from https://git-scm.com, then sign in again.' }
+  $installer = Join-Path ([IO.Path]::GetTempPath()) $asset.name
+  Invoke-WebRequest $asset.browser_download_url -OutFile $installer -UseBasicParsing
+  Write-Host 'Installing Git. Choose Yes if Windows asks to allow it.'
+  try {
+    (Start-Process $installer '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/SP-' -PassThru).WaitForExit()
+  } catch {
+    throw 'Git was not installed. Allow its installer, or install Git from https://git-scm.com, then sign in again.'
+  } finally {
+    Remove-Item $installer -ErrorAction SilentlyContinue
+  }
+  if (-not (Find-Git)) { throw 'Git was not installed. Install it from https://git-scm.com, then sign in again.' }
+}
+$hook = "$HOME\.omp\agent\hooks\pre\ckit-recall.ts"
+if (-not (Test-Path $hook) -and -not (Get-Command bun, npm -ErrorAction SilentlyContinue)) {
+  Write-Host 'Installing Bun...'
+  # On its own: it leaves only the user's part of PATH. Sign-in works without it.
+  powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "`$ProgressPreference = 'SilentlyContinue'; Invoke-RestMethod https://bun.sh/install.ps1 | Invoke-Expression"
+}
+$had = Get-Command ckit -ErrorAction SilentlyContinue
+if (-not $had) {
   Invoke-RestMethod https://raw.githubusercontent.com/dante241/ckit_agent/main/install.ps1 | Invoke-Expression
 }
-if (-not (Test-Path "$HOME\.omp\agent\hooks\pre\ckit-recall.ts")) {
+# STATUS_DLL_NOT_FOUND
+function Test-Runtime { ckit --version | Out-Null; $LASTEXITCODE -ne -1073741515 }
+if (-not (Test-Runtime)) {
+  Write-Host 'The Visual C++ runtime is missing. Downloading it from Microsoft...'
+  $installer = Join-Path ([IO.Path]::GetTempPath()) 'vc_redist.x64.exe'
+  Invoke-WebRequest https://aka.ms/vs/17/release/vc_redist.x64.exe -OutFile $installer -UseBasicParsing
+  Write-Host 'Installing it. Choose Yes if Windows asks to allow it.'
+  $failed = 'The Visual C++ runtime was not installed. Install it from https://aka.ms/vs/17/release/vc_redist.x64.exe, then sign in again.'
+  try {
+    (Start-Process $installer '/install', '/quiet', '/norestart' -Verb RunAs -PassThru).WaitForExit()
+  } catch {
+    throw $failed
+  } finally {
+    Remove-Item $installer -ErrorAction SilentlyContinue
+  }
+  if (-not (Test-Runtime)) { throw $failed }
+}
+if ($had) { Run ckit up }
+if (-not (Test-Path $hook)) {
   Run ckit setup --no-profile
   Run ckit harness global
 }
@@ -229,7 +282,10 @@ pub async fn login(state: &State, acp: &Instance, flow_id: &str, launch: &Launch
     if let Some(vpn) = vpn {
         cloudgo_vpn::save(data_dir, vpn)?;
     }
-    run(set_up(launch, &home, typed.as_deref())).await?;
+    let done = run(set_up(launch, &home, typed.as_deref())).await;
+    #[cfg(windows)]
+    crate::process::learn_git();
+    done?;
     import(launch, key).await
 }
 

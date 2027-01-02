@@ -56,10 +56,11 @@ pub fn enabled(state: &State, id: &str) -> bool {
 /// the folders where agent CLIs and `node` usually are.
 pub async fn login_path() -> Option<OsString> {
     static PATH: OnceCell<Option<OsString>> = OnceCell::const_new();
+    // Not kept: `process::learn_git` adds to it.
+    if cfg!(windows) {
+        return std::env::var_os("PATH");
+    }
     PATH.get_or_init(|| async {
-        if cfg!(windows) {
-            return std::env::var_os("PATH");
-        }
         let shell = std::env::var("SHELL").unwrap_or_else(|_| if cfg!(target_os = "macos") { "/bin/zsh" } else { "/bin/bash" }.to_owned());
         let output = crate::process::background(shell).args(["-ilc", "printf '%s' \"$PATH\""]).stdin(std::process::Stdio::null()).output();
         let login = match tokio::time::timeout(Duration::from_secs(5), output).await {

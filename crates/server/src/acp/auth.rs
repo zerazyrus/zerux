@@ -16,6 +16,7 @@ use super::session::{Agent, CALL_WAIT};
 use super::{Instance, accounts, cloudgo, config, is_antigravity, is_omp, launch, message_of, omp, scratch};
 use crate::{State, process};
 use crate::sign_in::{Answer, until_cancelled};
+use crate::terminal::script::plain;
 
 /// What of a sign-in terminal the UI is given, in characters.
 const MAX_SHOWN: usize = 16_000;
@@ -222,7 +223,12 @@ async fn terminal(acp: &Instance, flow_id: &str, launch: &Launch, method: &Value
                     show(bytes);
                 }
                 let ok = status.ok().and_then(Result::ok).is_some_and(|status| status.success());
-                return if ok { Ok(()) } else { Err("The agent's sign-in command did not finish. Start again.".to_owned()) };
+                if ok {
+                    return Ok(());
+                }
+                // The terminal closes with the flow, and with it what the command said was wrong.
+                let last = shown.lines().rev().map(plain).find(|line| !line.trim().is_empty());
+                return Err(last.map_or_else(|| "The agent's sign-in command did not finish. Start again.".to_owned(), |line| format!("The agent's sign-in command did not finish: {}", line.trim())));
             }
             () = until_cancelled(cancelled) => return Err("Cancelled.".to_owned()),
         }

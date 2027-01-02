@@ -377,6 +377,19 @@ mod system {
         let own = std::env::var_os("LOCALAPPDATA").map(|folder| PathBuf::from(folder).join("Programs/Git"));
         beside_git.chain(installed).chain(own).map(|root| root.join("bin").join("bash.exe")).find(|bash| bash.is_file())
     }
+
+    /// Puts Git on our `PATH`, which is from before it was installed.
+    pub fn learn_git() {
+        let path = std::env::var_os("PATH").unwrap_or_default();
+        if std::env::split_paths(&path).any(|folder| folder.join("git.exe").is_file()) {
+            return;
+        }
+        let Some(folder) = git_bash().and_then(|bash| Some(bash.parent()?.parent()?.join("cmd"))) else { return };
+        if let Ok(path) = std::env::join_paths(std::env::split_paths(&path).chain([folder])) {
+            // SAFETY: Windows itself guards the environment against use from several threads.
+            unsafe { std::env::set_var("PATH", path) };
+        }
+    }
 }
 
 pub use system::*;

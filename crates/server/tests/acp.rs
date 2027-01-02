@@ -470,6 +470,10 @@ async fn omp_signs_in_to_the_gateway_that_ckit_sets_up() {
     std::fs::create_dir_all(user.join(".local/bin")).unwrap();
     let ckit = user.join(".local/bin/ckit");
     let script = r#"#!/bin/sh
+if [ -f "$HOME/broken" ]; then
+  printf 'Updating\n\033[31mNo space left.\033[0m\r\n\n'
+  exit 1
+fi
 echo "$*" >> "$HOME/ckit.log"
 mkdir -p "$HOME/.omp/agent/extensions" "$HOME/.omp/agent/hooks/pre"
 case "$*" in
@@ -491,6 +495,11 @@ esac
     assert_eq!(asked, ["address", "key", "vpn"]);
     assert_eq!((&refused["phase"], &refused["message"]), (&json!("failed"), &json!("The gateway rejected this key. Check it and try again.")));
     assert!(!user.join("ckit.log").exists(), "nothing is set up with a key that does not work");
+
+    std::fs::write(user.join("broken"), "").unwrap();
+    let (_, stopped) = gateway_sign_in(&mut ws, json!({ "address": address, "key": "good" })).await;
+    assert_eq!((&stopped["phase"], &stopped["message"]), (&json!("failed"), &json!("The agent's sign-in command did not finish: No space left.")));
+    std::fs::remove_file(user.join("broken")).unwrap();
 
     let (_, done) = gateway_sign_in(&mut ws, json!({ "address": format!("{address}/"), "key": "good" })).await;
     assert_eq!(done["phase"], "succeeded", "{done}");
