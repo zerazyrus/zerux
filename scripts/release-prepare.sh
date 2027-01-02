@@ -14,7 +14,8 @@ tool() {
     case $1 in
       # Not as the app it is: macOS lets nobody change one that has run, not even the next build.
       *.tar.gz) tar xzf "$folder.archive" --strip-components 2 -C "$folder.new" ;;
-      *) unzip -q "$folder.archive" -d "$folder.new" ;;
+      # Git's own tar reads no zip files, and there is no unzip.
+      *) /c/Windows/System32/tar.exe xf "$folder.archive" -C "$folder.new" ;;
     esac
     rm "$folder.archive"
     mv "$folder.new" "$folder"
