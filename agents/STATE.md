@@ -1,5 +1,5 @@
 # STATE - in-flight work
-Updated: 2027-01-02 by omp (claude-opus), Mac
+Updated: 2027-01-03 by omp (claude-opus), Mac
 
 ## Goal
 Anh dùng Zerux làm app chính thay Codezera (PMS, git, SFTP: `agents/DAILY.md`; nhiều thiết bị: `agents/DEVICES.md`). Phần code đã xong và phát hành; giờ sửa theo góp ý khi anh dùng thật.
@@ -19,11 +19,9 @@ Anh dùng Zerux làm app chính thay Codezera (PMS, git, SFTP: `agents/DAILY.md`
 - Anh bỏ, không đề nghị lại: 0.5.2 (siết `zerux-connect`), `scripts/dev-app.sh`, nhập phiên cho agent OMP có sẵn.
 
 ## Current
-- Đã phát hành 0.6.2 (`1d114461`) bằng `scripts/release.sh publish`, cả lượt 15 phút 37 giây. Không có code dở, `main` đã đẩy.
-- Chưa phát hành: nhập bằng giọng nói (mục 0.6.3; là tính năng lớn nên có thể đặt số 0.7.0). Trước khi phát hành phải bấm micro một lần trong bản đã ký, và chạy `scripts/release.sh try` vì workflow Linux có bước chọn plugin GStreamer mới.
-- Chưa phát hành: sửa lỗi Dock hiện hai icon sau khi cập nhật (`system::restart`, mục 0.6.3 trong `CHANGELOG.md`, chưa nâng số bản). Lần cập nhật từ 0.6.2 vẫn chạy code cũ nên còn có thể bị một lần nữa.
-- Chưa phát hành: tab trình duyệt không còn giành bàn phím của ô chat khi agent thao tác (cũng ở mục 0.6.3). Đã thử bằng `WKWebView` thật và `agent.js` thật, chưa thử trọn trong app.
-- Chưa phát hành: đăng nhập OMP vào CloudGO AI Gateway trên máy chưa có git, Visual C++ Runtime hay Bun (`acp/cloudgo.rs`, mục 0.6.3). Phần Windows mới chạy kịch bản với lệnh giả, chưa biên dịch lại sau khi thêm Visual C++ và Bun; cần thử trên PC thật còn thiếu các thứ đó. Laptop Windows của anh đã được cài tay đủ (02/01/2027), chờ anh bấm Retry sign-in.
+- Đã phát hành 0.7.0 ngày 03/01/2027 bằng releasezera, chỉ cho macOS ARM và Windows x64; Mac Intel và Linux tạm dừng ở 0.6.2 (thêm lại trong `targets` của `release.toml`). Cả hai bộ cài mở được trên máy ảo sạch.
+- Khoá ký bản cập nhật là khoá mới (mật khẩu khoá cũ đã mất): ai đang dùng 0.6.2 trở xuống phải tải và cài đè 0.7.0 một lần.
+- 0.7.0 chưa thử thật: bấm micro và đọc câu trả lời thành tiếng trong bản đã ký, trên Mac lẫn Windows; kiểm kiểu giao diện web (`pnpm typecheck`) chưa chạy xong lần nào sau khi thêm phần đọc; đăng nhập OMP vào CloudGO AI Gateway trên PC thật còn thiếu git, Visual C++ Runtime, Bun.
 - Hàng trống trong Settled chưa tái hiện được, bản sửa là theo nghi ngờ (`agents/KNOWLEDGE.md`, mục Vỏ app): nếu anh gặp lại trên 0.6.1 thì xem ngay lúc hàng còn trống.
 - Mac của anh lần cuối ghi nhận chạy 0.6.0, cập nhật lên 0.6.1 trong app. PC lần cuối ghi nhận vẫn là bản thử mang số 0.4.0: cập nhật ngay trong app.
 - Chưa thử thật: PMS với tài khoản thật (nhất là lưu các ô mới của ticket), SFTP với server thật, `zerux_project_clone` trong app, Import phiên OMP, logo và tên máy trên iPhone.
