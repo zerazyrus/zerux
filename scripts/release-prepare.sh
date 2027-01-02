@@ -2,6 +2,26 @@
 # sources this at the root of the repository, in bash on every system, with $TARGET set: what it
 # exports reaches the tests and the bundler.
 
+# Unpacks the archive at $1, whose SHA-256 is $2, and puts its folder $3 on PATH. It stays with the
+# compiled crates, so the next build finds it there.
+tool() {
+  local folder=$PWD/target/tools/$2
+  if [ ! -d "$folder" ]; then
+    rm -rf "$folder.new"
+    mkdir -p "$folder.new"
+    curl -fsSL --retry 5 -o "$folder.archive" "$1"
+    [ "$(openssl dgst -sha256 -r "$folder.archive" | cut -d' ' -f1)" = "$2" ] || { echo "$1 is not the file it was" >&2; return 1; }
+    case $1 in
+      *.tar.gz) tar xzf "$folder.archive" -C "$folder.new" ;;
+      *) unzip -q "$folder.archive" -d "$folder.new" ;;
+    esac
+    rm "$folder.archive"
+    mv "$folder.new" "$folder"
+  fi
+  export PATH="$folder/$3:$PATH"
+}
+cmake=https://github.com/Kitware/CMake/releases/download/v4.5.2/cmake-4.5.2
+
 case $TARGET in
   *-linux-*)
     apt-get update -q
@@ -18,20 +38,14 @@ case $TARGET in
     cp "$from/gstreamer1.0/gstreamer-1.0/gst-plugin-scanner" "$GSTREAMER_HELPERS_DIR/"
     ;;
   *-windows-*)
-    # The agents of the tests are Python programs. It stays with the compiled crates.
-    python=$PWD/target/python-3.14.2
-    if [ ! -f "$python/python.exe" ]; then
-      rm -rf "$python" "$python.zip"
-      curl -fsSL --retry 5 -o "$python.zip" https://api.nuget.org/v3-flatcontainer/pythonarm64/3.14.2/pythonarm64.3.14.2.nupkg
-      echo "055ad09035354794578959eefc6a948ebe12b1d0f3e8ba31b59e01c5909ebcad  $python.zip" | sha256sum -c -
-      unzip -q "$python.zip" 'tools/*' -d "$python.new"
-      mv "$python.new/tools" "$python"
-      cp "$python/python.exe" "$python/python3.exe"
-      rm -r "$python.zip" "$python.new"
-    fi
-    export PATH="$python:$PATH"
+    tool $cmake-windows-arm64.zip 696fd67ef8458fa2884e2f04062045d042be4cd6eff7340bb1103dda5cdeca81 cmake-4.5.2-windows-arm64/bin
+    # The agents of the tests are Python programs.
+    tool https://api.nuget.org/v3-flatcontainer/pythonarm64/3.14.2/pythonarm64.3.14.2.nupkg \
+      055ad09035354794578959eefc6a948ebe12b1d0f3e8ba31b59e01c5909ebcad tools
+    cp -f "$(command -v python)" "$(dirname "$(command -v python)")/python3.exe"
     ;;
-  x86_64-apple-darwin)
+  *-apple-*)
+    tool $cmake-macos-universal.tar.gz 55d0cc30ab949dfa074a84cce5b90b45554ed035e032cd6470bc8dae09e86778 cmake-4.5.2-macos-universal/CMake.app/Contents/bin
     # The app cannot be signed around an unsigned `zerux-cli`, and only arm64 links come signed.
     export CARGO_TARGET_X86_64_APPLE_DARWIN_RUSTFLAGS="-C link-arg=-Wl,-adhoc_codesign"
     ;;
