@@ -2,7 +2,7 @@
 
 The `- ` lines under a version are the notes the app shows with its update.
 
-## 0.6.3
+## Unreleased
 
 - Dictate instead of typing: press the microphone in the message box, or ⌘⇧D (Ctrl+Shift+D), and speak. Stop puts the text in your draft, Send sends it right away and Esc throws it away. Hold the shortcut to talk only while you hold it. Comments on files, diffs and replies take dictation too.
 - Settings > Voice picks who writes it down: a model you download to your computer, Apple's dictation on a Mac with macOS 26, or OpenAI, xAI, OpenRouter or ElevenLabs with your own key. With the first two your voice never leaves your computer.

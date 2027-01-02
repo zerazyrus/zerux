@@ -174,7 +174,7 @@ On the iPhone, `scripts/mobile.sh` installs the app (see the README). Open Setti
 
 **Zerux Connect** in Settings > Sharing & access decides whether your other devices may use this computer. To take one out of the account, choose your picture at the bottom of the settings, then **Manage account**, and **Deregister** beside it: it is signed out and loses its access at once.
 
-To leave the address out of the sign-in, build Zerux with it: put `ZERUX_CONNECT_URL=https://connect.example.com` into `.build.env` at the root of the repository, which `scripts/release.sh local` and `scripts/mobile.sh` read.
+To leave the address out of the sign-in, build Zerux with it: put `ZERUX_CONNECT_URL=https://connect.example.com` into `.build.env` at the root of the repository, which `scripts/mobile.sh` reads; for the desktop app, set the variable when you build it.
 
 ## When something does not work
 

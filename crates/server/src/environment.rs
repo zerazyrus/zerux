@@ -14,11 +14,8 @@ use crate::process::command;
 /// The protocol generation of the UI's orchestration contract.
 pub const ORCHESTRATION_PROTOCOL_VERSION: u32 = 2;
 
-/// The UI's own version: the server reports the same one so the UI never asks it to update.
-pub static SERVER_VERSION: LazyLock<String> = LazyLock::new(|| {
-    let manifest: Value = serde_json::from_str(include_str!("../../../ui/apps/web/package.json")).expect("web package.json");
-    manifest["version"].as_str().expect("web package version").to_owned()
-});
+/// The UI is built with the same one, so it never asks the server to update.
+pub const SERVER_VERSION: &str = env!("CARGO_PKG_VERSION");
 
 /// Every capability is optional; the UI only offers what is listed.
 const CAPABILITIES: &[&str] = &[
@@ -151,7 +148,7 @@ impl Environment {
             "environmentId": self.id,
             "label": self.label,
             "platform": platform,
-            "serverVersion": *SERVER_VERSION,
+            "serverVersion": SERVER_VERSION,
             "orchestrationProtocolVersion": ORCHESTRATION_PROTOCOL_VERSION,
             "capabilities": capabilities,
         })

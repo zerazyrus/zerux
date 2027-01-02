@@ -18,7 +18,7 @@ On Windows and Linux there is no browser inside the app yet; on Windows there is
 
 ## Build
 
-Needs Rust, Node, pnpm and `cargo install tauri-cli`; on a Mac also the Command Line Tools 26 or later; on Linux also the packages listed in `.github/workflows/release.yml`.
+Needs Rust, Node, pnpm and `cargo install tauri-cli`; on a Mac also the Command Line Tools 26 or later; on Linux also WebKitGTK 4.1, GTK 3, libayatana-appindicator3, librsvg2, libxdo and OpenSSL with their headers.
 
 ```sh
 (cd ui && pnpm install && cd apps/web && pnpm build)

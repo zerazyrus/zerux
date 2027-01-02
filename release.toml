@@ -1,0 +1,15 @@
+# Read by releasezera, which builds, tries and publishes the app in virtual machines on a Mac.
+product = "Zerux"
+binary = "zerux"
+app_dir = "app"
+cargo = "Cargo.toml"
+releases_repo = "zerazyrus/zerux"
+targets = ["macos-arm64", "macos-x64", "windows-x64", "linux-x64"]
+
+# The UI that goes into the app, and what the tests and the AppImage need on each system.
+prepare = ". scripts/release-prepare.sh"
+test = "cargo test --locked --workspace --target $TARGET"
+
+[updater]
+key = "~/.config/zerux/updater.key"
+password = "net.thezera.zerux.updater-key"

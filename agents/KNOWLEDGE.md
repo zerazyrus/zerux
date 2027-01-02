@@ -93,8 +93,8 @@
 - Windows không có thanh tiêu đề (`dress` trong `system/windows.rs`): `windows.js` vẽ ba nút đè lên header và giả `navigator.windowControlsOverlay` để giao diện bật lớp `wco`, chừa chỗ. WebView2 tôn trọng `app-region`: thứ gì đè lên dải kéo mà cần bấm phải có `no-drag`. `window-state` không được lưu `DECORATIONS`, nếu không máy đã cài sẽ hiện lại thanh cũ. Linux giữ thanh của hệ thống.
 - Windows: file vừa ghi có thể bị trình diệt virus giữ, xoá phải thử lại (`terminal::forget`). ConPTY hỏi vị trí con trỏ trước khi chạy, server tự trả lời (`process::after_first_question`). Terminal và script dự án chạy bằng PowerShell.
 - Linux: AppImage đặt biến môi trường cho thư viện của nó; `process::own_variables` gỡ ra trước khi mở chương trình của người dùng. Build trên Ubuntu 22.04 để chạy được trên bản mới hơn.
-- Mac Intel: máy arm64 link ra file x86_64 không có chữ ký sẵn, nên `release.sh` thêm `-adhoc_codesign`, thiếu thì Tauri không ký được app.
-- Bản Mac build trên Mac của anh (SDK 27) bằng `scripts/release.sh publish`, vì GitHub hay hết máy Mac. Tới 0.6.1 build bằng SDK 15: ba nút góc cửa sổ nhỏ hơn một chút.
+- Mac Intel: máy arm64 link ra file x86_64 không có chữ ký sẵn, nên `scripts/release-prepare.sh` thêm `-adhoc_codesign`, thiếu thì Tauri không ký được app.
+- Số bản chỉ nằm ở `Cargo.toml`: server lấy `CARGO_PKG_VERSION`, `vite.config.ts` đọc cùng chỗ. Không thêm `version` vào `ui/apps/web/package.json`, vì `releasezera version` không nâng file đó.
 - Chưa có: trình duyệt trong app và nhập cookie (cả hai), lệnh `zerux` và kéo thư mục vào để thêm dự án (Windows). Bản cài Windows chưa có chữ ký.
 
 ## Vỏ app

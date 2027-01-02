@@ -1,3 +1,4 @@
+import * as NodeFS from "node:fs";
 import * as NodeZlib from "node:zlib";
 import react from "@vitejs/plugin-react";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
@@ -9,7 +10,6 @@ import * as Hash from "effect/Hash";
 import { DEV_PROXIED_PATH_PREFIXES } from "@zerux/shared/devProxy";
 import { cliTestFiles } from "../../scripts/lib/cli-test-files";
 import { loadRepoEnv } from "../../scripts/lib/public-config";
-import { resolveTaggedSourceVersion } from "../../scripts/lib/tagged-source-version";
 import { testWorkerLimit } from "../../packages/shared/src/testing/workerLimit";
 import { thirdPartyLicensesPlugin } from "../../scripts/lib/third-party-licenses";
 import { desktopFrontendPlugin } from "./vite/desktopFrontend";
@@ -18,7 +18,6 @@ import { warmBundledDevPlugin } from "./vite/warmBundledDev";
 import { formatAppDisplayName, resolveWebAppStageLabel } from "./src/branding.logic";
 
 import "vite-plus/test/config";
-import pkg from "./package.json" with { type: "json" };
 import pdfjsPkg from "pdfjs-dist/package.json" with { type: "json" };
 
 const repoEnv = loadRepoEnv();
@@ -369,13 +368,11 @@ const configuredAllowedHosts = (process.env.ZERUX_DEV_ALLOWED_HOSTS ?? "")
 const allowedHosts = [".ts.net", ...configuredAllowedHosts];
 
 export default defineConfig(({ command, mode }) => {
-  // `vp dev` and `--built` dev pair this client with a server run from source, which reports the
-  // manifest version. Only a production build is paired with a packed server.
-  const configuredAppVersion =
-    process.env.APP_VERSION?.trim() ||
-    (command === "build" && !builtDev
-      ? resolveTaggedSourceVersion(`${import.meta.dirname}/../..`, pkg.version)
-      : pkg.version);
+  // The server reports the version of the workspace.
+  const configuredAppVersion = /^\[workspace\.package\]\nversion = "(.+)"$/m.exec(
+    NodeFS.readFileSync(`${import.meta.dirname}/../../../Cargo.toml`, "utf8").replaceAll("\r", ""),
+  )?.[1];
+  if (!configuredAppVersion) throw new Error("Cargo.toml has no workspace version");
   return {
     run: {
       tasks: {

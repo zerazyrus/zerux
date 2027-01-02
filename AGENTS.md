@@ -29,9 +29,10 @@ Before you stop, when the user switches AI/machine, or says "handoff" / "lưu co
 - Vỏ mở cửa sổ vào server chạy cùng tiến trình trên cổng loopback; `app/src/bridge.js` dựng `window.desktopBridge` cho giao diện. Lệnh `zerux` là `app/src/cli_main.rs`.
 - Dữ liệu người dùng: `~/Library/Application Support/net.thezera.zerux` (`zerux.sqlite`, `settings.json`). Không chạy thử thẳng lên đó.
 ## Commands
-- Test server: `cargo test --workspace`, trong thread Zerux phải chạy `env -u ZERUX_THREAD_ID cargo test --workspace` không thì test `preview` hỏng (agent giả ở `crates/server/tests/fake_*.py`). Build app ký sẵn tại chỗ: `scripts/release.sh local`, ra `dist/release/`.
+- Máy Mac của anh chỉ để chạy phần mềm (anh chốt 02/01/2027): không cài công cụ build, không build hay test trên đó. Dòng "While developing" ở mục releasezera cuối file vì vậy không áp dụng ở repo này. Test và build chạy bằng `releasezera try . [target]` (`RELEASING.md`), các lệnh lẻ dưới đây chạy trong máy ảo. Rust, Tauri CLI, cargo-xwin, pnpm, cmake, ninja, ffmpeg đã gỡ khỏi Mac; `scripts/mobile.sh` cần chúng nên chưa chạy được ở đó.
+- Test server: `cargo test --workspace`, trong thread Zerux phải chạy `env -u ZERUX_THREAD_ID cargo test --workspace` không thì test `preview` hỏng (agent giả ở `crates/server/tests/fake_*.py`).
 - Xem giao diện bằng trình duyệt: `pnpm build` trong `ui/apps/web`, rồi `cargo run -p zerux-server --example serve -- <thư mục dữ liệu>` và mở URL in ra (URL dùng một lần, mở lại phải chạy lại `serve`).
-- Bản thử chạy cạnh Zerux đang dùng: `pnpm build` ở `ui/apps/web`, nạp `.build.env`, rồi trong `app/` chạy `cargo tauri build --bundles app --config '{"productName":"Zerux Dev","identifier":"net.thezera.zerux.dev","bundle":{"macOS":{"signingIdentity":"<IDENTITY trong scripts/release.sh>"}}}'`, ra `target/release/bundle/macos/Zerux Dev.app`.
+- Bản thử chạy cạnh Zerux đang dùng: `pnpm build` ở `ui/apps/web`, nạp `.build.env`, rồi trong `app/` chạy `cargo tauri build --bundles app --config '{"productName":"Zerux Dev","identifier":"net.thezera.zerux.dev","bundle":{"macOS":{"signingIdentity":"<IDENTITY trong releasezera>"}}}'`, ra `target/release/bundle/macos/Zerux Dev.app`.
 - Trong Zerux Dev không bấm Update (tải bản chính thức về thay nó, từ đó mở dữ liệu thật) và không cài lệnh `zerux` (lệnh sẽ trỏ sang bản thử). OMP và đăng nhập Antigravity vẫn dùng chung cả máy. Tắt đúng tiến trình bản thử, không tắt mọi `zerux`.
 - Thử giao diện Antigravity không cần `agy` thật: đặt `binaryPath` là `crates/server/tests/fake_acp.py` kèm các biến như test `antigravity_goes_from_one_account_to_another` (`crates/server/tests/acp.rs`).
 - Thay app trong Applications: xem Zerux có tiến trình con không (terminal, agent) và hỏi anh trước khi thoát; bản cũ chuyển vào Thùng rác.
@@ -48,13 +49,25 @@ Before you stop, when the user switches AI/machine, or says "handoff" / "lưu co
 - Đổi chữ tiếng Anh trên giao diện thì chạy `pnpm i18n:generate` trong `ui/apps/web` (khoá bản dịch là mã băm của câu), rồi dịch câu mới trong 10 file còn lại của `src/i18n/translations`: lệnh kiểm không báo câu chưa dịch.
 - Chạy thử không đụng dữ liệu thật: `ZERUX_DATA_DIR=/tmp/x`; thử cập nhật: `ZERUX_UPDATE_URL` (đặt app ở đường dẫn thật, `/tmp` là symlink nên bị từ chối).
 - Giao diện tự ẩn tính năng server không khai báo: làm xong thì thêm tên vào `CAPABILITIES` (`environment.rs`) hoặc `FEATURES` (`methods.rs`).
-- Phát hành: theo `RELEASING.md` (chỉ khi anh bảo): nâng số bản, ghi `CHANGELOG.md`, đẩy `main`, rồi `scripts/release.sh publish` trên Mac: GitHub build Windows/Linux, Mac chạy test, build, ký, công bố và tạo tag (không tự đẩy tag). Thử mà không công bố: `scripts/release.sh try`.
-- Khoá ký nằm trên Mac (Keychain và `~/.config/zerux/updater.key`), workflow không dùng khoá nào.
+- Phát hành: theo `RELEASING.md` (chỉ khi anh bảo), bằng releasezera: cấu hình ở `release.toml`, việc chuẩn bị máy build ở `scripts/release-prepare.sh`. Không còn dùng GitHub Actions.
+- Khoá ký nằm trên Mac (Keychain và `~/.config/zerux/updater.key`), không đưa vào máy ảo.
 - Repo công khai: không ghi tên khách hàng, đồng nghiệp hay máy chủ nội bộ vào code, commit, `agents/`. Dữ liệu test chép từ PMS cũng phải đổi tên người, dự án, ID; soát `git diff origin/main..HEAD` trước khi đẩy. Không dùng runner tự host, không thêm trigger `pull_request_target`. Chỉ đẩy `main`.
 - Test `ui/packages/*` (chạy `../../node_modules/.bin/vp test run` trong từng gói) có 9 test hỏng từ trước: shared 8, contracts 1 (client-runtime qua hết). Chỉ lo khi số này tăng.
-- Sửa code có `#[cfg(windows)]`: kiểm tại chỗ bằng `cargo xwin check -p zerux-server --all-targets --target x86_64-pc-windows-msvc` (máy mới: `cargo install cargo-xwin`, `brew install ninja`, `rustup component add llvm-tools` rồi đưa `llvm-ar` trong thư mục `bin` của rustlib vào PATH, kèm một bản tên `llvm-lib`); workflow `release` không chạy test (chỉ cài và mở thử app trên Windows/Linux), `scripts/release.sh publish` chạy test trên Mac.
+- Sửa code có `#[cfg(windows)]`: kiểm tại chỗ bằng `cargo xwin check -p zerux-server --all-targets --target x86_64-pc-windows-msvc` (máy mới: `cargo install cargo-xwin`, `brew install ninja`, `rustup component add llvm-tools` rồi đưa `llvm-ar` trong thư mục `bin` của rustlib vào PATH, kèm một bản tên `llvm-lib`).
 - `.gitignore` chung của máy bỏ qua `scripts/*` và `CHANGELOG.md`: file mới ở đó phải `git add -f`.
 - Cửa sổ Zerux bị app khác che thì ảnh chụp và cây accessibility ra trắng (WebKit ngừng vẽ), không phải lỗi. Xem log WebKit `window occluded` trước khi đi sửa.
 - Xem màn chỉ có trong vỏ app bằng Chrome: nạp `app/src/bridge.js` với `__ZERUX_BOOT__` (origin, token từ `serve`) và `__TAURI_INTERNALS__.invoke` giả; Settings phải mở bằng nút bánh răng.
 - Viền focus: WebKit coi mọi focus sau khi bấm phím bất kỳ (cả Esc) là `:focus-visible`, và không focus nút khi bấm chuột. Dùng lớp `focus-visible:` / `has-focus-visible:` hoặc `hasKeyboardFocus` (`ui/apps/web/src/lib/keyboardFocus.ts`), không viết `:focus-visible` thô.
 <!-- ctx-pack:end -->
+
+<!-- releasezera:begin (written by `releasezera init`: change agents-block.md in the releasezera repo, not here) -->
+## Test, build, release
+Installers are built and tried in virtual machines on this Mac by `~/Projects/Labzera/releasezera/releasezera` (below: `releasezera`), not by GitHub Actions. Its `README.md` explains the whole process; `release.toml` here is this app's configuration.
+
+- **While developing:** run the app and its tests on this Mac as usual. No virtual machine is involved.
+- **Before a release, or to check another system:** `releasezera try . [target…]` tests, builds, installs and starts the app on a clean system for each target. It builds the last commit, not uncommitted changes. It takes tens of minutes, so run it in the background; a second run is refused while one is going. Installers land in `dist/release/`, screenshots in `dist/shots/`: look at the screenshots before you say it works.
+- **Release, only when the user asks for it:** user-facing bullets under `## Unreleased` in `CHANGELOG.md` → `releasezera version . X.Y.Z` (sets the version and commits) → push `main` → `releasezera publish .`. That builds and tries every target again and publishes only when all pass.
+- **Never** push a `v*` tag by hand, and never copy signing keys into a virtual machine.
+- **A new build input** (sidecar, private file, tool, system): change `release.toml` in the same commit.
+- **A trial does not cover** signing in, updating from an older version, drivers, or real hardware: say so when it matters.
+<!-- releasezera:end -->

@@ -38,7 +38,7 @@ impl Agent {
         let mut agent = Agent { connection, incoming, init: Value::Null };
         let hello = json!({
             "protocolVersion": 1,
-            "clientInfo": { "name": "zerux", "title": "Zerux", "version": *crate::environment::SERVER_VERSION },
+            "clientInfo": { "name": "zerux", "title": "Zerux", "version": crate::environment::SERVER_VERSION },
             "clientCapabilities": { "fs": { "readTextFile": true, "writeTextFile": false }, "terminal": true, "elicitation": { "form": {}, "url": {} }, "_meta": { "terminal-auth": true } },
         });
         let (init, _) = agent.call("initialize", hello, START_WAIT).await?;
