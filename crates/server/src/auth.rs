@@ -339,7 +339,7 @@ impl Auth {
         let has_secret = || {
             bearer(headers).is_some()
                 || path.starts_with("/api/attachments/upload/")
-                || path == "/ws" && request.uri().query().is_some_and(|query| query.split('&').any(|part| part.starts_with("wsTicket=")))
+                || matches!(path, "/ws" | "/ws/voice") && request.uri().query().is_some_and(|query| query.split('&').any(|part| part.starts_with("wsTicket=")))
         };
         let open = path == "/.well-known/zerux/environment" || path == "/oauth/token";
         let asks = request.method() == Method::OPTIONS;
@@ -551,12 +551,15 @@ impl Auth {
         true
     }
 
-    /// A ticket for one socket of the session the token names, and when it ends.
+    /// A ticket for one socket of the session the request names, and when it ends.
     fn ticket(&self, store: &Store, headers: &HeaderMap) -> Option<(String, DateTime<Utc>)> {
-        let secret = bearer(headers)?;
-        let key = hash(secret);
+        let token = bearer(headers);
+        let key = hash(token.or_else(|| self.secret(headers))?);
         self.live(&key)?;
-        self.renew(store, secret);
+        // A cookie is renewed where it can be sent again.
+        if let Some(token) = token {
+            self.renew(store, token);
+        }
         let (ticket, now) = (random_secret(), Utc::now());
         let end = now + Duration::seconds(TICKET_SECONDS);
         let mut tickets = lock(&self.tickets);
@@ -856,14 +859,18 @@ pub async fn token(Extract(state): Extract<Arc<State>>, headers: HeaderMap, Form
 
 /// A ticket to open one socket with, as a page can send no token along with it.
 pub async fn ticket(Extract(state): Extract<Arc<State>>, Path(purpose): Path<String>, headers: HeaderMap) -> Response {
-    if purpose != "rpc" {
+    if !matches!(purpose.as_str(), "rpc" | "media") {
         return StatusCode::NOT_FOUND.into_response();
     }
     match state.auth.ticket(&state.projects.store, &headers) {
         Some((ticket, end)) => Json(json!({ "ticket": ticket, "expiresAt": iso(end) })).into_response(),
-        None if bearer(&headers).is_some() => Refusal::Wrong.into_response(),
-        None => Refusal::NoSession.into_response(),
+        None => no_session(&headers),
     }
+}
+
+/// Refuses a request that has no session, or one that ended.
+pub fn no_session(headers: &HeaderMap) -> Response {
+    if bearer(headers).is_some() { Refusal::Wrong } else { Refusal::NoSession }.into_response()
 }
 
 pub async fn create_pairing(Extract(state): Extract<Arc<State>>, headers: HeaderMap, Json(input): Json<Value>) -> Response {

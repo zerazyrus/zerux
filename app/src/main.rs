@@ -15,12 +15,15 @@ mod cookies;
 mod desktop;
 #[cfg(target_os = "macos")]
 mod menu;
+mod microphone;
 #[cfg_attr(target_os = "macos", path = "notifications/macos.rs")]
 #[cfg_attr(target_os = "linux", path = "notifications/linux.rs")]
 #[cfg_attr(windows, path = "notifications/windows.rs")]
 mod notifications;
 #[cfg(target_os = "macos")]
 mod preview;
+#[cfg(target_os = "macos")]
+mod speech;
 #[cfg_attr(target_os = "macos", path = "system/macos.rs")]
 #[cfg_attr(not(target_os = "macos"), path = "system/other.rs")]
 mod system;
@@ -31,7 +34,7 @@ use std::path::{Path, PathBuf};
 use serde_json::json;
 use tauri::ipc::{CapabilityBuilder, Invoke};
 use tauri::webview::{DownloadEvent, NewWindowResponse};
-use tauri::{Manager, WebviewUrl, WebviewWindowBuilder, WindowEvent};
+use tauri::{Manager, Url, WebviewUrl, WebviewWindowBuilder, WindowEvent};
 use tauri_plugin_window_state::StateFlags;
 
 /// The shell's commands on every system.
@@ -71,10 +74,12 @@ fn open_window(app: &tauri::App, server: &zerux_server::Server) -> Result<(), Bo
         "token": server.auth.mint_pairing_token(),
         "platform": system::PLATFORM,
         "command": system::has_command(),
+        "appleSpeech": system::has_apple_speech(),
         "locale": system::locale(),
         "languages": system::languages(),
     });
-    let window = WebviewWindowBuilder::new(app, "main", WebviewUrl::External(origin.parse()?))
+    let page: Url = origin.parse()?;
+    let window = WebviewWindowBuilder::new(app, "main", WebviewUrl::External(page.clone()))
         .initialization_script(format!("window.__ZERUX_BOOT__ = {boot};\n(() => {{\n{}{}\n}})();", system::SCRIPT, include_str!("bridge.js")))
         .title("Zerux")
         .inner_size(1440.0, 900.0)
@@ -93,7 +98,11 @@ fn open_window(app: &tauri::App, server: &zerux_server::Server) -> Result<(), Bo
             }
             true
         });
-    system::opened(&system::dress(window).build()?)?;
+    let window = system::dress(window).build()?;
+    if let Err(error) = microphone::offer(&window, page) {
+        eprintln!("[microphone] {error}");
+    }
+    system::opened(&window)?;
     Ok(())
 }
 
@@ -144,6 +153,7 @@ macro_rules! handler {
 fn commands() -> impl Fn(Invoke) -> bool + Send + Sync + 'static {
     handler![
         system::open_system_settings,
+        system::system_permission,
         system::paste_as_text,
         system::dragged_paths,
         preview::preview_tab,
@@ -154,7 +164,6 @@ fn commands() -> impl Fn(Invoke) -> bool + Send + Sync + 'static {
         preview::preview_clear,
         cookies::cookie_sources,
         cookies::cookie_import,
-        cookies::full_disk_access,
         preview::preview_pick,
         preview::preview_screenshot,
         preview::preview_frame,
@@ -163,6 +172,9 @@ fn commands() -> impl Fn(Invoke) -> bool + Send + Sync + 'static {
         preview::preview_read_artifact,
         preview::agent::preview_recorded,
         menu::quit_mode,
+        speech::speech_locales,
+        speech::speech_prepare,
+        speech::speech_transcribe,
         cli::cli_state,
         cli::cli_install,
         cli::cli_uninstall,
@@ -195,6 +207,7 @@ fn commands() -> impl Fn(Invoke) -> bool + Send + Sync + 'static {
 }
 
 fn main() {
+    zerux_server::run_speech_worker_if_asked();
     system::prepare();
     let mut context = tauri::generate_context!();
     updater::allow_test_feed(&mut context);
@@ -221,6 +234,7 @@ fn main() {
                 echo: false,
                 tailscale: None,
                 ssh: None,
+                speech_worker: None,
             };
             let server = tauri::async_runtime::block_on(zerux_server::start(options))?;
             system::serve(app.handle(), &server);

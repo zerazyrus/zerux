@@ -39,7 +39,7 @@ pub fn setting(settings: &Object, project_id: Option<&str>, key: &str) -> Value 
 /// Who writes: a model of an agent instance, or of a text generator.
 #[derive(Clone, Debug)]
 pub struct Model {
-    instance: String,
+    pub instance: String,
     pub driver: Option<&'static str>,
     model: String,
     effort: Option<String>,

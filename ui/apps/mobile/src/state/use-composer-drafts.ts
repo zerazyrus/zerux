@@ -1,6 +1,7 @@
 import type { AssistantCitation } from "@zerux/contracts/assistantCitations";
 import { serializeAssistantCitation } from "@zerux/shared/assistantCitations";
 import { leadingBoundary } from "@zerux/client-runtime/composer-editor/inline-context-references";
+import { withoutVoiceReferences } from "@zerux/client-runtime/user-message";
 import {
   type AttachmentAddition,
   insertInAddedOrder,
@@ -72,6 +73,7 @@ import {
   replaceComposerContextReferences,
 } from "@zerux/shared/composerContextReferences";
 import { imageMimeType } from "@zerux/shared/image";
+import { voiceMessageDuration } from "@zerux/shared/speech";
 import { videoMimeType } from "@zerux/shared/video";
 import { DraftComposerAttachmentSchema } from "../lib/composer-image-schema";
 import {
@@ -123,6 +125,22 @@ export function setComposerContextImporting(draftKey: string, importing: boolean
   appAtomRegistry.set(composerContextImportsAtom, next);
 }
 
+// An imported reference replaces its captured selection only while the source text still matches.
+export function waitForComposerContextImport(draftKey: string, signal: AbortSignal) {
+  if (signal.aborted || !appAtomRegistry.get(composerContextImportsAtom)[draftKey]) return;
+  return new Promise<void>((resolve) => {
+    const finish = () => {
+      unsubscribe();
+      signal.removeEventListener("abort", finish);
+      resolve();
+    };
+    const unsubscribe = appAtomRegistry.subscribe(composerContextImportsAtom, (imports) => {
+      if (!imports[draftKey]) finish();
+    });
+    signal.addEventListener("abort", finish, { once: true });
+  });
+}
+
 interface ComposerDraftSelection {
   readonly text: string;
   readonly start: number;
@@ -143,7 +161,7 @@ const NO_COMPOSER_DRAFT_SELECTION_ATOM = Atom.make<ComposerDraftSelection | null
 // sees a later reset numbered below one it already applied.
 let lastComposerDraftReset = 0;
 const composerDraftResetAtom = Atom.family((_draftKey: string) =>
-  // Kept alive so a draft's stamp never drops back to 0 after its editor unmounts.
+  // A recording can outlive every editor for this draft. Losing the stamp would look like a reset.
   Atom.make(0).pipe(Atom.keepAlive, Atom.withLabel("mobile:composer-draft-reset")),
 );
 const NO_COMPOSER_DRAFT_RESET_ATOM = Atom.make(0);
@@ -750,10 +768,13 @@ function attachmentContextRecord(
     : { ...common, kind: "file" as const };
 }
 
-function restoreMissingComposerFileReferences(draft: ComposerDraft): ComposerDraft {
-  let text = draft.text;
-  let changed = false;
-  const context = draft.context;
+function restoreMissingComposerFileReferences(
+  draft: ComposerDraft,
+  attachments = draft.attachments,
+): ComposerDraft {
+  let text = withoutVoiceReferences(draft.text, draft.context, draft.attachments);
+  let changed = text !== draft.text;
+  const context = changed ? referencedComposerContext(text, draft.context) : draft.context;
   const records = [...(context?.records ?? [])];
   const usedIds = new Set<string>(records.map((record) => record.contextId));
   const referenced = new Set(
@@ -761,11 +782,12 @@ function restoreMissingComposerFileReferences(draft: ComposerDraft): ComposerDra
       (reference) => `${reference.kind}:${reference.contextId}`,
     ),
   );
-  for (const attachment of draft.attachments) {
+  for (const attachment of attachments) {
     if (
       attachment.type === "image" ||
       imageMimeType(attachment) !== null ||
-      videoMimeType(attachment) !== null
+      videoMimeType(attachment) !== null ||
+      voiceMessageDuration(attachment) !== null
     )
       continue;
     let record = records.find(
@@ -1658,6 +1680,7 @@ export function appendComposerDraftAttachments(
       replaceComposerContextReferences(existing.text, () => "").trim().length === 0;
     const needsReference = (attachment: DraftComposerAttachment) =>
       options?.appendReference === true &&
+      voiceMessageDuration(attachment) === null &&
       !(skipImageReferences && isImageDraftAttachment(attachment));
     const plan = (retained: ComposerDraft, allowReferences: boolean) => {
       const seen = [...retained.attachments];

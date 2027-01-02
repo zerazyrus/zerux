@@ -17,6 +17,7 @@ import {
   MCP_APP_DEFAULT_HEIGHT,
   MCP_APP_MAX_HEIGHT,
   mcpAppAllowAttribute,
+  type McpAppPermissions,
   mcpAppFileName,
   type McpAppReference,
 } from "@zerux/shared/mcpApp";
@@ -48,6 +49,10 @@ import { observeResize } from "~/lib/observeResize";
 import { attachMcpAppDocumentLink } from "./mcpAppDocumentLink";
 import { useNativeTitlebarHeight } from "~/lib/windowControlsOverlay";
 import { buildThreadRouteParams } from "~/threadRoutes";
+
+function withoutMicrophone({ microphone: _, ...rest }: McpAppPermissions = {}): McpAppPermissions {
+  return rest;
+}
 
 const commandFailure = (result: {
   readonly cause: Parameters<typeof squashAtomCommandFailure>[0]["cause"];
@@ -555,7 +560,11 @@ export function McpAppFrame(props: {
             title={gt`${{ server: app.server }} app`}
             // Omitting allow-same-origin isolates the app from the session.
             sandbox="allow-scripts allow-forms"
-            allow={mcpAppAllowAttribute(app.permissions)}
+            // The desktop shell grants the window's microphone requests without a prompt, and on
+            // Linux it cannot tell which frame asked, so no app gets the microphone there.
+            allow={mcpAppAllowAttribute(
+              isElectron ? withoutMicrophone(app.permissions) : app.permissions,
+            )}
             className={cn("block w-full border-0", fullscreen ? "min-h-0 flex-1" : "h-full")}
             style={{ colorScheme: theme.appearance }}
           />

@@ -50,6 +50,7 @@ const EMPTY_MODELS: NonNullable<ComposerEditorProps["models"]> = [];
 const NO_RESET = () => 0;
 
 type NativeEditorEvent = NativeSyntheticEvent<{
+  readonly dictationId?: number;
   readonly value: string;
   readonly selection: ComposerEditorSelection;
   readonly eventCount: number;
@@ -253,8 +254,10 @@ export function ComposerEditor({
     [onPasteImagesPending],
   );
   // Native restarts its revision at a reset's stamp, so stamp it at the latest acknowledged event.
+  // A rebase can produce the same text as a previously rejected update, at a newer caret revision.
+  const dictationId = props.dictationEdit?.idFor(props.value);
   const controlledEventCount =
-    resetGeneration > nativeResetGenerationRef.current
+    dictationId !== undefined || resetGeneration > nativeResetGenerationRef.current
       ? mostRecentEventCount
       : resolveComposerControlledEventCount(
           props.value,
@@ -270,12 +273,15 @@ export function ComposerEditor({
   );
   /* oxlint-enable react/refs */
   const isNativeEcho =
-    controlledEventCount === mostRecentEventCount && acknowledgesLatestNativeEvent;
+    dictationId === undefined &&
+    controlledEventCount === mostRecentEventCount &&
+    acknowledgesLatestNativeEvent;
   const controlledDocumentJson = JSON.stringify({
     value: props.value,
     selection: isNativeEcho ? null : (selection ?? null),
     tokensJson,
     mostRecentEventCount: controlledEventCount,
+    dictationId,
     isNativeEcho,
     resetGeneration,
   });
@@ -318,17 +324,20 @@ export function ComposerEditor({
     if (acknowledgedEventCount === null) return;
     mostRecentEventCountRef.current = acknowledgedEventCount;
     nativeResetGenerationRef.current = event.resetGeneration;
+    // The revision describes what native actually showed, before adding any pending transcript.
     nativeEventSnapshotsRef.current.push({
       eventCount: acknowledgedEventCount,
       value: event.value,
       selection: event.selection,
     });
+    const rebased = props.dictationEdit?.rebase(event);
+    const edit = rebased ? { ...event, ...rebased } : event;
     // Selection and paste events can carry a keystroke JS has not received yet.
-    if (!selectionOnly || event.value !== props.value) onChangeText(event.value);
-    onSelectionChange?.(event.selection);
+    if (!selectionOnly || edit.value !== props.value) onChangeText(edit.value);
+    onSelectionChange?.(edit.selection);
     setMostRecentEventCount(acknowledgedEventCount);
     forceNativeEventRender((sequence) => sequence + 1);
-    return event;
+    return edit;
   };
   useImperativeHandle(ref, () => ({
     focus: () => settleViewCommand(nativeRef.current?.focus()),

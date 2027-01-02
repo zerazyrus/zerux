@@ -7,9 +7,10 @@ import {
   isSecretReference,
   secretReferencesInSettings,
 } from "@zerux/contracts/settingsSecretValue";
+import { CLOUD_SPEECH_LABELS, CloudSpeechProvider } from "@zerux/contracts/speech";
 import { getProviderClient } from "@zerux/client-runtime/provider-clients";
 import { sourceControlClients } from "@zerux/client-runtime/source-control-clients";
-import { mSource } from "gt-react";
+import { mSource, msg } from "gt-react";
 import type { MessageResolver } from "../../i18n/messages";
 import {
   deriveProviderSettingsFields,
@@ -18,7 +19,11 @@ import {
 
 type SecretUseSettings = Pick<
   ServerSettings,
-  "providerInstances" | "sourceControlHosts" | "usageLimitSources" | "textGenerators"
+  | "providerInstances"
+  | "sourceControlHosts"
+  | "usageLimitSources"
+  | "textGenerators"
+  | "cloudSpeechCredentials"
 >;
 
 interface SecretProviderUse {
@@ -100,5 +105,16 @@ export function secretProviderUses(
         generator,
       ),
     ),
+    ...CloudSpeechProvider.literals.flatMap((provider) => {
+      const credential = settings.cloudSpeechCredentials[provider];
+      return isSecretReference(credential) && credential.provider === providerId
+        ? [
+            {
+              id: `voice:${provider}`,
+              label: resolve(msg`Voice · ${{ provider: CLOUD_SPEECH_LABELS[provider] }}`),
+            },
+          ]
+        : [];
+    }),
   ];
 }

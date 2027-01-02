@@ -12,7 +12,10 @@ import {
   squashAtomCommandFailure,
 } from "@zerux/client-runtime/state/runtime";
 import { queuedRunMoves } from "@zerux/client-runtime/state/thread-workflows";
-import { resolveUserMessagePresentation } from "@zerux/client-runtime/user-message";
+import {
+  resolveUserMessagePresentation,
+  withoutVoiceReferences,
+} from "@zerux/client-runtime/user-message";
 import { AuthOrchestrationOperateScope } from "@zerux/contracts/auth";
 import type { EnvironmentId, RunId, ThreadId } from "@zerux/contracts/baseSchemas";
 import type { ChatAttachment } from "@zerux/contracts/chatAttachment";
@@ -307,7 +310,7 @@ export function ThreadQueueSheet({ route }: StaticScreenProps<QueueTarget>) {
           <T>No messages waiting in this queue.</T>
         </Text>
       ) : null}
-      {queuedRuns.map(({ run, text, attachments, message }, index) => {
+      {queuedRuns.map(({ run, text, attachments, context, message }, index) => {
         const controls = resolveThreadQueueRowControls({
           busy: busyRunId !== null,
           canPromoteToSteer:
@@ -319,7 +322,7 @@ export function ThreadQueueSheet({ route }: StaticScreenProps<QueueTarget>) {
           editBlocked: editBlockedReason !== null,
           isEditing: editing?.runId === run.id,
           isSavingEdit,
-          text,
+          text: withoutVoiceReferences(text, context, attachments),
         });
         const title =
           composerModelMentionsToPlainText(

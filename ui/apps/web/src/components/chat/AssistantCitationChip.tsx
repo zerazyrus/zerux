@@ -32,6 +32,7 @@ import { Popover, PopoverPopup, PopoverTrigger } from "../ui/popover";
 import {
   AssistantCitationCommentEditor,
   type AssistantCitationCommentEditorHandle,
+  type AssistantCitationSpeechTarget,
 } from "./AssistantCitationCommentEditor";
 import { resolveAssistantCitationCommentDismissal } from "./assistantCitationCommentDismissal";
 import { observeAssistantCitationCommentSource } from "./AssistantCitationSource";
@@ -227,6 +228,7 @@ export function AssistantCitationChip({
   commentEditor?: {
     open: boolean;
     sourceAnchor?: AssistantCitationSourceAnchor | undefined;
+    speechTarget?: AssistantCitationSpeechTarget | undefined;
     onOpenChange: (open: boolean) => void;
     onCancel?: () => void;
     onSave: (comment: string) => boolean;
@@ -242,6 +244,7 @@ export function AssistantCitationChip({
   const commentPopupRef = useRef<HTMLDivElement>(null);
   const draftCommentRef = useRef<string | null>(null);
   const editorRef = useRef<AssistantCitationCommentEditorHandle>(null);
+  const [voiceSetupOpen, setVoiceSetupOpen] = useState(false);
   const [unavailableSourceAnchor, setUnavailableSourceAnchor] =
     useState<AssistantCitationSourceAnchor | null>(null);
   const commentOpen = commentEditor?.open ?? false;
@@ -260,9 +263,18 @@ export function AssistantCitationChip({
     if (dismissal.kind === "commit") return commentEditor?.onSave(dismissal.comment) ?? true;
     return dismissal.kind !== "keep-open";
   };
+  // Closing unmounts the editor, which would discard its dictation, so it stays open until that lands.
   const settleDraftOnClose = (reason: string): boolean => {
-    if (reason === "escape-key" && editorRef.current?.confirmDiscard()) return false;
-    return settleDraft(reason);
+    if (reason === "escape-key") {
+      if (editorRef.current?.confirmDiscard()) return false;
+      editorRef.current?.cancelDictation();
+      return settleDraft(reason);
+    }
+    const finishing = editorRef.current?.finish((comment) => {
+      draftCommentRef.current = comment;
+      if (settleDraft(reason)) commentEditor?.onOpenChange(false);
+    });
+    return !finishing && settleDraft(reason);
   };
   // The timeline virtualizes rows, so a vanished source is routine; the user may still be typing.
   const onSourceUnavailable = useEffectEvent(() => {
@@ -326,7 +338,7 @@ export function AssistantCitationChip({
       {composerSourceLink}
       {commentEditor ? (
         <Popover
-          open={commentEditor.open}
+          open={commentEditor.open && !voiceSetupOpen}
           onOpenChange={(open, eventDetails) => {
             if (!open && !settleDraftOnClose(eventDetails.reason)) {
               eventDetails.cancel();
@@ -403,6 +415,8 @@ export function AssistantCitationChip({
                 citation={citation}
                 inputRef={commentInputRef}
                 editorRef={editorRef}
+                speechTarget={commentEditor.speechTarget}
+                onVoiceSetupOpenChange={setVoiceSetupOpen}
                 onDraftChange={(comment) => {
                   draftCommentRef.current = comment;
                   commentEditor.onDraftChange?.(comment);

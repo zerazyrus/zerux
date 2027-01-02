@@ -256,6 +256,7 @@ import { useThreadQueuedCount } from "./ThreadQueueControl";
 import { ThreadSideChatsRow } from "./ThreadSideChatsRow";
 import type { ThreadContentPresentation } from "./threadContentPresentation";
 import { resolveThreadFeedSubmissionAnchor } from "./thread-feed-scroll-position";
+import { useGlobalVoiceInput } from "../voice-input/VoiceInputProvider";
 import { threadOpens } from "../../state/threadOpens";
 import { McpServerIconsProvider } from "./McpServerIconsContext";
 
@@ -560,6 +561,7 @@ function ThreadDetailBody(
   if (sidebarSearchActive && composerOwnsKeyboard) setComposerOwnsKeyboard(false);
   const navigation = useNavigation();
   const openThread = useOpenThread();
+  const { session: voiceInputSession, pendingSendOwnerKey } = useGlobalVoiceInput();
   const reportedModelSelection = useThreadReportedModelSelection(props.selectedThreadDetailRef);
   const isKeyboardVisible = useKeyboardState((state) => state.isVisible);
   const liveKeyboardHeight = useKeyboardState((state) => state.height);
@@ -1645,7 +1647,8 @@ function ThreadDetailBody(
     !isProviderSubagent &&
     !composerSlotHidden &&
     !props.draftMode?.interactionLocked;
-  const canCiteAssistantText = canCiteInThread && !props.isSavingQueuedEdit;
+  const canCiteAssistantText =
+    canCiteInThread && !props.isSavingQueuedEdit && pendingSendOwnerKey !== props.composerDraftKey;
   const handleCiteAssistantText = useStableCallback((citation: AssistantCitation) => {
     if (!canCiteAssistantText || props.composerDraftKey === null) return false;
     if (!insertComposerCitation(props.composerDraftKey, citation)) {
@@ -1995,7 +1998,10 @@ function ThreadDetailBody(
                       >
                         <ComposerQueuedEditBanner
                           saving={props.isSavingQueuedEdit}
-                          onCancel={props.onCancelQueuedRunEdit}
+                          onCancel={() => {
+                            voiceInputSession.cancel(props.composerDraftKey);
+                            props.onCancelQueuedRunEdit();
+                          }}
                         />
                       </Animated.View>
                     ) : null}

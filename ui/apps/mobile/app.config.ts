@@ -5,7 +5,8 @@ process.env.EXPO_NO_TYPESCRIPT_SETUP = "1";
 
 const bundleIdentifier = process.env.ZERUX_IOS_BUNDLE_ID ?? "net.thezera.zerux.mobile";
 
-const microphonePermission = "Allow Zerux to record sound with the videos you attach.";
+const microphonePermission =
+  "Allow Zerux to use your microphone for voice input and video recording.";
 
 const config: ExpoConfig = {
   name: process.env.ZERUX_IOS_NAME ?? "Zerux",
@@ -61,7 +62,10 @@ const config: ExpoConfig = {
     "expo-sqlite",
     "expo-web-browser",
     "expo-quick-actions",
-    ["expo-audio", { microphonePermission, enableBackgroundPlayback: true }],
+    [
+      "expo-audio",
+      { microphonePermission, enableBackgroundPlayback: true, enableBackgroundRecording: false },
+    ],
     [
       "expo-camera",
       {

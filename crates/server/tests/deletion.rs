@@ -171,7 +171,7 @@ async fn a_start_finishes_earlier_deletions() {
         tools_dir: None,
         downloads_url: Some("http://127.0.0.1:9".into()),
         echo: true,
-        tailscale: None, ssh: None,
+        tailscale: None, ssh: None, speech_worker: None,
     })
     .await
     .unwrap();

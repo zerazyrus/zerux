@@ -10,6 +10,7 @@ base64 = "0.22"
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
 chrono-tz = { version = "0.10", default-features = false }
 dunce = "1"
+fancy-regex = "0.21"
 futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
 getrandom = "0.3"
 iana-time-zone = "0.1"
@@ -22,7 +23,7 @@ percent-encoding = "2"
 portable-pty = "0.9"
 pulldown-cmark = { version = "0.13", default-features = false }
 regex = "1"
-reqwest = { version = "0.12", default-features = false, features = ["json", "native-tls", "stream"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "multipart", "native-tls", "stream"] }
 ring = "0.17"
 ruzstd = { version = "0.8", default-features = false, features = ["std"] }
 rusqlite = { version = "0.37", features = ["bundled"] }
@@ -43,6 +44,7 @@ zerux-pms = { path = "../pms" }
 zerux-pms-cli = { path = "../pms-cli" }
 zerux-protocol.workspace = true
 zerux-sftp = { path = "../sftp" }
+zerux-speech = { path = "../speech" }
 zerux-tunnel.workspace = true
 
 [target.'cfg(unix)'.dependencies]

@@ -49,19 +49,22 @@ objc2-web-kit = "0.3"
 rusqlite = { version = "0.37", features = ["bundled"] }
 security-framework = "3"
 sha2 = "0.11"
+tempfile = "3"
 
 [target.'cfg(not(target_os = "macos"))'.dependencies]
 tauri = { version = "2.13", features = ["tray-icon"] }
 
-# gtk is the version tauri uses: the shell talks to the same widgets.
+# The versions tauri uses: the shell talks to the same widgets.
 [target.'cfg(target_os = "linux")'.dependencies]
 gtk = "0.19"
+webkit2gtk = "3"
 zbus = "5"
 
 [target.'cfg(windows)'.dependencies]
 arboard = { version = "3", default-features = false, features = ["image-data"] }
 base64 = "0.22"
 tauri = { version = "2.13", features = ["image-png"] }
+webview2-com = "0.39"
 windows = { version = "0.62", features = [
     "Data_Xml_Dom",
     "Foundation",

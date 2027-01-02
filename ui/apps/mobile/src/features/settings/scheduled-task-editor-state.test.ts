@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it } from "vite-plus/test";
 import { appAtomRegistry } from "../../state/atom-registry";
 import { createDraft } from "./scheduledTaskDraft";
 import {
+  readScheduledTaskEditor,
   scheduledTaskEditorSessionAtom,
   startScheduledTaskEditor,
   takeScheduledTaskNewLink,
@@ -12,7 +13,7 @@ import {
 
 afterEach(() => appAtomRegistry.set(scheduledTaskEditorSessionAtom, null));
 
-describe("scheduled task draft", () => {
+describe("scheduled task voice draft", () => {
   const editor = {
     environmentId: EnvironmentId.make("environment"),
     environmentLabel: "Environment",
@@ -21,18 +22,19 @@ describe("scheduled task draft", () => {
 
   it("keeps the prompt outside the screen and retains its original change baseline", () => {
     startScheduledTaskEditor(editor);
+    const original = appAtomRegistry.get(scheduledTaskEditorSessionAtom)!;
+    const ownerKey = `scheduled-task:${original.id}`;
     updateScheduledTaskEditor(
       (current) =>
         current && {
           ...current,
-          draft: { ...current.draft, prompt: "edited prompt" },
+          draft: { ...current.draft, prompt: "spoken prompt" },
         },
       null,
     );
 
-    const session = appAtomRegistry.get(scheduledTaskEditorSessionAtom);
-    expect(session?.current?.draft.prompt).toBe("edited prompt");
-    expect(session?.initial).toBe(editor);
+    expect(readScheduledTaskEditor(ownerKey, null)?.draft.prompt).toBe("spoken prompt");
+    expect(appAtomRegistry.get(scheduledTaskEditorSessionAtom)?.initial).toBe(editor);
   });
 });
 

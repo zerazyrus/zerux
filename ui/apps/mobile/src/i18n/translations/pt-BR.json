@@ -905,6 +905,125 @@
   "bad8d825cfbc6c4c": "Automático",
   "782f53e41d8cb118": "Acesso total",
   "c64ab020a8d1c210": "Modelo",
+  "9eb02ae37e08e478": [
+    "O ",
+    [
+      "provider"
+    ],
+    " não lista mais o ",
+    [
+      "model"
+    ],
+    ". O ditado fica desativado até você escolher outro modelo."
+  ],
+  "2ba0f280f63fb82d": [
+    "Pesquisar modelos do ",
+    [
+      "provider"
+    ]
+  ],
+  "3dd684fce2f7fd48": "Pesquisar modelos de transcrição",
+  "7a656abfe379ae42": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "Mostrar o modelo",
+        "other": [
+          "Mostrar todos os ",
+          [
+            "count"
+          ],
+          " modelos"
+        ]
+      }
+    ]
+  ],
+  "d45c9b60b0f0ab3d": "Não foi possível ativar o ditado na nuvem",
+  "3ba3155361fa7f40": "Verifique o armazenamento do dispositivo e escolha o provedor novamente.",
+  "ac651a03d06afa23": "Não foi possível atualizar a chave de API",
+  "90ecdfedb06bde94": "Verifique a conexão com o ambiente e suas permissões nas configurações.",
+  "6584426816280685": "Ambiente não conectado",
+  "70db8b135e278033": "Não foi possível carregar as chaves · Tentar novamente",
+  "6c91097864a2f81e": "Verificando chaves de API…",
+  "e4b437458f47d6e7": "Atualize o ambiente para usar este provedor",
+  "eda17bb5374ff774": "Toque para gerenciar a chave",
+  "820c3ac983ea2d1f": "Chave de API salva",
+  "2dbaf558b9e083e2": "Adicione uma chave de API para usar este provedor",
+  "0941e2e6db428d44": "Peça a um administrador do ambiente para adicionar uma chave de API",
+  "dd2d80a21f7be086": [
+    "Usar o ",
+    [
+      "provider"
+    ],
+    " para ditado?"
+  ],
+  "e5f06e14a8030fcd": [
+    [
+      "disclosure"
+    ],
+    " Selecione Este dispositivo para parar de compartilhar."
+  ],
+  "357ace21164fa023": [
+    "Usar ",
+    [
+      "provider"
+    ]
+  ],
+  "5928d1f8829c3c4f": "Não foi possível carregar os modelos · Tentar novamente",
+  "34cee2928e7ad757": "Carregando modelos de transcrição…",
+  "a23cffd25d5f1c06": "Informe uma chave de API válida.",
+  "e1c627a9c7f04ca6": "Usa a chave de API salva neste ambiente. A escolha do modelo vale só para este dispositivo.",
+  "579abfc32239c8ee": [
+    "Atualiza a chave da ",
+    [
+      "company"
+    ],
+    " em ",
+    [
+      "environment"
+    ],
+    ". O destino do seu ditado continua o mesmo."
+  ],
+  "4e4c434d64935a3a": "Valor",
+  "37f9b68c26ad0411": [
+    "Referência da chave de API do ",
+    [
+      "provider"
+    ]
+  ],
+  "57625397fb49833e": [
+    "Chave de API do ",
+    [
+      "provider"
+    ]
+  ],
+  "3f8f50ccfe32de0f": "Chave salva · informe uma nova para substituir",
+  "ce4909f67777a0e7": [
+    "Peça a um administrador para adicionar uma chave do ",
+    [
+      "provider"
+    ]
+  ],
+  "7f4aa5f6eee7e85e": "Salvar e ativar",
+  "55ae05e6ccee9daa": "Salvar chave",
+  "caf735e5a127b2cf": "Remover chave do ambiente",
+  "aff155d2426f4a2d": [
+    "Remover a chave do ",
+    [
+      "provider"
+    ],
+    " de ",
+    [
+      "environment"
+    ],
+    "?"
+  ],
+  "b42f1e77c4462130": "Todos que a usam para ditado perderão o acesso.",
+  "ecfde332cd778baf": "Remover chave",
+  "b68080a68e1a8229": "Voltar aos provedores",
+  "5dcbe777fa8e5518": "Provedores na nuvem",
+  "a2f4d7c36423bbe5": "Nenhum modelo de transcrição corresponde.",
   "aaefb2f83f151149": "Padrão",
   "0487e070e5500e83": "Legado",
   "7c8d8879807f87f4": "Mostrar menos",
@@ -2132,10 +2251,22 @@
   "70e10e8240b25752": "direcionar",
   "29af836a9813fd87": "enquanto o agente está em execução",
   "fabf341453338782": "Teclado",
+  "caba0d2991f8a230": "Avançado",
   "962bf4b27886035b": "tecla return",
   "2820e65c890f459c": "enviar mensagem",
   "2006e6c5be04829c": "nova linha",
   "9058ed450ed87a7a": "teclado físico",
+  "66141d575a18fae5": "microfone",
+  "eae93c2aa83c3bd6": "ditado",
+  "ef18889a17246e0b": "transcrição",
+  "b4c6180d93ec8095": "transcrever em",
+  "26424b49761bacf4": "modelo de transcrição",
+  "72040d29ddaad9b9": "este dispositivo",
+  "5d74dca3617f2818": "no dispositivo",
+  "9af34f01e4a7048c": "entrada de áudio",
+  "5e1c8b8b6c8dc95c": "microfone preferido",
+  "344f18b7e0c9de55": "ordem dos microfones",
+  "854d61dc6458ad00": "bluetooth",
   "c2e01983b55f8e79": "contas de provedores",
   "7575ab5ac39016f6": "autenticação",
   "c51b91f33e09ec5c": "workspace padrão",
@@ -2322,6 +2453,45 @@
   "1ae0f59f32d82ff4": "Redefinir para o padrão",
   "d794ec1b0592d85a": "Este dispositivo",
   "52b49895273b823e": "Acesso ao microfone",
+  "73e8f5b4ef64f915": "Permita o acesso ao microfone para gravar e ver seus microfones.",
+  "1af77ca9175754fc": [
+    "Ative o acesso ao microfone para o ",
+    [
+      "product"
+    ],
+    " nos Ajustes para usar a entrada de voz."
+  ],
+  "71ed2e273170fb9a": "Permitir acesso ao microfone",
+  "50b334d6f70f8d11": "Áudio original",
+  "e5b62c3f63ffccc9": "Anexe a gravação sem transcrevê-la quando o modelo aceitar áudio.",
+  "e88db7d860006478": "Modelos, provedores na nuvem e microfones",
+  "514df1d43762b1f4": "Escolha um ambiente em Transcrever em para gerenciar os modelos e o provedor na nuvem dele.",
+  "5e35e364facce359": "Microfones",
+  "a8d3f1c412a28aa6": "A entrada de voz usa o primeiro microfone conectado desta lista. Um microfone com fio ou Bluetooth é adicionado pelo nome na primeira vez que você dita com ele conectado; até lá, ele fica em Outros. Deslize para a esquerda em um microfone com nome para esquecê-lo.",
+  "149b7764c5cbf7b3": [
+    [
+      "title"
+    ],
+    ", ",
+    [
+      "kind"
+    ],
+    ", ",
+    [
+      "position"
+    ],
+    " de ",
+    [
+      "count"
+    ]
+  ],
+  "de8c535b20542f32": "Esquecer",
+  "c067130b3f0daf9d": [
+    "Esquecer ",
+    [
+      "title"
+    ]
+  ],
   "245c4473a9c5c88f": "Modelos",
   "e1a304bf7c2b8eb1": "Chave de API",
   "88f5cba93a760f4f": "Chave de API (opcional)",
@@ -2701,6 +2871,9 @@
   "0917c826a5fdee5a": "no ritmo",
   "6cd96f5df77bdddd": "abaixo do ritmo",
   "0d005f86cce397b6": "Este provedor não informa limites no momento.",
+  "a412efdadf33bfca": "Este modelo aceita áudio. Você pode ativar o áudio original nas configurações de voz.",
+  "86e2b95d33827ca8": "Configurações de voz",
+  "7b24d6356be51736": "Iniciar ditado",
   "6742616f8bdf1698": [
     "Fork de ",
     [
@@ -9825,6 +9998,7 @@
   "f1d1686e9329c118": "Caminhos relativos exigem um projeto ativo neste ambiente.",
   "52e0f2acd8eefc92": "Imagem anexada",
   "a9406cb603a18154": "Imagens anexadas",
+  "c9fdb65e43b1029c": "Voz",
   "d18a37db2d462005": [
     "Arquivo: ",
     [
@@ -11505,6 +11679,32 @@
   "78ae0b1006dcefe8": "Nenhum projeto encontrado",
   "f5fc4bc69775b43d": "O ambiente conectado não informou nenhum projeto.",
   "7c2012f984145017": "Crie uma tarefa para iniciar um novo runtime de programação em um dos seus projetos conectados.",
+  "693b52d94887fcc3": "É necessário acesso ao microfone para a entrada de voz. Permita o acesso nas configurações do navegador ou do sistema e tente novamente.",
+  "32797e6594b78e39": "A transcrição de voz ainda está terminando. Tente novamente em instantes.",
+  "e0296e22375fb2af": "A transcrição de voz não está disponível para este idioma.",
+  "0065f3caf86e60a1": "Não foi possível preparar a transcrição de voz.",
+  "132cfb95901ed257": "Não foi possível transcrever esta gravação.",
+  "07cd3e723ffbe3d9": "Este rascunho não está mais disponível.",
+  "66b784f787acf8c1": "Outra gravação de voz já está ativa.",
+  "8863b8ff85b21afd": "A transcrição de voz não está disponível.",
+  "2f7255bb3a8f19cc": "É necessário acesso ao microfone para a entrada de voz.",
+  "a5f87c8cf33a6fcb": "Nenhum microfone encontrado.",
+  "9f7fb2408b2b8d4c": "Não foi possível iniciar a gravação de voz.",
+  "1772cf06f647b1bf": "A gravação de voz foi interrompida.",
+  "5b8c82da953a2290": "A entrada de voz parou quando o app foi para segundo plano.",
+  "1d14864a4e15c953": "Não foi possível concluir a gravação de voz.",
+  "30ddc1e7b6b674a5": "O rascunho mudou durante a entrada de voz. A transcrição não foi adicionada.",
+  "b41988d3bac56d0c": "Nenhuma fala detectada.",
+  "4250f1bc9600c13a": "Nenhum arquivo nesse caminho corresponde a uma variante de modelo compatível que ainda não esteja instalada.",
+  "7f312331e19e4fea": "A transcrição ao vivo parou de responder.",
+  "2dbbedc82a1e6f3b": "A transcrição de voz foi cancelada.",
+  "3fe7f357b504912f": "O consentimento de voz foi revogado.",
+  "31b3ce6a65cc2e18": "Resposta inesperada do stream de fala.",
+  "8596c2ed86e11334": "Resposta inválida do stream de fala.",
+  "f821e2d5a7b9f13b": "A conexão de voz foi encerrada. Grave novamente.",
+  "08a665e9d68c0120": "Não foi possível conectar à transcrição ao vivo.",
+  "e5dd1bc7e06d05c5": "Não foi possível enviar o áudio do microfone.",
+  "2aa7bc5b038bc9b2": "Não foi possível concluir a transcrição ao vivo.",
   "35bce3e0c031e2f9": "Falha ao compactar o contexto",
   "e6f8df86f9a695b1": "Compactação do contexto interrompida",
   "652d49a870f94e28": [
@@ -14041,6 +14241,24 @@
   "1beebdf42dfa2729": "Este prompt tinha apenas caracteres ocultos e pode ser malicioso. O Zerux não o abriu.",
   "7e2a2a42f64ae9aa": "Este link não tem prompt.",
   "17041f62463dfd39": "Este link aponta para um repositório que o Zerux não consegue ler.",
+  "7cc2d2523b38c4a3": [
+    "Depois que você parar, ",
+    [
+      "environment"
+    ],
+    " envia a gravação para o OpenRouter. O OpenRouter escolhe quem executa seu modelo. O Zerux solicita retenção zero de dados; sua conta do OpenRouter pode permitir retenção por segurança."
+  ],
+  "3dddfb8a85fbfab9": [
+    "Depois que você parar, ",
+    [
+      "environment"
+    ],
+    " envia sua gravação e as dicas de vocabulário, incluindo nomes de projetos, para ",
+    [
+      "provider"
+    ],
+    "."
+  ],
   "dd12e4956281f080": "Vincular um pull request",
   "ed7f90b692b42cde": "Vincular pull requests",
   "766eecc1c2a407e8": "Desvincular um pull request",
@@ -14938,6 +15156,16 @@
   "53f8c86c48b6c357": "Citação do assistente",
   "6c2de1d96da46394": "Abrir citação",
   "08423c29da470aa7": "Enviar mensagem",
+  "48660c6ed5220a17": [
+    "A transcrição de voz exige um dispositivo compatível com ",
+    [
+      "platform"
+    ],
+    " ou posterior."
+  ],
+  "14818869352bed1b": "A transcrição de voz não conseguiu preparar este idioma.",
+  "cc49f30722bb861a": "A transcrição de voz não suporta nenhum dos seus idiomas.",
+  "71c5c59d780cc21a": "A transcrição de voz falhou.",
   "a0fc44bac27fef26": "Pesquisar",
   "aa738d5fa6a52e05": "Esta conexão não pode alterar anexos.",
   "887ada5ce3e05577": "Remova os anexos do editor de mensagens antes de editar esta mensagem.",
@@ -15467,6 +15695,17 @@
     ]
   ],
   "305dbd9eab931373": "Remover cabeçalho",
+  "09b131a81b2a523b": "Não foi possível iniciar o login com o OpenRouter. Tente novamente.",
+  "02157f2744ed96c4": "O OpenRouter não aceitou este login. Entre novamente.",
+  "293d38ac52586556": "Não foi possível acessar o OpenRouter. Tente novamente.",
+  "e395a22746810e5d": "Este login do OpenRouter expirou. Entre novamente.",
+  "f4abbd30baa9742f": "O OpenRouter não aceitou este código. Entre novamente.",
+  "3b93e2367d454a12": "Código do OpenRouter",
+  "f7fb3d2fbe739eec": "Concluir",
+  "efe494823426a7f9": "Entrar novamente",
+  "fa06965dfd9ea0d0": "Entrar com o OpenRouter",
+  "afbadb4e8f9cf280": "Conclua o login no OpenRouter e depois volte aqui.",
+  "394673f8222519ae": "ou cole uma chave de API",
   "a8f1086a51ee475d": "Remover variável",
   "4e75e24839ff0af8": [
     "Remover ",
@@ -15834,6 +16073,127 @@
   "3682b2421290743a": "Opcional",
   "bc6f486ec0d07be1": "Token Bearer (opcional)",
   "31effb8eda96d61c": "Chave de gerenciamento",
+  "dd96626316161779": [
+    "Baixar ",
+    [
+      "model"
+    ],
+    "?"
+  ],
+  "99efdf5c165f63db": [
+    [
+      "environment"
+    ],
+    " vai baixar ",
+    [
+      "size"
+    ],
+    " e usá-lo como modelo de transcrição."
+  ],
+  "fe5ad1d5661bd858": "Baixar",
+  "75aebd806f505fd2": "Não foi possível baixar o modelo",
+  "2a1064967909956d": "Não foi possível selecionar o modelo",
+  "d3d4ee48c1a1c271": "Não foi possível cancelar o download",
+  "eeb001ea5e6cefc8": "Não foi possível liberar o modelo",
+  "43585b71a2f6edd2": "Verificando download…",
+  "97e8846a95676d83": [
+    [
+      "percent"
+    ],
+    "% baixado · Toque para cancelar"
+  ],
+  "ad4b2266be8e33a7": [
+    "Progresso do download de ",
+    [
+      "model"
+    ]
+  ],
+  "a135458db20815f8": "Modelo local",
+  "89761ede903fb92e": "Não disponível neste ambiente",
+  "7e5e2d5fb7782e28": [
+    "Verificando ",
+    [
+      "model"
+    ],
+    "…"
+  ],
+  "b08c65636c1e0169": [
+    "Baixando ",
+    [
+      "model"
+    ],
+    " · ",
+    [
+      "percent"
+    ],
+    "%"
+  ],
+  "d43bc620c41b02e2": [
+    "Modelo local · ",
+    [
+      "size"
+    ]
+  ],
+  "267814be0b7b15ce": "Nenhum modelo instalado · Escolha um para baixar",
+  "782933c101bfbfda": [
+    "Nenhum modelo instalado · Adicione um usando o ",
+    [
+      "product"
+    ],
+    " em ",
+    [
+      "environment"
+    ]
+  ],
+  "dc6f407ba5e69d41": "Modelo na memória",
+  "4e571ddcd370f1fc": "Liberar agora",
+  "64b7380f4187297c": "O mecanismo de reconhecimento de fala está ocupado.",
+  "0f9626425493a0bf": "Nenhum modelo de fala está carregado.",
+  "7a04546cd84a02fd": "O modelo será recarregado na próxima transcrição.",
+  "9915f362476c5c3d": [
+    "Pronto em ",
+    [
+      "environment"
+    ]
+  ],
+  "488fc9e2bd5323f0": [
+    "Baixar ",
+    [
+      "model"
+    ]
+  ],
+  "44393bcb4395f090": [
+    "Recomendado para ",
+    [
+      "language"
+    ],
+    " · ",
+    [
+      "size"
+    ]
+  ],
+  "9a31254219130c6a": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    {
+      "t": "Text",
+      "i": 2,
+      "c": {
+        "i": 3,
+        "v": "v"
+      }
+    },
+    " ",
+    "(",
+    {
+      "i": 4,
+      "v": "v"
+    },
+    "% de erro)"
+  ],
   "cfff90c9d36d1c76": "Fica armazenado no ambiente e nunca é devolvido ao aplicativo.",
   "3dcf57e3fcd00594": [
     "Remover ",
@@ -15859,6 +16219,71 @@
   ],
   "0c99a61a1bb526cd": "Esta fonte de uso não existe mais.",
   "4032b1d29a09a634": "Remover fonte de uso",
+  "51193c00b6c7443c": "Este ambiente",
+  "8fad9df87dfc16db": "Pesquisar modelos ou idiomas",
+  "fe315230bfb476ef": "Modelos de transcrição",
+  "840f960ceb691cbb": "Fechar modelos de transcrição",
+  "45ec8af7ad5160ba": "Não foi possível carregar os modelos de transcrição",
+  "7ee572efc5170f66": [
+    [
+      "environment"
+    ],
+    " não retornou a lista de modelos."
+  ],
+  "855412abbed9880e": "Nenhum modelo de transcrição",
+  "bdd86981622f76e5": "Tente outro nome ou idioma.",
+  "53a5d4ef64195bf9": [
+    [
+      "environment"
+    ],
+    " não tem modelos para listar."
+  ],
+  "dc16fc958b82f0b8": [
+    "Esta conexão não pode alterar configurações em ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "."
+  ],
+  "808b3a9d2407bcf3": "Com fio",
+  "d9c969ed5c516772": "Outros com fio",
+  "dd198a3086d4d527": "Headsets e microfones USB não listados aqui",
+  "ad363313c369fced": "Bluetooth",
+  "056a1fc91fc59885": "Outros Bluetooth",
+  "e47267484ec399d1": "AirPods, headsets e carros não listados aqui",
+  "b294aebc1b02efaa": "Integrado",
+  "de1ad9640b872c27": "Microfone integrado",
+  "877199a67b8c0997": "O microfone deste dispositivo",
+  "cdae9f90f1045877": "O microfone do carro",
+  "f643b88554b29310": "O ditado neste dispositivo exige iOS 26 ou posterior, um dispositivo compatível e um idioma compatível. O ditado do seu teclado é separado.",
+  "ab84e06c3d6e6343": "Não foi possível salvar a escolha de transcrição",
+  "f4b94267b8a4b59d": "O ditado em um ambiente está desativado nesta sessão. Salve novamente antes de fechar o app, ou sua escolha anterior pode voltar quando ele reiniciar.",
+  "165f1cc0e76420b5": "Transcrição indisponível",
+  "5f6a1e43c1257d01": "Envia as gravações concluídas a este ambiente.",
+  "5a1f61c9b646f88c": [
+    "Enviar o áudio do microfone para ",
+    [
+      "environment"
+    ],
+    "?"
+  ],
+  "bc2aada34c7782ff": [
+    "As gravações concluídas serão enviadas para ",
+    [
+      "destination"
+    ],
+    " para transcrição. Você pode voltar para Este dispositivo a qualquer momento."
+  ],
+  "1409add0e5c69e07": "Usar ambiente",
+  "bc80ec6e30170e5f": "Transcrição no dispositivo",
+  "b4239818d2052662": "Indisponível neste dispositivo",
+  "5d91deb6e6c5cb88": "Pronto",
+  "3d73d849ff490318": "Ativar ditado",
+  "f524249a7d244eac": "Transcrever em",
+  "b9ae8ebd3b9b0fa2": "O áudio fica neste dispositivo e é transcrito aqui.",
+  "c632156df451dfc8": "Ambiente selecionado anteriormente",
+  "cf7b299d62d7e728": "Não está mais pareado",
   "51de7858c12b0b21": "Conecte um ambiente com este gerador de texto ativado.",
   "8459848bb2b3b3ec": "Verificando seus servidores MCP…",
   "01d3bf21b276a7dc": "Não foi possível verificar seus servidores MCP",
@@ -17364,6 +17789,21 @@
   ],
   "d1c32e217a2344a5": "Verificando as transcrições dos provedores…",
   "49c4cd88ca4d260a": "Nenhuma atividade nesta janela.",
+  "e530f384a0d19632": "Cancelar ditado",
+  "a3edb5a4f8bb2dce": "Dispensar erro da entrada de voz",
+  "27462e1470f4846e": "Preparando a entrada de voz",
+  "af3f008d527296eb": "Parar entrada de voz",
+  "90a904efa41ed1d8": "Abrir configurações do microfone",
+  "acceb71163899fef": "Rascunho",
+  "6cd19936ba9f9f89": "Tentar o ditado novamente",
+  "048e5d07e2ae001e": "Sua escolha de transcrição mudou.",
+  "3c3a60f7ed588826": "Não foi possível ler esta gravação. Tente gravar novamente.",
+  "136e886dfbe5951a": "O gravador de voz não está pronto. Tente novamente.",
+  "66854ae1dea8feba": "Atualize o Zerux para transcrever em um ambiente.",
+  "a10ccb794f8ad2a5": "Instale um modelo de transcrição para este ambiente em Configurações → Voz e tente novamente.",
+  "392ddd7038b5cc2b": "Preparando",
+  "b40f317a248dc666": "Gravando",
+  "ab3942bf93ba68fc": "Transcrevendo",
   "90ad2e9842897efe": "Threads",
   "f90f0350d232b28f": "Filtrar threads",
   "f1f93588e6aae8ba": "Opções da lista de threads",
@@ -19173,6 +19613,15 @@
     ]
   ],
   "4209f0b66bb8820d": "Adicionar argumento",
+  "7fd64dbb5d3ef423": "Provedor na nuvem",
+  "bd9f90b23eb90dc2": "Usar sua própria chave de API",
+  "f48e45a740513248": [
+    "O áudio é enviado por ",
+    [
+      "environment"
+    ],
+    " usando a chave de API dele."
+  ],
   "c91ec63c9409a518": "Mover para o início",
   "9d72616168a15185": "Mover para o fim",
   "d410bd202b803e05": "Favoritos",

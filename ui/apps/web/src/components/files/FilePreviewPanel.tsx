@@ -21,7 +21,7 @@ import { Button } from "~/components/ui/button";
 import { Spinner } from "~/components/ui/spinner";
 import type { AssetResource } from "@zerux/contracts/assets";
 import { AuthPreviewOperateScope, AuthFilesystemWriteScope } from "@zerux/contracts/auth";
-import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { EnvironmentId, ProjectId } from "@zerux/contracts/baseSchemas";
 import type { EditorId } from "@zerux/contracts/editor";
 import type { ScopedThreadRef } from "@zerux/contracts/environment";
 import type { ResolvedKeybindingsConfig } from "@zerux/contracts/keybindings";
@@ -192,6 +192,7 @@ interface FilePreviewPanelProps {
   environmentId: EnvironmentId;
   cwd: string;
   projectName: string;
+  projectId?: ProjectId | undefined;
   relativePath: string | null;
   attachment?: ChatFileAttachment;
   onAttachFile?: AttachPreviewFile | undefined;
@@ -1000,6 +1001,7 @@ function WorkspaceSourcePreview({
 
 interface EditableFileSurfaceProps {
   environmentId: EnvironmentId;
+  projectId?: ProjectId | undefined;
   cwd: string;
   relativePath: string;
   composerDraftTarget: ScopedThreadRef | DraftId;
@@ -1019,6 +1021,7 @@ interface FileSelectionOverride {
 
 function EditableFileSurface({
   environmentId,
+  projectId,
   cwd,
   relativePath,
   composerDraftTarget,
@@ -1401,6 +1404,14 @@ function EditableFileSurface({
                   {entries.map((entry) => (
                     <DiffCommentAnnotation
                       key={entry.id}
+                      environmentId={environmentId}
+                      projectId={projectId}
+                      ownerKey={JSON.stringify([
+                        environmentId,
+                        composerDraftTarget,
+                        relativePath,
+                        entry.id,
+                      ])}
                       kind={entry.kind}
                       rangeLabel={formatFileCommentRange(entry.startLine, entry.endLine, messages)}
                       text={entry.text}
@@ -1534,6 +1545,7 @@ function FilePreviewPanelContent({
   environmentId,
   cwd,
   projectName,
+  projectId,
   relativePath: requestedPath,
   attachment,
   onAttachFile,
@@ -2347,6 +2359,7 @@ function FilePreviewPanelContent({
                 <EditableFileSurface
                   key={`${threadRef.threadId}:${relativePath}:${resolvedTheme}`}
                   environmentId={environmentId}
+                  projectId={projectId}
                   cwd={cwd}
                   relativePath={relativePath}
                   composerDraftTarget={composerDraftTarget}

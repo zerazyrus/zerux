@@ -72,7 +72,20 @@ jobs:
         if: matrix.system == 'linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev patchelf xvfb imagemagick dbus-x11 libfuse2
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev patchelf xvfb imagemagick dbus-x11 libfuse2 gstreamer1.0-plugins-good gstreamer1.0-alsa
+      # WebKit records the microphone through GStreamer, and an AppImage brings its own. The bundler
+      # would take every plugin there is.
+      - name: Pick the sound plugins of the AppImage
+        if: matrix.system == 'linux'
+        run: |
+          from=/usr/lib/x86_64-linux-gnu
+          mkdir -p "$RUNNER_TEMP/gst/plugins" "$RUNNER_TEMP/gst/helpers"
+          for name in alsa app audioconvert audioresample autodetect coreelements interleave playback pulseaudio volume; do
+            cp "$from/gstreamer-1.0/libgst$name.so" "$RUNNER_TEMP/gst/plugins/"
+          done
+          cp "$from/gstreamer1.0/gstreamer-1.0/gst-plugin-scanner" "$RUNNER_TEMP/gst/helpers/"
+          echo "GSTREAMER_PLUGINS_DIR=$RUNNER_TEMP/gst/plugins" >>"$GITHUB_ENV"
+          echo "GSTREAMER_HELPERS_DIR=$RUNNER_TEMP/gst/helpers" >>"$GITHUB_ENV"
       - name: Build the installers
         run: |
           rm -rf target/release/bundle

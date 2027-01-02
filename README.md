@@ -11,13 +11,14 @@ On Windows and Linux there is no browser inside the app yet; on Windows there is
 - `app/`: the desktop app (Tauri v2) and the `zerux` command
 - `crates/server`: the local server: threads, agents, terminals, git, settings
 - `crates/pms`, `crates/pms-cli`: CloudGO PMS and its `zerux pms` commands; `crates/git-graph`: the commit graph; `crates/sftp`: SFTP
+- `crates/speech`: the program that turns speech into text, run beside the server; `crates/tinyasr`: a copy of the TinyASR recognizer
 - `crates/protocol`: the WebSocket protocol between the UI and the server
 - `ui/`: the web UI (React), served by the server
 - `ui/apps/mobile`: the native iPhone app (React Native)
 
 ## Build
 
-Needs Rust, Node, pnpm and `cargo install tauri-cli`; on Linux also the packages listed in `.github/workflows/release.yml`.
+Needs Rust, Node, pnpm and `cargo install tauri-cli`; on a Mac also the Command Line Tools 26 or later; on Linux also the packages listed in `.github/workflows/release.yml`.
 
 ```sh
 (cd ui && pnpm install && cd apps/web && pnpm build)

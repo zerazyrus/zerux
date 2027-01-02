@@ -43,6 +43,8 @@ interface PendingActionState {
 }
 
 interface ComposerPrimaryActionsProps {
+  /** Footer controls (dictation) that always sit right before the primary button. */
+  children?: ReactNode;
   compact: boolean;
   canOperateThread: boolean;
   pendingAction: PendingActionState | null;
@@ -53,6 +55,8 @@ interface ComposerPrimaryActionsProps {
   canSteer?: boolean;
   alternateShortcutLabel?: string | null;
   stopShortcutLabel?: string | null;
+  /** Dictation is running; Send finishes it and submits once the transcript lands. */
+  voiceInputActive?: boolean;
   isSendBusy: boolean;
   /** A send is armed and waiting for its attachments to finish preparing or uploading. */
   isSendHeld?: boolean;
@@ -266,6 +270,7 @@ export function CollapsedComposerStopAction({
 }
 
 export const ComposerPrimaryActions = memo(function ComposerPrimaryActions({
+  children,
   compact,
   canOperateThread,
   pendingAction,
@@ -276,6 +281,7 @@ export const ComposerPrimaryActions = memo(function ComposerPrimaryActions({
   canSteer = true,
   alternateShortcutLabel = null,
   stopShortcutLabel = null,
+  voiceInputActive = false,
   isSendBusy,
   isSendHeld = false,
   sendDisabledReason,
@@ -314,7 +320,7 @@ export const ComposerPrimaryActions = memo(function ComposerPrimaryActions({
   const keyboard = useShortcutModifierState()[key];
   const [pointer, setPointer] = useState<boolean | null>(null);
 
-  // Paste clears shortcut hints. Over Send, preview what a click would do.
+  // Paste clears shortcut hints for dictation. Over Send, preview what a click would do.
   const syncPointer: PointerEventHandler<HTMLButtonElement> = (event) => {
     const override = event[key] === keyboard ? null : event[key];
     if (override !== pointer) setPointer(override);
@@ -400,6 +406,7 @@ export const ComposerPrimaryActions = memo(function ComposerPrimaryActions({
             </Button>
           )
         ) : null}
+        {children}
         <button
           type="submit"
           className={cn(messageActionPillClassName, "h-8 sm:h-7", compact ? "px-3" : "px-4")}
@@ -412,7 +419,10 @@ export const ComposerPrimaryActions = memo(function ComposerPrimaryActions({
             isEnvironmentUnavailable ||
             isSendDisabled ||
             pendingAction.isResponding ||
-            (pendingAction.isLastQuestion ? !pendingAction.isComplete : !pendingAction.canAdvance)
+            (!voiceInputActive &&
+              (pendingAction.isLastQuestion
+                ? !pendingAction.isComplete
+                : !pendingAction.canAdvance))
           }
         >
           {formatPendingPrimaryActionLabel(
@@ -438,7 +448,12 @@ export const ComposerPrimaryActions = memo(function ComposerPrimaryActions({
     !isEditingQueuedMessage &&
     !isSendHeld
   ) {
-    return renderStopGenerationButton(false);
+    return (
+      <>
+        {children}
+        {renderStopGenerationButton(false)}
+      </>
+    );
   }
 
   const showResume = canResume && !hasSendableContent && !isEditingQueuedMessage;
@@ -558,7 +573,12 @@ export const ComposerPrimaryActions = memo(function ComposerPrimaryActions({
     </Tooltip>
   );
   if (compactTokens === null || hideCompactToggle) {
-    return withStopButton(submit);
+    return withStopButton(
+      <>
+        {children}
+        {submit}
+      </>,
+    );
   }
 
   return withStopButton(
@@ -596,6 +616,7 @@ export const ComposerPrimaryActions = memo(function ComposerPrimaryActions({
         </span>
         <span className="text-muted-foreground">{compactTokens}</span>
       </SharedTooltipTrigger>
+      {children}
       {submit}
     </div>,
   );

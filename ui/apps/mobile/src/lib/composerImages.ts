@@ -25,6 +25,7 @@ import {
   isDocumentPickerCacheFile,
 } from "./composerAttachmentFiles";
 import { imageMimeType, imageMimeTypeFromBytes } from "@zerux/shared/image";
+import { voiceMessageDuration } from "@zerux/shared/speech";
 import { videoMimeType } from "@zerux/shared/video";
 import {
   fitComposerImage,
@@ -131,7 +132,8 @@ export function composerStripAttachments(
     if (
       attachment.type === "image" ||
       imageMimeType(attachment) !== null ||
-      videoMimeType(attachment) !== null
+      videoMimeType(attachment) !== null ||
+      voiceMessageDuration(attachment) !== null
     ) {
       return true;
     }

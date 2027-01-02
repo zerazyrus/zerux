@@ -44,7 +44,7 @@ pub fn own_variables() -> &'static [(OsString, Option<OsString>)] {
 /// The variables that name something inside `root`, with those parts taken out.
 fn without(root: &Path, variables: impl Iterator<Item = (OsString, OsString)>) -> Vec<(OsString, Option<OsString>)> {
     // Set by the AppImage's start script with no path in them.
-    const PLAIN: [&str; 5] = ["APPDIR", "APPIMAGE", "ARGV0", "GDK_BACKEND", "GTK_THEME"];
+    const PLAIN: [&str; 6] = ["APPDIR", "APPIMAGE", "ARGV0", "GDK_BACKEND", "GST_REGISTRY_REUSE_PLUGIN_SCANNER", "GTK_THEME"];
     let change = |(name, value): (OsString, OsString)| {
         if PLAIN.iter().any(|plain| name == *plain) {
             return Some((name, None));

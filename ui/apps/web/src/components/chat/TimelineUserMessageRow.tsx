@@ -1,6 +1,7 @@
 import type { ProviderMentionSkill } from "@zerux/client-runtime/providerSkills";
 import { InlineAudioPreview } from "../files/InlineAudioPreview";
 import { filePreviewKind } from "@zerux/shared/filePreview";
+import { voiceMessageDuration } from "@zerux/shared/speech";
 import type { MarkdownExtensions } from "~/markdown/wordsHast";
 import { part, plural, T, useGT, useMessages, Var } from "gt-react";
 import { findRevealRef } from "./markdownFindContext";
@@ -618,7 +619,9 @@ function UserTimelineRow({
   const userFiles = (row.message.attachments ?? []).filter(isFileAttachment);
   const userVideos = userFiles.filter(isVideoAttachment);
   const userAudio = userFiles.filter(
-    (file) => file.downloadable !== false && filePreviewKind(file) === "audio",
+    (file) =>
+      voiceMessageDuration(file) !== null ||
+      (file.downloadable !== false && filePreviewKind(file) === "audio"),
   );
   const otherUserFiles = userFiles.filter(
     (file) => !isVideoAttachment(file) && !userAudio.includes(file),
@@ -1118,6 +1121,7 @@ function UserTimelineRow({
                     <InlineAudioPreview
                       key={file.id}
                       name={file.name}
+                      voiceDuration={voiceMessageDuration(file)}
                       variant={audioOnly ? "bubble" : "chip"}
                       environmentId={ctx.activeThreadEnvironmentId}
                       resource={

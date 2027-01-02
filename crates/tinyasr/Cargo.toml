@@ -1,0 +1,20 @@
+# The recognizer of https://github.com/dkaraush/tinyasr at 82df8aaa266baacd80f54f80459028dd24e55b31,
+# without its C API. It is a copy because the release on crates.io is older and under another licence.
+[package]
+name = "tinyasr"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/dkaraush/tinyasr"
+publish = false
+
+[features]
+default = ["std"]
+std = []
+
+[lints.rust]
+unexpected_cfgs = { level = "allow" }
+dead_code = "allow"
+
+[lib]
+doctest = false

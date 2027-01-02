@@ -34,6 +34,7 @@ import {
   carryDisplacedCustomAnswerIntoPrompt,
   threadContextsReferencedByAnswer,
 } from "./pendingUserInput";
+import { hasActiveVoiceInputMatching } from "./speech/voiceInputSession";
 
 /** Edited question answers, keyed by `userInputDraftKey`; suggested answers are not stored. */
 export const usePendingUserInputAnswers = create<
@@ -41,7 +42,7 @@ export const usePendingUserInputAnswers = create<
 >(() => ({}));
 export const usePendingUserInputQuestionIndex = create<Record<string, number>>(() => ({}));
 
-// Tracks pending question requests observed open so off-screen answer commits ignore requests
+// Tracks pending question requests observed open so off-screen voice commits ignore requests
 // that resolved after the user switched threads.
 const trackedPendingUserInputRequests = new Set<string>();
 
@@ -75,6 +76,27 @@ function isPendingUserInputRequestLive(
   requestId: RuntimeRequestId,
 ): boolean {
   return trackedPendingUserInputRequests.has(userInputDraftKey(environmentId, threadId, requestId));
+}
+
+/** True while any question in `requestId` (or a citation inside it) has an active voice input. */
+export function hasActiveVoiceInputForQuestionRequest(
+  environmentId: EnvironmentId,
+  threadId: ThreadId,
+  requestId: RuntimeRequestId,
+  questions: ReadonlyArray<{ readonly id: string }>,
+): boolean {
+  const ownerKeys = new Set<string>(
+    questions.map((question) =>
+      questionAttachmentDraftId(environmentId, threadId, requestId, question.id),
+    ),
+  );
+  const citationPrefixes = [...ownerKeys].map(
+    (key) => `${JSON.stringify(["citation", key]).slice(0, -1)},`,
+  );
+  return hasActiveVoiceInputMatching(
+    (ownerKey) =>
+      ownerKeys.has(ownerKey) || citationPrefixes.some((prefix) => ownerKey.startsWith(prefix)),
+  );
 }
 
 /** Reads the stored custom answer (or seeded initial answer) while the request is still pending. */
@@ -119,19 +141,29 @@ function writeStoredPendingUserInputCustomAnswer(
   return true;
 }
 
-/** Persistent draft adapter for a pending question answer stored in Zustand. */
-export function createPendingUserInputAnswerDraft(input: {
+/** Persistent voice-draft adapter for a pending question answer stored in Zustand. */
+export function createPendingUserInputVoicePersistentDraft(input: {
   readonly environmentId: EnvironmentId;
   readonly threadId: ThreadId;
   readonly requestId: RuntimeRequestId;
   readonly question: PendingUserInputQuestion;
+  readonly questionIndex: number;
+  readonly onOpen: () => void;
 }) {
-  const { environmentId, threadId, requestId, question } = input;
+  const { environmentId, threadId, requestId, question, questionIndex, onOpen } = input;
+  const requestKey = userInputDraftKey(environmentId, threadId, requestId);
   return {
     readStoredText: () =>
       readStoredPendingUserInputCustomAnswer(environmentId, threadId, requestId, question),
     commitStoredText: (text: string) => {
       writeStoredPendingUserInputCustomAnswer(environmentId, threadId, requestId, question, text);
+    },
+    open: () => {
+      usePendingUserInputQuestionIndex.setState((existing) => ({
+        ...existing,
+        [requestKey]: questionIndex,
+      }));
+      onOpen();
     },
   };
 }

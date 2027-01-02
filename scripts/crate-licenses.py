@@ -12,7 +12,7 @@ MANIFEST = ROOT / "ui/apps/web/dist/third-party-licenses.json"
 SPDX = ROOT / "ui/third-party-licenses/spdx/v3.28.0"
 # One list serves every system Zerux ships for.
 TARGETS = ["aarch64-apple-darwin", "x86_64-apple-darwin", "x86_64-pc-windows-msvc", "x86_64-unknown-linux-gnu"]
-NOTICE = re.compile(r"^(licen[cs]e|copying|copyright|notice|unlicense)", re.I)
+NOTICE = re.compile(r"^(third-party-)?(licen[cs]e|copying|copyright|notice|unlicense)", re.I)
 
 
 def cargo(*args):
@@ -43,7 +43,9 @@ for target in TARGETS:
 manifest = json.loads(MANIFEST.read_text())
 manifest["entries"] = [entry for entry in manifest["entries"] if entry["bundles"] != ["rust"]]
 for package in json.loads(cargo("metadata", "--format-version", "1", "--locked"))["packages"]:
-    if package["source"] is None or (package["name"], f"v{package['version']}") not in built:
+    # A package of this repository is Zerux itself, unless it is a copy of someone else's.
+    own = package["source"] is None and package["name"] != "tinyasr"
+    if own or (package["name"], f"v{package['version']}") not in built:
         continue
     url = package["repository"] or f"https://crates.io/crates/{package['name']}"
     manifest["entries"].append({

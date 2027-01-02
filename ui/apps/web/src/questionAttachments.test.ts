@@ -22,6 +22,7 @@ import { DraftId, queuedRunEditDraftId, useComposerDraftStore } from "./composer
 import { formatInlineContextReference } from "@zerux/client-runtime/composer-editor/inline-context-references";
 import { threadContextReference } from "./lib/composerContextRecords";
 import {
+  createPendingUserInputVoicePersistentDraft,
   questionAttachmentDraftId,
   changeQuestionAttachmentPreparation,
   clearQuestionAttachmentDraft,
@@ -31,7 +32,6 @@ import {
   usePendingUserInputAnswers,
   usePendingUserInputQuestionIndex,
   useQuestionAttachmentPreparation,
-  createPendingUserInputAnswerDraft,
 } from "./questionAttachments";
 
 const release = vi.hoisted(() => vi.fn());
@@ -260,20 +260,23 @@ it.each(["cancelled"] as const)(
   },
 );
 
-it("persists question answer drafts while pending and stops writing once resolved", () => {
-  const request = RuntimeRequestId.make("question");
+it("persists question voice drafts while pending and stops writing once resolved", () => {
+  const request = RuntimeRequestId.make("voice-question");
   const requestKey = userInputDraftKey(environmentId, threadId, request);
   const question = {
     id: "q2",
     options: [{ label: "Option A", value: "a" }],
     initialAnswer: "seed",
   };
+  const onOpen = vi.fn();
   trackPendingUserInputRequest(environmentId, threadId, request);
-  const draft = createPendingUserInputAnswerDraft({
+  const draft = createPendingUserInputVoicePersistentDraft({
     environmentId,
     threadId,
     requestId: request,
     question,
+    questionIndex: 1,
+    onOpen,
   });
 
   expect(draft.readStoredText()).toBe("seed");
@@ -281,10 +284,14 @@ it("persists question answer drafts while pending and stops writing once resolve
     [requestKey]: { q2: { customAnswer: "", selectedOptionValues: ["a"] } },
   });
   expect(draft.readStoredText()).toBe("");
-  draft.commitStoredText("typed answer");
+  draft.commitStoredText("dictated answer");
   expect(usePendingUserInputAnswers.getState()[requestKey]?.q2).toEqual({
-    customAnswer: "typed answer",
+    customAnswer: "dictated answer",
   });
+
+  draft.open();
+  expect(usePendingUserInputQuestionIndex.getState()[requestKey]).toBe(1);
+  expect(onOpen).toHaveBeenCalledOnce();
 
   makeThreadRequestsResolvedAnnouncer(
     environmentId,

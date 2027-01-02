@@ -6,6 +6,11 @@
       "deb"
     ],
     "category": "DeveloperTool",
+    "linux": {
+      "appimage": {
+        "bundleMediaFramework": true
+      }
+    },
     "shortDescription": "Run coding agents side by side"
   }
 }

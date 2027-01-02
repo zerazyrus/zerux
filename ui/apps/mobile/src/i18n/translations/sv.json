@@ -909,6 +909,133 @@
   "bad8d825cfbc6c4c": "Auto",
   "782f53e41d8cb118": "Full åtkomst",
   "c64ab020a8d1c210": "Modell",
+  "9eb02ae37e08e478": [
+    [
+      "provider"
+    ],
+    " listar inte längre ",
+    [
+      "model"
+    ],
+    ". Diktering är avstängd tills du väljer en annan modell."
+  ],
+  "2ba0f280f63fb82d": [
+    "Sök ",
+    [
+      "provider"
+    ],
+    "-modeller"
+  ],
+  "3dd684fce2f7fd48": "Sök transkriberingsmodeller",
+  "7a656abfe379ae42": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "Visa alla ",
+          [
+            "count"
+          ],
+          " modeller"
+        ],
+        "other": [
+          "Visa alla ",
+          [
+            "count"
+          ],
+          " modeller"
+        ]
+      }
+    ]
+  ],
+  "d45c9b60b0f0ab3d": "Kunde inte aktivera molndiktering",
+  "3ba3155361fa7f40": "Kontrollera enhetens lagring och välj leverantören igen.",
+  "ac651a03d06afa23": "Kunde inte uppdatera API-nyckeln",
+  "90ecdfedb06bde94": "Kontrollera miljöanslutningen och dina behörigheter för inställningar.",
+  "6584426816280685": "Miljön är inte ansluten",
+  "70db8b135e278033": "Kunde inte läsa in nycklar · Försök igen",
+  "6c91097864a2f81e": "Kontrollerar API-nycklar…",
+  "e4b437458f47d6e7": "Uppdatera miljön för att använda den här leverantören",
+  "eda17bb5374ff774": "Tryck för att hantera nyckeln",
+  "820c3ac983ea2d1f": "API-nyckeln sparades",
+  "2dbaf558b9e083e2": "Lägg till en API-nyckel för att använda den här leverantören",
+  "0941e2e6db428d44": "Be en miljöadministratör att lägga till en API-nyckel",
+  "dd2d80a21f7be086": [
+    "Använda ",
+    [
+      "provider"
+    ],
+    " för diktering?"
+  ],
+  "e5f06e14a8030fcd": [
+    [
+      "disclosure"
+    ],
+    " Välj Den här enheten för att sluta dela."
+  ],
+  "357ace21164fa023": [
+    "Använd ",
+    [
+      "provider"
+    ]
+  ],
+  "5928d1f8829c3c4f": "Kunde inte läsa in modeller · Försök igen",
+  "34cee2928e7ad757": "Läser in transkriberingsmodeller…",
+  "a23cffd25d5f1c06": "Ange en giltig API-nyckel.",
+  "e1c627a9c7f04ca6": "Använder API-nyckeln som sparats i den här miljön. Modellvalet gäller bara den här enheten.",
+  "579abfc32239c8ee": [
+    "Uppdaterar ",
+    [
+      "company"
+    ],
+    "-nyckeln på ",
+    [
+      "environment"
+    ],
+    ". Ditt mål för diktering förblir detsamma."
+  ],
+  "4e4c434d64935a3a": "Värde",
+  "37f9b68c26ad0411": [
+    "Referens till ",
+    [
+      "provider"
+    ],
+    "-API-nyckel"
+  ],
+  "57625397fb49833e": [
+    [
+      "provider"
+    ],
+    "-API-nyckel"
+  ],
+  "3f8f50ccfe32de0f": "Sparad nyckel · ange en ny för att ersätta den",
+  "ce4909f67777a0e7": [
+    "Be en administratör att lägga till en ",
+    [
+      "provider"
+    ],
+    "-nyckel"
+  ],
+  "7f4aa5f6eee7e85e": "Spara och aktivera",
+  "55ae05e6ccee9daa": "Spara nyckel",
+  "caf735e5a127b2cf": "Ta bort nyckeln från miljön",
+  "aff155d2426f4a2d": [
+    "Ta bort ",
+    [
+      "provider"
+    ],
+    "-nyckeln från ",
+    [
+      "environment"
+    ],
+    "?"
+  ],
+  "b42f1e77c4462130": "Alla som använder den för diktering förlorar åtkomsten.",
+  "ecfde332cd778baf": "Ta bort nyckel",
+  "b68080a68e1a8229": "Tillbaka till leverantörer",
+  "5dcbe777fa8e5518": "Molnleverantörer",
+  "a2f4d7c36423bbe5": "Ingen transkriberingsmodell matchar.",
   "aaefb2f83f151149": "Standard",
   "0487e070e5500e83": "Äldre",
   "7c8d8879807f87f4": "Visa färre",
@@ -2136,10 +2263,22 @@
   "70e10e8240b25752": "styr om",
   "29af836a9813fd87": "medan agenten körs",
   "fabf341453338782": "Tangentbord",
+  "caba0d2991f8a230": "Avancerat",
   "962bf4b27886035b": "returtangent",
   "2820e65c890f459c": "skicka meddelande",
   "2006e6c5be04829c": "ny rad",
   "9058ed450ed87a7a": "fysiskt tangentbord",
+  "66141d575a18fae5": "mikrofon",
+  "eae93c2aa83c3bd6": "diktering",
+  "ef18889a17246e0b": "transkribering",
+  "b4c6180d93ec8095": "transkribera på",
+  "26424b49761bacf4": "transkriberingsmodell",
+  "72040d29ddaad9b9": "den här enheten",
+  "5d74dca3617f2818": "på enheten",
+  "9af34f01e4a7048c": "ljudingång",
+  "5e1c8b8b6c8dc95c": "föredragen mikrofon",
+  "344f18b7e0c9de55": "mikrofonordning",
+  "854d61dc6458ad00": "bluetooth",
   "c2e01983b55f8e79": "leverantörskonton",
   "7575ab5ac39016f6": "autentisering",
   "c51b91f33e09ec5c": "standardarbetsyta",
@@ -2326,6 +2465,45 @@
   "1ae0f59f32d82ff4": "Återställ till standard",
   "d794ec1b0592d85a": "Den här enheten",
   "52b49895273b823e": "Mikrofonåtkomst",
+  "73e8f5b4ef64f915": "Tillåt mikrofonåtkomst för att spela in och se dina mikrofoner.",
+  "1af77ca9175754fc": [
+    "Slå på mikrofonåtkomst för ",
+    [
+      "product"
+    ],
+    " i Inställningar för att använda röstinmatning."
+  ],
+  "71ed2e273170fb9a": "Tillåt mikrofonåtkomst",
+  "50b334d6f70f8d11": "Originalljud",
+  "e5b62c3f63ffccc9": "Bifoga inspelningen utan att transkribera den när modellen stöder ljud.",
+  "e88db7d860006478": "Modeller, molnleverantörer och mikrofoner",
+  "514df1d43762b1f4": "Välj en miljö under Transkribera på för att hantera dess modeller och molnleverantör.",
+  "5e35e364facce359": "Mikrofoner",
+  "a8d3f1c412a28aa6": "Röstinmatning använder den första anslutna mikrofonen i listan. En trådbunden mikrofon eller Bluetooth-mikrofon läggs till med namn första gången du dikterar med den ansluten; fram till dess hamnar den under Annan. Svep åt vänster på en namngiven mikrofon för att glömma den.",
+  "149b7764c5cbf7b3": [
+    [
+      "title"
+    ],
+    ", ",
+    [
+      "kind"
+    ],
+    ", ",
+    [
+      "position"
+    ],
+    " av ",
+    [
+      "count"
+    ]
+  ],
+  "de8c535b20542f32": "Glöm",
+  "c067130b3f0daf9d": [
+    "Glöm ",
+    [
+      "title"
+    ]
+  ],
   "245c4473a9c5c88f": "Modeller",
   "e1a304bf7c2b8eb1": "API-nyckel",
   "88f5cba93a760f4f": "API-nyckel (valfritt)",
@@ -2705,6 +2883,9 @@
   "0917c826a5fdee5a": "i takt",
   "6cd96f5df77bdddd": "under takten",
   "0d005f86cce397b6": "Leverantören rapporterar för närvarande inga gränser.",
+  "a412efdadf33bfca": "Den här modellen stöder ljud. Du kan aktivera originalljud i röstinställningarna.",
+  "86e2b95d33827ca8": "Röstinställningar",
+  "7b24d6356be51736": "Starta diktering",
   "6742616f8bdf1698": [
     "Fork av ",
     [
@@ -9805,6 +9986,7 @@
   "f1d1686e9329c118": "Relativa sökvägar kräver ett aktivt projekt i den här miljön.",
   "52e0f2acd8eefc92": "Bifogad bild",
   "a9406cb603a18154": "Bifogade bilder",
+  "c9fdb65e43b1029c": "Röst",
   "d18a37db2d462005": [
     "Fil: ",
     [
@@ -11489,6 +11671,32 @@
   "78ae0b1006dcefe8": "Inga projekt hittades",
   "f5fc4bc69775b43d": "Den anslutna miljön rapporterade inga projekt.",
   "7c2012f984145017": "Skapa en uppgift för att starta en ny kodkörning i ett av dina anslutna projekt.",
+  "693b52d94887fcc3": "Mikrofonåtkomst krävs för röstinmatning. Tillåt åtkomst i webbläsarens eller systemets inställningar och försök igen.",
+  "32797e6594b78e39": "Rösttranskriberingen håller fortfarande på att slutföras. Försök igen snart.",
+  "e0296e22375fb2af": "Rösttranskribering är inte tillgänglig för det här språket.",
+  "0065f3caf86e60a1": "Kunde inte förbereda rösttranskribering.",
+  "132cfb95901ed257": "Kunde inte transkribera den här inspelningen.",
+  "07cd3e723ffbe3d9": "Det här utkastet är inte längre tillgängligt.",
+  "66b784f787acf8c1": "En annan röstinspelning är redan aktiv.",
+  "8863b8ff85b21afd": "Rösttranskribering är inte tillgänglig.",
+  "2f7255bb3a8f19cc": "Mikrofonåtkomst krävs för röstinmatning.",
+  "a5f87c8cf33a6fcb": "Ingen mikrofon hittades.",
+  "9f7fb2408b2b8d4c": "Kunde inte starta röstinspelningen.",
+  "1772cf06f647b1bf": "Röstinspelningen avbröts.",
+  "5b8c82da953a2290": "Röstinmatningen stoppades när appen flyttades till bakgrunden.",
+  "1d14864a4e15c953": "Kunde inte slutföra röstinspelningen.",
+  "30ddc1e7b6b674a5": "Utkastet ändrades medan röstinmatningen pågick. Transkriptionen lades inte till.",
+  "b41988d3bac56d0c": "Inget tal upptäcktes.",
+  "4250f1bc9600c13a": "Ingen fil på den sökvägen matchar en modellvariant som stöds och som inte redan är installerad.",
+  "7f312331e19e4fea": "Livetranskriberingen slutade svara.",
+  "2dbbedc82a1e6f3b": "Rösttranskriberingen avbröts.",
+  "3fe7f357b504912f": "Samtycket till röstinspelning återkallades.",
+  "31b3ce6a65cc2e18": "Oväntat svar från talströmmen.",
+  "8596c2ed86e11334": "Ogiltigt svar från talströmmen.",
+  "f821e2d5a7b9f13b": "Röstanslutningen stängdes. Spela in igen.",
+  "08a665e9d68c0120": "Kunde inte ansluta till livetranskribering.",
+  "e5dd1bc7e06d05c5": "Kunde inte skicka ljud från mikrofonen.",
+  "2aa7bc5b038bc9b2": "Kunde inte slutföra livetranskriberingen.",
   "35bce3e0c031e2f9": "Kontextkomprimeringen misslyckades",
   "e6f8df86f9a695b1": "Kontextkomprimeringen stoppades",
   "652d49a870f94e28": [
@@ -14026,6 +14234,24 @@
   "1beebdf42dfa2729": "Den här prompten innehöll bara dolda tecken, så den kan vara skadlig. Zerux öppnade den inte.",
   "7e2a2a42f64ae9aa": "Den här länken har ingen prompt.",
   "17041f62463dfd39": "Den här länken pekar på ett repo som Zerux inte kan läsa.",
+  "7cc2d2523b38c4a3": [
+    "När du stoppar skickar ",
+    [
+      "environment"
+    ],
+    " inspelningen till OpenRouter. OpenRouter väljer vem som kör din modell. Zerux begär att ingen data sparas; ditt OpenRouter-konto kan tillåta lagring av säkerhetsskäl."
+  ],
+  "3dddfb8a85fbfab9": [
+    "När du stoppar skickar ",
+    [
+      "environment"
+    ],
+    " din inspelning och dina ordförrådstips, inklusive projektnamn, till ",
+    [
+      "provider"
+    ],
+    "."
+  ],
   "dd12e4956281f080": "Länka en pull request",
   "ed7f90b692b42cde": "Länka pull requests",
   "766eecc1c2a407e8": "Ta bort länk till en pull request",
@@ -14924,6 +15150,16 @@
   "53f8c86c48b6c357": "Citat från assistenten",
   "6c2de1d96da46394": "Öppna citatet",
   "08423c29da470aa7": "Skicka meddelande",
+  "48660c6ed5220a17": [
+    "Rösttranskribering kräver en enhet som stöds med ",
+    [
+      "platform"
+    ],
+    " eller senare."
+  ],
+  "14818869352bed1b": "Rösttranskriberingen kunde inte förbereda det här språket.",
+  "cc49f30722bb861a": "Rösttranskribering stöder inte något av dina språk.",
+  "71c5c59d780cc21a": "Rösttranskriberingen misslyckades.",
   "a0fc44bac27fef26": "Sök",
   "aa738d5fa6a52e05": "Den här anslutningen kan inte ändra bilagor.",
   "887ada5ce3e05577": "Ta bort bilagor från inmatningsfältet innan du redigerar meddelandet.",
@@ -15452,6 +15688,17 @@
     ]
   ],
   "305dbd9eab931373": "Ta bort header",
+  "09b131a81b2a523b": "Det gick inte att börja logga in med OpenRouter. Försök igen.",
+  "02157f2744ed96c4": "OpenRouter godtog inte den här inloggningen. Logga in igen.",
+  "293d38ac52586556": "Det gick inte att nå OpenRouter. Försök igen.",
+  "e395a22746810e5d": "Den här OpenRouter-inloggningen har gått ut. Logga in igen.",
+  "f4abbd30baa9742f": "OpenRouter godtog inte den här koden. Logga in igen.",
+  "3b93e2367d454a12": "Kod från OpenRouter",
+  "f7fb3d2fbe739eec": "Slutför",
+  "efe494823426a7f9": "Logga in igen",
+  "fa06965dfd9ea0d0": "Logga in med OpenRouter",
+  "afbadb4e8f9cf280": "Slutför inloggningen hos OpenRouter och kom sedan tillbaka hit.",
+  "394673f8222519ae": "eller klistra in en API-nyckel",
   "a8f1086a51ee475d": "Ta bort variabel",
   "4e75e24839ff0af8": [
     "Ta bort ",
@@ -15823,6 +16070,127 @@
   "3682b2421290743a": "Valfritt",
   "bc6f486ec0d07be1": "Bearer-token (valfritt)",
   "31effb8eda96d61c": "Hanteringsnyckel",
+  "dd96626316161779": [
+    "Ladda ned ",
+    [
+      "model"
+    ],
+    "?"
+  ],
+  "99efdf5c165f63db": [
+    [
+      "environment"
+    ],
+    " laddar ned ",
+    [
+      "size"
+    ],
+    " och använder den som transkriberingsmodell."
+  ],
+  "fe5ad1d5661bd858": "Ladda ned",
+  "75aebd806f505fd2": "Kunde inte ladda ned modellen",
+  "2a1064967909956d": "Kunde inte välja modellen",
+  "d3d4ee48c1a1c271": "Kunde inte avbryta nedladdningen",
+  "eeb001ea5e6cefc8": "Det gick inte att frigöra modellen",
+  "43585b71a2f6edd2": "Verifierar nedladdningen…",
+  "97e8846a95676d83": [
+    [
+      "percent"
+    ],
+    " % nedladdat · Tryck för att avbryta"
+  ],
+  "ad4b2266be8e33a7": [
+    "Nedladdningsförlopp för ",
+    [
+      "model"
+    ]
+  ],
+  "a135458db20815f8": "Lokal modell",
+  "89761ede903fb92e": "Inte tillgänglig i den här miljön",
+  "7e5e2d5fb7782e28": [
+    "Verifierar ",
+    [
+      "model"
+    ],
+    "…"
+  ],
+  "b08c65636c1e0169": [
+    "Laddar ned ",
+    [
+      "model"
+    ],
+    " · ",
+    [
+      "percent"
+    ],
+    " %"
+  ],
+  "d43bc620c41b02e2": [
+    "Lokal modell · ",
+    [
+      "size"
+    ]
+  ],
+  "267814be0b7b15ce": "Ingen modell installerad · Välj en att ladda ned",
+  "782933c101bfbfda": [
+    "Ingen modell installerad · Lägg till en med ",
+    [
+      "product"
+    ],
+    " på ",
+    [
+      "environment"
+    ]
+  ],
+  "dc6f407ba5e69d41": "Modell i minnet",
+  "4e571ddcd370f1fc": "Frigör nu",
+  "64b7380f4187297c": "Taligenkänningen är upptagen.",
+  "0f9626425493a0bf": "Ingen taligenkänningsmodell är inläst.",
+  "7a04546cd84a02fd": "Modellen läses in igen nästa gång du transkriberar.",
+  "9915f362476c5c3d": [
+    "Redo på ",
+    [
+      "environment"
+    ]
+  ],
+  "488fc9e2bd5323f0": [
+    "Ladda ned ",
+    [
+      "model"
+    ]
+  ],
+  "44393bcb4395f090": [
+    "Rekommenderas för ",
+    [
+      "language"
+    ],
+    " · ",
+    [
+      "size"
+    ]
+  ],
+  "9a31254219130c6a": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    {
+      "t": "Text",
+      "i": 2,
+      "c": {
+        "i": 3,
+        "v": "v"
+      }
+    },
+    " ",
+    "(",
+    {
+      "i": 4,
+      "v": "v"
+    },
+    " % fel)"
+  ],
   "cfff90c9d36d1c76": "Sparas i miljön och skickas aldrig tillbaka till appen.",
   "3dcf57e3fcd00594": [
     "Ta bort ",
@@ -15848,6 +16216,71 @@
   ],
   "0c99a61a1bb526cd": "Den här användningskällan finns inte längre.",
   "4032b1d29a09a634": "Ta bort användningskälla",
+  "51193c00b6c7443c": "Den här miljön",
+  "8fad9df87dfc16db": "Sök modeller eller språk",
+  "fe315230bfb476ef": "Transkriberingsmodeller",
+  "840f960ceb691cbb": "Stäng transkriberingsmodeller",
+  "45ec8af7ad5160ba": "Det gick inte att läsa in transkriberingsmodeller",
+  "7ee572efc5170f66": [
+    [
+      "environment"
+    ],
+    " returnerade inte sin modellista."
+  ],
+  "855412abbed9880e": "Inga transkriberingsmodeller",
+  "bdd86981622f76e5": "Prova ett annat namn eller språk.",
+  "53a5d4ef64195bf9": [
+    [
+      "environment"
+    ],
+    " har inga modeller att lista."
+  ],
+  "dc16fc958b82f0b8": [
+    "Den här anslutningen kan inte ändra inställningar på ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "."
+  ],
+  "808b3a9d2407bcf3": "Trådbunden",
+  "d9c969ed5c516772": "Annan trådbunden",
+  "dd198a3086d4d527": "Headset och USB-mikrofoner som inte listas här",
+  "ad363313c369fced": "Bluetooth",
+  "056a1fc91fc59885": "Annan Bluetooth",
+  "e47267484ec399d1": "AirPods, headset och bilar som inte listas här",
+  "b294aebc1b02efaa": "Inbyggd",
+  "de1ad9640b872c27": "Inbyggd mikrofon",
+  "877199a67b8c0997": "Mikrofonen på den här enheten",
+  "cdae9f90f1045877": "Bilens mikrofon",
+  "f643b88554b29310": "Diktering på den här enheten kräver iOS 26 eller senare, en enhet som stöds och ett språk som stöds. Tangentbordets diktering är separat.",
+  "ab84e06c3d6e6343": "Kunde inte spara transkriberingsvalet",
+  "f4b94267b8a4b59d": "Diktering i en miljö är avstängd för den här sessionen. Spara igen innan du stänger appen, annars kan ditt tidigare val komma tillbaka när den startar om.",
+  "165f1cc0e76420b5": "Transkribering är inte tillgänglig",
+  "5f6a1e43c1257d01": "Skicka färdiga inspelningar till den här miljön.",
+  "5a1f61c9b646f88c": [
+    "Skicka mikrofonljud till ",
+    [
+      "environment"
+    ],
+    "?"
+  ],
+  "bc2aada34c7782ff": [
+    "Färdiga inspelningar skickas till ",
+    [
+      "destination"
+    ],
+    " för transkribering. Du kan byta tillbaka till Den här enheten när som helst."
+  ],
+  "1409add0e5c69e07": "Använd miljö",
+  "bc80ec6e30170e5f": "Transkribering på enheten",
+  "b4239818d2052662": "Inte tillgängligt på den här enheten",
+  "5d91deb6e6c5cb88": "Klar",
+  "3d73d849ff490318": "Aktivera diktering",
+  "f524249a7d244eac": "Transkribera på",
+  "b9ae8ebd3b9b0fa2": "Ljudet stannar på den här enheten och transkriberas här.",
+  "c632156df451dfc8": "Tidigare vald miljö",
+  "cf7b299d62d7e728": "Inte längre parkopplad",
   "51de7858c12b0b21": "Anslut en miljö där den här textgeneratorn är på.",
   "8459848bb2b3b3ec": "Kontrollerar dina MCP-servrar …",
   "01d3bf21b276a7dc": "Kunde inte kontrollera dina MCP-servrar",
@@ -17355,6 +17788,21 @@
   ],
   "d1c32e217a2344a5": "Genomsöker leverantörstranskript…",
   "49c4cd88ca4d260a": "Ingen aktivitet i det här fönstret.",
+  "e530f384a0d19632": "Avbryt diktering",
+  "a3edb5a4f8bb2dce": "Stäng felet för röstinmatning",
+  "27462e1470f4846e": "Förbereder röstinmatning",
+  "af3f008d527296eb": "Stoppa röstinmatning",
+  "90a904efa41ed1d8": "Öppna mikrofoninställningar",
+  "acceb71163899fef": "Utkast",
+  "6cd19936ba9f9f89": "Försök diktera igen",
+  "048e5d07e2ae001e": "Ditt transkriberingsval har ändrats.",
+  "3c3a60f7ed588826": "Inspelningen kunde inte läsas. Försök spela in igen.",
+  "136e886dfbe5951a": "Röstinspelaren är inte redo. Försök igen.",
+  "66854ae1dea8feba": "Uppdatera Zerux för att transkribera i en miljö.",
+  "a10ccb794f8ad2a5": "Installera en transkriberingsmodell för den här miljön under Inställningar → Röst och försök sedan igen.",
+  "392ddd7038b5cc2b": "Förbereder",
+  "b40f317a248dc666": "Spelar in",
+  "ab3942bf93ba68fc": "Transkriberar",
   "90ad2e9842897efe": "Trådar",
   "f90f0350d232b28f": "Filtrera trådar",
   "f1f93588e6aae8ba": "Alternativ för trådlistan",
@@ -19168,6 +19616,15 @@
     ]
   ],
   "4209f0b66bb8820d": "Lägg till argument",
+  "7fd64dbb5d3ef423": "Molnleverantör",
+  "bd9f90b23eb90dc2": "Använd din egen API-nyckel",
+  "f48e45a740513248": [
+    "Ljudet skickas via ",
+    [
+      "environment"
+    ],
+    " med dess API-nyckel."
+  ],
   "c91ec63c9409a518": "Flytta överst",
   "9d72616168a15185": "Flytta nederst",
   "d410bd202b803e05": "Favoriter",

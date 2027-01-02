@@ -14,6 +14,7 @@ import { View } from "react-native";
 import { AppBar, type AppBarMenu } from "../../components/ui/AppBar";
 
 import { FilePreviewModal, type FilePreviewSource } from "../../components/ui/FilePreviewModal";
+import { voiceMessageDuration } from "@zerux/shared/speech";
 import { useAttachmentDocument } from "../../lib/attachmentDocument";
 import { nativeViewerErrorMessage } from "../../lib/attachmentDownload";
 import { isFileBackedComposerAttachment } from "../../lib/composerImages";
@@ -25,6 +26,7 @@ import {
 } from "../../state/use-composer-drafts";
 import { useEnvironmentServerConfig } from "../../state/entities";
 import { useRefreshAssetUrl } from "../../state/assets";
+import { useGlobalVoiceInput } from "../voice-input/VoiceInputProvider";
 import {
   queuedEditDraftKey,
   useQueuedRunEdit,
@@ -59,6 +61,7 @@ export function AttachmentFileScreen(props: AttachmentFileScreenProps) {
   const environmentId = params.environmentId?.trim()
     ? EnvironmentId.make(params.environmentId)
     : null;
+  const { pendingSendOwnerKey } = useGlobalVoiceInput();
   const threadId = params.threadId ? ThreadId.make(params.threadId) : null;
   const threadKey = environmentId && threadId ? scopedThreadKey(environmentId, threadId) : null;
   const saving = useQueuedRunEditSaving(threadKey);
@@ -270,14 +273,24 @@ export function AttachmentFileScreen(props: AttachmentFileScreenProps) {
 
   return (
     <View className="flex-1 bg-sheet">
-      <AppBar title={params.name} subtitle={subtitle} onBack={handleBack} menus={[fileMenu]} />
+      <AppBar
+        title={voiceMessageDuration({ ...params, sizeBytes }) === null ? params.name : gt`Audio`}
+        subtitle={subtitle}
+        onBack={handleBack}
+        menus={[fileMenu]}
+      />
       <AttachmentDocumentBody
         document={document}
         name={params.name}
         environmentId={environmentId}
         htmlRender={params.htmlRender === "1"}
         onCite={
-          environmentId && threadId && params.citeItemId && citeDraft && !saving
+          environmentId &&
+          threadId &&
+          params.citeItemId &&
+          citeDraft &&
+          !saving &&
+          pendingSendOwnerKey !== citeDraft
             ? (text) => {
                 const citation = htmlRenderCitation(
                   { environmentId, threadId },

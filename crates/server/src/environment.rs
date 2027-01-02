@@ -22,6 +22,9 @@ pub static SERVER_VERSION: LazyLock<String> = LazyLock::new(|| {
 
 /// Every capability is optional; the UI only offers what is listed.
 const CAPABILITIES: &[&str] = &[
+    "voiceTranscription",
+    "cloudVoiceTranscription",
+    "voicePcm16",
     "attachmentUploads",
     "questionAttachments",
     "inlineMessageContext",
@@ -139,6 +142,7 @@ impl Environment {
         };
         let mut capabilities: Map<String, Value> = CAPABILITIES.iter().map(|name| ((*name).to_owned(), json!(true))).collect();
         capabilities.insert("fileAttachments".into(), json!({ "maxUploadBytes": 50 * 1024 * 1024 }));
+        capabilities.insert("voiceM4a".into(), json!(if crate::speech::decodes_m4a() { "decode" } else { "passthrough" }));
         let mut platform = json!({ "os": os, "arch": arch });
         if let Some(machine) = self.machine {
             platform["machine"] = json!(machine);

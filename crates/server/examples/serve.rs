@@ -3,8 +3,13 @@
 
 use std::path::PathBuf;
 
+fn main() -> std::io::Result<()> {
+    zerux_server::run_speech_worker_if_asked();
+    serve()
+}
+
 #[tokio::main]
-async fn main() -> std::io::Result<()> {
+async fn serve() -> std::io::Result<()> {
     let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
     let data_dir = std::env::args().nth(1).map(PathBuf::from).unwrap_or_else(|| std::env::temp_dir().join("zerux-dev"));
     let server = zerux_server::start(zerux_server::Options {
@@ -16,6 +21,7 @@ async fn main() -> std::io::Result<()> {
         echo: true,
         tailscale: std::env::var_os("ZERUX_TAILSCALE").map(PathBuf::from),
         ssh: std::env::var_os("ZERUX_SSH").map(PathBuf::from),
+        speech_worker: None,
     })
     .await?;
     println!("{}", server.pairing_url());

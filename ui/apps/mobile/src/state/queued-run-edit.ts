@@ -1,3 +1,4 @@
+import { withoutVoiceReferences } from "@zerux/client-runtime/user-message";
 import type { MessageId, RunId } from "@zerux/contracts/baseSchemas";
 import type { ChatAttachment, UploadChatAttachment } from "@zerux/contracts/chatAttachment";
 import type { OrchestrationMessageContext } from "@zerux/contracts/composerContext";
@@ -173,7 +174,8 @@ export function beginQueuedRunEdit(
   abortComposerDraftOperations(threadKey);
   const draftKey = queuedEditDraftKey(threadKey, edit.runId);
   const draftText = stripAttachmentOnlyBootstrapPrompt(edit.originalText);
-  const originalText = restoreTrailingTokenSpace(draftText, (text) => [
+  const withoutVoice = withoutVoiceReferences(draftText, edit.context, edit.existingAttachments);
+  const originalText = restoreTrailingTokenSpace(withoutVoice, (text) => [
     ...collectComposerInlineTokens(text, { findMath: markdownMathRanges }),
     ...collectComposerModelMentions(text).filter((mention) => /\s/u.test(text[mention.end] ?? "")),
   ]);
@@ -181,7 +183,12 @@ export function beginQueuedRunEdit(
   setComposerDraftText(draftKey, originalText);
   if (edit.modelSelection && !edit.followsThreadSelection)
     updateComposerDraftSettings(draftKey, { modelSelection: edit.modelSelection });
-  setComposerDraftContext(draftKey, edit.context);
+  setComposerDraftContext(
+    draftKey,
+    withoutVoice === draftText
+      ? edit.context
+      : referencedComposerContext(originalText, edit.context),
+  );
   queuedRunEdits.begin(
     threadKey,
     { ...edit, originalText },

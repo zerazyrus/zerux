@@ -29,6 +29,7 @@ import {
 type PreviewProps = {
   readonly source: FilePreviewSource;
   readonly sizeBytes?: number;
+  readonly voiceDuration?: number | null;
   readonly draft?: boolean;
   readonly onOpen?: () => void;
   readonly onPlaybackStart?: () => void;
@@ -68,6 +69,83 @@ function FileCardHeader(props: PreviewProps) {
 function timestamp(seconds: number) {
   const value = Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0;
   return `${Math.floor(value / 60)}:${String(value % 60).padStart(2, "0")}`;
+}
+
+const VOICE_BLUE = "#087AFF";
+
+function VoiceMessage(props: {
+  readonly duration: number;
+  readonly currentTime?: number;
+  readonly progress?: number;
+  readonly playing?: boolean;
+  readonly busy?: boolean;
+  readonly failed?: boolean;
+  readonly onToggle?: () => void;
+  readonly onOpen?: () => void;
+  readonly onLongPress?: () => void;
+}) {
+  const gt = useGT();
+  const progress = props.progress ?? 0;
+  const name = gt`Audio`;
+  const toggleLabel = props.playing
+    ? gt`Pause audio`
+    : props.failed
+      ? gt`Retry audio`
+      : gt`Play audio`;
+  const wave = (
+    <View className="flex-row" style={{ width: 66 }}>
+      <SymbolView name="waveform" size={22} tintColor="#ffffff" />
+      <SymbolView name="waveform" size={22} tintColor="#ffffff" />
+      <SymbolView name="waveform" size={22} tintColor="#ffffff" />
+    </View>
+  );
+  return (
+    <View
+      className="h-12 flex-row items-center self-start rounded-full"
+      style={{ backgroundColor: VOICE_BLUE }}
+    >
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={toggleLabel}
+        accessibilityState={{ busy: props.busy }}
+        accessibilityValue={{ min: 0, max: props.duration, now: props.currentTime ?? 0 }}
+        onPress={props.onToggle}
+        onLongPress={props.onLongPress}
+        className="h-full flex-row items-center gap-2 pl-2 active:opacity-70"
+      >
+        <View className="size-8 items-center justify-center rounded-full bg-white">
+          <SymbolView
+            name={props.playing ? "pause.fill" : props.failed ? "arrow.clockwise" : "play.fill"}
+            size={16}
+            tintColor={VOICE_BLUE}
+          />
+        </View>
+        <View>
+          <View style={{ opacity: progress > 0 || props.playing ? 0.5 : 1 }}>{wave}</View>
+          {progress > 0 ? (
+            <View
+              className="absolute inset-y-0 left-0 overflow-hidden"
+              style={{ width: 66 * progress }}
+            >
+              {wave}
+            </View>
+          ) : null}
+        </View>
+      </Pressable>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={props.onOpen ? gt`Open ${{ name }}` : toggleLabel}
+        accessibilityValue={{ text: timestamp(props.duration) }}
+        onPress={props.onOpen ?? props.onToggle}
+        onLongPress={props.onLongPress}
+        className="h-full justify-center pl-2 pr-4 active:opacity-70"
+      >
+        <Text className="font-zerux-medium text-sm tabular-nums text-white" numberOfLines={1}>
+          {timestamp(progress > 0 && progress < 1 ? (props.currentTime ?? 0) : props.duration)}
+        </Text>
+      </Pressable>
+    </View>
+  );
 }
 
 function InlineAudio(
@@ -225,6 +303,21 @@ function InlineAudio(
     pauseAudioPlayer(player);
     props.onOpen?.();
   };
+  if (props.voiceDuration != null) {
+    return (
+      <VoiceMessage
+        duration={status.duration || props.voiceDuration}
+        currentTime={status.currentTime}
+        progress={progress}
+        playing={playing}
+        busy={busy}
+        failed={error || Boolean(status.error)}
+        onToggle={toggle}
+        onOpen={props.onOpen ? open : undefined}
+        onLongPress={props.onLongPress}
+      />
+    );
+  }
   return (
     <>
       <FileCardHeader {...props} onOpen={open} />
@@ -314,6 +407,17 @@ export function ThreadInlineFilePreview(props: PreviewProps) {
         onPlaybackActivityChange={onPlaybackActivityChange}
       />
     ) : null;
+  if (props.voiceDuration != null) {
+    return (
+      player ?? (
+        <VoiceMessage
+          duration={props.voiceDuration}
+          onOpen={props.onOpen}
+          onLongPress={props.onLongPress}
+        />
+      )
+    );
+  }
   return (
     <View
       className="my-1 overflow-hidden rounded-xl border border-border bg-card"

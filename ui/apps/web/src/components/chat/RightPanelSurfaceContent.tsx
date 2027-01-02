@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@zerux/contracts/baseSchemas";
+import type { EnvironmentId, ProjectId } from "@zerux/contracts/baseSchemas";
 import type { EditorId } from "@zerux/contracts/editor";
 import type { ScopedThreadRef } from "@zerux/contracts/environment";
 import type { PreviewAnnotationPayload } from "@zerux/contracts/ipc";
@@ -38,7 +38,7 @@ type RightPanelTerminalProps = Omit<
 interface RightPanelFileProps {
   readonly onAttachFile?: ((readFile: () => Promise<File>) => Promise<void>) | undefined;
   readonly projectName: string | null;
-  readonly projectId: string | null;
+  readonly projectId: ProjectId | null;
   readonly projectPath: string | undefined;
   readonly workspaceRoot: string | undefined;
   readonly availableEditors: ReadonlyArray<EditorId>;
@@ -116,6 +116,7 @@ function FilePanel(props: RightPanelSurfaceContentProps & { readonly surface: Fi
       environmentId={props.environmentId}
       cwd={files.workspaceRoot ?? ""}
       projectName={files.projectName ?? ""}
+      projectId={files.projectId ?? undefined}
       threadRef={threadRef}
       composerDraftTarget={props.composerDraftTarget}
       keybindings={props.keybindings}

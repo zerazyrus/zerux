@@ -4,6 +4,12 @@ The `- ` lines under a version are the notes the app shows with its update.
 
 ## 0.6.3
 
+- Dictate instead of typing: press the microphone in the message box, or ⌘⇧D (Ctrl+Shift+D), and speak. Stop puts the text in your draft, Send sends it right away and Esc throws it away. Hold the shortcut to talk only while you hold it. Comments on files, diffs and replies take dictation too.
+- Settings > Voice picks who writes it down: a model you download to your computer, Apple's dictation on a Mac with macOS 26, or OpenAI, xAI, OpenRouter or ElevenLabs with your own key. With the first two your voice never leaves your computer.
+- Among the models is TinyASR by Telegram: 35 MB for Vietnamese, and quick without a graphics card.
+- Settings > Voice also has a dictionary for names and terms, clean up by an AI model, filler words, translation to English, the order of your microphones with a test, and when a model leaves memory.
+- A recording can also be attached as it is, for models that listen to audio.
+- The iPhone app dictates too, with Apple's dictation, a model on one of your computers or a cloud service.
 - Signing OMP in to the CloudGO AI Gateway works on a new computer without Git: on Windows it installs Git, the Visual C++ runtime and Bun for you, on a Mac it waits while you install the Command Line Tools.
 - When a sign-in command fails, Settings shows the reason it gave.
 - On a Mac, Zerux keeps its one icon in the Dock after an update, instead of showing a second one beside the icon you pinned.

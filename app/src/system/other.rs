@@ -51,6 +51,10 @@ pub fn restart(app: &AppHandle) -> ! {
     app.restart()
 }
 
+pub fn has_apple_speech() -> bool {
+    false
+}
+
 /// The page reads its locale and languages itself.
 pub fn locale() -> Option<String> {
     None

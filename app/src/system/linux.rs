@@ -91,7 +91,7 @@ pub fn badge(window: &WebviewWindow, count: Option<i64>, _image: Option<String>)
 pub fn open_url(url: &str) -> bool {
     let context = gio::AppLaunchContext::new();
     // What an AppImage sets up for its own GTK would mislead the browser's.
-    for name in ["GDK_BACKEND", "GDK_PIXBUF_MODULE_FILE", "GIO_EXTRA_MODULES", "GSETTINGS_SCHEMA_DIR", "GTK_DATA_PREFIX", "GTK_EXE_PREFIX", "GTK_IM_MODULE_FILE", "GTK_PATH", "GTK_THEME", "LD_LIBRARY_PATH"] {
+    for name in ["GDK_BACKEND", "GDK_PIXBUF_MODULE_FILE", "GIO_EXTRA_MODULES", "GSETTINGS_SCHEMA_DIR", "GST_PLUGIN_PATH_1_0", "GST_PLUGIN_SCANNER_1_0", "GST_PLUGIN_SYSTEM_PATH_1_0", "GST_PTP_HELPER_1_0", "GST_REGISTRY_REUSE_PLUGIN_SCANNER", "GTK_DATA_PREFIX", "GTK_EXE_PREFIX", "GTK_IM_MODULE_FILE", "GTK_PATH", "GTK_THEME", "LD_LIBRARY_PATH"] {
         if env::var_os("APPIMAGE").is_some() {
             context.unsetenv(name);
         }

@@ -906,6 +906,124 @@
   "bad8d825cfbc6c4c": "Auto",
   "782f53e41d8cb118": "Accès complet",
   "c64ab020a8d1c210": "Modèle",
+  "9eb02ae37e08e478": [
+    [
+      "provider"
+    ],
+    " ne propose plus ",
+    [
+      "model"
+    ],
+    ". La dictée reste désactivée jusqu’à ce que vous choisissiez un autre modèle."
+  ],
+  "2ba0f280f63fb82d": [
+    "Rechercher des modèles ",
+    [
+      "provider"
+    ]
+  ],
+  "3dd684fce2f7fd48": "Rechercher des modèles de transcription",
+  "7a656abfe379ae42": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "Afficher le modèle",
+        "other": [
+          "Afficher les ",
+          [
+            "count"
+          ],
+          " modèles"
+        ]
+      }
+    ]
+  ],
+  "d45c9b60b0f0ab3d": "Impossible d’activer la dictée dans le cloud",
+  "3ba3155361fa7f40": "Vérifiez l’espace de stockage de l’appareil et choisissez à nouveau le fournisseur.",
+  "ac651a03d06afa23": "Impossible de mettre à jour la clé d’API",
+  "90ecdfedb06bde94": "Vérifiez la connexion à l’environnement et vos autorisations sur les paramètres.",
+  "6584426816280685": "Environnement non connecté",
+  "70db8b135e278033": "Impossible de charger les clés · Réessayer",
+  "6c91097864a2f81e": "Vérification des clés d’API…",
+  "e4b437458f47d6e7": "Mettez à jour l’environnement pour utiliser ce fournisseur",
+  "eda17bb5374ff774": "Touchez pour gérer la clé",
+  "820c3ac983ea2d1f": "Clé d’API enregistrée",
+  "2dbaf558b9e083e2": "Ajoutez une clé d’API pour utiliser ce fournisseur",
+  "0941e2e6db428d44": "Demandez à un administrateur de l’environnement d’ajouter une clé d’API",
+  "dd2d80a21f7be086": [
+    "Utiliser ",
+    [
+      "provider"
+    ],
+    " pour la dictée ?"
+  ],
+  "e5f06e14a8030fcd": [
+    [
+      "disclosure"
+    ],
+    " Sélectionnez Cet appareil pour arrêter le partage."
+  ],
+  "357ace21164fa023": [
+    "Utiliser ",
+    [
+      "provider"
+    ]
+  ],
+  "5928d1f8829c3c4f": "Impossible de charger les modèles · Réessayer",
+  "34cee2928e7ad757": "Chargement des modèles de transcription…",
+  "a23cffd25d5f1c06": "Saisissez une clé d’API valide.",
+  "e1c627a9c7f04ca6": "Utilise la clé d’API enregistrée dans cet environnement. Le choix du modèle ne s’applique qu’à cet appareil.",
+  "579abfc32239c8ee": [
+    "Met à jour la clé ",
+    [
+      "company"
+    ],
+    " sur ",
+    [
+      "environment"
+    ],
+    ". Votre destination de dictée reste la même."
+  ],
+  "4e4c434d64935a3a": "Valeur",
+  "37f9b68c26ad0411": [
+    "Référence de la clé d’API ",
+    [
+      "provider"
+    ]
+  ],
+  "57625397fb49833e": [
+    "Clé d’API ",
+    [
+      "provider"
+    ]
+  ],
+  "3f8f50ccfe32de0f": "Clé enregistrée · saisissez-en une nouvelle pour la remplacer",
+  "ce4909f67777a0e7": [
+    "Demandez à un administrateur d’ajouter une clé ",
+    [
+      "provider"
+    ]
+  ],
+  "7f4aa5f6eee7e85e": "Enregistrer et activer",
+  "55ae05e6ccee9daa": "Enregistrer la clé",
+  "caf735e5a127b2cf": "Retirer la clé de l’environnement",
+  "aff155d2426f4a2d": [
+    "Retirer la clé ",
+    [
+      "provider"
+    ],
+    " de ",
+    [
+      "environment"
+    ],
+    " ?"
+  ],
+  "b42f1e77c4462130": "Toutes les personnes qui l’utilisent pour la dictée perdront l’accès.",
+  "ecfde332cd778baf": "Supprimer la clé",
+  "b68080a68e1a8229": "Retour aux fournisseurs",
+  "5dcbe777fa8e5518": "Fournisseurs cloud",
+  "a2f4d7c36423bbe5": "Aucun modèle de transcription ne correspond.",
   "aaefb2f83f151149": "Par défaut",
   "0487e070e5500e83": "Ancien",
   "7c8d8879807f87f4": "Afficher moins",
@@ -2133,10 +2251,22 @@
   "70e10e8240b25752": "réorienter",
   "29af836a9813fd87": "pendant que l’agent travaille",
   "fabf341453338782": "Clavier",
+  "caba0d2991f8a230": "Avancé",
   "962bf4b27886035b": "touche retour",
   "2820e65c890f459c": "envoyer le message",
   "2006e6c5be04829c": "nouvelle ligne",
   "9058ed450ed87a7a": "clavier physique",
+  "66141d575a18fae5": "microphone",
+  "eae93c2aa83c3bd6": "dictée",
+  "ef18889a17246e0b": "transcription",
+  "b4c6180d93ec8095": "transcrire sur",
+  "26424b49761bacf4": "modèle de transcription",
+  "72040d29ddaad9b9": "cet appareil",
+  "5d74dca3617f2818": "sur l’appareil",
+  "9af34f01e4a7048c": "entrée audio",
+  "5e1c8b8b6c8dc95c": "microphone préféré",
+  "344f18b7e0c9de55": "ordre des microphones",
+  "854d61dc6458ad00": "bluetooth",
   "c2e01983b55f8e79": "comptes des fournisseurs",
   "7575ab5ac39016f6": "authentification",
   "c51b91f33e09ec5c": "espace de travail par défaut",
@@ -2323,6 +2453,45 @@
   "1ae0f59f32d82ff4": "Rétablir les valeurs par défaut",
   "d794ec1b0592d85a": "Cet appareil",
   "52b49895273b823e": "Accès au microphone",
+  "73e8f5b4ef64f915": "Autorisez l’accès au microphone pour enregistrer et voir vos microphones.",
+  "1af77ca9175754fc": [
+    "Activez l’accès au microphone pour ",
+    [
+      "product"
+    ],
+    " dans les Réglages pour utiliser la saisie vocale."
+  ],
+  "71ed2e273170fb9a": "Autoriser l’accès au microphone",
+  "50b334d6f70f8d11": "Audio brut",
+  "e5b62c3f63ffccc9": "Joignez un enregistrement sans le transcrire si le modèle accepte les fichiers audio.",
+  "e88db7d860006478": "Modèles, fournisseurs cloud et micros",
+  "514df1d43762b1f4": "Choisissez un environnement sous Transcrire sur pour gérer ses modèles et son fournisseur cloud.",
+  "5e35e364facce359": "Micros",
+  "a8d3f1c412a28aa6": "La saisie vocale utilise le premier microphone connecté de cette liste. Un microphone filaire ou Bluetooth est ajouté par son nom la première fois que vous dictez avec lui ; d’ici là, il est classé dans Autre. Balayez vers la gauche sur un microphone nommé pour l’oublier.",
+  "149b7764c5cbf7b3": [
+    [
+      "title"
+    ],
+    ", ",
+    [
+      "kind"
+    ],
+    ", ",
+    [
+      "position"
+    ],
+    " sur ",
+    [
+      "count"
+    ]
+  ],
+  "de8c535b20542f32": "Oublier",
+  "c067130b3f0daf9d": [
+    "Oublier ",
+    [
+      "title"
+    ]
+  ],
   "245c4473a9c5c88f": "Modèles",
   "e1a304bf7c2b8eb1": "Clé API",
   "88f5cba93a760f4f": "Clé d’API (facultative)",
@@ -2702,6 +2871,9 @@
   "0917c826a5fdee5a": "au rythme",
   "6cd96f5df77bdddd": "en dessous du rythme",
   "0d005f86cce397b6": "Ce fournisseur ne signale pas de limites actuellement.",
+  "a412efdadf33bfca": "Ce modèle accepte les fichiers audio. Vous pouvez activer l’audio brut dans les paramètres vocaux.",
+  "86e2b95d33827ca8": "Paramètres vocaux",
+  "7b24d6356be51736": "Démarrer la dictée",
   "6742616f8bdf1698": [
     "Fork de ",
     [
@@ -9728,6 +9900,7 @@
   "f1d1686e9329c118": "Les chemins relatifs nécessitent un projet actif dans cet environnement.",
   "52e0f2acd8eefc92": "Image jointe",
   "a9406cb603a18154": "Images jointes",
+  "c9fdb65e43b1029c": "Voix",
   "d18a37db2d462005": [
     "Fichier : ",
     [
@@ -11408,6 +11581,32 @@
   "78ae0b1006dcefe8": "Aucun projet trouvé",
   "f5fc4bc69775b43d": "L’environnement connecté n’a signalé aucun projet.",
   "7c2012f984145017": "Créez une tâche pour démarrer un nouvel environnement de code dans l’un de vos projets connectés.",
+  "693b52d94887fcc3": "L’accès au micro est nécessaire pour la saisie vocale. Autorisez-le dans les paramètres de votre navigateur ou de votre système, puis réessayez.",
+  "32797e6594b78e39": "La transcription vocale n’est pas encore terminée. Réessayez dans un instant.",
+  "e0296e22375fb2af": "La transcription vocale n’est pas disponible pour cette langue.",
+  "0065f3caf86e60a1": "Impossible de préparer la transcription vocale.",
+  "132cfb95901ed257": "Impossible de transcrire cet enregistrement.",
+  "07cd3e723ffbe3d9": "Ce brouillon n’est plus disponible.",
+  "66b784f787acf8c1": "Un autre enregistrement vocal est déjà en cours.",
+  "8863b8ff85b21afd": "La transcription vocale n’est pas disponible.",
+  "2f7255bb3a8f19cc": "L’accès au micro est nécessaire pour la saisie vocale.",
+  "a5f87c8cf33a6fcb": "Aucun microphone trouvé.",
+  "9f7fb2408b2b8d4c": "Impossible de démarrer l’enregistrement vocal.",
+  "1772cf06f647b1bf": "L’enregistrement vocal a été interrompu.",
+  "5b8c82da953a2290": "La saisie vocale s’est arrêtée quand l’app est passée en arrière-plan.",
+  "1d14864a4e15c953": "Impossible de terminer l’enregistrement vocal.",
+  "30ddc1e7b6b674a5": "Le brouillon a changé pendant la saisie vocale. La transcription n’a pas été ajoutée.",
+  "b41988d3bac56d0c": "Aucune parole détectée.",
+  "4250f1bc9600c13a": "Aucun fichier à cet emplacement ne correspond à une variante de modèle prise en charge qui n’est pas encore installée.",
+  "7f312331e19e4fea": "La transcription en direct ne répond plus.",
+  "2dbbedc82a1e6f3b": "La transcription vocale a été annulée.",
+  "3fe7f357b504912f": "Le consentement vocal a été révoqué.",
+  "31b3ce6a65cc2e18": "Réponse inattendue du flux vocal.",
+  "8596c2ed86e11334": "Réponse du flux vocal non valide.",
+  "f821e2d5a7b9f13b": "La connexion vocale s’est fermée. Veuillez enregistrer à nouveau.",
+  "08a665e9d68c0120": "Impossible de se connecter à la transcription en direct.",
+  "e5dd1bc7e06d05c5": "Impossible d’envoyer l’audio du microphone.",
+  "2aa7bc5b038bc9b2": "Impossible de terminer la transcription en direct.",
   "35bce3e0c031e2f9": "Échec du compactage du contexte",
   "e6f8df86f9a695b1": "Compactage du contexte arrêté",
   "652d49a870f94e28": [
@@ -13937,6 +14136,24 @@
   "1beebdf42dfa2729": "Ce prompt ne contenait que des caractères masqués, il est peut-être malveillant. Zerux ne l’a pas ouvert.",
   "7e2a2a42f64ae9aa": "Ce lien ne contient aucun prompt.",
   "17041f62463dfd39": "Ce lien désigne un dépôt que Zerux ne peut pas lire.",
+  "7cc2d2523b38c4a3": [
+    "Une fois l’enregistrement arrêté, ",
+    [
+      "environment"
+    ],
+    " l’envoie à OpenRouter. OpenRouter choisit qui exécute votre modèle. Zerux demande une conservation nulle des données ; votre compte OpenRouter peut autoriser une conservation à des fins de sécurité."
+  ],
+  "3dddfb8a85fbfab9": [
+    "Une fois l’enregistrement arrêté, ",
+    [
+      "environment"
+    ],
+    " envoie votre enregistrement et des indications de vocabulaire, y compris les noms de projets, à ",
+    [
+      "provider"
+    ],
+    "."
+  ],
   "dd12e4956281f080": "Associer une pull request",
   "ed7f90b692b42cde": "Associer des pull requests",
   "766eecc1c2a407e8": "Dissocier une pull request",
@@ -14835,6 +15052,16 @@
   "53f8c86c48b6c357": "Citation de l’assistant",
   "6c2de1d96da46394": "Ouvrir la citation",
   "08423c29da470aa7": "Envoyer le message",
+  "48660c6ed5220a17": [
+    "La transcription vocale nécessite un appareil compatible avec ",
+    [
+      "platform"
+    ],
+    " ou une version ultérieure."
+  ],
+  "14818869352bed1b": "La transcription vocale n’a pas pu préparer cette langue.",
+  "cc49f30722bb861a": "La transcription vocale ne prend en charge aucune de vos langues.",
+  "71c5c59d780cc21a": "La transcription vocale a échoué.",
   "a0fc44bac27fef26": "Rechercher",
   "aa738d5fa6a52e05": "Cette connexion ne peut pas modifier les pièces jointes.",
   "887ada5ce3e05577": "Retirez les pièces jointes de la zone de saisie avant de modifier ce message.",
@@ -15362,6 +15589,17 @@
     ]
   ],
   "305dbd9eab931373": "Retirer l’en-tête",
+  "09b131a81b2a523b": "Impossible de lancer la connexion avec OpenRouter. Réessayez.",
+  "02157f2744ed96c4": "OpenRouter n’a pas accepté cette connexion. Reconnectez-vous.",
+  "293d38ac52586556": "Impossible de joindre OpenRouter. Réessayez.",
+  "e395a22746810e5d": "Cette connexion OpenRouter a expiré. Reconnectez-vous.",
+  "f4abbd30baa9742f": "OpenRouter n’a pas accepté ce code. Reconnectez-vous.",
+  "3b93e2367d454a12": "Code d’OpenRouter",
+  "f7fb3d2fbe739eec": "Terminer",
+  "efe494823426a7f9": "Se reconnecter",
+  "fa06965dfd9ea0d0": "Se connecter avec OpenRouter",
+  "afbadb4e8f9cf280": "Terminez la connexion sur OpenRouter, puis revenez ici.",
+  "394673f8222519ae": "ou collez une clé d’API",
   "a8f1086a51ee475d": "Retirer la variable",
   "4e75e24839ff0af8": [
     "Retirer ",
@@ -15727,6 +15965,127 @@
   "3682b2421290743a": "Facultatif",
   "bc6f486ec0d07be1": "Jeton Bearer (facultatif)",
   "31effb8eda96d61c": "Clé de gestion",
+  "dd96626316161779": [
+    "Télécharger ",
+    [
+      "model"
+    ],
+    " ?"
+  ],
+  "99efdf5c165f63db": [
+    [
+      "environment"
+    ],
+    " va télécharger ",
+    [
+      "size"
+    ],
+    " et l’utiliser comme modèle de transcription."
+  ],
+  "fe5ad1d5661bd858": "Télécharger",
+  "75aebd806f505fd2": "Impossible de télécharger le modèle",
+  "2a1064967909956d": "Impossible de sélectionner le modèle",
+  "d3d4ee48c1a1c271": "Impossible d’annuler le téléchargement",
+  "eeb001ea5e6cefc8": "Impossible de décharger le modèle",
+  "43585b71a2f6edd2": "Vérification du téléchargement…",
+  "97e8846a95676d83": [
+    [
+      "percent"
+    ],
+    " % téléchargé · Touchez pour annuler"
+  ],
+  "ad4b2266be8e33a7": [
+    "Progression du téléchargement de ",
+    [
+      "model"
+    ]
+  ],
+  "a135458db20815f8": "Modèle local",
+  "89761ede903fb92e": "Non disponible dans cet environnement",
+  "7e5e2d5fb7782e28": [
+    "Vérification de ",
+    [
+      "model"
+    ],
+    "…"
+  ],
+  "b08c65636c1e0169": [
+    "Téléchargement de ",
+    [
+      "model"
+    ],
+    " · ",
+    [
+      "percent"
+    ],
+    " %"
+  ],
+  "d43bc620c41b02e2": [
+    "Modèle local · ",
+    [
+      "size"
+    ]
+  ],
+  "267814be0b7b15ce": "Aucun modèle installé · Choisissez-en un à télécharger",
+  "782933c101bfbfda": [
+    "Aucun modèle installé · Ajoutez-en un avec ",
+    [
+      "product"
+    ],
+    " sur ",
+    [
+      "environment"
+    ]
+  ],
+  "dc6f407ba5e69d41": "Modèle en mémoire",
+  "4e571ddcd370f1fc": "Décharger maintenant",
+  "64b7380f4187297c": "Le moteur de reconnaissance vocale est occupé.",
+  "0f9626425493a0bf": "Aucun modèle vocal n’est chargé.",
+  "7a04546cd84a02fd": "Le modèle se rechargera lors de la prochaine transcription.",
+  "9915f362476c5c3d": [
+    "Prêt sur ",
+    [
+      "environment"
+    ]
+  ],
+  "488fc9e2bd5323f0": [
+    "Télécharger ",
+    [
+      "model"
+    ]
+  ],
+  "44393bcb4395f090": [
+    "Recommandé pour ",
+    [
+      "language"
+    ],
+    " · ",
+    [
+      "size"
+    ]
+  ],
+  "9a31254219130c6a": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    {
+      "t": "Text",
+      "i": 2,
+      "c": {
+        "i": 3,
+        "v": "v"
+      }
+    },
+    " ",
+    "(",
+    {
+      "i": 4,
+      "v": "v"
+    },
+    " % d’erreur)"
+  ],
   "cfff90c9d36d1c76": "Conservé dans l’environnement et jamais renvoyé à l’application.",
   "3dcf57e3fcd00594": [
     "Supprimer ",
@@ -15752,6 +16111,71 @@
   ],
   "0c99a61a1bb526cd": "Cette source d’utilisation n’existe plus.",
   "4032b1d29a09a634": "Supprimer la source d’utilisation",
+  "51193c00b6c7443c": "Cet environnement",
+  "8fad9df87dfc16db": "Rechercher des modèles ou des langues",
+  "fe315230bfb476ef": "Modèles de transcription",
+  "840f960ceb691cbb": "Fermer les modèles de transcription",
+  "45ec8af7ad5160ba": "Impossible de charger les modèles de transcription",
+  "7ee572efc5170f66": [
+    [
+      "environment"
+    ],
+    " n’a pas renvoyé sa liste de modèles."
+  ],
+  "855412abbed9880e": "Aucun modèle de transcription",
+  "bdd86981622f76e5": "Essayez un autre nom ou une autre langue.",
+  "53a5d4ef64195bf9": [
+    [
+      "environment"
+    ],
+    " n’a aucun modèle à lister."
+  ],
+  "dc16fc958b82f0b8": [
+    "Cette connexion ne peut pas modifier les paramètres sur ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "."
+  ],
+  "808b3a9d2407bcf3": "Filaire",
+  "d9c969ed5c516772": "Autre filaire",
+  "dd198a3086d4d527": "Casques et microphones USB non listés ici",
+  "ad363313c369fced": "Bluetooth",
+  "056a1fc91fc59885": "Autre Bluetooth",
+  "e47267484ec399d1": "AirPods, casques et voitures non listés ici",
+  "b294aebc1b02efaa": "Intégré",
+  "de1ad9640b872c27": "Microphone intégré",
+  "877199a67b8c0997": "Le microphone de cet appareil",
+  "cdae9f90f1045877": "Le microphone de la voiture",
+  "f643b88554b29310": "La dictée sur cet appareil nécessite iOS 26 ou une version ultérieure, un appareil compatible et une langue prise en charge. La dictée de votre clavier est distincte.",
+  "ab84e06c3d6e6343": "Impossible d’enregistrer le choix de transcription",
+  "f4b94267b8a4b59d": "La dictée dans un environnement est désactivée pour cette session. Enregistrez à nouveau avant de fermer l’app, sinon votre choix précédent pourrait revenir au redémarrage.",
+  "165f1cc0e76420b5": "Transcription indisponible",
+  "5f6a1e43c1257d01": "Envoie les enregistrements terminés à cet environnement.",
+  "5a1f61c9b646f88c": [
+    "Envoyer l’audio du microphone à ",
+    [
+      "environment"
+    ],
+    " ?"
+  ],
+  "bc2aada34c7782ff": [
+    "Les enregistrements terminés seront envoyés à ",
+    [
+      "destination"
+    ],
+    " pour transcription. Vous pouvez revenir à Cet appareil à tout moment."
+  ],
+  "1409add0e5c69e07": "Utiliser l’environnement",
+  "bc80ec6e30170e5f": "Transcription sur l’appareil",
+  "b4239818d2052662": "Non disponible sur cet appareil",
+  "5d91deb6e6c5cb88": "Prêt",
+  "3d73d849ff490318": "Activer la dictée",
+  "f524249a7d244eac": "Transcrire sur",
+  "b9ae8ebd3b9b0fa2": "L’audio reste sur cet appareil et y est transcrit.",
+  "c632156df451dfc8": "Environnement sélectionné précédemment",
+  "cf7b299d62d7e728": "Plus appairé",
   "51de7858c12b0b21": "Connectez un environnement où ce générateur de texte est activé.",
   "8459848bb2b3b3ec": "Vérification de vos serveurs MCP…",
   "01d3bf21b276a7dc": "Impossible de vérifier vos serveurs MCP",
@@ -17257,6 +17681,21 @@
   ],
   "d1c32e217a2344a5": "Analyse des transcriptions des fournisseurs…",
   "49c4cd88ca4d260a": "Aucune activité dans cette fenêtre.",
+  "e530f384a0d19632": "Annuler la dictée",
+  "a3edb5a4f8bb2dce": "Ignorer l’erreur de saisie vocale",
+  "27462e1470f4846e": "Préparation de la saisie vocale",
+  "af3f008d527296eb": "Arrêter la saisie vocale",
+  "90a904efa41ed1d8": "Ouvrir les paramètres du microphone",
+  "acceb71163899fef": "Brouillon",
+  "6cd19936ba9f9f89": "Relancer la dictée",
+  "048e5d07e2ae001e": "Votre choix de transcription a changé.",
+  "3c3a60f7ed588826": "Cet enregistrement n’a pas pu être lu. Essayez de réenregistrer.",
+  "136e886dfbe5951a": "L’enregistreur vocal n’est pas prêt. Réessayez.",
+  "66854ae1dea8feba": "Mettez à jour Zerux pour transcrire dans un environnement.",
+  "a10ccb794f8ad2a5": "Installez un modèle de transcription pour cet environnement dans Paramètres → Voix, puis réessayez.",
+  "392ddd7038b5cc2b": "Préparation",
+  "b40f317a248dc666": "Enregistrement",
+  "ab3942bf93ba68fc": "Transcription",
   "90ad2e9842897efe": "Conversations",
   "f90f0350d232b28f": "Filtrer les fils",
   "f1f93588e6aae8ba": "Options de la liste des fils",
@@ -19067,6 +19506,15 @@
     ]
   ],
   "4209f0b66bb8820d": "Ajouter un argument",
+  "7fd64dbb5d3ef423": "Fournisseur cloud",
+  "bd9f90b23eb90dc2": "Utiliser votre propre clé d’API",
+  "f48e45a740513248": [
+    "L’audio est envoyé via ",
+    [
+      "environment"
+    ],
+    " avec sa clé d’API."
+  ],
   "c91ec63c9409a518": "Placer en haut",
   "9d72616168a15185": "Placer en bas",
   "d410bd202b803e05": "Favoris",

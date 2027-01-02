@@ -1,5 +1,5 @@
 # STATE - in-flight work
-Updated: 2027-01-02 by omp (claude-opus), máy Mac mới chưa cài Rust, Node, Homebrew
+Updated: 2027-01-02 by omp (claude-opus), Mac
 
 ## Goal
 Anh dùng Zerux làm app chính thay Codezera (PMS, git, SFTP: `agents/DAILY.md`; nhiều thiết bị: `agents/DEVICES.md`). Phần code đã xong và phát hành; giờ sửa theo góp ý khi anh dùng thật.
@@ -13,12 +13,14 @@ Anh dùng Zerux làm app chính thay Codezera (PMS, git, SFTP: `agents/DAILY.md`
 - [x] Workflow `release` còn một đường: chạy là công bố, không chạy test (`da0fb343`)
 - [x] Logo OMP và tên máy trên iPhone (`ba992638`): kiểm kiểu và test web, iPhone, client-runtime qua hết
 - [x] OMP gọi CloudGO AI Gateway qua VPN khi ở ngoài mạng công ty (`acp/cloudgo_vpn.rs`): đã thử với OMP và VPN thật; chưa thử ở mạng thật sự bị chặn
+- [x] Giọng nói: server Rust, TinyASR, web, vỏ app, iPhone, bản dịch. Đã thử trọn bằng Chrome với file tiếng Việt và model thật; phần chưa thử ở `agents/KNOWLEDGE.md`
 - [ ] Cài lại app iPhone để có phần trên
 - Gác lại: thông báo đẩy (giai đoạn 3), tới khi anh có tài khoản Apple Developer trả phí. Không làm Web Push thay.
 - Anh bỏ, không đề nghị lại: 0.5.2 (siết `zerux-connect`), `scripts/dev-app.sh`, nhập phiên cho agent OMP có sẵn.
 
 ## Current
 - Đã phát hành 0.6.2 (`1d114461`) bằng `scripts/release.sh publish`, cả lượt 15 phút 37 giây. Không có code dở, `main` đã đẩy.
+- Chưa phát hành: nhập bằng giọng nói (mục 0.6.3; là tính năng lớn nên có thể đặt số 0.7.0). Trước khi phát hành phải bấm micro một lần trong bản đã ký, và chạy `scripts/release.sh try` vì workflow Linux có bước chọn plugin GStreamer mới.
 - Chưa phát hành: sửa lỗi Dock hiện hai icon sau khi cập nhật (`system::restart`, mục 0.6.3 trong `CHANGELOG.md`, chưa nâng số bản). Lần cập nhật từ 0.6.2 vẫn chạy code cũ nên còn có thể bị một lần nữa.
 - Chưa phát hành: tab trình duyệt không còn giành bàn phím của ô chat khi agent thao tác (cũng ở mục 0.6.3). Đã thử bằng `WKWebView` thật và `agent.js` thật, chưa thử trọn trong app.
 - Chưa phát hành: đăng nhập OMP vào CloudGO AI Gateway trên máy chưa có git, Visual C++ Runtime hay Bun (`acp/cloudgo.rs`, mục 0.6.3). Phần Windows mới chạy kịch bản với lệnh giả, chưa biên dịch lại sau khi thêm Visual C++ và Bun; cần thử trên PC thật còn thiếu các thứ đó. Laptop Windows của anh đã được cài tay đủ (02/01/2027), chờ anh bấm Retry sign-in.

@@ -91,6 +91,15 @@ export function markScheduledTaskEditorSaved(): void {
   }
 }
 
+export function readScheduledTaskEditor(
+  voiceOwnerKey: string,
+  defaultEditor: ScheduledTaskEditor | null,
+): ScheduledTaskEditor | null {
+  const session = appAtomRegistry.get(scheduledTaskEditorSessionAtom);
+  if (`scheduled-task:${session?.id ?? 0}` !== voiceOwnerKey) return null;
+  return session ? session.current : defaultEditor;
+}
+
 /**
  * A new-task link starts a fresh editor, or a warm app reopens the last task's draft under
  * "New" and saves over it. Links parse before the open editor's removal guard runs, so

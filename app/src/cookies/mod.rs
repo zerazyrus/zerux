@@ -201,7 +201,6 @@ pub fn cookie_sources() -> Vec<sources::Listed> {
 }
 
 /// Whether Safari's cookies can be read, which takes Full Disk Access.
-#[tauri::command(async)]
 pub fn full_disk_access() -> bool {
     sources::safari_readable(&sources::home())
 }

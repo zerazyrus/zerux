@@ -19,3 +19,11 @@ tokio = { version = "1", features = ["rt-multi-thread", "net", "sync", "time", "
 lto = "thin"
 codegen-units = 1
 strip = true
+
+# A debug build of these would recognize speech slower than it is spoken.
+[profile.dev.package.tinyasr]
+opt-level = 3
+[profile.dev.package.flate2]
+opt-level = 3
+[profile.dev.package.miniz_oxide]
+opt-level = 3

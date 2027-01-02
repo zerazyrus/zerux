@@ -72,6 +72,10 @@ pub fn generator_key(id: &str) -> String {
     format!("text-generator/{id}")
 }
 
+pub fn cloud_speech_key(provider: &str) -> String {
+    format!("cloud-speech/{provider}")
+}
+
 pub fn source_key(id: &str) -> String {
     format!("usage-limit-source/{id}")
 }
@@ -162,6 +166,9 @@ fn extract(settings: &mut Object, saved: &Values) -> Values {
     }
     for (id, source) in settings.get_mut("usageLimitSources").and_then(Value::as_object_mut).into_iter().flatten() {
         take(&mut source["managementKey"], source_key(id), saved, &mut kept);
+    }
+    for (provider, key) in settings.get_mut("cloudSpeechCredentials").and_then(Value::as_object_mut).into_iter().flatten() {
+        take(key, cloud_speech_key(provider), saved, &mut kept);
     }
     for (kind, site) in settings.get_mut("sourceControlHosts").and_then(Value::as_object_mut).into_iter().flatten() {
         for field in SITE_FIELDS {

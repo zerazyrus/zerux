@@ -105,6 +105,8 @@ package() {
     [ "$authority" = "$IDENTITY" ] || die "app signed by '$authority', expected '$IDENTITY'"
     codesign --verify --deep --strict "$app" || die "codesign --verify failed"
     [ "$(lipo -archs "$app/Contents/MacOS/zerux")" = "${short/x64/x86_64}" ] || die "$app is not built for $arch"
+    [ "$(lipo -archs "$app/Contents/MacOS/zerux-apple-speech")" = "${short/x64/x86_64}" ] || die "Apple's dictation is missing from the bundle"
+    codesign -d --entitlements - "$app" 2>/dev/null | grep -q com.apple.security.device.audio-input || die "the app may not use the microphone"
     [ -f "$app/Contents/Resources/ui/index.html" ] || die "the UI is missing from the bundle"
     jq -e '[.entries[] | select(.name == "T3 Tools Inc." or .name == "tauri")] | length == 2' \
       "$app/Contents/Resources/ui/third-party-licenses.json" >/dev/null || die "license notices are missing from the bundle"

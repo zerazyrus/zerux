@@ -17,7 +17,7 @@ use crate::settings_ops::{self, Ops};
 pub type Object = Map<String, Value>;
 
 /// Keys whose patched value replaces the stored one whole instead of merging into it.
-const REPLACED: [&str; 8] = [
+const REPLACED: [&str; 9] = [
     "providerInstances",
     "defaultSidebarRowLayout",
     "defaultModelSelection",
@@ -26,6 +26,7 @@ const REPLACED: [&str; 8] = [
     "disabledSkills",
     "sourceControlWriterModelSelection",
     "reviewGuideModelSelection",
+    "speechPostProcessingModelSelection",
 ];
 
 /// Maps merged entry by entry, where a `null` entry removes it.
@@ -131,6 +132,11 @@ impl Settings {
     /// The API key saved for the text generator `id`.
     pub fn generator_key(&self, id: &str) -> Option<String> {
         self.secrets.get(&secrets::generator_key(id))
+    }
+
+    /// The key saved for the cloud transcription service `provider`.
+    pub fn cloud_speech_key(&self, provider: &str) -> Option<String> {
+        self.secrets.get(&secrets::cloud_speech_key(provider))
     }
 
     /// The key saved for the usage limit source `id`.

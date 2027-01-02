@@ -17,7 +17,7 @@ use objc2_web_kit::{WKPreferences, WKWebView};
 use tauri::{App, AppHandle, Builder, LogicalPosition, RunEvent, TitleBarStyle, WebviewWindow, WebviewWindowBuilder, Wry};
 use zerux_server::Server;
 
-use crate::{activation, desktop, menu, preview};
+use crate::{activation, cookies, desktop, menu, microphone, preview, speech};
 
 /// As the UI names it (`getClientPlatform`).
 pub const PLATFORM: &str = "darwin";
@@ -137,6 +137,11 @@ pub fn has_command() -> bool {
     true
 }
 
+/// Whether this Mac can transcribe dictation itself.
+pub fn has_apple_speech() -> bool {
+    speech::is_offered()
+}
+
 /// The system's locale, when the page cannot tell it.
 pub fn locale() -> Option<String> {
     NSLocale::currentLocale().localeIdentifier().to_string().split('@').next().map(|tag| tag.replace('_', "-"))
@@ -164,10 +169,30 @@ pub fn write_clipboard_png(png: &[u8]) -> Result<(), String> {
     if written { Ok(()) } else { Err("The clipboard refused the image".into()) }
 }
 
-/// Opens the one pane the UI sends people to: Privacy & Security, Full Disk Access.
+/// What the user grants in Privacy & Security, as the UI names it (`SystemSettingsPaneSchema`).
+#[derive(Clone, Copy, serde::Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum Pane {
+    FullDiskAccess,
+    Microphone,
+}
+
 #[tauri::command(async)]
-pub fn open_system_settings() -> bool {
-    open_url("x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_AllFiles")
+pub fn open_system_settings(pane: Pane) -> bool {
+    let name = match pane {
+        Pane::FullDiskAccess => "AllFiles",
+        Pane::Microphone => "Microphone",
+    };
+    open_url(&format!("x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_{name}"))
+}
+
+/// Whether it is granted. This never asks.
+#[tauri::command(async)]
+pub fn system_permission(pane: Pane) -> bool {
+    match pane {
+        Pane::FullDiskAccess => cookies::full_disk_access(),
+        Pane::Microphone => microphone::is_granted(),
+    }
 }
 
 /// Pastes the clipboard's plain text where the cursor is.

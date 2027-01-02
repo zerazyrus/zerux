@@ -92,6 +92,7 @@ async fn computer(dir: &Path, name: &str) -> zerux_server::Server {
         echo: true,
         tailscale: Some(fake("fake_tailscale.py").into()),
         ssh: Some(fake("fake_ssh.py").into()),
+        speech_worker: None,
     };
     zerux_server::start(options).await.unwrap()
 }

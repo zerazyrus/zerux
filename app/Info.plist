@@ -18,6 +18,8 @@
       </array>
     </dict>
   </array>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Zerux uses the microphone when you dictate a message.</string>
   <!-- The in-app browser opens plain http pages. -->
   <key>NSAppTransportSecurity</key>
   <dict>

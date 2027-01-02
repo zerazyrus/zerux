@@ -3,6 +3,8 @@ import { isProviderSkillUserInvocable } from "@zerux/client-runtime/providerSkil
 import type { ServerProviderSkill } from "@zerux/contracts/server";
 import { assistantCitationLabel } from "@zerux/shared/assistantCitations";
 import { formatProviderSkillDisplayName } from "@zerux/shared/inlineSkills";
+import { voiceMessageDuration } from "@zerux/shared/speech";
+import { msg, useMessages } from "gt-react";
 import { fileDisplayName } from "@zerux/shared/path";
 import {
   CircleDashedIcon,
@@ -65,10 +67,13 @@ export function CollapsedComposerPromptPreview(props: {
   contextRecords: ComposerDraftContextRecords;
   theme: Theme;
 }) {
-  return renderSegments(props);
+  return renderSegments(props, useMessages());
 }
 
-function renderSegments(props: Parameters<typeof CollapsedComposerPromptPreview>[0]): ReactNode[] {
+function renderSegments(
+  props: Parameters<typeof CollapsedComposerPromptPreview>[0],
+  m: ReturnType<typeof useMessages>,
+): ReactNode[] {
   let offset = 0;
   return splitPromptIntoComposerSegments(props.prompt).map((segment) => {
     const key = offset;
@@ -106,7 +111,11 @@ function renderSegments(props: Parameters<typeof CollapsedComposerPromptPreview>
             key={key}
             kind={entry.kind}
             icon={CONTEXT_REFERENCE_ICONS[entry.kind](segment.label, props.theme)}
-            label={segment.label}
+            label={
+              entry.kind === "file" && voiceMessageDuration(entry.record) !== null
+                ? m(msg("Voice"))
+                : segment.label
+            }
           />
         ) : (
           <ContextChipShell

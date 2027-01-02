@@ -327,7 +327,7 @@ define_class!(
             panel.beginSheetModalForWindow_completionHandler(&window, &block);
         }
 
-        // Without a usage description in the bundle, asking the system would end the app.
+        // There is no prompt that names the site, and the app's own permission is for dictation.
         #[unsafe(method(webView:requestMediaCapturePermissionForOrigin:initiatedByFrame:type:decisionHandler:))]
         fn media(&self, _view: &WKWebView, _origin: &WKSecurityOrigin, _frame: &WKFrameInfo, _kind: WKMediaCaptureType, decide: &DynBlock<dyn Fn(WKPermissionDecision)>) {
             decide.call((WKPermissionDecision::Deny,));

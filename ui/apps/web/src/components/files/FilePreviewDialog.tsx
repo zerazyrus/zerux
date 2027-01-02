@@ -1,4 +1,5 @@
 import { scopedThreadKey } from "@zerux/client-runtime/environment";
+import type { ProjectId } from "@zerux/contracts/baseSchemas";
 import type { EditorId } from "@zerux/contracts/editor";
 import type { ScopedThreadRef } from "@zerux/contracts/environment";
 import type { ResolvedKeybindingsConfig } from "@zerux/contracts/keybindings";
@@ -158,6 +159,7 @@ export function FilePreviewDialogHost(props: {
   readonly threadRef: ScopedThreadRef;
   readonly workspaceRoot: string | undefined;
   readonly projectName: string | null;
+  readonly projectId: ProjectId | undefined;
   readonly composerDraftTarget: ScopedThreadRef | DraftId;
   readonly keybindings: ResolvedKeybindingsConfig;
   readonly availableEditors: ReadonlyArray<EditorId>;
@@ -236,6 +238,7 @@ export function FilePreviewDialogHost(props: {
                   environmentId={threadRef.environmentId}
                   cwd={workspaceRoot}
                   projectName={projectName}
+                  projectId={props.projectId}
                   threadRef={threadRef}
                   composerDraftTarget={props.composerDraftTarget}
                   keybindings={props.keybindings}

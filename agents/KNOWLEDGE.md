@@ -71,6 +71,17 @@
 - Git đọc lại 3 giây một lần, chỉ khi có người xem. Checkpoint nằm ở ref ẩn `refs/zerux/checkpoints/<thread>/<lượt>/{start,end}`, dùng index riêng nên không đụng phần đang stage.
 - Hoàn tác: agent trước, file sau; chỉ khôi phục file khi worktree là của riêng thread. PR/MR đi qua `gh`/`glab` trên máy.
 
+## Giọng nói (`speech/`, `crates/speech`, `crates/tinyasr`)
+- Model chạy trong tiến trình con: chính file chạy của app với tham số `__speech-worker` (`zerux_speech::run_if_asked` phải là lệnh đầu tiên của `main`). App không bao giờ giữ model trong RAM; hết giờ chờ thì tắt tiến trình con. Bỏ dở một yêu cầu chưa trả lời là giết tiến trình đó.
+- Hai bộ nhận dạng: `transcribe-cpp` (file GGUF, Metal trên Mac, chỉ CPU trên Windows/Linux vì build ở đó chưa có Vulkan SDK) và TinyASR của Telegram (CPU, gói `.gz`, kèm ba file phụ `catalog::COMPANIONS`).
+- `crates/tinyasr` là bản chép có ghi commit: bản trên crates.io cũ hơn và theo GPL. Cập nhật thì chép lại từ nguồn, `scripts/crate-licenses.py` lấy giấy phép của nó theo tên.
+- Danh sách model là `speech/catalog.json`; thứ tự trong file là thứ tự hiện khi không có gợi ý. Thử không cần tải: file rỗng đúng cỡ kèm `.verified` (`tests/speech.rs`, `fake_speech.py`).
+- Tải từ Hugging Face, kiểm SHA-256, đứt thì tải tiếp; `downloads_url` đổi được cả Hugging Face lẫn dịch vụ cloud sang máy giả.
+- Giao diện mở `/ws/voice` bằng vé từ `/api/auth/websocket-ticket/media` ở mọi nơi, kể cả cửa sổ của chính máy này (phiên cookie cũng phải xin được vé).
+- Lần đầu sau mỗi bản build, Metal biên dịch shader mất khoảng 5 giây nên Settings > Voice hiện chậm một lần.
+- Apple Speech trên Mac là chương trình Swift riêng (`app/apple-speech`, `app/build.rs` biên dịch, cần Command Line Tools 26); `AppleSpeechEngine.swift` dùng chung với iPhone qua symlink. Tiếng Việt chạy bằng `DictationTranscriber`.
+- Thử micro trong Chrome: `--use-fake-device-for-media-stream --use-fake-ui-for-media-stream --use-file-for-fake-audio-capture=<wav>%noloop`.
+
 ## Cập nhật giao diện theo bản gốc
 - `ui/` đang theo bản gốc 0.1.18. Lên bản sau: trộn ba chiều từng file (gốc cũ, gốc mới, `ui/`), đổi tên sản phẩm trong gốc trước khi trộn; đừng chép tay từng tính năng.
 - Giữ nguyên bản của Zerux: `ConnectionsSettings.tsx`, `LabsSettingsPanel.tsx`, `AccessClientsSettings.tsx`, `AccessSettings.tsx`. Import theo `@zerux/contracts/<phần>`, không có file index chung.
@@ -105,6 +116,7 @@
 - App: menu, thông báo, tự cập nhật (đã thử thật 0.2.0 lên 0.2.1), lệnh `zerux [thư mục]`, thống kê dùng, chẩn đoán, dọn dữ liệu.
 
 ## Chưa làm
+- Giọng nói dùng card đồ hoạ trên Windows và Linux (cần Vulkan SDK lúc build).
 - PMS và SFTP. Giảm RAM về mức đã chốt.
 - Notarize, ký bản Windows; trình duyệt trong app cho Windows và Linux; bản Windows/Linux cho ARM.
 - Lệnh terminal khác ngoài mở thư mục (tạo thread, quản lý dự án, chạy riêng server).
@@ -112,10 +124,12 @@
 - Nhỏ: theo dõi file thay đổi (hiện hỏi lại 3 giây một lần), tìm tên file có dấu lưu dạng tách dấu.
 
 ## Cố ý không làm
-- Danh sách pull request/issue, cloud, giọng nói, MCP gateway, Review guides.
+- Giọng nói: đọc câu trả lời thành tiếng, đọc chú thích trong tab trình duyệt, bộ lọc từ đệm tiếng Anh bằng mô hình ONNX (thay bằng danh sách từ ở `speech/fillers.rs`).
+- Danh sách pull request/issue, cloud, MCP gateway, Review guides.
 - Khối telemetry trong Diagnostics, prompt qua link web.
 
 ## Chưa thử thật
+- Giọng nói: micro thật và hộp xin quyền trong app đã ký, iPhone, dịch vụ cloud với khoá thật, WebView2 và WebKitGTK (kể cả plugin âm thanh trong AppImage), clean up với agent thật.
 - Tailscale thật và iPhone thật: mới thử bằng Tailscale giả, proxy HTTPS và Chrome khổ iPhone. App iPhone đã chạy trọn luồng đăng nhập trên Simulator (Google giả), chưa chạy trên máy thật. Gõ tiếng Việt, bàn phím, tai thỏ trên Safari thật chưa xem.
 - Windows và Linux mới chạy trên máy GitHub (cài, mở app, chụp màn hình, test server). Chưa thử: khay hệ thống, bấm thông báo, Wayland, tự cập nhật, agent thật.
 - Mac Intel mới chạy qua Rosetta.

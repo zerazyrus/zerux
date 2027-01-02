@@ -20,6 +20,12 @@ pub fn fake(script: &str) -> String {
 }
 
 pub async fn start() -> (zerux_server::Server, tempfile::TempDir) {
+    // Nothing answers there: tests stay off the network.
+    start_with("http://127.0.0.1:9").await
+}
+
+/// [`start`] with another computer in place of the ones on the internet.
+pub async fn start_with(internet: &str) -> (zerux_server::Server, tempfile::TempDir) {
     let dir = tempfile::tempdir().unwrap();
     let ui = dir.path().join("ui");
     std::fs::create_dir_all(&ui).unwrap();
@@ -29,11 +35,11 @@ pub async fn start() -> (zerux_server::Server, tempfile::TempDir) {
         data_dir: dir.path().join("data"),
         cwd: dir.path().to_path_buf(),
         tools_dir: Some(dir.path().join("tools")),
-        // Nothing answers there: tests stay off the network.
-        downloads_url: Some("http://127.0.0.1:9".into()),
+        downloads_url: Some(internet.into()),
         echo: true,
         tailscale: Some(fake("fake_tailscale.py").into()),
         ssh: Some(fake("fake_ssh.py").into()),
+        speech_worker: Some(fake("fake_speech.py").into()),
     })
     .await
     .unwrap();

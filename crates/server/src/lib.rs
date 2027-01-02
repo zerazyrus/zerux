@@ -69,6 +69,7 @@ mod settings;
 mod settings_ops;
 mod sign_in;
 mod settlement;
+mod speech;
 mod storage;
 mod store;
 mod subagents;
@@ -106,6 +107,7 @@ pub use connections::Connections;
 pub use environment::Environment;
 pub use own_server::OwnServer;
 pub use remote::Remote;
+pub use zerux_speech::run_if_asked as run_speech_worker_if_asked;
 
 pub struct Options {
     /// The built web UI (`index.html` and `assets/`).
@@ -124,6 +126,8 @@ pub struct Options {
     pub tailscale: Option<PathBuf>,
     /// The same for `ssh`.
     pub ssh: Option<PathBuf>,
+    /// The same for the speech worker, which is this program itself otherwise (see [`zerux_speech::run_if_asked`]).
+    pub speech_worker: Option<PathBuf>,
 }
 
 pub struct Server {
@@ -177,6 +181,10 @@ pub(crate) struct State {
     pub preview_themes: preview_themes::PreviewThemes,
     pub clones: clones::Clones,
     pub setups: worktree_setup::Setups,
+    pub speech: speech::Speech,
+    pub cloud_speech: speech::Cloud,
+    /// Sign-ins to OpenRouter under way.
+    pub sign_ins: speech::SignIns,
     /// One move of a thread to another workspace at a time.
     pub moves: tokio::sync::Mutex<()>,
 }
@@ -203,7 +211,8 @@ pub async fn start(options: Options) -> io::Result<Server> {
     let app_tools = app_tools::AppTools::new(port)?;
     let browser = Arc::clone(&app_tools.shell);
     let daily = daily::Daily::new(&options.data_dir)?;
-    let state = Arc::new(State { app_tools, options, auth: Arc::clone(&auth), account: Arc::clone(&account), environment, projects, settings, keybindings, threads, codex: codex::Codex::new(), claude: claude::Claude::new(), acp: acp::Acp::default(), providers: providers::Providers::new(), generators: text::generators::Cache::default(), terminals, vcs: vcs::Vcs::default(), suggestions: suggestions::Suggestions::new(),
+    let speech = speech::Speech::new(&options.data_dir, options.downloads_url.clone());
+    let state = Arc::new(State { speech, cloud_speech: speech::Cloud::default(), sign_ins: speech::SignIns::default(), app_tools, options, auth: Arc::clone(&auth), account: Arc::clone(&account), environment, projects, settings, keybindings, threads, codex: codex::Codex::new(), claude: claude::Claude::new(), acp: acp::Acp::default(), providers: providers::Providers::new(), generators: text::generators::Cache::default(), terminals, vcs: vcs::Vcs::default(), suggestions: suggestions::Suggestions::new(),
         previews: preview::Previews::new(), local_servers: local_servers::LocalServers::default(), assets: assets::Assets::new(), preview_themes: preview_themes::PreviewThemes::default(), clones: clones::Clones::default(), setups: worktree_setup::Setups::default(), moves: tokio::sync::Mutex::default(), scheduled: scheduled::Scheduled::new(), secret_requests, diagnostics: diagnostics::Diagnostics::new().map_err(io::Error::other)?, storage: storage::Storage::new(), usage: usage::Usage::default(), daily });
     state.daily.start(&state);
     tokio::spawn(vcs::checkpoints::serve(Arc::clone(&state), pending.snapshots));
@@ -222,6 +231,7 @@ pub async fn start(options: Options) -> io::Result<Server> {
     tokio::spawn(providers::background::serve(Arc::clone(&state)));
     tokio::spawn(providers::auto_update::serve(Arc::clone(&state)));
     tokio::spawn(keep_awake::serve(Arc::clone(&state)));
+    tokio::spawn(speech::serve(Arc::clone(&state)));
     let going_on = Arc::clone(&state);
     tokio::spawn(async move {
         // A delegated task that goes on has not ended.
@@ -297,9 +307,11 @@ fn router(state: Arc<State>) -> Router {
         .route("/mcp", post(app_tools::post))
         .route("/api/attachments/upload/{token}", post(attachments::upload::post).layer(DefaultBodyLimit::disable()))
         .route("/api/assets/{token}/{*name}", get(assets::serve::get))
+        .merge(speech::routes::router(&state))
         // Anything else under /api is an endpoint this server lacks, not a page of the UI.
         .route("/api/{*rest}", any(|| async { (StatusCode::NOT_FOUND, Json(json!({ "error": "not found" }))) }))
         .route("/ws", get(rpc::upgrade))
+        .route("/ws/voice", get(speech::upgrade))
         .fallback_service(ui)
         .layer(axum::middleware::from_fn_with_state(Arc::clone(&state), auth::guard))
         .with_state(state)

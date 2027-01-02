@@ -6,7 +6,6 @@ import type { EnvironmentId, ThreadId } from "@zerux/contracts/baseSchemas";
 import { useMemo, useCallback, type Dispatch, type SetStateAction } from "react";
 
 import { useProjects, useQuietThreadShell, useServerConfigs } from "../../state/entities";
-import { appAtomRegistry } from "../../state/atom-registry";
 import { useEnvironmentQuery } from "../../state/query";
 import { threadFamilies } from "../../state/threads";
 import { createDraft } from "./scheduledTaskDraft";
@@ -19,6 +18,7 @@ import {
   setScheduledTaskEditorSaving,
   startScheduledTaskEditor,
   updateScheduledTaskEditor,
+  readScheduledTaskEditor,
   type ScheduledTaskEditor,
 } from "./scheduled-task-editor-state";
 
@@ -94,6 +94,7 @@ export function useScheduledTaskEditor() {
     [defaultTarget, draftForEnvironment],
   );
   const session = useAtomValue(scheduledTaskEditorSessionAtom);
+  const voiceOwnerKey = `scheduled-task:${session?.id ?? 0}`;
   const editor = session ? session.current : defaultEditor;
   const initial = session ? session.initial : defaultEditor;
   const hasChanges = scheduledTaskEditorHasChanges(initial, editor);
@@ -104,12 +105,10 @@ export function useScheduledTaskEditor() {
   };
   const startEditor = startScheduledTaskEditor;
   const resetEditor = () => startEditor(defaultEditor);
-  const readEditor = () => {
-    const latest = appAtomRegistry.get(scheduledTaskEditorSessionAtom);
-    return latest ? latest.current : defaultEditor;
-  };
+  const readEditor = () => readScheduledTaskEditor(voiceOwnerKey, defaultEditor);
   return {
     editor,
+    voiceOwnerKey,
     readEditor,
     setEditor,
     startEditor,

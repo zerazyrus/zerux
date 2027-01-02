@@ -63,7 +63,7 @@ async fn a_thread_is_titled_by_an_agent_then_by_a_model_api() {
         "textGenerationModelSelection": { "instanceId": "claudeAgent", "model": "haiku" },
     });
     std::fs::write(data.join("settings.json"), settings.to_string()).unwrap();
-    let server = zerux_server::start(zerux_server::Options { ui_dir: ui, data_dir: data.clone(), cwd: root.clone(), tools_dir: None, downloads_url: Some("http://127.0.0.1:9".into()), echo: true, tailscale: None, ssh: None }).await.unwrap();
+    let server = zerux_server::start(zerux_server::Options { ui_dir: ui, data_dir: data.clone(), cwd: root.clone(), tools_dir: None, downloads_url: Some("http://127.0.0.1:9".into()), echo: true, tailscale: None, ssh: None, speech_worker: None }).await.unwrap();
     let mut ws = connect(&server, "").await;
     ok(&mut ws, 1, "projects.mutate", json!({ "type": "project.create", "commandId": "p", "projectId": "p1", "title": "Demo", "workspaceRoot": project })).await;
 

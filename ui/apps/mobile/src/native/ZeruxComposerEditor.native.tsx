@@ -43,6 +43,7 @@ const EMPTY_SKILLS: NonNullable<ComposerEditorProps["skills"]> = [];
 const EMPTY_MODELS: NonNullable<ComposerEditorProps["models"]> = [];
 
 type NativeEditorEvent = NativeSyntheticEvent<{
+  readonly dictationId?: number;
   readonly value: string;
   readonly selection: ComposerEditorSelection;
   readonly eventCount: number;
@@ -225,12 +226,17 @@ export function ComposerEditor({
   // the native revision and rejected by the editor instead of re-applying a
   // stale caret or stale text mid-typing.
   /* oxlint-disable react/refs -- Native controlled edits must reconcile against the last acknowledged native event before sending the next payload. */
-  const controlledEventCount = resolveComposerControlledEventCount(
-    props.value,
-    selection ?? null,
-    mostRecentEventCount,
-    nativeEventSnapshotsRef.current,
-  );
+  // A rebase can produce the same text as a previously rejected update, at a newer caret revision.
+  const dictationId = props.dictationEdit?.idFor(props.value);
+  const controlledEventCount =
+    dictationId !== undefined
+      ? mostRecentEventCount
+      : resolveComposerControlledEventCount(
+          props.value,
+          selection ?? null,
+          mostRecentEventCount,
+          nativeEventSnapshotsRef.current,
+        );
   const acknowledgesLatestNativeEvent = isComposerNativeEcho(
     props.value,
     selection ?? null,
@@ -239,12 +245,15 @@ export function ComposerEditor({
   );
   /* oxlint-enable react/refs */
   const isNativeEcho =
-    controlledEventCount === mostRecentEventCount && acknowledgesLatestNativeEvent;
+    dictationId === undefined &&
+    controlledEventCount === mostRecentEventCount &&
+    acknowledgesLatestNativeEvent;
   const controlledDocumentJson = JSON.stringify({
     value: props.value,
     selection: isNativeEcho ? null : (selection ?? null),
     tokensJson,
     mostRecentEventCount: controlledEventCount,
+    dictationId,
     isNativeEcho,
   });
   // oxlint-disable-next-line zerux/no-unreasoned-state-sync -- prunes native editor event snapshots once a committed payload acknowledges them
@@ -283,17 +292,20 @@ export function ComposerEditor({
     );
     if (acknowledgedEventCount === null) return;
     mostRecentEventCountRef.current = acknowledgedEventCount;
+    // The revision describes what native actually showed, before adding any pending transcript.
     nativeEventSnapshotsRef.current.push({
       eventCount: acknowledgedEventCount,
       value: event.value,
       selection: event.selection,
     });
+    const rebased = props.dictationEdit?.rebase(event);
+    const edit = rebased ? { ...event, ...rebased } : event;
     // Selection and paste events can carry a keystroke JS has not received yet.
-    if (!selectionOnly || event.value !== props.value) onChangeText(event.value);
-    onSelectionChange?.(event.selection);
+    if (!selectionOnly || edit.value !== props.value) onChangeText(edit.value);
+    onSelectionChange?.(edit.selection);
     setMostRecentEventCount(acknowledgedEventCount);
     forceNativeEventRender((sequence) => sequence + 1);
-    return event;
+    return edit;
   };
   useImperativeHandle(ref, () => ({
     focus: () => settleViewCommand(nativeRef.current?.focus()),

@@ -15,6 +15,7 @@ function createPasteQueue() {
   let pendingText = 0;
   let missingImages = 0;
   let failed = false;
+  let failures = 0;
   let held: HeldSend | null = null;
   let snapshot: PasteState = { pendingImages, pendingText, released: null };
   const listeners = new Set<() => void>();
@@ -33,7 +34,10 @@ function createPasteQueue() {
   const finish = (count: number, success: boolean) => {
     if (!success) failed = true;
     pending -= count;
-    if (!pending && (failed || missingImages > 0)) held = null;
+    if (!pending && (failed || missingImages > 0)) {
+      failures++;
+      held = null;
+    }
     update();
   };
   return {
@@ -53,6 +57,15 @@ function createPasteQueue() {
       return (success: boolean) => {
         pendingText--;
         finish(1, success);
+      };
+    },
+    afterDictation: (followUp?: ActiveTurnComposerAction) => {
+      // An accepted paste can start and fail entirely between the tap and transcription.
+      const previousFailures = failures;
+      return () => {
+        if (failures !== previousFailures) return;
+        held = { followUp };
+        update();
       };
     },
     imagesPending: (delta: number) => {
@@ -88,6 +101,7 @@ function createPasteQueue() {
 export function useSubmitAfterNativeImages(props: {
   readonly draftKey: string;
   readonly readResetGeneration: () => number;
+  readonly blocked: boolean;
   readonly onPasteImages: (uris: ReadonlyArray<string>) => Promise<boolean>;
   readonly onSubmit: (followUp?: ActiveTurnComposerAction) => void;
 }) {
@@ -105,10 +119,10 @@ export function useSubmitAfterNativeImages(props: {
     if (generation === props.readResetGeneration() && queue.take(send))
       props.onSubmit(send.followUp);
   });
-  // oxlint-disable-next-line zerux/no-unreasoned-state-sync -- submit from the render containing the imported paste
+  // oxlint-disable-next-line zerux/no-unreasoned-state-sync -- submit from the render containing both the transcript and imported paste
   useEffect(() => {
-    if (released) sendReleased(released);
-  }, [released]);
+    if (released && !props.blocked) sendReleased(released);
+  }, [released, props.blocked]);
   return {
     ...queue,
     pendingImages,

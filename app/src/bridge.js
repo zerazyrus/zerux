@@ -230,6 +230,6 @@
       },
     }),
 
-    ...installPlatform({ invoke, on, emit, zoom: () => zoom, quitMode }),
+    ...installPlatform({ invoke, on, emit, zoom: () => zoom, quitMode, appleSpeech: boot.appleSpeech }),
   };
 })();

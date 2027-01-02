@@ -25,6 +25,7 @@ fn options(dir: &std::path::Path) -> zerux_server::Options {
         echo: true,
         tailscale: Some(fake("fake_tailscale.py").into()),
         ssh: Some(fake("fake_ssh.py").into()),
+        speech_worker: None,
     }
 }
 
@@ -326,7 +327,11 @@ fn exchange(server: &zerux_server::Server, host: &str, code: &str, origin: &str)
 }
 
 async fn by_ticket(server: &zerux_server::Server, ticket: &str, origin: &str) -> Option<Socket> {
-    let mut request = format!("ws://127.0.0.1:{}/ws?orchestrationProtocol=2&wsTicket={ticket}", server.port).into_client_request().unwrap();
+    socket_by_ticket(server, "ws?orchestrationProtocol=2&", ticket, origin).await
+}
+
+async fn socket_by_ticket(server: &zerux_server::Server, path: &str, ticket: &str, origin: &str) -> Option<Socket> {
+    let mut request = format!("ws://127.0.0.1:{}/{path}wsTicket={ticket}", server.port).into_client_request().unwrap();
     for (name, value) in [("host", AWAY), ("origin", origin)] {
         request.headers_mut().insert(name, HeaderValue::from_str(value).unwrap());
     }
@@ -377,6 +382,9 @@ async fn another_computer_uses_a_token_from_its_own_page() {
     assert!(by_ticket(&server, made, "https://evil.example").await.is_none());
     let mut held = by_ticket(&server, made, OTHER).await.expect("the ticket opens a socket");
     assert!(by_ticket(&server, made, OTHER).await.is_none(), "a ticket works once");
+    let voice: Value = page(Client::new().post(format!("{base}/api/auth/websocket-ticket/media"))).bearer_auth(&token).send().await.unwrap().json().await.unwrap();
+    assert!(socket_by_ticket(&server, "ws/voice?", voice["ticket"].as_str().unwrap(), OTHER).await.is_some());
+    assert!(socket_by_ticket(&server, "ws/voice?", "wrong", OTHER).await.is_none());
 
     let listed = devices(&mut held).await;
     let own = listed.iter().find(|device| device["current"] == true).unwrap();

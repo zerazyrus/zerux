@@ -3,6 +3,7 @@ import type { ChatAttachment } from "@zerux/contracts/chatAttachment";
 import { assistantCitationsToPlainText } from "@zerux/shared/assistantCitations";
 import { replaceComposerContextReferences } from "@zerux/shared/composerContextReferences";
 import { composerFileLinksToPlainText } from "@zerux/shared/composerInlineTokens";
+import { voiceMessageDuration } from "@zerux/shared/speech";
 import { truncate } from "@zerux/shared/String";
 import { collectComposerModelMentions } from "../composerModelMentions.ts";
 
@@ -60,6 +61,7 @@ export function deriveThreadTitleSeed(input: ThreadTitleSeedInput, resolve: M = 
   }
 
   const first = input.attachments[0];
+  if (first && voiceMessageDuration(first) !== null) return resolve(msg("Voice"));
   const attachmentName = normalizeTitleSeed(first?.name ?? "");
   if (attachmentName.length > 0) {
     return truncate(resolve(msg`File: ${{ name: attachmentName }}`));

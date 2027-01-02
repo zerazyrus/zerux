@@ -1,3 +1,4 @@
+import { voiceMessageDuration } from "@zerux/shared/speech";
 import { useAtomValue } from "@effect/atom-react";
 import { clientHostEnvironmentAtom } from "~/state/clientHostEnvironment";
 import { thrownErrorMessage } from "@zerux/client-runtime/errors";
@@ -568,6 +569,7 @@ export function AttachmentFilePreview(props: {
     </div>
   );
 
+  const title = voiceMessageDuration(props) === null ? props.name : gt`Audio preview`;
   const breadcrumb = (
     <div className="flex min-w-0 flex-1 items-center text-xs">
       <span className="shrink-0 px-0.5 text-muted-foreground">
@@ -576,10 +578,10 @@ export function AttachmentFilePreview(props: {
       <ChevronRightIcon className="mx-1 size-3.5 shrink-0 text-muted-foreground/60" />
       <span
         aria-current="page"
-        dir={textDirection(props.name)}
+        dir={textDirection(title)}
         className="min-w-0 truncate px-0.5 font-medium text-foreground"
       >
-        {props.name}
+        {title}
       </span>
       {props.sizeBytes > 0 ? (
         <span className="ml-2 shrink-0 text-muted-foreground">

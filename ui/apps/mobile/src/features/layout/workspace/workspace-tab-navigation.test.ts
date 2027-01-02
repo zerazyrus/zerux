@@ -57,6 +57,11 @@ describe("opening a workspace tab", () => {
       "Settings",
       "SettingsEnvironments",
     ]);
+    expect(
+      names(
+        workspaceTabNavigationState(state, "settings", { settings: "SettingsMicrophone" }, columns),
+      ),
+    ).toEqual(["Home", "Settings", "SettingsVoice"]);
     // A hidden tab renders its page under the key that opening the tab later uses.
     for (const tab of ["threads", "settings"] as const) {
       expect(workspaceTabNavigationState(state, tab, selections, columns).routes.at(-1)?.key).toBe(

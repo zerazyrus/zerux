@@ -54,7 +54,7 @@ import {
   scheduleTimeZoneLabel,
 } from "@zerux/client-runtime/scheduled-task-time-zone";
 import type { MessageResolver } from "../../i18n/messages";
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useFocusEffect, useNavigation, usePreventRemove } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { AppState, Platform, Pressable, TextInput as RNTextInput, View } from "react-native";
@@ -68,6 +68,7 @@ import {
   ENVIRONMENT_MACHINE_SYMBOLS,
 } from "../../components/EnvironmentMachineSymbol";
 import { Menu } from "../../components/ui/Menu";
+import type { ComposerEditorSelection } from "../../components/ComposerEditor";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
 import { SegmentedControl } from "../../components/ui/SegmentedControl";
 import { ThemedSwitch } from "../../components/ui/ThemedSwitch";
@@ -86,6 +87,7 @@ import { usePaginatedBranches } from "../../state/queries";
 import { serverEnvironment } from "../../state/server";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { resolveNewTaskBranchLabel } from "../threads/new-task-context-presentation";
+import { useVoiceInputController } from "../voice-input/useVoiceInputController";
 import { ScheduledTaskPromptField } from "./components/ScheduledTaskPromptField";
 import { useSettingsEnvironmentMenu } from "./components/SettingsEnvironmentFilterHeader";
 import { SettingsSelectRow } from "./components/SettingsSelectRow";
@@ -500,13 +502,33 @@ export function SettingsScheduledTaskEditRouteScreen() {
 
 function SettingsScheduledTaskEditorScreen({ title }: { readonly title: string }) {
   const gt = useGT();
-  const { editor, setEditor, hasChanges, saving, setSaving, draftForEnvironment } =
-    useScheduledTaskEditor();
+  const {
+    editor,
+    voiceOwnerKey,
+    readEditor,
+    setEditor,
+    hasChanges,
+    saving,
+    setSaving,
+    draftForEnvironment,
+  } = useScheduledTaskEditor();
   const { availableTargets } = useSettingsEnvironmentFilter();
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   // Set once the save lands, so the removal guard lets the editor close.
   const saved = useRef(false);
+  const ownerKey = editor ? `${voiceOwnerKey}:${editor.environmentId}` : null;
+  const prompt = editor?.draft.prompt ?? "";
+  const [selectionState, setSelectionState] = useState<{
+    readonly ownerKey: string | null;
+    readonly selection: ComposerEditorSelection;
+  } | null>(null);
+  const selection =
+    selectionState?.ownerKey === ownerKey
+      ? selectionState.selection
+      : { start: prompt.length, end: prompt.length };
+  const setSelection = (next: ComposerEditorSelection) =>
+    setSelectionState({ ownerKey, selection: next });
   const setPrompt = (next: string) =>
     setEditor((current) =>
       current
@@ -516,7 +538,25 @@ function SettingsScheduledTaskEditorScreen({ title }: { readonly title: string }
           }
         : current,
     );
-  const preventRemove = hasChanges || saving;
+  const voiceInput = useVoiceInputController({
+    ownerKey,
+    label: editor?.draft.title.trim() || title,
+    selection,
+    readDraftMessage: () => {
+      const current = readEditor();
+      if (current?.environmentId !== editor?.environmentId) return null;
+      return current?.draft.prompt ?? null;
+    },
+    onChangeSelection: setSelection,
+    onChangeDraftMessage: (text) => {
+      if (readEditor()?.environmentId === editor?.environmentId) setPrompt(text);
+    },
+    disabled: saving,
+  });
+  const discardDictation = voiceInput.discard;
+  // oxlint-disable-next-line zerux/no-unreasoned-state-sync -- the shared recorder must release this draft when its editor closes or changes environments
+  useEffect(() => discardDictation, [discardDictation]);
+  const preventRemove = hasChanges || saving || voiceInput.isBusy;
   usePreventRemove(preventRemove, ({ data }) => {
     if (saved.current) {
       navigation.dispatch(data.action);
@@ -535,6 +575,7 @@ function SettingsScheduledTaskEditorScreen({ title }: { readonly title: string }
           text: gt`Discard changes`,
           style: "destructive",
           onPress: () => {
+            discardDictation();
             discardScheduledTaskEditor();
             navigation.dispatch(data.action);
           },
@@ -570,11 +611,15 @@ function SettingsScheduledTaskEditorScreen({ title }: { readonly title: string }
             draft={editor.draft}
             saving={saving}
             setSaving={setSaving}
+            dictationPending={voiceInput.blocksSubmission}
             promptField={
               <ScheduledTaskPromptField
-                value={editor.draft.prompt}
+                value={prompt}
                 onChange={setPrompt}
+                selection={selection}
+                onChangeSelection={setSelection}
                 disabled={saving}
+                voiceInput={voiceInput}
               />
             }
             setDraft={(update) => {
@@ -633,6 +678,7 @@ function TaskForm({
   draft,
   saving,
   setSaving,
+  dictationPending,
   promptField,
   setDraft,
   setEnvironmentDraft,
@@ -645,6 +691,7 @@ function TaskForm({
   readonly draft: Draft;
   readonly saving: boolean;
   readonly setSaving: (saving: boolean) => void;
+  readonly dictationPending: boolean;
   readonly promptField: ReactNode;
   readonly setDraft: (update: (current: Draft) => Draft) => void;
   readonly setEnvironmentDraft: (update: (current: Draft) => Draft) => void;
@@ -740,6 +787,7 @@ function TaskForm({
       !readEnvironmentScope(environmentId, AuthOrchestrationOperateScope) ||
       submissionPending.current ||
       saving ||
+      dictationPending ||
       taskMissing ||
       environmentUnavailable ||
       automaticBaseRefLoading
@@ -882,7 +930,7 @@ function TaskForm({
               />
             }
             actions={
-              draft.task || saving
+              draft.task || saving || dictationPending
                 ? []
                 : availableTargets.map((target) => ({
                     id: target.environmentId,
@@ -969,7 +1017,9 @@ function TaskForm({
             }
             onPress={() => navigation.navigate("SettingsScheduledTaskModel")}
             // The saved selection only seeds new threads; bound runs ignore it.
-            disabled={saving || environmentUnavailable || draft.threadId !== null}
+            disabled={
+              saving || dictationPending || environmentUnavailable || draft.threadId !== null
+            }
           />
         </SettingsSection>
 
@@ -1015,7 +1065,11 @@ function TaskForm({
                 onPress={() => navigation.navigate("SettingsScheduledTaskThread")}
                 // Without thread modes there is no way back to a new thread each run, so stay read-only.
                 disabled={
-                  !offersThreadModes || !draft.projectId || saving || environmentUnavailable
+                  !offersThreadModes ||
+                  !draft.projectId ||
+                  saving ||
+                  dictationPending ||
+                  environmentUnavailable
                 }
               />
             ) : null}
@@ -1032,7 +1086,7 @@ function TaskForm({
               label={gt({ context: "how a scheduled task sends its prompt" })`Delivery`}
               value={m(SCHEDULED_TASK_SEND_MODE_COPY[draft.sendMode].label)}
               actions={
-                saving
+                saving || dictationPending
                   ? []
                   : SCHEDULED_TASK_SEND_MODES.map((mode) => ({
                       id: mode,
@@ -1092,7 +1146,7 @@ function TaskForm({
                 m,
               )}
               borderTop
-              disabled={!draft.projectId || saving || environmentUnavailable}
+              disabled={!draft.projectId || saving || dictationPending || environmentUnavailable}
               onPress={() => navigation.navigate("SettingsScheduledTaskBranch")}
             />
           ) : null}
@@ -1451,6 +1505,7 @@ function TaskForm({
         loading={saving}
         disabled={
           !canOperate ||
+          dictationPending ||
           taskMissing ||
           environmentUnavailable ||
           automaticBaseRefLoading ||
