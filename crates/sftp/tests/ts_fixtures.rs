@@ -16,9 +16,10 @@ use zerux_sftp::vscode_json::*;
 
 const FIXTURE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/ts-fixtures.json");
 
-/// `%d` in `ssh -G` identity files is the passwd home of whoever generated the fixtures.
+/// `%d` in `ssh -G` identity files is the passwd home of whoever generated the fixtures, and `HOME`
+/// where there is no passwd file.
 fn with_local_home(text: &str) -> Value {
-    let home = passwd_user().map(|(_, home)| home).unwrap();
+    let home = passwd_user().map_or_else(home_dir, |(_, home)| home);
     serde_json::from_str(&text.replace("/Users/me/", &format!("{home}/"))).unwrap()
 }
 

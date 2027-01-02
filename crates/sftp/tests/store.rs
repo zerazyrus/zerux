@@ -11,6 +11,11 @@ use zerux_sftp::store::SftpConnectionStore;
 use zerux_sftp::types::SftpWorkspaceConnections;
 use zerux_sftp::Service;
 
+/// A project folder: a path without a drive is not absolute on Windows.
+const WORK: &str = if cfg!(windows) { "C:/w" } else { "/w" };
+const MINE: &str = if cfg!(windows) { "C:/mine" } else { "/mine" };
+const TREE: &str = if cfg!(windows) { "C:/trees/one" } else { "/trees/one" };
+
 fn profile(name: &str) -> Value {
     json!({ "name": name, "sshTargetId": "t1", "remotePath": "/srv", "uploadOnSave": false, "ignore": [] })
 }
@@ -30,7 +35,7 @@ async fn saved_connections_are_written_whole() {
     let data = tmp.path();
     std::fs::write(data.join("ssh-targets.json"), r#"[{"id":"t1","label":"h","host":"h","port":22,"username":"u"}]"#).unwrap();
     let svc = service(data);
-    svc.invoke("saveProfile", vec![json!({ "workspacePath": "/w", "previousName": null, "profile": profile("b") })]).await.unwrap();
+    svc.invoke("saveProfile", vec![json!({ "workspacePath": WORK, "previousName": null, "profile": profile("b") })]).await.unwrap();
     let written = std::fs::read_to_string(data.join("sftp-connections.json")).unwrap();
     assert_eq!(
         written,
@@ -49,8 +54,9 @@ async fn saved_connections_are_written_whole() {
   }
 }
 "
+        .replace("/w", WORK)
     );
-    assert_eq!(state(&service(data), "/w").await["summary"]["activeProfile"], "b");
+    assert_eq!(state(&service(data), WORK).await["summary"]["activeProfile"], "b");
 }
 
 #[tokio::test]
@@ -65,8 +71,8 @@ async fn damaged_store_surfaces_as_invalid() {
     for (text, error) in cases {
         std::fs::write(&file, text).unwrap();
         let svc = service(tmp.path());
-        assert_eq!(state(&svc, "/w").await, json!({ "status": "invalid", "error": error }), "{text:?}");
-        let err = svc.invoke("saveProfile", vec![json!({ "workspacePath": "/w", "previousName": null, "profile": profile("a") })]).await.unwrap_err();
+        assert_eq!(state(&svc, WORK).await, json!({ "status": "invalid", "error": error }), "{text:?}");
+        let err = svc.invoke("saveProfile", vec![json!({ "workspacePath": WORK, "previousName": null, "profile": profile("a") })]).await.unwrap_err();
         assert_eq!(err, error);
         assert_eq!(std::fs::read_to_string(&file).unwrap(), text, "a damaged file is never overwritten");
     }
@@ -94,7 +100,7 @@ fn profile_db(dir: &Path, documents: &[(&str, Value)], parts: &[(&str, &[&str], 
 /// Codezera's folder: two connected folders, and the hosts in its profile.
 fn codezera(dir: &Path) {
     std::fs::create_dir_all(dir.join("codezera")).unwrap();
-    let connections = json!({ "/w": { "activeProfile": "a", "profiles": [profile("a")] }, "/mine": { "activeProfile": "a", "profiles": [profile("a")] } });
+    let connections = json!({ WORK: { "activeProfile": "a", "profiles": [profile("a")] }, MINE: { "activeProfile": "a", "profiles": [profile("a")] } });
     std::fs::write(dir.join("codezera/sftp-connections.json"), connections.to_string()).unwrap();
     std::fs::write(dir.join("orca-profile-index.json"), r#"{"activeProfileId":"p"}"#).unwrap();
     let targets = json!([
@@ -111,13 +117,13 @@ async fn codezera_connections_come_over_without_replacing_any() {
     codezera(&source);
     let store = SftpConnectionStore::new(data.join("sftp-connections.json"));
     let mine = SftpWorkspaceConnections { active_profile: "m".into(), profiles: vec![serde_json::from_value(profile("m")).unwrap()] };
-    store.set("/mine", Some(mine.clone())).await.unwrap();
+    store.set(MINE, Some(mine.clone())).await.unwrap();
     let host = FileAppHost::new(data.join("ssh-targets.json"));
     assert!(codezera_import::found(&source));
     let result = codezera_import::run(&source, &store, &host).await.unwrap();
-    assert_eq!(result, json!({ "imported": ["/w"], "alreadyConfigured": ["/mine"], "hosts": ["web"] }));
-    assert_eq!(store.get("/mine").await.unwrap(), Some(mine));
-    assert_eq!(state(&service(&data), "/w").await["summary"]["hostLabel"], "web");
+    assert_eq!(result, json!({ "imported": [WORK], "alreadyConfigured": [MINE], "hosts": ["web"] }));
+    assert_eq!(store.get(MINE).await.unwrap(), Some(mine));
+    assert_eq!(state(&service(&data), WORK).await["summary"]["hostLabel"], "web");
     // Again: nothing is added twice.
     let again = codezera_import::run(&source, &store, &host).await.unwrap();
     assert_eq!(again["hosts"], json!([]));
@@ -129,8 +135,8 @@ async fn worktrees_use_the_connection_of_their_project() {
     let tmp = tempfile::tempdir().unwrap();
     std::fs::write(tmp.path().join("ssh-targets.json"), r#"[{"id":"t1","label":"h","host":"h","port":22,"username":"u"}]"#).unwrap();
     let svc = service(tmp.path());
-    svc.invoke("saveProfile", vec![json!({ "workspacePath": "/w", "previousName": null, "profile": profile("a") })]).await.unwrap();
-    let got = svc.invoke("getState", vec![json!({ "workspacePath": "/trees/one", "projectPath": "/w" })]).await.unwrap();
+    svc.invoke("saveProfile", vec![json!({ "workspacePath": WORK, "previousName": null, "profile": profile("a") })]).await.unwrap();
+    let got = svc.invoke("getState", vec![json!({ "workspacePath": TREE, "projectPath": WORK })]).await.unwrap();
     assert_eq!(got["summary"]["activeProfile"], "a");
-    assert_eq!(got["summary"]["localRoot"], "/trees/one");
+    assert_eq!(got["summary"]["localRoot"], TREE);
 }

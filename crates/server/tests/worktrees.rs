@@ -158,7 +158,8 @@ async fn projects_are_made_cloned_and_moved_between() {
         tokio::time::sleep(Duration::from_millis(25)).await;
     }
     let clones = call(&mut ws, 11, "subscribeProjectClones", json!({})).await;
-    assert_eq!(std::fs::read_to_string(target.join("a.txt")).unwrap_or_default(), "one\n", "{clones}");
+    // Git for Windows ends the lines of a clone its own way.
+    assert_eq!(std::fs::read_to_string(target.join("a.txt")).unwrap_or_default().trim_end(), "one", "{clones}");
 }
 
 fn repository(folder: &Path) {

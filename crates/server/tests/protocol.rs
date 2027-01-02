@@ -1092,6 +1092,7 @@ async fn changes_are_committed_pushed_and_opened_as_a_pull_request() {
     std::fs::copy(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fake_gh.py"), tools.join("gh.py")).unwrap();
     git_in(&root, &["init", "-q", "--bare", "origin.git"]);
     git_in(&work, &["init", "-q"]);
+    git_in(&work, &["config", "core.autocrlf", "false"]);
     let url = "https://github.com/acme/web.git";
     for (key, value) in [("user.name", "Test"), ("user.email", "test@example.com"), ("commit.gpgsign", "false"), (&format!("url.{}.insteadOf", origin.display()), url)] {
         git_in(&work, &["config", key, value]);
@@ -1229,6 +1230,7 @@ async fn a_thread_goes_back_to_an_earlier_message() {
     let repo = root.join("repo");
     std::fs::create_dir_all(&repo).unwrap();
     git_in(&repo, &["init", "-q", "-b", "main"]);
+    git_in(&repo, &["config", "core.autocrlf", "false"]);
     std::fs::write(repo.join("a.txt"), "one\n").unwrap();
     std::fs::write(repo.join(".gitignore"), "*.log\n").unwrap();
     git_in(&repo, &["add", "."]);

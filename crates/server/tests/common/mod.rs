@@ -96,7 +96,13 @@ where
 {
     let request = json!({ "_tag": "Request", "id": id, "tag": tag, "payload": payload, "headers": [] });
     ws.send(Message::Text(request.to_string().into())).await.unwrap();
-    next_json(ws).await
+    loop {
+        let reply = next_json(ws).await;
+        // What the server sends by itself after a while without news.
+        if reply["_tag"] != "Pong" {
+            return reply;
+        }
+    }
 }
 
 /// Reads a thread stream until `done` holds for an item, acknowledging each chunk
