@@ -275,15 +275,15 @@ async fn archive(state: &State, release: &Value, folder: &Path) -> Made {
 }
 
 /// Unpacks into `folder`, and keeps every entry inside it. macOS's tar reads zip files too.
-async fn unpack(packed: &Path, folder: &Path, is_zip: bool) -> Result<(), String> {
+pub async fn unpack(packed: &Path, folder: &Path, is_zip: bool) -> Result<(), String> {
     #[cfg(not(target_os = "macos"))]
     if is_zip {
         let (packed, folder) = (packed.to_owned(), folder.to_owned());
         let unzip = move || std::fs::File::open(packed).map_err(zip::result::ZipError::from).and_then(|file| zip::ZipArchive::new(file)?.extract(folder));
-        return tokio::task::spawn_blocking(unzip).await.map_err(|error| error.to_string())?.map_err(|error| format!("Unpacking the agent failed. {error}"));
+        return tokio::task::spawn_blocking(unzip).await.map_err(|error| error.to_string())?.map_err(|error| format!("Unpacking failed. {error}"));
     }
-    let _ = (packed, is_zip);
-    run(&crate::process::tar(), &["-xf", ".download"], folder, "Unpacking the agent").await
+    let _ = is_zip;
+    run(&crate::process::tar(), &["-xf", &paths::text(packed)], folder, "Unpacking").await
 }
 
 async fn tool(name: &str, needs: &str) -> Result<PathBuf, Value> {

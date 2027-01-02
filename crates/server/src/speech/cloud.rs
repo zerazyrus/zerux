@@ -36,7 +36,7 @@ fn is_model_id(id: &str) -> bool {
 }
 
 /// An address is no key, though it is often pasted for one.
-fn is_key(key: &str) -> bool {
+pub fn is_key(key: &str) -> bool {
     (1..=4096).contains(&key.len()) && key.bytes().all(|byte| byte.is_ascii_graphic()) && !ADDRESS.is_match(key)
 }
 
@@ -55,6 +55,7 @@ type Models = Arc<Vec<(String, String)>>;
 #[derive(Default)]
 pub struct Cloud {
     models: Mutex<Option<(Instant, Models)>>,
+    pub voices: super::cloud_voice::Routed,
 }
 
 pub fn client(timeout: Duration) -> Result<reqwest::Client, Error> {
@@ -63,13 +64,28 @@ pub fn client(timeout: Duration) -> Result<reqwest::Client, Error> {
 }
 
 /// What is saved as the key of `provider`: nothing, the key, or where a password manager has it.
-fn credential(state: &State, provider: &str) -> Option<Value> {
+pub fn credential(state: &State, provider: &str) -> Option<Value> {
     let saved = state.settings.full().get("cloudSpeechCredentials").map(|all| all[provider].clone())?;
     match saved {
         Value::String(mark) if mark == REDACTED => state.settings.cloud_speech_key(provider).map(Value::String),
         Value::String(text) => Some(Value::String(text)).filter(|text| text != ""),
         Value::Null => None,
         reference => Some(reference),
+    }
+}
+
+/// The key that `source` stands for, if that is still what is saved once it is read: a password
+/// manager may take longer than the user keeps the key.
+pub async fn key(state: &State, provider: &str, source: &Value) -> Result<String, Error> {
+    let key = match source {
+        Value::String(key) => Some(key.clone()),
+        reference => crate::secret_requests::read_reference(state, reference).await,
+    };
+    let key = key.filter(|key| is_key(key)).ok_or(Error::Refused("unreadable-key"))?;
+    match credential(state, provider) {
+        None => Err(Error::Refused("missing-key")),
+        Some(now) if now != *source => Err(Error::Refused("key-changed")),
+        Some(_) => Ok(key),
     }
 }
 
@@ -164,11 +180,7 @@ async fn send(state: &State, provider: &str, model: Option<&str>, audio: &[u8], 
     if routed && !models(state).await?.iter().any(|(id, _)| Some(id.as_str()) == model) {
         return Err(Error::Refused("model-unavailable"));
     }
-    let key = match &source {
-        Value::String(key) => Some(key.clone()),
-        reference => crate::secret_requests::read_reference(state, reference).await,
-    };
-    let key = key.filter(|key| is_key(key)).ok_or(Error::Refused("unreadable-key"))?;
+    let key = key(state, provider, &source).await?;
     let url = match provider {
         "openai" => "https://api.openai.com/v1/audio/transcriptions",
         "xai" => "https://api.x.ai/v1/stt",
@@ -188,12 +200,6 @@ async fn send(state: &State, provider: &str, model: Option<&str>, audio: &[u8], 
         let file = Part::bytes(audio).file_name(format!("dictation.{format}")).mime_str(mime).map_err(|_| UNAVAILABLE)?;
         request.multipart(form.part("file", file))
     };
-    // Reading the list of models or the key may have taken longer than the user kept the key.
-    match credential(state, provider) {
-        None => return Err(Error::Refused("missing-key")),
-        Some(now) if now != source => return Err(Error::Refused("key-changed")),
-        Some(_) => {}
-    }
     let response = request.send().await.map_err(|_| UNAVAILABLE)?;
     let status = response.status();
     if !status.is_success() {

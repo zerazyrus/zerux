@@ -1299,6 +1299,31 @@
   "45b16a19c8aea76a": "Prompten innehöll dolda tecken och kan vara skadlig. De har tagits bort. Läs den innan du skickar.",
   "d177d2651b64a130": "Prompten kom från en länk. Läs den innan du skickar.",
   "5e09174604d3bc96": "Den begärda modellen är inte tillgänglig, så din standard används.",
+  "96596a9c1cf43dcc": "Det gick inte att läsa upp",
+  "728880184d08afe6": [
+    [
+      "speed"
+    ],
+    "×"
+  ],
+  "e8390228d598643b": "Läs upp",
+  "968670dbddfefcad": "Förbereder tal",
+  "945aec5c9eb93728": "Pausa uppläsningen",
+  "a5f0bcfda41e0b8c": "Fortsätt läsa upp",
+  "ee5965c6551e270b": "Gå till aktuell plats",
+  "da71f3e542e592d1": "Förbereder uppläsning",
+  "93efe2d31392f93f": "Pausad",
+  "1651b2b4470b3502": "Läser upp",
+  "49c5e715b09877f2": [
+    "Uppspelningshastighet: ",
+    [
+      "speed"
+    ],
+    "×"
+  ],
+  "60170ec8d73e9796": "Uppspelningshastighet",
+  "88e63f144acff25e": "Sluta läsa upp",
+  "912fdb97fe4427d7": "Avbryt talgenereringen",
   "a0ad371da6de2f3a": "Agent",
   "0ad6e26fba455611": "Ändrade filer",
   "dda0b75fc5854fda": "Ta bort",
@@ -2279,6 +2304,9 @@
   "5e1c8b8b6c8dc95c": "föredragen mikrofon",
   "344f18b7e0c9de55": "mikrofonordning",
   "854d61dc6458ad00": "bluetooth",
+  "4caa6ffee1092bb4": "läs upp",
+  "546215171deda60b": "text till tal",
+  "2146c98fa97a90de": "talleverantör",
   "c2e01983b55f8e79": "leverantörskonton",
   "7575ab5ac39016f6": "autentisering",
   "c51b91f33e09ec5c": "standardarbetsyta",
@@ -2476,7 +2504,7 @@
   "71ed2e273170fb9a": "Tillåt mikrofonåtkomst",
   "50b334d6f70f8d11": "Originalljud",
   "e5b62c3f63ffccc9": "Bifoga inspelningen utan att transkribera den när modellen stöder ljud.",
-  "e88db7d860006478": "Modeller, molnleverantörer och mikrofoner",
+  "19263db00cd9f2e1": "Modeller, molnleverantörer, mikrofoner och uppläsning",
   "514df1d43762b1f4": "Välj en miljö under Transkribera på för att hantera dess modeller och molnleverantör.",
   "5e35e364facce359": "Mikrofoner",
   "a8d3f1c412a28aa6": "Röstinmatning använder den första anslutna mikrofonen i listan. En trådbunden mikrofon eller Bluetooth-mikrofon läggs till med namn första gången du dikterar med den ansluten; fram till dess hamnar den under Annan. Svep åt vänster på en namngiven mikrofon för att glömma den.",
@@ -4549,6 +4577,8 @@
     ]
   ],
   "fdd298e5952bda51": "Svara på frågan för att redigera köade meddelanden",
+  "efe351f7ec99eea8": "Det gick inte att läsa upp det här svaret.",
+  "15dd6ee655517763": "Det gick inte att återuppta uppläsningen.",
   "ea21c65daf87e2cb": "Ange ett namn för den här vyn.",
   "e904762129dd1de6": [
     "Använd högst ",
@@ -16106,6 +16136,21 @@
     ]
   ],
   "a135458db20815f8": "Lokal modell",
+  "8ed56457c94b3078": "Körs på den valda miljön, så svar läses upp utan att lämna den.",
+  "635dac88b4f0e978": [
+    "Avbryt nedladdningen av ",
+    [
+      "name"
+    ]
+  ],
+  "703685bb1916cc7e": "Verifierar…",
+  "f3df412f1662e110": [
+    [
+      "percent"
+    ],
+    " % nedladdat"
+  ],
+  "693ea2b78c273b2a": "Installerad",
   "89761ede903fb92e": "Inte tillgänglig i den här miljön",
   "7e5e2d5fb7782e28": [
     "Verifierar ",
@@ -16217,6 +16262,61 @@
   "0c99a61a1bb526cd": "Den här användningskällan finns inte längre.",
   "4032b1d29a09a634": "Ta bort användningskälla",
   "51193c00b6c7443c": "Den här miljön",
+  "8bdac2b9db9ce1c8": [
+    [
+      "environment"
+    ],
+    " har ingen API-nyckel för ",
+    [
+      "company"
+    ],
+    ". Be en administratör där att lägga till en."
+  ],
+  "06b1ecea7b15828d": [
+    "Läsa upp svar med ",
+    [
+      "name"
+    ],
+    "?"
+  ],
+  "df21c22cb39ef294": [
+    "Svar som du spelar upp skickas till ",
+    [
+      "company"
+    ],
+    " via ",
+    [
+      "environment"
+    ],
+    ", som debiterar dess API-nyckel. Nyckeln delas med diktering."
+  ],
+  "91dd9851247de1ac": "den här miljön",
+  "2c4482a559531ded": "Det gick inte att ta bort API-nyckeln.",
+  "086ef2384b10a2f5": "Värdbaserade leverantörer tar emot svarstexten via den valda miljön, debiteras via API och delar nycklar med dikteringen. En lokal modell körs på den miljön. Uppspelningen stoppas när du lämnar tråden.",
+  "261386581f512a13": "Talleverantör",
+  "38a217dd7e45602f": "Otillgänglig miljö",
+  "dae732e30148d98c": "Av",
+  "16686b85fec51704": "Systemröster",
+  "1b2183fa95a0b204": [
+    [
+      "provider"
+    ],
+    " via ",
+    [
+      "environment"
+    ]
+  ],
+  "53e6bb4bce806746": "otillgänglig miljö",
+  "b4ce3aedbbaf7da7": "Modell",
+  "0bd010593ad7eac7": "Välj en modell",
+  "19e2a9ff13a49122": "Röst",
+  "3a00471c7a24c9ca": "Standard",
+  "b971c34c2a6001c1": "Hastighet",
+  "ba2f91d150210d07": "Uppspelning i bakgrunden",
+  "06159fe223ae0433": "Hoppa över kodblock",
+  "95be9183d2878d55": "Stoppa förhandsvisningen",
+  "92d17671e6a4dff8": "Spela upp förhandsvisning",
+  "bd8f7db3ed3ac33c": "Det här är Zerux. Agentens svar är redo att läsas upp.",
   "8fad9df87dfc16db": "Sök modeller eller språk",
   "fe315230bfb476ef": "Transkriberingsmodeller",
   "840f960ceb691cbb": "Stäng transkriberingsmodeller",
@@ -16985,6 +17085,70 @@
       "name"
     ]
   ],
+  "71c234bec79ffadf": "Ordsynkronisering",
+  "3c7e71927fd34fac": "Följer varje uppläst ord exakt och börjar läsa precis vid ordet du väljer. Utan den är markeringen uppskattad. Modellen får endast användas icke-kommersiellt.",
+  "6824eba4ad58e35a": "Avbryt nedladdningen av ordsynkronisering",
+  "6914a3bab90407f8": "Ta bort modellen för ordsynkronisering",
+  "b505803356e13d70": "Ladda ned modellen för ordsynkronisering",
+  "c35628263e6e2ba7": "API-nyckel för tal",
+  "c44bc64b55144f60": "Lämna tomt för att fortsätta använda nyckeln som redan sparats för diktering.",
+  "1aa522c85e766100": "API-nyckel för uppläsning",
+  "c15ce71d3ff93003": "Det gick inte att spara API-nyckeln.",
+  "0f1e41a02b11074e": "Ta bort delad API-nyckel",
+  "822380c2ff0a8309": [
+    "Ta bort nyckeln för ",
+    [
+      "company"
+    ],
+    "?"
+  ],
+  "2f23198e53411826": [
+    "Alla som använder ",
+    [
+      "company"
+    ],
+    " för diktering eller uppläsning på ",
+    [
+      "environment"
+    ],
+    " förlorar åtkomsten."
+  ],
+  "3676d2dcea905d5c": "På en miljö",
+  "b41f90384de12038": [
+    "Moln via ",
+    [
+      "environment"
+    ]
+  ],
+  "5022f68899d7f68b": "Sök talmodeller",
+  "b04636a77e7686a9": "Rekommenderas",
+  "191adbb054026bc0": "Uppläsningsröst",
+  "95392c8b9041ca83": "Standardröst",
+  "97f5396b2104de65": "Sök röster",
+  "419f24b0e03a8fc0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "Visa alla ",
+          [
+            "count"
+          ],
+          " röster"
+        ],
+        "other": [
+          "Visa alla ",
+          [
+            "count"
+          ],
+          " röster"
+        ]
+      }
+    ]
+  ],
+  "172bd168010e1783": "Ingen talmodell matchar.",
+  "15cf1e5f6faf65ee": "Ingen röst matchar.",
   "3b3e92c2b7d50036": "Använd mall",
   "e67d305ddecc3b56": [
     "Använd mallen ",
@@ -19675,6 +19839,20 @@
   "488894c9b68517b1": "Automatiska uppdateringar",
   "0636e5ba7d87a000": "När ingen agent arbetar",
   "47df001126c2c3d8": "Statuskontroller",
+  "e26f668651d90a25": "Det gick inte att läsa in talmodeller. Kontrollera miljöns anslutning och talserverns konfiguration.",
+  "929573e3cfc82ae9": "Endast en modell kan laddas ned eller ändras åt gången. Vänta tills den pågående åtgärden är klar och försök igen.",
+  "d36051f565e7adbe": "Det gick inte att ladda ned modellen. Kontrollera miljöns anslutning och diskutrymme.",
+  "0a75e07822f0a9dc": "Det gick inte att ändra modellen. Försök igen.",
+  "60558c23fb38674e": [
+    [
+      "environment"
+    ],
+    " har ingen API-nyckel för ",
+    [
+      "company"
+    ],
+    ". Lägg till en under API-nyckel för tal."
+  ],
   "d9a5354fa8141ace": "Enheten är inte tillgänglig",
   "7588f9ca8cb7e819": "Leverantören är inte längre tillgänglig på den här enheten.",
   "4dbdc71612e3ca08": "Leverantör",

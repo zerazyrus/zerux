@@ -253,6 +253,7 @@ const isAssetNotFoundError = Schema.is(AssetWorkspaceAssetNotFoundError);
 
 interface ChatMarkdownProps {
   renderInsights?: boolean;
+  speechOffsets?: boolean;
   previewMarkdownFences?: boolean;
   /** Compact markdown transforms remove blocks before rendering inside a label. */
   inline?: boolean;
@@ -2137,7 +2138,7 @@ function parseOptions(
 ): MarkdownParseOptions {
   let byFlags = markdownOptions.get(extensions);
   if (!byFlags) markdownOptions.set(extensions, (byFlags = new Map()));
-  const key = `${+flags.math}${+flags.breaks}${+flags.escapeHtml}${+flags.insights}${+flags.questions}${+flags.localFileLinks}${+flags.mathSearch}`;
+  const key = `${+flags.math}${+flags.breaks}${+flags.escapeHtml}${+flags.insights}${+flags.questions}${+flags.speechOffsets}${+flags.localFileLinks}${+flags.mathSearch}`;
   let options = byFlags.get(key);
   if (!options) byFlags.set(key, (options = { ...flags, extensions }));
   return options;
@@ -2274,16 +2275,18 @@ function markdownIslandOptions(state: ChatMarkdownComponentState): MarkdownIslan
 
 const MarkdownSource = memo(function MarkdownSource({
   text,
+  offset,
   markdown,
   cache,
 }: {
   text: string;
+  offset: number;
   markdown: MarkdownParseOptions;
   /** The text will not change again; streamed text would only fill the cache with prefixes. */
   cache: boolean;
 }) {
   const render = markdownRenderer(markdown);
-  const entry = render.parse(text);
+  const entry = render.parse(text, offset);
   // oxlint-disable-next-line zerux/no-unreasoned-state-sync -- Caching during render would make React Compiler rebuild the element when `cache` flips.
   useEffect(() => {
     if (cache) render.remember(entry);
@@ -2313,6 +2316,7 @@ function getFinishedMarkdownElements(
   const cached = byOptions?.get(markdown);
   if (cached !== undefined) return cached;
   const elements: Array<React.ReactElement> = [];
+  let offset = 0;
   for (let index = 0; index < finishedBlocks.length; index += 1) {
     const source = finishedBlocks[index]!;
     elements.push(
@@ -2320,10 +2324,12 @@ function getFinishedMarkdownElements(
         // Blocks only change at the end, so the index keeps every finished block mounted.
         key={index}
         text={source}
+        offset={offset}
         markdown={markdown}
         cache
       />,
     );
+    offset += source.length;
   }
   if (byOptions === undefined) {
     byOptions = new WeakMap();
@@ -2342,6 +2348,7 @@ function ChatMarkdown({
   parseRawHtml = true,
   extensions = NO_EXTENSIONS,
   renderInsights = false,
+  speechOffsets = false,
   ...props
 }: ChatMarkdownProps) {
   const { isStreaming, streamingId } = props;
@@ -2379,6 +2386,7 @@ function ChatMarkdown({
     localFileLinks: !componentState.sourceControlContent,
     breaks: lineBreaks,
     escapeHtml: !parseRawHtml,
+    speechOffsets,
     questions: renderInsights,
     insights:
       renderInsights &&
@@ -2392,13 +2400,22 @@ function ChatMarkdown({
       {renderHastWithIslands(tree, markdownIslandOptions(componentState))}
     </ChatMarkdownTextContext>
   ) : streamingBlocks === null ? (
-    [<MarkdownSource key={0} text={text} markdown={markdown} cache={!props.isStreaming} />]
+    [
+      <MarkdownSource
+        key={0}
+        text={text}
+        offset={0}
+        markdown={markdown}
+        cache={!props.isStreaming}
+      />,
+    ]
   ) : (
     [
       ...getFinishedMarkdownElements(streamingBlocks.finished, markdown),
       <MarkdownSource
         key={streamingBlocks.finished.length}
         text={streamingBlocks.tail}
+        offset={streamingBlocks.finishedLength}
         markdown={markdown}
         // Every block before the last is finished, so its parse can be reused.
         cache={!props.isStreaming}

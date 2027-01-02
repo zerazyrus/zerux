@@ -1288,6 +1288,31 @@
   "45b16a19c8aea76a": "This prompt had hidden characters, it may be malicious. They were removed. Read it before you send.",
   "d177d2651b64a130": "This prompt came from a link. Read it before you send.",
   "5e09174604d3bc96": "The requested model is not available, so your default is used.",
+  "96596a9c1cf43dcc": "Could not read aloud",
+  "728880184d08afe6": [
+    [
+      "speed"
+    ],
+    "×"
+  ],
+  "e8390228d598643b": "Read aloud",
+  "968670dbddfefcad": "Preparing speech",
+  "945aec5c9eb93728": "Pause reading",
+  "a5f0bcfda41e0b8c": "Resume reading",
+  "ee5965c6551e270b": "Jump to current",
+  "da71f3e542e592d1": "Preparing to read",
+  "93efe2d31392f93f": "Paused",
+  "1651b2b4470b3502": "Reading aloud",
+  "49c5e715b09877f2": [
+    "Playback speed: ",
+    [
+      "speed"
+    ],
+    "×"
+  ],
+  "60170ec8d73e9796": "Playback speed",
+  "88e63f144acff25e": "Stop reading",
+  "912fdb97fe4427d7": "Cancel speech generation",
   "a0ad371da6de2f3a": "Agent",
   "0ad6e26fba455611": "Changed files",
   "dda0b75fc5854fda": "Delete",
@@ -2269,6 +2294,9 @@
   "5e1c8b8b6c8dc95c": "preferred microphone",
   "344f18b7e0c9de55": "microphone order",
   "854d61dc6458ad00": "bluetooth",
+  "4caa6ffee1092bb4": "read aloud",
+  "546215171deda60b": "text to speech",
+  "2146c98fa97a90de": "speech provider",
   "c2e01983b55f8e79": "provider accounts",
   "7575ab5ac39016f6": "auth",
   "c51b91f33e09ec5c": "default workspace",
@@ -2466,7 +2494,7 @@
   "71ed2e273170fb9a": "Allow microphone access",
   "50b334d6f70f8d11": "Raw audio",
   "e5b62c3f63ffccc9": "Attach a recording instead of transcribing it when the model supports audio.",
-  "e88db7d860006478": "Models, cloud providers, and microphones",
+  "19263db00cd9f2e1": "Models, cloud providers, microphones, and read aloud",
   "514df1d43762b1f4": "Choose an environment under Transcribe on to manage its models and cloud provider.",
   "5e35e364facce359": "Microphones",
   "a8d3f1c412a28aa6": "Voice input uses the first connected microphone in this list. A wired or Bluetooth microphone is added by name the first time you dictate with it connected; until then it falls under Other. Swipe left on a named microphone to forget it.",
@@ -4544,6 +4572,8 @@
     ]
   ],
   "fdd298e5952bda51": "Answer the question to edit queued messages",
+  "efe351f7ec99eea8": "Could not read this response.",
+  "15dd6ee655517763": "Could not resume speech.",
   "ea21c65daf87e2cb": "Enter a name for this view.",
   "e904762129dd1de6": [
     "Use ",
@@ -16108,6 +16138,22 @@
     " download progress"
   ],
   "a135458db20815f8": "Local model",
+  "8ed56457c94b3078": "Runs on the selected environment, so replies are read without leaving it.",
+  "635dac88b4f0e978": [
+    "Cancel ",
+    [
+      "name"
+    ],
+    " download"
+  ],
+  "703685bb1916cc7e": "Verifying…",
+  "f3df412f1662e110": [
+    [
+      "percent"
+    ],
+    "% downloaded"
+  ],
+  "693ea2b78c273b2a": "Installed",
   "89761ede903fb92e": "Not available on this environment",
   "7e5e2d5fb7782e28": [
     "Verifying ",
@@ -16219,6 +16265,61 @@
   "0c99a61a1bb526cd": "This usage source no longer exists.",
   "4032b1d29a09a634": "Remove usage source",
   "51193c00b6c7443c": "This environment",
+  "8bdac2b9db9ce1c8": [
+    [
+      "environment"
+    ],
+    " has no ",
+    [
+      "company"
+    ],
+    " API key. Ask an administrator there to add one."
+  ],
+  "06b1ecea7b15828d": [
+    "Read replies aloud with ",
+    [
+      "name"
+    ],
+    "?"
+  ],
+  "df21c22cb39ef294": [
+    "Replies you play are sent to ",
+    [
+      "company"
+    ],
+    " through ",
+    [
+      "environment"
+    ],
+    ", which bills its API key. The key is shared with dictation."
+  ],
+  "91dd9851247de1ac": "this environment",
+  "2c4482a559531ded": "Could not remove the API key.",
+  "086ef2384b10a2f5": "Hosted providers receive response text through your selected environment, use API billing, and share keys with dictation. A local model runs on that environment. Playback stops when you leave the thread.",
+  "261386581f512a13": "Speech provider",
+  "38a217dd7e45602f": "Unavailable environment",
+  "dae732e30148d98c": "Off",
+  "16686b85fec51704": "System voices",
+  "1b2183fa95a0b204": [
+    [
+      "provider"
+    ],
+    " via ",
+    [
+      "environment"
+    ]
+  ],
+  "53e6bb4bce806746": "unavailable environment",
+  "b4ce3aedbbaf7da7": "Model",
+  "0bd010593ad7eac7": "Choose a model",
+  "19e2a9ff13a49122": "Voice",
+  "3a00471c7a24c9ca": "Default",
+  "b971c34c2a6001c1": "Speed",
+  "ba2f91d150210d07": "Background playback",
+  "06159fe223ae0433": "Skip code blocks",
+  "95be9183d2878d55": "Stop preview",
+  "92d17671e6a4dff8": "Play preview",
+  "bd8f7db3ed3ac33c": "This is Zerux. Your agent’s response is ready to read aloud.",
   "8fad9df87dfc16db": "Search models or languages",
   "fe315230bfb476ef": "Transcription models",
   "840f960ceb691cbb": "Close transcription models",
@@ -16985,6 +17086,70 @@
       "name"
     ]
   ],
+  "71c234bec79ffadf": "Word timing",
+  "3c7e71927fd34fac": "Follows each spoken word exactly and starts reading right at the word you pick. Without it, the highlight is estimated. The model is for non-commercial use only.",
+  "6824eba4ad58e35a": "Cancel word timing download",
+  "6914a3bab90407f8": "Delete the word timing model",
+  "b505803356e13d70": "Download the word timing model",
+  "c35628263e6e2ba7": "Speech API key",
+  "c44bc64b55144f60": "Leave this empty to keep using the key already saved for dictation.",
+  "1aa522c85e766100": "Read-aloud API key",
+  "c15ce71d3ff93003": "Could not save the API key.",
+  "0f1e41a02b11074e": "Remove shared API key",
+  "822380c2ff0a8309": [
+    "Remove the ",
+    [
+      "company"
+    ],
+    " key?"
+  ],
+  "2f23198e53411826": [
+    "Everyone using ",
+    [
+      "company"
+    ],
+    " for dictation or read aloud on ",
+    [
+      "environment"
+    ],
+    " will lose access."
+  ],
+  "3676d2dcea905d5c": "On an environment",
+  "b41f90384de12038": [
+    "Cloud via ",
+    [
+      "environment"
+    ]
+  ],
+  "5022f68899d7f68b": "Search speech models",
+  "b04636a77e7686a9": "Recommended",
+  "191adbb054026bc0": "Read-aloud voice",
+  "95392c8b9041ca83": "Default voice",
+  "97f5396b2104de65": "Search voices",
+  "419f24b0e03a8fc0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "Show all ",
+          [
+            "count"
+          ],
+          " voices"
+        ],
+        "other": [
+          "Show all ",
+          [
+            "count"
+          ],
+          " voices"
+        ]
+      }
+    ]
+  ],
+  "172bd168010e1783": "No speech model matches.",
+  "15cf1e5f6faf65ee": "No voice matches.",
   "3b3e92c2b7d50036": "Use template",
   "e67d305ddecc3b56": [
     "Use ",
@@ -19646,6 +19811,20 @@
   "488894c9b68517b1": "Automatic updates",
   "0636e5ba7d87a000": "While no agent is working",
   "47df001126c2c3d8": "Status checks",
+  "e26f668651d90a25": "Could not load speech models. Check the environment connection and speech server setup.",
+  "929573e3cfc82ae9": "Only one model can be downloaded or changed at a time. Wait for the current one to finish, then try again.",
+  "d36051f565e7adbe": "Could not download the model. Check the environment’s connection and disk space.",
+  "0a75e07822f0a9dc": "Could not change the model. Try again.",
+  "60558c23fb38674e": [
+    [
+      "environment"
+    ],
+    " has no ",
+    [
+      "company"
+    ],
+    " API key. Add one under Speech API key."
+  ],
   "d9a5354fa8141ace": "Device unavailable",
   "7588f9ca8cb7e819": "This provider is no longer available on this device.",
   "4dbdc71612e3ca08": "Provider",

@@ -2,6 +2,7 @@
 //! a time. Stopping it is the one way to end native work that hangs, so a request given up on stops
 //! it too.
 
+use std::ffi::OsStr;
 use std::io;
 use std::path::Path;
 use std::process::Stdio;
@@ -12,7 +13,7 @@ use serde::de::DeserializeOwned;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::process::{ChildStdin, ChildStdout, Command};
 use tokio_util::sync::CancellationToken;
-use zerux_speech::wire::{self, Device, Reply, Request};
+use zerux_speech::wire::{self, Device, Reply, Request, Speak};
 
 /// As much of what a worker complained about as an error shows.
 const COMPLAINT: usize = 2_000;
@@ -69,12 +70,8 @@ impl Drop for Unanswered<'_> {
 }
 
 impl Worker {
-    pub fn start(program: Option<&Path>, cpu_only: bool) -> io::Result<Worker> {
-        let mut command = command(program, "model")?;
-        if cpu_only {
-            command.env("TRANSCRIBE_BACKENDS", "cpu");
-        }
-        let mut child = command.spawn()?;
+    pub fn start(program: Option<&Path>, environment: &[(&str, &OsStr)]) -> io::Result<Worker> {
+        let mut child = command(program, "model")?.envs(environment.iter().copied()).spawn()?;
         let missing = || io::Error::from(io::ErrorKind::BrokenPipe);
         let pipes = (child.stdin.take().ok_or_else(missing)?, child.stdout.take().ok_or_else(missing)?);
         let mut errors = child.stderr.take().ok_or_else(missing)?;
@@ -104,17 +101,36 @@ impl Worker {
     }
 
     pub async fn ask(&self, request: &Request, pcm: &[f32]) -> Result<Reply, String> {
+        self.converse(request, pcm, |_, _, _| false).await
+    }
+
+    /// Hands over the samples of each part that is spoken, with their rate and the line they speak,
+    /// until `heard` wants no more.
+    pub async fn speak(&self, what: Speak, heard: impl FnMut(Vec<i16>, u32, usize) -> bool) -> Result<(), String> {
+        self.converse(&Request::Speak(what), &[], heard).await.map(drop)
+    }
+
+    async fn converse(&self, request: &Request, pcm: &[f32], mut heard: impl FnMut(Vec<i16>, u32, usize) -> bool) -> Result<Reply, String> {
         let mut pipes = self.pipes.lock().await;
         if !self.is_alive() {
             return Err("The speech process was stopped.".into());
         }
         let mut guard = Unanswered(Some(self));
-        let frame = wire::encode_request(request, pcm);
+        let mut frame = wire::encode_request(request, pcm);
         let (stdin, stdout) = &mut *pipes;
         let exchange = async {
-            stdin.write_all(&frame).await?;
-            stdin.flush().await?;
-            read_reply(stdout).await
+            loop {
+                stdin.write_all(&frame).await?;
+                stdin.flush().await?;
+                let (rate, line, bytes) = match read_reply(stdout).await? {
+                    Reply::Sound { rate, line, bytes } if bytes <= LARGEST_REPLY => (rate, line, bytes),
+                    reply => return io::Result::Ok(reply),
+                };
+                let mut samples = vec![0; bytes];
+                stdout.read_exact(&mut samples).await?;
+                let samples = samples.chunks_exact(2).map(|sample| i16::from_le_bytes([sample[0], sample[1]])).collect();
+                frame = wire::encode_request(if heard(samples, rate, line) { &Request::Feed } else { &Request::Reset }, &[]);
+            }
         };
         match exchange.await {
             Ok(Reply::Failed { error }) => {

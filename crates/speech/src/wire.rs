@@ -1,8 +1,12 @@
 //! What the server and its speech worker say to each other over the worker's stdin and stdout.
 //!
 //! A request is two little-endian `u32` lengths (JSON, audio), the JSON and the audio (32-bit float
-//! samples at 16 kHz). Its one reply is a `u32` length and JSON.
+//! samples, at 16 kHz to be recognized). Its one reply is a `u32` length and JSON.
+//!
+//! `Speak` is the exception: each part of its audio is a `Sound` followed by the samples (16-bit,
+//! mono), answered by `Feed` to hear more or `Reset` to stop; `Done` or `Failed` ends it.
 
+use std::collections::BTreeMap;
 use std::io::{self, Read, Write};
 use std::path::PathBuf;
 
@@ -43,6 +47,44 @@ pub struct Options {
     pub vad: Option<PathBuf>,
 }
 
+/// A model that speaks, or that finds words in audio.
+#[derive(Serialize, Deserialize, Clone, Debug)]
+pub struct LoadVoice {
+    pub library: PathBuf,
+    pub path: PathBuf,
+    /// `cpu`, `metal` or `vulkan`; the processor when that one does not work.
+    pub backend: String,
+    pub threads: usize,
+    /// For as long as it is loaded, as the model names them.
+    pub options: BTreeMap<String, String>,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, Default)]
+pub struct Speak {
+    pub lines: Vec<String>,
+    pub language: Option<String>,
+    /// As the model names them, such as `voice_id`.
+    pub options: BTreeMap<String, String>,
+    /// A recording of the voice to speak in.
+    pub clip: Option<PathBuf>,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug)]
+pub struct Align {
+    pub text: String,
+    pub language: String,
+    pub rate: u32,
+    pub options: BTreeMap<String, String>,
+}
+
+/// A word with the seconds it lasts.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct Timed {
+    pub word: String,
+    pub start: f64,
+    pub end: f64,
+}
+
 #[derive(Serialize, Deserialize, Clone, Debug)]
 #[serde(tag = "kind", rename_all = "lowercase")]
 pub enum Request {
@@ -54,6 +96,11 @@ pub enum Request {
     Reset,
     /// A whole recording at once.
     Transcribe(Options),
+    LoadSpeaker(LoadVoice),
+    Speak(Speak),
+    LoadAligner(LoadVoice),
+    /// Finds the words of a text in the audio that speaks it.
+    Align(Align),
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, Default, PartialEq, Eq)]
@@ -81,6 +128,11 @@ pub enum Reply {
     Heard { preview: Option<Text> },
     Text { text: String },
     Failed { error: String },
+    /// The languages are spelled as the model takes them.
+    Ready { backend: String, languages: Vec<String> },
+    /// `line` is the one of `Speak` it speaks, `bytes` the length of the samples that follow.
+    Sound { rate: u32, line: usize, bytes: usize },
+    Aligned { words: Vec<Timed> },
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq)]

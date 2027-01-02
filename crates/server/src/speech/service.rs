@@ -2,6 +2,7 @@
 //! being spoken. One recording uses the model at a time. The model stays loaded for a while
 //! after, in a process of its own ([`super::child`]).
 
+use std::ffi::OsStr;
 use std::io;
 use std::path::PathBuf;
 use std::sync::atomic::Ordering;
@@ -362,7 +363,8 @@ async fn start_worker(state: &State, model: &'static Model, path: PathBuf, accel
     let cores = std::thread::available_parallelism().map_or(4, usize::from);
     let load = wire::Load { path, engine: model.engine, acceleration: acceleration.to_owned(), threads: cores.min((cores / 2).max(2)), vad, language_detector, paragraphs };
     let start = async |acceleration: &str| {
-        let worker = Worker::start(state.options.speech_worker.as_deref(), acceleration == "cpu")?;
+        let environment = [("TRANSCRIBE_BACKENDS", OsStr::new("cpu"))];
+        let worker = Worker::start(state.options.speech_worker.as_deref(), if acceleration == "cpu" { &environment } else { &[] })?;
         match worker.ask(&Request::Load(wire::Load { acceleration: acceleration.to_owned(), ..load.clone() }), &[]).await.map_err(failed)? {
             Reply::Loaded(info) => Ok(Loaded { model, acceleration: acceleration.to_owned(), info, worker }),
             _ => Err(failed("The speech process gave an unknown answer.")),

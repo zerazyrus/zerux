@@ -4,10 +4,13 @@ import { urlAttributes } from "html-url-attributes";
 import type { ReactElement } from "react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { wordsHast, type WordsHastOptions } from "../../markdown/wordsHast";
+import { rehypeSpeechOffsets } from "../../speech/rehypeSpeechOffsets";
 
 export type MarkdownUrlTransform = (url: string, key: string, node: Element) => string;
 
-export type MarkdownParseOptions = WordsHastOptions;
+export interface MarkdownParseOptions extends WordsHastOptions {
+  readonly speechOffsets?: boolean;
+}
 
 interface MarkdownRendererOptions {
   readonly markdown: MarkdownParseOptions;
@@ -27,6 +30,7 @@ interface Rendered {
 const rendered = new Map<string, Rendered>();
 let cachedChars = 0;
 let nextRendererId = 0;
+const addSpeechOffsets = rehypeSpeechOffsets();
 
 // A short block still holds a whole element tree.
 const ENTRY_OVERHEAD_CHARS = 200;
@@ -69,8 +73,9 @@ export function createMarkdownRenderer({
 }: MarkdownRendererOptions) {
   const keyPrefix = `${nextRendererId++}\u0000`;
 
-  const parse = (text: string): Rendered => {
-    const key = keyPrefix + text;
+  const parse = (text: string, offset = 0): Rendered => {
+    // Read Aloud addresses the entire reply, even when this tree covers just one block.
+    const key = keyPrefix + offset + "\u0000" + text;
     const cached = rendered.get(key);
     if (cached !== undefined) {
       // Refresh its place in the eviction order.
@@ -79,6 +84,7 @@ export function createMarkdownRenderer({
       return cached;
     }
     const tree = wordsHast(text, markdown);
+    if (markdown.speechOffsets) addSpeechOffsets(tree, offset);
     transformMarkdownUrls(tree, urlTransform);
     return { key, tree };
   };

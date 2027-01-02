@@ -1287,6 +1287,31 @@
   "45b16a19c8aea76a": "Ce prompt contenait des caractères masqués, il est peut-être malveillant. Ils ont été retirés. Lisez-le avant de l’envoyer.",
   "d177d2651b64a130": "Ce prompt provient d’un lien. Lisez-le avant de l’envoyer.",
   "5e09174604d3bc96": "Le modèle demandé n’est pas disponible, votre modèle par défaut est donc utilisé.",
+  "96596a9c1cf43dcc": "Impossible de lire à voix haute",
+  "728880184d08afe6": [
+    [
+      "speed"
+    ],
+    "×"
+  ],
+  "e8390228d598643b": "Lecture à voix haute",
+  "968670dbddfefcad": "Préparation de la voix",
+  "945aec5c9eb93728": "Mettre la lecture en pause",
+  "a5f0bcfda41e0b8c": "Reprendre la lecture",
+  "ee5965c6551e270b": "Aller au passage lu",
+  "da71f3e542e592d1": "Préparation de la lecture",
+  "93efe2d31392f93f": "En pause",
+  "1651b2b4470b3502": "Lecture à voix haute",
+  "49c5e715b09877f2": [
+    "Vitesse de lecture : ",
+    [
+      "speed"
+    ],
+    "×"
+  ],
+  "60170ec8d73e9796": "Vitesse de lecture",
+  "88e63f144acff25e": "Arrêter la lecture",
+  "912fdb97fe4427d7": "Annuler la génération vocale",
   "a0ad371da6de2f3a": "Agent",
   "0ad6e26fba455611": "Fichiers modifiés",
   "dda0b75fc5854fda": "Supprimer",
@@ -2267,6 +2292,9 @@
   "5e1c8b8b6c8dc95c": "microphone préféré",
   "344f18b7e0c9de55": "ordre des microphones",
   "854d61dc6458ad00": "bluetooth",
+  "4caa6ffee1092bb4": "lecture à voix haute",
+  "546215171deda60b": "synthèse vocale",
+  "2146c98fa97a90de": "fournisseur vocal",
   "c2e01983b55f8e79": "comptes des fournisseurs",
   "7575ab5ac39016f6": "authentification",
   "c51b91f33e09ec5c": "espace de travail par défaut",
@@ -2464,7 +2492,7 @@
   "71ed2e273170fb9a": "Autoriser l’accès au microphone",
   "50b334d6f70f8d11": "Audio brut",
   "e5b62c3f63ffccc9": "Joignez un enregistrement sans le transcrire si le modèle accepte les fichiers audio.",
-  "e88db7d860006478": "Modèles, fournisseurs cloud et micros",
+  "19263db00cd9f2e1": "Modèles, fournisseurs cloud, micros et lecture à voix haute",
   "514df1d43762b1f4": "Choisissez un environnement sous Transcrire sur pour gérer ses modèles et son fournisseur cloud.",
   "5e35e364facce359": "Micros",
   "a8d3f1c412a28aa6": "La saisie vocale utilise le premier microphone connecté de cette liste. Un microphone filaire ou Bluetooth est ajouté par son nom la première fois que vous dictez avec lui ; d’ici là, il est classé dans Autre. Balayez vers la gauche sur un microphone nommé pour l’oublier.",
@@ -4552,6 +4580,8 @@
     ]
   ],
   "fdd298e5952bda51": "Répondez à la question pour modifier les messages en file d’attente",
+  "efe351f7ec99eea8": "Impossible de lire cette réponse.",
+  "15dd6ee655517763": "Impossible de reprendre la lecture.",
   "ea21c65daf87e2cb": "Saisissez un nom pour cette vue.",
   "e904762129dd1de6": [
     "Utilisez ",
@@ -16001,6 +16031,21 @@
     ]
   ],
   "a135458db20815f8": "Modèle local",
+  "8ed56457c94b3078": "S’exécute sur l’environnement sélectionné : les réponses sont lues sans le quitter.",
+  "635dac88b4f0e978": [
+    "Annuler le téléchargement de ",
+    [
+      "name"
+    ]
+  ],
+  "703685bb1916cc7e": "Vérification…",
+  "f3df412f1662e110": [
+    [
+      "percent"
+    ],
+    " % téléchargé"
+  ],
+  "693ea2b78c273b2a": "Installé",
   "89761ede903fb92e": "Non disponible dans cet environnement",
   "7e5e2d5fb7782e28": [
     "Vérification de ",
@@ -16112,6 +16157,61 @@
   "0c99a61a1bb526cd": "Cette source d’utilisation n’existe plus.",
   "4032b1d29a09a634": "Supprimer la source d’utilisation",
   "51193c00b6c7443c": "Cet environnement",
+  "8bdac2b9db9ce1c8": [
+    [
+      "environment"
+    ],
+    " n’a pas de clé d’API ",
+    [
+      "company"
+    ],
+    ". Demandez à un administrateur de cet environnement d’en ajouter une."
+  ],
+  "06b1ecea7b15828d": [
+    "Lire les réponses à voix haute avec ",
+    [
+      "name"
+    ],
+    " ?"
+  ],
+  "df21c22cb39ef294": [
+    "Les réponses que vous lisez sont envoyées à ",
+    [
+      "company"
+    ],
+    " via ",
+    [
+      "environment"
+    ],
+    ", qui facture sa clé d’API. La clé est partagée avec la dictée."
+  ],
+  "91dd9851247de1ac": "cet environnement",
+  "2c4482a559531ded": "Impossible de supprimer la clé d’API.",
+  "086ef2384b10a2f5": "Les fournisseurs hébergés reçoivent le texte via l’environnement sélectionné, utilisent la facturation d’API et partagent leurs clés avec la dictée. Un modèle local s’exécute sur cet environnement. La lecture s’arrête lorsque vous quittez le fil.",
+  "261386581f512a13": "Fournisseur vocal",
+  "38a217dd7e45602f": "Environnement indisponible",
+  "dae732e30148d98c": "Désactivé",
+  "16686b85fec51704": "Voix du système",
+  "1b2183fa95a0b204": [
+    [
+      "provider"
+    ],
+    " via ",
+    [
+      "environment"
+    ]
+  ],
+  "53e6bb4bce806746": "environnement indisponible",
+  "b4ce3aedbbaf7da7": "Modèle",
+  "0bd010593ad7eac7": "Choisir un modèle",
+  "19e2a9ff13a49122": "Voix",
+  "3a00471c7a24c9ca": "Par défaut",
+  "b971c34c2a6001c1": "Vitesse",
+  "ba2f91d150210d07": "Lecture en arrière-plan",
+  "06159fe223ae0433": "Ignorer les blocs de code",
+  "95be9183d2878d55": "Arrêter l’aperçu",
+  "92d17671e6a4dff8": "Lire l’aperçu",
+  "bd8f7db3ed3ac33c": "Voici Zerux. La réponse de votre agent est prête à être lue à voix haute.",
   "8fad9df87dfc16db": "Rechercher des modèles ou des langues",
   "fe315230bfb476ef": "Modèles de transcription",
   "840f960ceb691cbb": "Fermer les modèles de transcription",
@@ -16878,6 +16978,64 @@
       "name"
     ]
   ],
+  "71c234bec79ffadf": "Synchronisation des mots",
+  "3c7e71927fd34fac": "Suit exactement chaque mot prononcé et commence la lecture pile au mot choisi. Sans elle, la surbrillance est estimée. Le modèle est réservé à un usage non commercial.",
+  "6824eba4ad58e35a": "Annuler le téléchargement de la synchronisation des mots",
+  "6914a3bab90407f8": "Supprimer le modèle de synchronisation des mots",
+  "b505803356e13d70": "Télécharger le modèle de synchronisation des mots",
+  "c35628263e6e2ba7": "Clé d’API vocale",
+  "c44bc64b55144f60": "Laissez vide pour continuer à utiliser la clé déjà enregistrée pour la dictée.",
+  "1aa522c85e766100": "Clé d’API de lecture à voix haute",
+  "c15ce71d3ff93003": "Impossible d’enregistrer la clé d’API.",
+  "0f1e41a02b11074e": "Supprimer la clé d’API partagée",
+  "822380c2ff0a8309": [
+    "Supprimer la clé ",
+    [
+      "company"
+    ],
+    " ?"
+  ],
+  "2f23198e53411826": [
+    "Toutes les personnes qui utilisent ",
+    [
+      "company"
+    ],
+    " pour la dictée ou la lecture à voix haute sur ",
+    [
+      "environment"
+    ],
+    " perdront l’accès."
+  ],
+  "3676d2dcea905d5c": "Sur un environnement",
+  "b41f90384de12038": [
+    "Cloud via ",
+    [
+      "environment"
+    ]
+  ],
+  "5022f68899d7f68b": "Rechercher des modèles vocaux",
+  "b04636a77e7686a9": "Recommandé",
+  "191adbb054026bc0": "Voix de lecture à voix haute",
+  "95392c8b9041ca83": "Voix par défaut",
+  "97f5396b2104de65": "Rechercher des voix",
+  "419f24b0e03a8fc0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "Afficher la voix",
+        "other": [
+          "Afficher les ",
+          [
+            "count"
+          ],
+          " voix"
+        ]
+      }
+    ]
+  ],
+  "172bd168010e1783": "Aucun modèle vocal ne correspond.",
+  "15cf1e5f6faf65ee": "Aucune voix ne correspond.",
   "3b3e92c2b7d50036": "Utiliser le modèle",
   "e67d305ddecc3b56": [
     "Utiliser le modèle ",
@@ -19565,6 +19723,20 @@
   "488894c9b68517b1": "Mises à jour automatiques",
   "0636e5ba7d87a000": "Quand aucun agent ne travaille",
   "47df001126c2c3d8": "Vérifications d’état",
+  "e26f668651d90a25": "Impossible de charger les modèles vocaux. Vérifiez la connexion à l’environnement et la configuration du serveur vocal.",
+  "929573e3cfc82ae9": "Un seul modèle peut être téléchargé ou modifié à la fois. Attendez la fin de l’opération en cours, puis réessayez.",
+  "d36051f565e7adbe": "Impossible de télécharger le modèle. Vérifiez la connexion et l’espace disque de l’environnement.",
+  "0a75e07822f0a9dc": "Impossible de modifier le modèle. Réessayez.",
+  "60558c23fb38674e": [
+    [
+      "environment"
+    ],
+    " n’a pas de clé d’API ",
+    [
+      "company"
+    ],
+    ". Ajoutez-en une sous Clé d’API vocale."
+  ],
   "d9a5354fa8141ace": "Appareil indisponible",
   "7588f9ca8cb7e819": "Ce fournisseur n’est plus disponible sur cet appareil.",
   "4dbdc71612e3ca08": "Fournisseur",

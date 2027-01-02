@@ -1,3 +1,4 @@
+import { ReadAloudSection } from "./ReadAloudSection";
 import { type M, msg, useGT, useMessages, type Msg } from "gt-react-native";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
 import { useAtomSet, useAtomValue } from "@effect/atom-react";
@@ -373,7 +374,7 @@ export function SettingsVoiceRouteScreen() {
           <ListRow
             icon="slider.horizontal.3"
             label={gt`Advanced`}
-            description={gt`Models, cloud providers, and microphones`}
+            description={gt`Models, cloud providers, microphones, and read aloud`}
             onPress={() => navigation.navigate("SettingsVoiceAdvanced")}
           />
         </SettingsSection>
@@ -486,6 +487,7 @@ export function SettingsVoiceAdvancedRouteScreen() {
             );
           })}
         </SettingsSection>
+        <ReadAloudSection />
       </ScrollView>
     </SettingsScreen>
   );

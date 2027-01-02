@@ -43,10 +43,12 @@ pub const SILERO: File = File {
     size: 1_241_056,
     sha256: "0d871a800c420fdd5d1b17a3aea4296d1c39608f0ff4a9295eb76457eb1c88e6",
     superseded: &[],
+    url: None,
+    local: None,
 };
 
 const fn companion(path: &'static str, size: u64, sha256: &'static str) -> File {
-    File { repository: TINYASR, revision: TINYASR_REVISION, path, size, sha256, superseded: &[] }
+    File { repository: TINYASR, revision: TINYASR_REVISION, path, size, sha256, superseded: &[], url: None, local: None }
 }
 
 /// What every TinyASR model needs: its voice detector, language detector and paragraph splitter.
@@ -67,7 +69,7 @@ impl Model {
             _ => &[],
         };
         let repository = if self.engine == Engine::TinyAsr { TINYASR } else { &self.id };
-        File { repository, revision: &self.revision, path: &self.filename, size: self.size, sha256: &self.sha256, superseded }
+        File { repository, revision: &self.revision, path: &self.filename, size: self.size, sha256: &self.sha256, superseded, url: None, local: None }
     }
 
     /// The language the model can write when asked for `wanted`; `auto` to detect it.

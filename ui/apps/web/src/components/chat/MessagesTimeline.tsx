@@ -1,4 +1,7 @@
 import type { ProviderMentionSkill } from "@zerux/client-runtime/providerSkills";
+import { readAloudController } from "../../speech/readAloud";
+import { readAloudSourceAt, setReadAloudRevealer } from "../../speech/readAloudHighlight";
+import { toastReadAloudError } from "./ReadAloudButton";
 import { T, useGT, useMessages, Var } from "gt-react";
 import type { SideThreadOpenIntent } from "@zerux/client-runtime/side-thread";
 import type { ThreadRunSummary } from "@zerux/client-runtime/state/models";
@@ -130,6 +133,7 @@ import {
   type WorkGroupViewState,
   type TimelineRow,
 } from "./timelineRowContext";
+import { threadLinkOrigins } from "./MarkdownThreadLink";
 import { McpServerIconsProvider } from "./McpServerIconsContext";
 import { TimelineRowTimestamp, ActivityShimmerOverlay } from "./TimelineRowParts";
 import {
@@ -390,6 +394,13 @@ export interface TimelineTurnNavigation {
 }
 
 export function MessagesTimeline(props: MessagesTimelineProps) {
+  // oxlint-disable-next-line zerux/no-unreasoned-state-sync -- Speech follows the displayed thread rather than the lifetime of virtualized message rows.
+  useEffect(
+    () => () => {
+      readAloudController.stopMatching((id) => id.startsWith(`${props.routeThreadKey}:`));
+    },
+    [props.routeThreadKey],
+  );
   const find = useContext(ThreadFindTimelineContext);
   const findOpen = find?.findOpen ?? props.findOpen;
   return (
@@ -492,6 +503,10 @@ const ConversationTimeline = memo(function ConversationTimeline({
   const windowsHost = useAtomValue(
     serverEnvironment.configValueAtom(activeThreadEnvironmentId),
     (config) => config?.environment.platform.os === "windows",
+  );
+  const windowsDrivePaths = useAtomValue(
+    serverEnvironment.configValueAtom(activeThreadEnvironmentId),
+    (config) => config?.environment.capabilities.windowsDrivePaths,
   );
   const gt = useGT();
   const canvas = use(ChatCanvasTimelineContext);
@@ -775,6 +790,54 @@ const ConversationTimeline = memo(function ConversationTimeline({
     });
   }
   const insetSettling = insetShrink.rows === rows;
+  const readAloudSettings = useClientSettings((settings) => settings.readAloud);
+  // oxlint-disable-next-line zerux/no-unreasoned-state-sync -- Lends the read-aloud player a way back to a reply that virtualization unmounted.
+  useEffect(
+    () =>
+      setReadAloudRevealer((id) => {
+        const index = rows.findIndex(
+          (row) => row.kind === "message" && `${routeThreadKey}:${row.message.id}` === id,
+        );
+        if (index === -1) return false;
+        void listRef.current?.scrollToIndex({
+          index,
+          animated: !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+          viewOffset: TIMELINE_MINIMAP_TARGET_OFFSET,
+        });
+        return true;
+      }),
+    [rows, routeThreadKey, listRef],
+  );
+  // Read aloud reads only finished replies, as the reply's own button does.
+  const readableText = (messageId: string) => {
+    const row = rows.find(
+      (candidate) => candidate.kind === "message" && candidate.message.id === messageId,
+    );
+    return row?.kind === "message" &&
+      row.message.role === "assistant" &&
+      !row.message.streaming &&
+      row.message.text.trim()
+      ? row.message.text
+      : null;
+  };
+  const readFromHere =
+    readAloudSettings.provider === "off"
+      ? undefined
+      : {
+          canRead: (messageId: string) => readableText(messageId) !== null,
+          read: (messageId: string, node: Node, offset: number) => {
+            const markdown = readableText(messageId);
+            if (markdown === null) return;
+            const id = `${routeThreadKey}:${messageId}`;
+            const from = readAloudSourceAt(id, markdown, node, offset);
+            void readAloudController
+              .start(id, markdown, readAloudSettings, from ?? undefined, from !== null, undefined, {
+                windowsDrivePaths,
+                appOrigins: threadLinkOrigins(activeThreadEnvironmentId),
+              })
+              .then(() => toastReadAloudError(id, gt`Could not read aloud`));
+          },
+        };
   const matchedApprovalRequestIds = new Set<string>();
   for (const row of pendingApprovalRequestIds.size > 0 ? rows : []) {
     const entries =
@@ -1429,10 +1492,12 @@ const ConversationTimeline = memo(function ConversationTimeline({
     timestampFormat,
     routeThreadKey,
     threadRef: citationThreadRef,
+    readAloudEnabled: readAloudSettings.provider !== "off",
     markdownCwd,
     resolvedTheme,
     workspaceRoot,
     windowsHost,
+    windowsDrivePaths,
     skills,
     runs,
     activeThreadEnvironmentId,
@@ -1828,7 +1893,8 @@ const ConversationTimeline = memo(function ConversationTimeline({
             // Scopes the find ::highlight rules in index.css to a timeline that is searching.
             data-thread-find-highlights={findActive ? "" : undefined}
           >
-            {(onCiteAssistantText || onAskAssistantTextInSideChat) && citationThreadRef ? (
+            {(onCiteAssistantText || onAskAssistantTextInSideChat || readFromHere) &&
+            citationThreadRef ? (
               <AssistantSelectionToolbar
                 isWorking={isWorking}
                 viewport={timelineViewportElement}
@@ -1838,6 +1904,7 @@ const ConversationTimeline = memo(function ConversationTimeline({
                 {...(onAskAssistantTextInSideChat
                   ? { onAskInSideChat: onAskAssistantTextInSideChat }
                   : {})}
+                {...(readFromHere ? { readFromHere } : {})}
               />
             ) : null}
             <LegendList<MessagesTimelineRow>

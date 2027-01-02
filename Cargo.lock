@@ -5259,6 +5259,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
 
 [[package]]
+name = "rusty_mp3"
+version = "1.9.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "83cddec05cf96f4aa82045db7912f94714f5253b2a0267096d7f6755b25a36fc"
+
+[[package]]
 name = "ruzstd"
 version = "0.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -8209,6 +8215,7 @@ dependencies = [
  "reqwest 0.12.28",
  "ring",
  "rusqlite",
+ "rusty_mp3",
  "ruzstd",
  "serde",
  "serde_json",
@@ -8261,6 +8268,7 @@ version = "0.6.2"
 dependencies = [
  "flate2",
  "libc",
+ "libloading",
  "serde",
  "serde_json",
  "tinyasr",

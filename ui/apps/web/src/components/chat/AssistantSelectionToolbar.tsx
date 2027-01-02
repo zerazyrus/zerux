@@ -42,6 +42,7 @@ export function AssistantSelectionToolbar({
   onCite,
   getShortcutContext,
   onAskInSideChat,
+  readFromHere,
 }: {
   viewport: HTMLElement | null;
   isWorking: boolean;
@@ -50,6 +51,11 @@ export function AssistantSelectionToolbar({
   getShortcutContext?: ((target?: EventTarget | null) => ShortcutMatchContext) | undefined;
   /** Starts a side chat whose unsent draft cites the selection; false keeps the selection. */
   onAskInSideChat?: (citation: AssistantCitation) => boolean;
+  /** Reads a reply aloud from the start of the selection. */
+  readFromHere?: {
+    readonly canRead: (messageId: MessageId) => boolean;
+    readonly read: (messageId: MessageId, node: Node, offset: number) => void;
+  };
 }) {
   const [selection, setSelection] = useState<{
     citation: AssistantCitation;
@@ -57,7 +63,7 @@ export function AssistantSelectionToolbar({
       Parameters<typeof resolveSelectionToolbarPosition>[0],
       "bounds" | "selection" | "anchorLeft" | "release"
     >;
-    sourceAnchor: AssistantCitationSourceAnchor;
+    sourceAnchor: AssistantCitationSourceAnchor & { range: Range };
   } | null>(null);
   const toolbarRef = useRef<HTMLDivElement>(null);
   const citeButtonRef = useRef<HTMLButtonElement>(null);
@@ -218,7 +224,7 @@ export function AssistantSelectionToolbar({
     setSelection(null);
   };
   const cite = (event: MouseEvent<HTMLButtonElement>) => {
-    let { sourceAnchor } = selection;
+    let sourceAnchor: AssistantCitationSourceAnchor = selection.sourceAnchor;
     // Keyboard activation reports detail 0. Keep the editor clear of a tapping finger.
     if (
       event.detail > 0 &&
@@ -240,7 +246,15 @@ export function AssistantSelectionToolbar({
     view.getSelection()?.removeAllRanges();
     dismiss();
   };
-  if (!onCite && !onAskInSideChat) return null;
+  const { messageId } = selection.citation;
+  const readable = readFromHere?.canRead(messageId) === true;
+  const read = () => {
+    const { range } = selection.sourceAnchor;
+    readFromHere?.read(messageId, range.startContainer, range.startOffset);
+    view.getSelection()?.removeAllRanges();
+    dismiss();
+  };
+  if (!onCite && !onAskInSideChat && !readable) return null;
   return createPortal(
     <AssistantSelectionMenu
       ref={toolbarRef}
@@ -248,6 +262,7 @@ export function AssistantSelectionToolbar({
       tooLong={tooLong}
       onCite={onCite && cite}
       onAskInSideChat={onAskInSideChat && askInSideChat}
+      onRead={readable ? read : undefined}
       dismiss={dismiss}
     />,
     portalContainer ?? document.body,

@@ -1,4 +1,5 @@
 import { speechLanguageLabel } from "@zerux/client-runtime/speech-model-search";
+import { ReadAloudSettingsSection } from "./ReadAloudSettingsSection";
 import { thrownErrorMessage } from "@zerux/client-runtime/errors";
 import {
   cancelEnvironmentSpeechModelDownload,
@@ -2107,6 +2108,7 @@ export function VoiceSettingsPanel() {
           ) : null}
         </AdvancedSettings>
       </SettingsSection>
+      <ReadAloudSettingsSection />
     </SettingsPageContainer>
   );
 }

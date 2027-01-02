@@ -185,6 +185,7 @@
     "./markdownMath": "./src/markdownMath.ts",
     "./url": "./src/url.ts",
     "./cloneUrl": "./src/cloneUrl.ts",
+    "./read-aloud": "./src/readAloud.ts",
     "./speech": "./src/speech.ts",
     "./pinOrderKey": "./src/pinOrderKey.ts",
     "./usageLimitsCopy": "./src/usageLimitsCopy.ts",

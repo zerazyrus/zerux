@@ -204,6 +204,7 @@ import {
   type ThreadFeedEntry,
   type ThreadFeedLatestRun,
 } from "@zerux/client-runtime/work-log/thread-feed";
+import { ReadAloudBar } from "../read-aloud/ReadAloudBar";
 import { acknowledgedThreadMessagesAtom } from "../../state/acknowledged-thread-messages";
 import { pendingThreadCreationMessage } from "../../state/pending-thread-creation";
 import {
@@ -2093,6 +2094,10 @@ function ThreadDetailBody(
                         />
                       </Animated.View>
                     ) : null}
+                    <ReadAloudBar
+                      environmentId={props.environmentId}
+                      threadId={props.selectedThread.id}
+                    />
                     {props.activePendingApproval || props.activePendingUserInput ? (
                       <Animated.View
                         className="shrink-0 gap-3 px-4 pb-3"

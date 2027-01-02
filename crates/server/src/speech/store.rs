@@ -16,7 +16,7 @@ use ring::digest;
 
 use crate::{os, paths};
 
-/// A file of a repository on Hugging Face.
+/// A file of a repository on Hugging Face, or of `url`.
 #[derive(Clone, Copy)]
 pub struct File {
     pub repository: &'static str,
@@ -27,11 +27,22 @@ pub struct File {
     pub sha256: &'static str,
     /// Older files that serve as well: their size and checksum.
     pub superseded: &'static [(u64, &'static str)],
+    /// Where it is, if not on Hugging Face.
+    pub url: Option<&'static str>,
+    /// What it is called here, where others have its name.
+    pub local: Option<&'static str>,
 }
 
 impl File {
     pub fn name(&self) -> &'static str {
-        self.path.rsplit('/').next().unwrap_or(self.path)
+        self.local.unwrap_or_else(|| self.path.rsplit('/').next().unwrap_or(self.path))
+    }
+
+    fn address(&self) -> String {
+        match self.url {
+            Some(url) => url.to_owned(),
+            None => format!("https://huggingface.co/{}/resolve/{}/{}", self.repository, self.revision, self.path),
+        }
     }
 
     /// The checksum a file of this size must have.
@@ -354,8 +365,11 @@ impl Store {
     /// Adds to `partial`, which has `offset` bytes, until the connection ends.
     async fn receive(&self, client: &reqwest::Client, file: &File, partial: &Path, offset: u64, progress: &Progress) -> Result<(), Failure> {
         static WHOLE_REST: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^bytes (\d+)-(\d+)/(\d+)$").expect("a fixed pattern"));
-        let host = self.mirror.as_deref().map_or("https:/", |mirror| mirror.trim_end_matches('/'));
-        let mut request = client.get(format!("{host}/huggingface.co/{}/resolve/{}/{}", file.repository, file.revision, file.path));
+        let address = match &self.mirror {
+            Some(mirror) => format!("{}/{}", mirror.trim_end_matches('/'), file.address().trim_start_matches("https://")),
+            None => file.address(),
+        };
+        let mut request = client.get(address);
         if offset > 0 {
             request = request.header(RANGE, format!("bytes={offset}-"));
         }
@@ -403,7 +417,7 @@ mod tests {
 
     fn file() -> File {
         let hash: String = digest::digest(&digest::SHA256, TEXT).as_ref().iter().map(|byte| format!("{byte:02x}")).collect();
-        File { repository: "someone/model", revision: "abc", path: "models/small.gguf", size: TEXT.len() as u64, sha256: hash.leak(), superseded: &[] }
+        File { repository: "someone/model", revision: "abc", path: "models/small.gguf", size: TEXT.len() as u64, sha256: hash.leak(), superseded: &[], url: None, local: None }
     }
 
     type Asked = Arc<Mutex<Vec<String>>>;

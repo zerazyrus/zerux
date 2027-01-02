@@ -1295,6 +1295,31 @@
   "45b16a19c8aea76a": "Dieser Prompt enthielt versteckte Zeichen und ist möglicherweise bösartig. Sie wurden entfernt. Lies ihn, bevor du ihn sendest.",
   "d177d2651b64a130": "Dieser Prompt stammt aus einem Link. Lies ihn, bevor du ihn sendest.",
   "5e09174604d3bc96": "Das angeforderte Modell ist nicht verfügbar, daher wird dein Standard verwendet.",
+  "96596a9c1cf43dcc": "Vorlesen fehlgeschlagen",
+  "728880184d08afe6": [
+    [
+      "speed"
+    ],
+    "×"
+  ],
+  "e8390228d598643b": "Vorlesen",
+  "968670dbddfefcad": "Sprache wird vorbereitet",
+  "945aec5c9eb93728": "Vorlesen pausieren",
+  "a5f0bcfda41e0b8c": "Vorlesen fortsetzen",
+  "ee5965c6551e270b": "Zur aktuellen Stelle",
+  "da71f3e542e592d1": "Vorlesen wird vorbereitet",
+  "93efe2d31392f93f": "Pausiert",
+  "1651b2b4470b3502": "Wird vorgelesen",
+  "49c5e715b09877f2": [
+    "Wiedergabegeschwindigkeit: ",
+    [
+      "speed"
+    ],
+    "×"
+  ],
+  "60170ec8d73e9796": "Wiedergabegeschwindigkeit",
+  "88e63f144acff25e": "Vorlesen beenden",
+  "912fdb97fe4427d7": "Sprachausgabe abbrechen",
   "a0ad371da6de2f3a": "Agent",
   "0ad6e26fba455611": "Geänderte Dateien",
   "dda0b75fc5854fda": "Löschen",
@@ -2277,6 +2302,9 @@
   "5e1c8b8b6c8dc95c": "bevorzugtes mikrofon",
   "344f18b7e0c9de55": "mikrofonreihenfolge",
   "854d61dc6458ad00": "bluetooth",
+  "4caa6ffee1092bb4": "vorlesen",
+  "546215171deda60b": "sprachausgabe",
+  "2146c98fa97a90de": "sprachanbieter",
   "c2e01983b55f8e79": "anbieterkonten",
   "7575ab5ac39016f6": "authentifizierung",
   "c51b91f33e09ec5c": "standard-arbeitsbereich",
@@ -2474,7 +2502,7 @@
   "71ed2e273170fb9a": "Mikrofonzugriff erlauben",
   "50b334d6f70f8d11": "Originalaudio",
   "e5b62c3f63ffccc9": "Wenn das Modell Audio unterstützt, wird die Aufnahme angehängt statt transkribiert.",
-  "e88db7d860006478": "Modelle, Cloud-Anbieter und Mikrofone",
+  "19263db00cd9f2e1": "Modelle, Cloud-Anbieter, Mikrofone und Vorlesen",
   "514df1d43762b1f4": "Wähle unter „Transkribieren auf“ eine Umgebung, um ihre Modelle und ihren Cloud-Anbieter zu verwalten.",
   "5e35e364facce359": "Mikrofone",
   "a8d3f1c412a28aa6": "Die Spracheingabe verwendet das erste verbundene Mikrofon in dieser Liste. Ein kabelgebundenes oder Bluetooth-Mikrofon wird beim ersten Diktieren mit ihm namentlich hinzugefügt; bis dahin fällt es unter „Sonstige“. Wische auf einem benannten Mikrofon nach links, um es zu vergessen.",
@@ -4566,6 +4594,8 @@
     ]
   ],
   "fdd298e5952bda51": "Beantworte die Frage, um Nachrichten in der Warteschlange zu bearbeiten",
+  "efe351f7ec99eea8": "Diese Antwort konnte nicht vorgelesen werden.",
+  "15dd6ee655517763": "Wiedergabe konnte nicht fortgesetzt werden.",
   "ea21c65daf87e2cb": "Gib einen Namen für diese Ansicht ein.",
   "e904762129dd1de6": [
     "Verwende höchstens ",
@@ -16022,6 +16052,22 @@
     ]
   ],
   "a135458db20815f8": "Lokales Modell",
+  "8ed56457c94b3078": "Läuft in der ausgewählten Umgebung, sodass Antworten vorgelesen werden, ohne sie zu verlassen.",
+  "635dac88b4f0e978": [
+    "Download von ",
+    [
+      "name"
+    ],
+    " abbrechen"
+  ],
+  "703685bb1916cc7e": "Wird überprüft…",
+  "f3df412f1662e110": [
+    [
+      "percent"
+    ],
+    " % heruntergeladen"
+  ],
+  "693ea2b78c273b2a": "Installiert",
   "89761ede903fb92e": "In dieser Umgebung nicht verfügbar",
   "7e5e2d5fb7782e28": [
     [
@@ -16131,6 +16177,61 @@
   "0c99a61a1bb526cd": "Diese Nutzungsquelle existiert nicht mehr.",
   "4032b1d29a09a634": "Nutzungsquelle entfernen",
   "51193c00b6c7443c": "Diese Umgebung",
+  "8bdac2b9db9ce1c8": [
+    [
+      "environment"
+    ],
+    " hat keinen ",
+    [
+      "company"
+    ],
+    "-API-Schlüssel. Bitten Sie dort eine Administratorin oder einen Administrator, einen hinzuzufügen."
+  ],
+  "06b1ecea7b15828d": [
+    "Antworten mit ",
+    [
+      "name"
+    ],
+    " vorlesen?"
+  ],
+  "df21c22cb39ef294": [
+    "Antworten, die Sie abspielen, werden über ",
+    [
+      "environment"
+    ],
+    " an ",
+    [
+      "company"
+    ],
+    " gesendet, abgerechnet über dessen API-Schlüssel. Der Schlüssel wird mit dem Diktat geteilt."
+  ],
+  "91dd9851247de1ac": "diese Umgebung",
+  "2c4482a559531ded": "Der API-Schlüssel konnte nicht entfernt werden.",
+  "086ef2384b10a2f5": "Gehostete Anbieter erhalten den Antworttext über Ihre ausgewählte Umgebung, rechnen über die API ab und teilen Schlüssel mit dem Diktat. Ein lokales Modell läuft in dieser Umgebung. Die Wiedergabe endet, wenn Sie den Thread verlassen.",
+  "261386581f512a13": "Sprachanbieter",
+  "38a217dd7e45602f": "Nicht verfügbare Umgebung",
+  "dae732e30148d98c": "Aus",
+  "16686b85fec51704": "Systemstimmen",
+  "1b2183fa95a0b204": [
+    [
+      "provider"
+    ],
+    " über ",
+    [
+      "environment"
+    ]
+  ],
+  "53e6bb4bce806746": "nicht verfügbare Umgebung",
+  "b4ce3aedbbaf7da7": "Modell",
+  "0bd010593ad7eac7": "Modell auswählen",
+  "19e2a9ff13a49122": "Stimme",
+  "3a00471c7a24c9ca": "Standard",
+  "b971c34c2a6001c1": "Geschwindigkeit",
+  "ba2f91d150210d07": "Wiedergabe im Hintergrund",
+  "06159fe223ae0433": "Codeblöcke überspringen",
+  "95be9183d2878d55": "Vorschau beenden",
+  "92d17671e6a4dff8": "Vorschau abspielen",
+  "bd8f7db3ed3ac33c": "Das ist Zerux. Die Antwort Ihres Agenten kann jetzt vorgelesen werden.",
   "8fad9df87dfc16db": "Modelle oder Sprachen suchen",
   "fe315230bfb476ef": "Transkriptionsmodelle",
   "840f960ceb691cbb": "Transkriptionsmodelle schließen",
@@ -16904,6 +17005,69 @@
     ],
     " herunterladen"
   ],
+  "71c234bec79ffadf": "Wort-Timing",
+  "3c7e71927fd34fac": "Folgt jedem gesprochenen Wort genau und beginnt das Vorlesen direkt bei dem Wort, das du auswählst. Ohne Wort-Timing wird die Hervorhebung geschätzt. Das Modell ist nur für die nicht-kommerzielle Nutzung bestimmt.",
+  "6824eba4ad58e35a": "Download des Wort-Timings abbrechen",
+  "6914a3bab90407f8": "Wort-Timing-Modell löschen",
+  "b505803356e13d70": "Wort-Timing-Modell herunterladen",
+  "c35628263e6e2ba7": "Sprach-API-Schlüssel",
+  "c44bc64b55144f60": "Leer lassen, um den bereits für das Diktat gespeicherten Schlüssel weiter zu verwenden.",
+  "1aa522c85e766100": "API-Schlüssel zum Vorlesen",
+  "c15ce71d3ff93003": "Der API-Schlüssel konnte nicht gespeichert werden.",
+  "0f1e41a02b11074e": "Geteilten API-Schlüssel entfernen",
+  "822380c2ff0a8309": [
+    [
+      "company"
+    ],
+    "-Schlüssel entfernen?"
+  ],
+  "2f23198e53411826": [
+    "Alle, die ",
+    [
+      "company"
+    ],
+    " auf ",
+    [
+      "environment"
+    ],
+    " für Diktat oder Vorlesen nutzen, verlieren den Zugriff."
+  ],
+  "3676d2dcea905d5c": "In einer Umgebung",
+  "b41f90384de12038": [
+    "Cloud über ",
+    [
+      "environment"
+    ]
+  ],
+  "5022f68899d7f68b": "Sprachmodelle suchen",
+  "b04636a77e7686a9": "Empfohlen",
+  "191adbb054026bc0": "Vorlese-Stimme",
+  "95392c8b9041ca83": "Standardstimme",
+  "97f5396b2104de65": "Stimmen suchen",
+  "419f24b0e03a8fc0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "Alle ",
+          [
+            "count"
+          ],
+          " Stimmen anzeigen"
+        ],
+        "other": [
+          "Alle ",
+          [
+            "count"
+          ],
+          " Stimmen anzeigen"
+        ]
+      }
+    ]
+  ],
+  "172bd168010e1783": "Kein Sprachmodell passt.",
+  "15cf1e5f6faf65ee": "Keine Stimme passt.",
   "3b3e92c2b7d50036": "Vorlage verwenden",
   "e67d305ddecc3b56": [
     "Vorlage ",
@@ -19575,6 +19739,20 @@
   "488894c9b68517b1": "Automatische Updates",
   "0636e5ba7d87a000": "Während kein Agent arbeitet",
   "47df001126c2c3d8": "Statusprüfungen",
+  "e26f668651d90a25": "Sprachmodelle konnten nicht geladen werden. Prüfen Sie die Verbindung zur Umgebung und die Einrichtung des Sprachservers.",
+  "929573e3cfc82ae9": "Es kann immer nur ein Modell gleichzeitig heruntergeladen oder geändert werden. Warten Sie, bis der aktuelle Vorgang abgeschlossen ist, und versuchen Sie es dann erneut.",
+  "d36051f565e7adbe": "Das Modell konnte nicht heruntergeladen werden. Prüfen Sie die Verbindung und den Speicherplatz der Umgebung.",
+  "0a75e07822f0a9dc": "Das Modell konnte nicht geändert werden. Versuchen Sie es erneut.",
+  "60558c23fb38674e": [
+    [
+      "environment"
+    ],
+    " hat keinen ",
+    [
+      "company"
+    ],
+    "-API-Schlüssel. Fügen Sie unter „Sprach-API-Schlüssel“ einen hinzu."
+  ],
   "d9a5354fa8141ace": "Gerät nicht verfügbar",
   "7588f9ca8cb7e819": "Dieser Anbieter ist auf diesem Gerät nicht mehr verfügbar.",
   "4dbdc71612e3ca08": "Anbieter",

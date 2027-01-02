@@ -2,7 +2,7 @@
 
 A desktop app for macOS, Windows and Linux that runs AI coding agents (Codex, Claude, Antigravity, OMP and other ACP agents) in chat threads next to terminals, one git worktree per thread.
 
-Download: [latest release](https://github.com/zerazyrus/zerux/releases/latest), for macOS 13.3 or later (Apple Silicon or Intel), Windows 10 or 11 (x64) and Linux (x64).
+Download: [latest release](https://github.com/zerazyrus/zerux/releases/latest), for macOS 13.3 or later (Apple Silicon) and Windows 10 or 11 (x64). For Intel Macs and Linux (x64), the last version is [0.6.2](https://github.com/zerazyrus/zerux/releases/tag/v0.6.2).
 
 On Windows and Linux there is no browser inside the app yet; on Windows there is no `zerux` command either.
 
@@ -11,7 +11,7 @@ On Windows and Linux there is no browser inside the app yet; on Windows there is
 - `app/`: the desktop app (Tauri v2) and the `zerux` command
 - `crates/server`: the local server: threads, agents, terminals, git, settings
 - `crates/pms`, `crates/pms-cli`: CloudGO PMS and its `zerux pms` commands; `crates/git-graph`: the commit graph; `crates/sftp`: SFTP
-- `crates/speech`: the program that turns speech into text, run beside the server; `crates/tinyasr`: a copy of the TinyASR recognizer
+- `crates/speech`: the program that turns speech into text and text into speech, run beside the server; `crates/tinyasr`: a copy of the TinyASR recognizer
 - `crates/protocol`: the WebSocket protocol between the UI and the server
 - `ui/`: the web UI (React), served by the server
 - `ui/apps/mobile`: the native iPhone app (React Native)

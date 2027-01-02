@@ -80,6 +80,10 @@
 - Giao diện mở `/ws/voice` bằng vé từ `/api/auth/websocket-ticket/media` ở mọi nơi, kể cả cửa sổ của chính máy này (phiên cookie cũng phải xin được vé).
 - Lần đầu sau mỗi bản build, Metal biên dịch shader mất khoảng 5 giây nên Settings > Voice hiện chậm một lần.
 - Apple Speech trên Mac là chương trình Swift riêng (`app/apple-speech`, `app/build.rs` biên dịch, cần Command Line Tools 26); `AppleSpeechEngine.swift` dùng chung với iPhone qua symlink. Tiếng Việt chạy bằng `DictationTranscriber`.
+- Đọc thành tiếng: model chạy bằng thư viện audio.cpp tải về lúc cài model đầu tiên (`speech/voices.rs` ghim URL và SHA-256, không kèm trong app), eSpeak NG cũng vậy vì theo GPL. Trên Mac cần quyền `disable-library-validation` trong `app/Entitlements.plist` để nạp thư viện người khác ký.
+- Danh sách giọng là `speech/voices.json`; model đầu và giọng đầu là mặc định. Tiếng Việt: `supertonic-3`.
+- Một lượt đọc là một MP3 mã hoá ngay trong server (`speech/readings.rs`), phát trong lúc đang đọc; model tìm từ (`word-timing`) chạy ở tiến trình thứ hai. Dừng đọc là báo model ngừng, không giết tiến trình.
+- Công thức: giao diện web tự đổi ra lời; server trả `null`, điện thoại đọc nguyên TeX.
 - Thử micro trong Chrome: `--use-fake-device-for-media-stream --use-fake-ui-for-media-stream --use-file-for-fake-audio-capture=<wav>%noloop`.
 
 ## Cập nhật giao diện theo bản gốc
@@ -124,7 +128,7 @@
 - Nhỏ: theo dõi file thay đổi (hiện hỏi lại 3 giây một lần), tìm tên file có dấu lưu dạng tách dấu.
 
 ## Cố ý không làm
-- Giọng nói: đọc câu trả lời thành tiếng, đọc chú thích trong tab trình duyệt, bộ lọc từ đệm tiếng Anh bằng mô hình ONNX (thay bằng danh sách từ ở `speech/fillers.rs`).
+- Giọng nói: đọc chú thích trong tab trình duyệt, bộ lọc từ đệm tiếng Anh bằng mô hình ONNX (thay bằng danh sách từ ở `speech/fillers.rs`).
 - Danh sách pull request/issue, cloud, MCP gateway, Review guides.
 - Khối telemetry trong Diagnostics, prompt qua link web.
 

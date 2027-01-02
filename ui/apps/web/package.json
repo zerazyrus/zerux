@@ -63,6 +63,7 @@
     "property-information": "^7.2.0",
     "react": "catalog:",
     "react-dom": "catalog:",
+    "speech-rule-engine": "4.1.5",
     "sql.js": "1.15.0",
     "tailwind-merge": "^3.4.0",
     "tiff": "7.1.3",

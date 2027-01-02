@@ -5,5 +5,8 @@
   <!-- Dictation. A signed app runs hardened, where the microphone is silent without this. -->
   <key>com.apple.security.device.audio-input</key>
   <true/>
+  <!-- Reading aloud. Its library is fetched when a model is, and signed by someone else. -->
+  <key>com.apple.security.cs.disable-library-validation</key>
+  <true/>
 </dict>
 </plist>

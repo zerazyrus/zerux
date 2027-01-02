@@ -79,6 +79,7 @@
     "./settings": "./src/settings.ts",
     "./settingsSecretValue": "./src/settingsSecretValue.ts",
     "./sourceControl": "./src/sourceControl.ts",
+    "./readAloud": "./src/readAloud.ts",
     "./speech": "./src/speech.ts",
     "./zeruxProjectFile": "./src/zeruxProjectFile.ts",
     "./terminal": "./src/terminal.ts",

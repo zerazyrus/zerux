@@ -1,9 +1,18 @@
 import { ProviderDriverKind } from "@zerux/contracts/providerInstance";
+import type { ReadAloudSettings } from "@zerux/contracts/readAloud";
 import { CLOUD_SPEECH_LABELS, type CloudSpeechProvider } from "@zerux/contracts/speech";
 import type { ProviderIcon } from "@zerux/provider-core/client";
+import { CpuIcon, Volume2Icon, VolumeXIcon } from "lucide-react";
 import { OpenRouterIcon } from "../Icons";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
 import { ProviderPackageIcon } from "../chat/ProviderPackageIcon";
+
+// ElevenLabs' two-bar mark from https://elevenlabs.io/brand.
+const elevenLabsIcon: ProviderIcon = {
+  viewBox: "0 0 24 24",
+  fill: { light: "#000000", dark: "#FFFFFF" },
+  paths: [{ d: "M7 3h3.5v18H7zM13.5 3H17v18h-3.5z" }],
+};
 
 // xAI's mark, used by its speech APIs.
 const xaiIcon: ProviderIcon = {
@@ -19,7 +28,16 @@ const xaiIcon: ProviderIcon = {
   ],
 };
 
-export function SpeechProviderIcon({ provider }: { provider: CloudSpeechProvider }) {
+export function SpeechProviderIcon({
+  provider,
+}: {
+  provider: CloudSpeechProvider | ReadAloudSettings["provider"];
+}) {
+  if (provider === "off") return <VolumeXIcon aria-hidden className="size-4 shrink-0" />;
+  if (provider === "system") return <Volume2Icon aria-hidden className="size-4 shrink-0" />;
+  if (provider === "local") return <CpuIcon aria-hidden className="size-4 shrink-0" />;
+  if (provider === "elevenlabs")
+    return <ProviderPackageIcon icon={elevenLabsIcon} aria-hidden className="size-4 shrink-0" />;
   if (provider === "openrouter")
     return <OpenRouterIcon aria-hidden className="size-4 shrink-0 text-black dark:text-white" />;
   if (provider === "xai")

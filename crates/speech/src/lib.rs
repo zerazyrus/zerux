@@ -1,11 +1,13 @@
-//! Speech recognition in a process of its own: a model holds hundreds of megabytes and native code
+//! Speech recognition and synthesis in a process of its own: a model holds hundreds of megabytes and native code
 //! that can crash or never return, so Zerux runs it in a child it can stop at any time.
 //!
 //! The child is the same program started with [`WORKER_ARGUMENT`]; see [`wire`] for what they say.
 
 mod audio;
 mod gguf;
+mod speak;
 mod tiny;
+mod voice;
 pub mod wire;
 mod worker;
 

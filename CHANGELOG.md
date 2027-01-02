@@ -5,12 +5,15 @@ The `- ` lines under a version are the notes the app shows with its update.
 ## Unreleased
 
 - Install this version by hand: download it from the release page and put it over the one you have. Zerux 0.6.2 and older cannot update to it by themselves, because the key that signs updates is new. Your chats and settings stay, and later updates install by themselves again.
+- This version is for Macs with Apple Silicon and for Windows. On Intel Macs and on Linux, stay on 0.6.2 for now.
 - Dictate instead of typing: press the microphone in the message box, or ⌘⇧D (Ctrl+Shift+D), and speak. Stop puts the text in your draft, Send sends it right away and Esc throws it away. Hold the shortcut to talk only while you hold it. Comments on files, diffs and replies take dictation too.
 - Settings > Voice picks who writes it down: a model you download to your computer, Apple's dictation on a Mac with macOS 26, or OpenAI, xAI, OpenRouter or ElevenLabs with your own key. With the first two your voice never leaves your computer.
 - Among the models is TinyASR by Telegram: 35 MB for Vietnamese, and quick without a graphics card.
 - Settings > Voice also has a dictionary for names and terms, clean up by an AI model, filler words, translation to English, the order of your microphones with a test, and when a model leaves memory.
 - A recording can also be attached as it is, for models that listen to audio.
 - The iPhone app dictates too, with Apple's dictation, a model on one of your computers or a cloud service.
+- Replies can be read aloud: press the speaker under a reply, or select a part of it. The word being spoken is highlighted, and a bar pauses, seeks and changes the speed.
+- Settings > Voice picks who reads: the voices of your system, a model you download to your computer, or xAI, OpenRouter or ElevenLabs with your own key. For Vietnamese, Supertonic 3 (313 MB) reads on your computer.
 - Signing OMP in to the CloudGO AI Gateway works on a new computer without Git: on Windows it installs Git, the Visual C++ runtime and Bun for you, on a Mac it waits while you install the Command Line Tools.
 - When a sign-in command fails, Settings shows the reason it gave.
 - On a Mac, Zerux keeps its one icon in the Dock after an update, instead of showing a second one beside the icon you pinned.

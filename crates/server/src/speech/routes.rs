@@ -16,12 +16,14 @@ use serde_json::{Value, json};
 
 use super::service::{self, Error, Options};
 use super::sound::Encoding;
-use super::{cleanup, cloud, sign_in};
+use super::readings::{self, Known, Reading};
+use super::{cleanup, cloud, cloud_voice, local_voice, sign_in};
 use crate::{State, auth};
 
 /// About four and a half hours of 32-bit samples. The recording is held in memory.
 const LARGEST_RECORDING: usize = 1 << 30;
 pub const LARGEST_OPTIONS: usize = 300_000;
+const AUDIO_PATH: &str = "/api/voice/synthesis/audio";
 
 type App = Extract<Arc<State>>;
 type Answer = Result<Response, Response>;
@@ -100,7 +102,19 @@ pub fn router(state: &Arc<State>) -> Router<Arc<State>> {
         .route("/api/voice/cloud/openrouter/sign-in", post(start_sign_in))
         .route("/api/voice/cloud/openrouter/sign-in/code", post(finish_sign_in))
         .route("/api/voice/cloud/openrouter/sign-in/status", post(sign_in_status))
+        .route("/api/voice/synthesis/{provider}/models", get(voices))
+        .route("/api/voice/synthesis/{provider}/stream", post(read_aloud))
+        .route("/api/voice/synthesis/timings", post(async |Extract(state): App, Json(known): Json<Known>| Json(readings::timings(&state, known).await)))
+        .route("/api/voice/synthesis/math", post(formulas))
+        .route("/api/voice/synthesis/local/prepare", post(prepare_voice))
+        .route("/api/voice/synthesis/local/models/download", post(download_voice))
+        .route("/api/voice/synthesis/local/models/cancel", post(cancel_voice))
+        .route("/api/voice/synthesis/local/models/remove", post(remove_voice))
+        .route("/api/voice/synthesis/local/models/link", post(link_voices))
+        .route(AUDIO_PATH, post(stop_reading))
         .route_layer(middleware::from_fn_with_state(Arc::clone(state), signed_in))
+        // Players send no session; the token is the proof.
+        .route(AUDIO_PATH, get(audio))
         // OpenRouter sends the browser here without a session; the state it carries is the proof.
         .route(sign_in::CALLBACK_PATH, get(callback))
 }
@@ -275,6 +289,90 @@ struct OfSignIn {
 
 async fn sign_in_status(Extract(state): App, Json(input): Json<OfSignIn>) -> Json<Value> {
     Json(json!({ "status": state.sign_ins.status(&input.state) }))
+}
+
+/// Every voice there is but the ones of the browser.
+fn speaker(provider: &str) -> Result<&'static str, Response> {
+    let mut all = cloud_voice::PROVIDERS.into_iter().chain(["local"]);
+    all.find(|known| *known == provider).ok_or_else(|| StatusCode::NOT_FOUND.into_response())
+}
+
+async fn voices_of(state: &State, provider: &str) -> Response {
+    let mut catalog = if provider == "local" { local_voice::catalog(state) } else { cloud_voice::catalog(state, provider).await };
+    if let Some(model) = local_voice::word_timing(state).filter(|_| !cloud_voice::tells_words(provider)) {
+        catalog["wordTimingModel"] = model;
+    }
+    Json(catalog).into_response()
+}
+
+async fn voices(Extract(state): App, Path(provider): Path<String>) -> Answer {
+    Ok(voices_of(&state, speaker(&provider)?).await)
+}
+
+async fn read_aloud(Extract(state): App, Path(provider): Path<String>, Json(reading): Json<Reading>) -> Answer {
+    let provider = speaker(&provider)?;
+    if !reading.fits() {
+        return Err(invalid("invalid_command"));
+    }
+    let refused = |reason| (StatusCode::UNPROCESSABLE_ENTITY, Json(json!({ "_tag": "SpeechSynthesisError", "provider": provider, "reason": reason }))).into_response();
+    let token = readings::start(&state, provider, reading).await.map_err(refused)?;
+    Ok(Json(json!({ "token": token })).into_response())
+}
+
+async fn audio(Extract(state): App, Query(query): Query<HashMap<String, String>>) -> Response {
+    let at = query.get("at").and_then(|at| at.parse().ok()).filter(|at: &f64| at.is_finite() && *at >= 0.0);
+    match query.get("token").and_then(|token| readings::read(&state, token, at)) {
+        // Or compression and proxies would wait for more of it.
+        Some(audio) => ([(header::CONTENT_TYPE, "audio/mpeg"), (header::CACHE_CONTROL, "no-store, no-transform")], audio).into_response(),
+        None => StatusCode::NOT_FOUND.into_response(),
+    }
+}
+
+async fn stop_reading(Extract(state): App, Query(query): Query<HashMap<String, String>>) -> StatusCode {
+    if let Some(token) = query.get("token") {
+        state.readings.stop(token);
+    }
+    StatusCode::NO_CONTENT
+}
+
+#[derive(Deserialize)]
+struct Formulas {
+    formulas: Vec<serde::de::IgnoredAny>,
+}
+
+/// The app puts formulas into words itself, and reads them as they are written where it cannot.
+async fn formulas(Json(input): Json<Formulas>) -> Json<Value> {
+    Json(json!({ "words": vec![Value::Null; input.formulas.len()] }))
+}
+
+#[derive(Deserialize)]
+struct Prepare {
+    model: String,
+}
+
+async fn prepare_voice(Extract(state): App, Json(input): Json<Prepare>) -> StatusCode {
+    local_voice::prepare(&state, &input.model).await;
+    StatusCode::NO_CONTENT
+}
+
+async fn download_voice(Extract(state): App, Json(input): Json<OfModel>) -> Answer {
+    local_voice::download(&state, &input.model_id).await.map_err(Error::into_response)?;
+    Ok(voices_of(&state, "local").await)
+}
+
+async fn cancel_voice(Extract(state): App, Json(input): Json<OfModel>) -> Response {
+    local_voice::cancel(&state, &input.model_id).await;
+    voices_of(&state, "local").await
+}
+
+async fn remove_voice(Extract(state): App, Json(input): Json<OfModel>) -> Answer {
+    local_voice::remove(&state, &input.model_id).await.map_err(Error::into_response)?;
+    Ok(voices_of(&state, "local").await)
+}
+
+async fn link_voices(Extract(state): App, Json(input): Json<OfPath>) -> Answer {
+    local_voice::link(&state, input.path).await.map_err(Error::into_response)?;
+    Ok(voices_of(&state, "local").await)
 }
 
 async fn callback(Extract(state): App, Query(query): Query<HashMap<String, String>>) -> Response {

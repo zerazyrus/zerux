@@ -1531,6 +1531,31 @@
   "45b16a19c8aea76a": "Ten prompt miał ukryte znaki, może być złośliwy. Zostały usunięte. Przeczytaj go przed wysłaniem.",
   "d177d2651b64a130": "Ten prompt pochodzi z linku. Przeczytaj go przed wysłaniem.",
   "5e09174604d3bc96": "Żądany model nie jest dostępny, więc używany jest Twój domyślny.",
+  "96596a9c1cf43dcc": "Nie udało się przeczytać na głos",
+  "728880184d08afe6": [
+    [
+      "speed"
+    ],
+    "×"
+  ],
+  "e8390228d598643b": "Czytaj na głos",
+  "968670dbddfefcad": "Przygotowywanie mowy",
+  "945aec5c9eb93728": "Wstrzymaj czytanie",
+  "a5f0bcfda41e0b8c": "Wznów czytanie",
+  "ee5965c6551e270b": "Przejdź do bieżącego miejsca",
+  "da71f3e542e592d1": "Przygotowywanie do czytania",
+  "93efe2d31392f93f": "Wstrzymano",
+  "1651b2b4470b3502": "Czytanie na głos",
+  "49c5e715b09877f2": [
+    "Szybkość odtwarzania: ",
+    [
+      "speed"
+    ],
+    "×"
+  ],
+  "60170ec8d73e9796": "Szybkość odtwarzania",
+  "88e63f144acff25e": "Zatrzymaj czytanie",
+  "912fdb97fe4427d7": "Anuluj generowanie mowy",
   "a0ad371da6de2f3a": "Agent",
   "0ad6e26fba455611": "Zmienione pliki",
   "dda0b75fc5854fda": "Usuń",
@@ -2576,6 +2601,9 @@
   "5e1c8b8b6c8dc95c": "preferowany mikrofon",
   "344f18b7e0c9de55": "kolejność mikrofonów",
   "854d61dc6458ad00": "bluetooth",
+  "4caa6ffee1092bb4": "czytanie na głos",
+  "546215171deda60b": "zamiana tekstu na mowę",
+  "2146c98fa97a90de": "dostawca mowy",
   "c2e01983b55f8e79": "konta dostawców",
   "7575ab5ac39016f6": "uwierzytelnianie",
   "c51b91f33e09ec5c": "domyślny obszar roboczy",
@@ -2773,7 +2801,7 @@
   "71ed2e273170fb9a": "Zezwól na dostęp do mikrofonu",
   "50b334d6f70f8d11": "Oryginalne audio",
   "e5b62c3f63ffccc9": "Jeśli model obsługuje dźwięk, załącz nagranie zamiast je transkrybować.",
-  "e88db7d860006478": "Modele, dostawcy chmury i mikrofony",
+  "19263db00cd9f2e1": "Modele, dostawcy chmury, mikrofony i czytanie na głos",
   "514df1d43762b1f4": "Wybierz środowisko w sekcji Transkrybuj na, aby zarządzać jego modelami i dostawcą chmury.",
   "5e35e364facce359": "Mikrofony",
   "a8d3f1c412a28aa6": "Wprowadzanie głosowe używa pierwszego połączonego mikrofonu z tej listy. Mikrofon przewodowy lub Bluetooth jest dodawany po nazwie przy pierwszym dyktowaniu z nim połączonym; do tego czasu jest w Inne. Przesuń w lewo nazwany mikrofon, aby go zapomnieć.",
@@ -5114,6 +5142,8 @@
     ]
   ],
   "fdd298e5952bda51": "Odpowiedz na pytanie, aby edytować wiadomości w kolejce",
+  "efe351f7ec99eea8": "Nie udało się odczytać tej odpowiedzi.",
+  "15dd6ee655517763": "Nie udało się wznowić mowy.",
   "ea21c65daf87e2cb": "Podaj nazwę tego widoku.",
   "e904762129dd1de6": [
     "Użyj co najwyżej ",
@@ -20451,6 +20481,22 @@
     ]
   ],
   "a135458db20815f8": "Model lokalny",
+  "8ed56457c94b3078": "Działa w wybranym środowisku, więc odpowiedzi są czytane bez opuszczania go.",
+  "635dac88b4f0e978": [
+    "Anuluj pobieranie ",
+    [
+      "name"
+    ]
+  ],
+  "703685bb1916cc7e": "Weryfikowanie…",
+  "f3df412f1662e110": [
+    "Pobrano ",
+    [
+      "percent"
+    ],
+    "%"
+  ],
+  "693ea2b78c273b2a": "Zainstalowano",
   "89761ede903fb92e": "Niedostępne na tym środowisku",
   "7e5e2d5fb7782e28": [
     "Weryfikowanie ",
@@ -20562,6 +20608,61 @@
   "0c99a61a1bb526cd": "To źródło użycia już nie istnieje.",
   "4032b1d29a09a634": "Usuń źródło użycia",
   "51193c00b6c7443c": "To środowisko",
+  "8bdac2b9db9ce1c8": [
+    [
+      "environment"
+    ],
+    " nie ma klucza API ",
+    [
+      "company"
+    ],
+    ". Poproś administratora tego środowiska o jego dodanie."
+  ],
+  "06b1ecea7b15828d": [
+    "Czytać odpowiedzi na głos za pomocą ",
+    [
+      "name"
+    ],
+    "?"
+  ],
+  "df21c22cb39ef294": [
+    "Odtwarzane odpowiedzi są wysyłane do ",
+    [
+      "company"
+    ],
+    " przez ",
+    [
+      "environment"
+    ],
+    ", które płaci za nie swoim kluczem API. Klucz jest współdzielony z dyktowaniem."
+  ],
+  "91dd9851247de1ac": "to środowisko",
+  "2c4482a559531ded": "Nie udało się usunąć klucza API.",
+  "086ef2384b10a2f5": "Dostawcy hostowani otrzymują tekst odpowiedzi przez wybrane środowisko, korzystają z rozliczeń API i współdzielą klucze z dyktowaniem. Model lokalny działa w tym środowisku. Odtwarzanie zatrzymuje się po opuszczeniu wątku.",
+  "261386581f512a13": "Dostawca mowy",
+  "38a217dd7e45602f": "Niedostępne środowisko",
+  "dae732e30148d98c": "Wyłączone",
+  "16686b85fec51704": "Głosy systemowe",
+  "1b2183fa95a0b204": [
+    [
+      "provider"
+    ],
+    " przez ",
+    [
+      "environment"
+    ]
+  ],
+  "53e6bb4bce806746": "niedostępne środowisko",
+  "b4ce3aedbbaf7da7": "Model",
+  "0bd010593ad7eac7": "Wybierz model",
+  "19e2a9ff13a49122": "Głos",
+  "3a00471c7a24c9ca": "Domyślny",
+  "b971c34c2a6001c1": "Szybkość",
+  "ba2f91d150210d07": "Odtwarzanie w tle",
+  "06159fe223ae0433": "Pomijaj bloki kodu",
+  "95be9183d2878d55": "Zatrzymaj podgląd",
+  "92d17671e6a4dff8": "Odtwórz podgląd",
+  "bd8f7db3ed3ac33c": "To jest Zerux. Odpowiedź Twojego agenta jest gotowa do przeczytania na głos.",
   "8fad9df87dfc16db": "Szukaj modeli lub języków",
   "fe315230bfb476ef": "Modele transkrypcji",
   "840f960ceb691cbb": "Zamknij modele transkrypcji",
@@ -21356,6 +21457,84 @@
       "name"
     ]
   ],
+  "71c234bec79ffadf": "Synchronizacja słów",
+  "3c7e71927fd34fac": "Dokładnie śledzi każde wypowiadane słowo i zaczyna czytać od wybranego słowa. Bez niego podświetlenie jest szacowane. Model jest przeznaczony wyłącznie do użytku niekomercyjnego.",
+  "6824eba4ad58e35a": "Anuluj pobieranie modelu synchronizacji słów",
+  "6914a3bab90407f8": "Usuń model synchronizacji słów",
+  "b505803356e13d70": "Pobierz model synchronizacji słów",
+  "c35628263e6e2ba7": "Klucz API mowy",
+  "c44bc64b55144f60": "Zostaw puste, aby nadal używać klucza zapisanego już dla dyktowania.",
+  "1aa522c85e766100": "Klucz API do czytania na głos",
+  "c15ce71d3ff93003": "Nie udało się zapisać klucza API.",
+  "0f1e41a02b11074e": "Usuń współdzielony klucz API",
+  "822380c2ff0a8309": [
+    "Usunąć klucz ",
+    [
+      "company"
+    ],
+    "?"
+  ],
+  "2f23198e53411826": [
+    "Wszyscy, którzy używają ",
+    [
+      "company"
+    ],
+    " do dyktowania lub czytania na głos w ",
+    [
+      "environment"
+    ],
+    ", stracą dostęp."
+  ],
+  "3676d2dcea905d5c": "W środowisku",
+  "b41f90384de12038": [
+    "Chmura przez ",
+    [
+      "environment"
+    ]
+  ],
+  "5022f68899d7f68b": "Szukaj modeli mowy",
+  "b04636a77e7686a9": "Zalecane",
+  "191adbb054026bc0": "Głos do czytania na głos",
+  "95392c8b9041ca83": "Domyślny głos",
+  "97f5396b2104de65": "Szukaj głosów",
+  "419f24b0e03a8fc0": [
+    [
+      "count",
+      "plural",
+      {
+        "few": [
+          "Pokaż wszystkie ",
+          [
+            "count"
+          ],
+          " głosy"
+        ],
+        "many": [
+          "Pokaż wszystkie ",
+          [
+            "count"
+          ],
+          " głosów"
+        ],
+        "one": [
+          "Pokaż ",
+          [
+            "count"
+          ],
+          " głos"
+        ],
+        "other": [
+          "Pokaż wszystkie ",
+          [
+            "count"
+          ],
+          " głosu"
+        ]
+      }
+    ]
+  ],
+  "172bd168010e1783": "Żaden model mowy nie pasuje.",
+  "15cf1e5f6faf65ee": "Żaden głos nie pasuje.",
   "3b3e92c2b7d50036": "Użyj szablonu",
   "e67d305ddecc3b56": [
     "Użyj szablonu ",
@@ -24554,6 +24733,20 @@
   "488894c9b68517b1": "Automatyczne aktualizacje",
   "0636e5ba7d87a000": "Gdy żaden agent nie pracuje",
   "47df001126c2c3d8": "Sprawdzanie stanu",
+  "e26f668651d90a25": "Nie udało się wczytać modeli mowy. Sprawdź połączenie ze środowiskiem i konfigurację serwera mowy.",
+  "929573e3cfc82ae9": "Jednocześnie można pobierać lub zmieniać tylko jeden model. Poczekaj na zakończenie bieżącej operacji i spróbuj ponownie.",
+  "d36051f565e7adbe": "Nie udało się pobrać modelu. Sprawdź połączenie środowiska i wolne miejsce na dysku.",
+  "0a75e07822f0a9dc": "Nie udało się zmienić modelu. Spróbuj ponownie.",
+  "60558c23fb38674e": [
+    [
+      "environment"
+    ],
+    " nie ma klucza API ",
+    [
+      "company"
+    ],
+    ". Dodaj go w sekcji Klucz API mowy."
+  ],
   "d9a5354fa8141ace": "Urządzenie niedostępne",
   "7588f9ca8cb7e819": "Ten dostawca nie jest już dostępny na tym urządzeniu.",
   "4dbdc71612e3ca08": "Dostawca",

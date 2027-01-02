@@ -18,7 +18,7 @@ allowBuilds:
   # Ships prebuilds; its host-architecture probe triggers source builds during cross-packaging.
   koffi: false
   node-pty: true
-  "react-native-enriched-markdown@file:apps/mobile/deps/react-native-enriched-markdown-1.2.0-zerux.21-cc403e25.tgz": true
+  "react-native-enriched-markdown@file:apps/mobile/deps/react-native-enriched-markdown-1.2.0-zerux.22.tgz": true
   # Ships N-API prebuilds; its install script only rebuilds from source.
   objc-js: false
   # Ships CPU prebuilds; its postinstall downloads CUDA providers on linux x64.

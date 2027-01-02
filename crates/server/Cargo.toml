@@ -26,13 +26,14 @@ regex = "1"
 reqwest = { version = "0.12", default-features = false, features = ["json", "multipart", "native-tls", "stream"] }
 ring = "0.17"
 ruzstd = { version = "0.8", default-features = false, features = ["std"] }
+rusty_mp3 = "1.9"
 rusqlite = { version = "0.37", features = ["bundled"] }
 serde.workspace = true
 serde_json.workspace = true
 sha2 = "0.11"
 sysinfo = { version = "0.40", default-features = false, features = ["system"] }
 tokio.workspace = true
-tokio-util = { version = "0.7", features = ["io"] }
+tokio-util = { version = "0.7", features = ["io", "rt"] }
 unicode-segmentation = "1.12"
 url = "2"
 toml = { version = "1", default-features = false, features = ["parse", "serde"] }

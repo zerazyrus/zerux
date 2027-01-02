@@ -1,6 +1,7 @@
 import { ThreadSwipePreferences } from "@zerux/client-runtime/state/thread-list";
 import { EnvironmentId } from "@zerux/contracts/baseSchemas";
 import type { ProviderInstanceId } from "@zerux/contracts/providerInstance";
+import { ReadAloudSettings } from "@zerux/contracts/readAloud";
 import { type SidebarProjectGroupingMode, ToolCallVisibility } from "@zerux/contracts/settings";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -67,6 +68,7 @@ const isThreadProject = Schema.is(ThreadProject);
 const isSeenThrough = Schema.is(Schema.Record(Schema.String, Schema.Number));
 
 export interface Preferences {
+  readonly readAloud?: ReadAloudSettings;
   readonly navigationTabOrder?: readonly string[];
   readonly hiddenNavigationTabs?: readonly string[];
   readonly themeId?: MobileThemeId;
@@ -169,10 +171,12 @@ export class MobilePreferencesStore extends Context.Service<
   }
 >()("@zerux/mobile/persistence/mobile-preferences/MobilePreferencesStore") {}
 
+const isReadAloudSettings = Schema.is(ReadAloudSettings);
 const isToolCallVisibility = Schema.is(ToolCallVisibility);
 
 function sanitizePreferences(parsed: Preferences): Preferences {
   const preferences: {
+    readAloud?: ReadAloudSettings;
     navigationTabOrder?: readonly string[];
     hiddenNavigationTabs?: readonly string[];
     themeId?: MobileThemeId;
@@ -222,6 +226,8 @@ function sanitizePreferences(parsed: Preferences): Preferences {
     workspaceSelections?: WorkspaceSelections;
     accountDevicesSeenThrough?: Readonly<Record<string, number>>;
   } = {};
+
+  if (isReadAloudSettings(parsed.readAloud)) preferences.readAloud = parsed.readAloud;
 
   if (isSeenThrough(parsed.accountDevicesSeenThrough)) {
     preferences.accountDevicesSeenThrough = parsed.accountDevicesSeenThrough;

@@ -183,6 +183,8 @@ pub(crate) struct State {
     pub setups: worktree_setup::Setups,
     pub speech: speech::Speech,
     pub cloud_speech: speech::Cloud,
+    pub voices: speech::Voices,
+    pub readings: speech::Readings,
     /// Sign-ins to OpenRouter under way.
     pub sign_ins: speech::SignIns,
     /// One move of a thread to another workspace at a time.
@@ -212,7 +214,8 @@ pub async fn start(options: Options) -> io::Result<Server> {
     let browser = Arc::clone(&app_tools.shell);
     let daily = daily::Daily::new(&options.data_dir)?;
     let speech = speech::Speech::new(&options.data_dir, options.downloads_url.clone());
-    let state = Arc::new(State { speech, cloud_speech: speech::Cloud::default(), sign_ins: speech::SignIns::default(), app_tools, options, auth: Arc::clone(&auth), account: Arc::clone(&account), environment, projects, settings, keybindings, threads, codex: codex::Codex::new(), claude: claude::Claude::new(), acp: acp::Acp::default(), providers: providers::Providers::new(), generators: text::generators::Cache::default(), terminals, vcs: vcs::Vcs::default(), suggestions: suggestions::Suggestions::new(),
+    let voices = speech::Voices::new(&options.data_dir);
+    let state = Arc::new(State { speech, voices, readings: speech::Readings::default(), cloud_speech: speech::Cloud::default(), sign_ins: speech::SignIns::default(), app_tools, options, auth: Arc::clone(&auth), account: Arc::clone(&account), environment, projects, settings, keybindings, threads, codex: codex::Codex::new(), claude: claude::Claude::new(), acp: acp::Acp::default(), providers: providers::Providers::new(), generators: text::generators::Cache::default(), terminals, vcs: vcs::Vcs::default(), suggestions: suggestions::Suggestions::new(),
         previews: preview::Previews::new(), local_servers: local_servers::LocalServers::default(), assets: assets::Assets::new(), preview_themes: preview_themes::PreviewThemes::default(), clones: clones::Clones::default(), setups: worktree_setup::Setups::default(), moves: tokio::sync::Mutex::default(), scheduled: scheduled::Scheduled::new(), secret_requests, diagnostics: diagnostics::Diagnostics::new().map_err(io::Error::other)?, storage: storage::Storage::new(), usage: usage::Usage::default(), daily });
     state.daily.start(&state);
     tokio::spawn(vcs::checkpoints::serve(Arc::clone(&state), pending.snapshots));

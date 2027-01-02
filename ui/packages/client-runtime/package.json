@@ -108,6 +108,7 @@
     "./providerSkills": "./src/providerSkills.ts",
     "./providerUpdateRequiredModels": "./src/providerUpdateRequiredModels.ts",
     "./providerSubProviders": "./src/providerSubProviders.ts",
+    "./read-aloud": "./src/readAloud.ts",
     "./voice-input": "./src/voice-input/index.ts",
     "./zeruxToolSummary": "./src/zeruxToolSummary.ts",
     "./relay": "./src/relay/index.ts",
