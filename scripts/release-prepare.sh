@@ -41,7 +41,8 @@ case $TARGET in
     ;;
   *-windows-*)
     tool $cmake-windows-arm64.zip 696fd67ef8458fa2884e2f04062045d042be4cd6eff7340bb1103dda5cdeca81 cmake-4.5.2-windows-arm64/bin
-    # The agents of the tests are Python programs.
+    # The agents of the tests are Python programs, and so is the list of licenses.
+    export PYTHONUTF8=1
     tool https://api.nuget.org/v3-flatcontainer/pythonarm64/3.14.2/pythonarm64.3.14.2.nupkg \
       055ad09035354794578959eefc6a948ebe12b1d0f3e8ba31b59e01c5909ebcad tools
     cp -f "$(command -v python)" "$(dirname "$(command -v python)")/python3.exe"
