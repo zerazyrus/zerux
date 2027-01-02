@@ -8,7 +8,7 @@ targets = ["macos-arm64", "macos-x64", "windows-x64", "linux-x64"]
 
 # The UI that goes into the app, and what the tests and the AppImage need on each system.
 prepare = ". scripts/release-prepare.sh"
-test = "cargo test --locked --workspace --target $TARGET"
+test = "cargo test --locked --workspace --no-fail-fast --target $TARGET"
 
 [updater]
 key = "~/.config/zerux/updater.key"

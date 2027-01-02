@@ -298,7 +298,8 @@ mod tests {
         let mut child = crate::process::command(program).args(args).stdout(std::process::Stdio::null()).spawn().unwrap();
         let found = diagnostics.current();
         let row = found["processes"].as_array().unwrap().iter().find(|p| p["pid"] == child.id()).expect("the child is listed").clone();
-        assert_eq!((row["name"].as_str(), row["depth"].as_u64()), (Some(name), Some(0)));
+        // On an emulated processor the emulator is the program, and this one what it runs.
+        assert_eq!((row["name"].as_str().and_then(|named| named.split(' ').next_back()), row["depth"].as_u64()), (Some(name), Some(0)));
         let start = row["startTimeMs"].as_u64().unwrap();
         assert!(diagnostics.signal(child.id().into(), start + 1000, "SIGKILL").is_some(), "another process of that number");
         assert!(diagnostics.signal(std::process::id().into(), 0, "SIGKILL").is_some());
