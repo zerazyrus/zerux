@@ -5,7 +5,7 @@ releasezera, at `~/Projects/Labzera/releasezera`, builds Zerux in virtual machin
 ```sh
 releasezera build .              # build the installers of every system, publish nothing
 releasezera try . windows-x64    # install and start Zerux on one clean system, to look at it there
-releasezera test . linux-x64     # run the tests on one system
+releasezera test . macos-arm64   # run the tests on one system
 ```
 
 None of these is needed for a release. They take the last commit, not unfinished edits. The installers land in `dist/release/`, screenshots of the started app in `dist/shots/`.

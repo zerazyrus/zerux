@@ -4,7 +4,7 @@ binary = "zerux"
 app_dir = "app"
 cargo = "Cargo.toml"
 releases_repo = "zerazyrus/zerux"
-targets = ["macos-arm64", "macos-x64", "windows-x64", "linux-x64"]
+targets = ["macos-arm64", "windows-x64"]
 
 # The UI that goes into the app, and what the tests and the AppImage need on each system.
 prepare = ". scripts/release-prepare.sh"
