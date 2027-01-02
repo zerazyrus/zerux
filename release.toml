@@ -1,4 +1,4 @@
-# Read by releasezera, which builds, tries and publishes the app in virtual machines on a Mac.
+# Read by releasezera, which builds the app in virtual machines on a Mac and publishes it.
 product = "Zerux"
 binary = "zerux"
 app_dir = "app"
@@ -8,6 +8,7 @@ targets = ["macos-arm64", "macos-x64", "windows-x64", "linux-x64"]
 
 # The UI that goes into the app, and what the tests and the AppImage need on each system.
 prepare = ". scripts/release-prepare.sh"
+# Only for `releasezera test`.
 test = "cargo test --locked --workspace --no-fail-fast --target $TARGET"
 
 [updater]

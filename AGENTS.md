@@ -29,7 +29,7 @@ Before you stop, when the user switches AI/machine, or says "handoff" / "lưu co
 - Vỏ mở cửa sổ vào server chạy cùng tiến trình trên cổng loopback; `app/src/bridge.js` dựng `window.desktopBridge` cho giao diện. Lệnh `zerux` là `app/src/cli_main.rs`.
 - Dữ liệu người dùng: `~/Library/Application Support/net.thezera.zerux` (`zerux.sqlite`, `settings.json`). Không chạy thử thẳng lên đó.
 ## Commands
-- Máy Mac của anh chỉ để chạy phần mềm (anh chốt 02/01/2027): không cài công cụ build, không build hay test trên đó. Dòng "While developing" ở mục releasezera cuối file vì vậy không áp dụng ở repo này. Test và build chạy bằng `releasezera try . [target]` (`RELEASING.md`), các lệnh lẻ dưới đây chạy trong máy ảo. Rust, Tauri CLI, cargo-xwin, pnpm, cmake, ninja, ffmpeg đã gỡ khỏi Mac; `scripts/mobile.sh` cần chúng nên chưa chạy được ở đó.
+- Máy Mac của anh chỉ để chạy phần mềm (anh chốt 02/01/2027): không cài công cụ build, không build hay test trên đó. Build chạy bằng `releasezera build . [target]`, test bằng `releasezera test . [target]` khi anh yêu cầu (`RELEASING.md`), các lệnh lẻ dưới đây chạy trong máy ảo. Rust, Tauri CLI, cargo-xwin, pnpm, cmake, ninja, ffmpeg đã gỡ khỏi Mac; `scripts/mobile.sh` cần chúng nên chưa chạy được ở đó.
 - Test server: `cargo test --workspace`, trong thread Zerux phải chạy `env -u ZERUX_THREAD_ID cargo test --workspace` không thì test `preview` hỏng (agent giả ở `crates/server/tests/fake_*.py`).
 - Xem giao diện bằng trình duyệt: `pnpm build` trong `ui/apps/web`, rồi `cargo run -p zerux-server --example serve -- <thư mục dữ liệu>` và mở URL in ra (URL dùng một lần, mở lại phải chạy lại `serve`).
 - Bản thử chạy cạnh Zerux đang dùng: `pnpm build` ở `ui/apps/web`, nạp `.build.env`, rồi trong `app/` chạy `cargo tauri build --bundles app --config '{"productName":"Zerux Dev","identifier":"net.thezera.zerux.dev","bundle":{"macOS":{"signingIdentity":"<IDENTITY trong releasezera>"}}}'`, ra `target/release/bundle/macos/Zerux Dev.app`.
@@ -61,13 +61,14 @@ Before you stop, when the user switches AI/machine, or says "handoff" / "lưu co
 <!-- ctx-pack:end -->
 
 <!-- releasezera:begin (written by `releasezera init`: change agents-block.md in the releasezera repo, not here) -->
-## Test, build, release
-Installers are built and tried in virtual machines on this Mac by `~/Projects/Labzera/releasezera/releasezera` (below: `releasezera`), not by GitHub Actions. Its `README.md` explains the whole process; `release.toml` here is this app's configuration.
+## Build and release
+Installers are built in virtual machines on this Mac by `~/Projects/Labzera/releasezera/releasezera` (below: `releasezera`), not by GitHub Actions. Its `README.md` explains the whole process; `release.toml` here is this app's configuration. The machines build the last commit, not uncommitted changes.
 
-- **While developing:** run the app and its tests on this Mac as usual. No virtual machine is involved.
-- **Before a release, or to check another system:** `releasezera try . [target…]` tests, builds, installs and starts the app on a clean system for each target. It builds the last commit, not uncommitted changes. It takes tens of minutes, so run it in the background; a second run is refused while one is going. Installers land in `dist/release/`, screenshots in `dist/shots/`: look at the screenshots before you say it works.
-- **Release, only when the user asks for it:** user-facing bullets under `## Unreleased` in `CHANGELOG.md` → `releasezera version . X.Y.Z` (sets the version and commits) → push `main` → `releasezera publish .`. That builds and tries every target again and publishes only when all pass.
+- **Release, only when the user asks for it:** user-facing bullets under `## Unreleased` in `CHANGELOG.md` → `releasezera version . X.Y.Z` (sets the version and commits) → push `main` → `releasezera publish .`. It builds, signs and publishes, without tests and without starting the app. Run it in the background; after a failure, the same command goes on with the targets that are not built yet.
+- **Only when the user asks to see or check the app on a system:** `releasezera try . <target>` installs and starts it on a clean system. Look at the screenshot in `dist/shots/` before you say it works. It does not cover signing in, updating from an older version, drivers, or real hardware.
+- **Only when the user asks for tests in a machine:** `releasezera test . <target>`.
+- **When a run fails,** fix what stops the build and run it again once. If it fails a second time, or only a test fails, stop and report the cause: each run takes many minutes of the user's Mac.
+- **One run at a time:** the apps share the machines. Do not run your own commands in them.
 - **Never** push a `v*` tag by hand, and never copy signing keys into a virtual machine.
 - **A new build input** (sidecar, private file, tool, system): change `release.toml` in the same commit.
-- **A trial does not cover** signing in, updating from an older version, drivers, or real hardware: say so when it matters.
 <!-- releasezera:end -->

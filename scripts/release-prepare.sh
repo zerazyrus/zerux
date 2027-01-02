@@ -1,6 +1,6 @@
 # What a build machine needs before Zerux is tested and bundled there. releasezera (release.toml)
-# sources this at the root of the repository, in bash on every system, with $TARGET set: what it
-# exports reaches the tests and the bundler.
+# sources this at the root of the repository, in bash on every system, with $TARGET and $STEP
+# (build or test) set: what it exports reaches the tests and the bundler.
 
 # Unpacks the archive at $1, whose SHA-256 is $2, and puts its folder $3 on PATH. It stays with the
 # compiled crates, so the next build finds it there.
@@ -46,7 +46,7 @@ case $TARGET in
   *-windows-*)
     # The linker of Visual Studio takes more memory than the machine has for as many tests at once as
     # there are processors.
-    export CARGO_BUILD_JOBS=3
+    [ "$STEP" != test ] || export CARGO_BUILD_JOBS=3
     tool $cmake-windows-arm64.zip 696fd67ef8458fa2884e2f04062045d042be4cd6eff7340bb1103dda5cdeca81 cmake-4.5.2-windows-arm64/bin
     # The agents of the tests are Python programs, and so is the list of licenses.
     export PYTHONUTF8=1
