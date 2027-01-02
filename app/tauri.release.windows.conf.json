@@ -1,0 +1,10 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "bundle": {
+    "resources": {
+      "gen/msvcp140.dll": "msvcp140.dll",
+      "gen/vcruntime140.dll": "vcruntime140.dll",
+      "gen/vcruntime140_1.dll": "vcruntime140_1.dll"
+    }
+  }
+}

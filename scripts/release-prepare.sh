@@ -53,6 +53,11 @@ case $TARGET in
     tool https://api.nuget.org/v3-flatcontainer/pythonarm64/3.14.2/pythonarm64.3.14.2.nupkg \
       055ad09035354794578959eefc6a948ebe12b1d0f3e8ba31b59e01c5909ebcad tools
     cp -f "$(command -v python)" "$(dirname "$(command -v python)")/python3.exe"
+    # The speech recognizer is C++, whose library a new Windows does not have. The installer puts it
+    # beside the app (app/tauri.release.windows.conf.json), with the two it needs itself.
+    redist=("/c/Program Files (x86)/Microsoft Visual Studio"/*/*/VC/Redist/MSVC/*/x64/Microsoft.VC*.CRT)
+    mkdir -p app/gen
+    cp "${redist[-1]}"/{msvcp140,vcruntime140,vcruntime140_1}.dll app/gen/
     ;;
   *-apple-*)
     tool $cmake-macos-universal.tar.gz 55d0cc30ab949dfa074a84cce5b90b45554ed035e032cd6470bc8dae09e86778 Contents/bin

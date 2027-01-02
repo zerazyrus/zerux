@@ -84,6 +84,7 @@
 - Danh sách giọng là `speech/voices.json`; model đầu và giọng đầu là mặc định. Tiếng Việt: `supertonic-3`.
 - Một lượt đọc là một MP3 mã hoá ngay trong server (`speech/readings.rs`), phát trong lúc đang đọc; model tìm từ (`word-timing`) chạy ở tiến trình thứ hai. Dừng đọc là báo model ngừng, không giết tiến trình.
 - Công thức: giao diện web tự đổi ra lời; server trả `null`, điện thoại đọc nguyên TeX.
+- Windows: bộ nhận dạng viết bằng C++ cần `msvcp140.dll`, máy mới cài không có nên app không mở được. Bộ cài kèm DLL đó cạnh `zerux.exe` (`app/tauri.release.windows.conf.json`, `scripts/release-prepare.sh`); `releasezera try . windows-x64` bắt được loại lỗi này, `build` thì không.
 - Thử micro trong Chrome: `--use-fake-device-for-media-stream --use-fake-ui-for-media-stream --use-file-for-fake-audio-capture=<wav>%noloop`.
 
 ## Cập nhật giao diện theo bản gốc
