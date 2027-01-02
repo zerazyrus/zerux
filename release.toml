@@ -10,7 +10,3 @@ targets = ["macos-arm64", "windows-x64"]
 prepare = ". scripts/release-prepare.sh"
 # Only for `releasezera test`.
 test = "cargo test --locked --workspace --no-fail-fast --target $TARGET"
-
-[updater]
-key = "~/.config/zerux/updater.key"
-password = "net.thezera.zerux.updater-key"

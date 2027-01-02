@@ -50,7 +50,7 @@ Before you stop, when the user switches AI/machine, or says "handoff" / "lưu co
 - Chạy thử không đụng dữ liệu thật: `ZERUX_DATA_DIR=/tmp/x`; thử cập nhật: `ZERUX_UPDATE_URL` (đặt app ở đường dẫn thật, `/tmp` là symlink nên bị từ chối).
 - Giao diện tự ẩn tính năng server không khai báo: làm xong thì thêm tên vào `CAPABILITIES` (`environment.rs`) hoặc `FEATURES` (`methods.rs`).
 - Phát hành: theo `RELEASING.md` (chỉ khi anh bảo), bằng releasezera: cấu hình ở `release.toml`, việc chuẩn bị máy build ở `scripts/release-prepare.sh`. Không còn dùng GitHub Actions.
-- Khoá ký nằm trên Mac (Keychain và `~/.config/zerux/updater.key`), không đưa vào máy ảo.
+- Khoá ký nằm trên Mac (`~/.tauri`, xem README của releasezera), không đưa vào máy ảo.
 - Repo công khai: không ghi tên khách hàng, đồng nghiệp hay máy chủ nội bộ vào code, commit, `agents/`. Dữ liệu test chép từ PMS cũng phải đổi tên người, dự án, ID; soát `git diff origin/main..HEAD` trước khi đẩy. Không dùng runner tự host, không thêm trigger `pull_request_target`. Chỉ đẩy `main`.
 - Test `ui/packages/*` (chạy `../../node_modules/.bin/vp test run` trong từng gói) có 9 test hỏng từ trước: shared 8, contracts 1 (client-runtime qua hết). Chỉ lo khi số này tăng.
 - Sửa code có `#[cfg(windows)]`: kiểm tại chỗ bằng `cargo xwin check -p zerux-server --all-targets --target x86_64-pc-windows-msvc` (máy mới: `cargo install cargo-xwin`, `brew install ninja`, `rustup component add llvm-tools` rồi đưa `llvm-ar` trong thư mục `bin` của rustlib vào PATH, kèm một bản tên `llvm-lib`).
@@ -69,6 +69,7 @@ Installers are built in virtual machines on this Mac by `~/Projects/Labzera/rele
 - **Only when the user asks for tests in a machine:** `releasezera test . <target>`.
 - **When a run fails,** fix what stops the build and run it again once. If it fails a second time, or only a test fails, stop and report the cause: each run takes many minutes of the user's Mac.
 - **One run at a time:** the apps share the machines. Do not run your own commands in them.
-- **Never** push a `v*` tag by hand, and never copy signing keys into a virtual machine.
+- **Signing keys:** all in `~/.tauri` with their passwords, named as in the README of releasezera, and nowhere else. Never print one, commit it or copy it into a virtual machine. Never replace a key that exists: installed apps would refuse every later update.
+- **Never** push a `v*` tag by hand.
 - **A new build input** (sidecar, private file, tool, system): change `release.toml` in the same commit.
 <!-- releasezera:end -->

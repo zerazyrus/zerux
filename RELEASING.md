@@ -23,11 +23,6 @@ The tag `vX.Y.Z` is made at the very end, together with the release. If a step f
 
 ## Signing keys
 
-They are on the Mac and enter no machine. Keep a copy elsewhere.
-
-| Key | Where |
-|---|---|
-| The Apple Development certificate, valid until 2027-11-24. macOS keeps the permissions a user granted only while updates carry the same one | The login keychain |
-| The key that signs updates. Without it, installed apps can never be updated again | `~/.config/zerux/updater.key`, its password in the keychain as `net.thezera.zerux.updater-key` |
+They are in `~/.tauri` on the Mac, for all apps alike: `zerux-updater.key` with its password, and the Apple Development certificate, valid until 2027-11-24. The README of releasezera says how they are named, backed up and restored.
 
 Without them `releasezera build` and `try` still work: the apps for macOS are then signed for this Mac only.

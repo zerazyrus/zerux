@@ -4,6 +4,7 @@ The `- ` lines under a version are the notes the app shows with its update.
 
 ## Unreleased
 
+- Install this version by hand: download it from the release page and put it over the one you have. Zerux 0.6.2 and older cannot update to it by themselves, because the key that signs updates is new. Your chats and settings stay, and later updates install by themselves again.
 - Dictate instead of typing: press the microphone in the message box, or ⌘⇧D (Ctrl+Shift+D), and speak. Stop puts the text in your draft, Send sends it right away and Esc throws it away. Hold the shortcut to talk only while you hold it. Comments on files, diffs and replies take dictation too.
 - Settings > Voice picks who writes it down: a model you download to your computer, Apple's dictation on a Mac with macOS 26, or OpenAI, xAI, OpenRouter or ElevenLabs with your own key. With the first two your voice never leaves your computer.
 - Among the models is TinyASR by Telegram: 35 MB for Vietnamese, and quick without a graphics card.
