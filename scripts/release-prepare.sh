@@ -24,6 +24,10 @@ tool() {
 }
 cmake=https://github.com/Kitware/CMake/releases/download/v4.5.2/cmake-4.5.2
 
+# What a debugger would show of the tests makes most of the compiled crates, and releasezera throws
+# them all away above 20 GB: every build would then start from nothing.
+export CARGO_PROFILE_DEV_DEBUG=0
+
 case $TARGET in
   *-linux-*)
     apt-get update -q
@@ -41,8 +45,8 @@ case $TARGET in
     ;;
   *-windows-*)
     # The linker of Visual Studio takes more memory than the machine has for as many tests at once as
-    # there are processors, most of it for the names a debugger would show.
-    export CARGO_BUILD_JOBS=3 CARGO_PROFILE_DEV_DEBUG=0
+    # there are processors.
+    export CARGO_BUILD_JOBS=3
     tool $cmake-windows-arm64.zip 696fd67ef8458fa2884e2f04062045d042be4cd6eff7340bb1103dda5cdeca81 cmake-4.5.2-windows-arm64/bin
     # The agents of the tests are Python programs, and so is the list of licenses.
     export PYTHONUTF8=1
