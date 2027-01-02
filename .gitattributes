@@ -1,2 +1,4 @@
 * text=auto eol=lf
 *.cmd text eol=crlf
+# Windows lets no ordinary account unpack a symbolic link, and only the iPhone app needs this one.
+ui/apps/mobile/modules/zerux-voice-transcription/ios/AppleSpeechEngine.swift export-ignore
